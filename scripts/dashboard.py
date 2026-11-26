@@ -9,6 +9,8 @@ from validate import BANNER, GRADES, ROOT, STATUSES, TRACKS, read
 
 
 from atlas_labels import TRACK_NAMES as LABELS
+from weekly_public import dashboard_table, PROGRAMME_NOTICE
+from weekly_records import counters
 
 
 def inventory(track, primary, secondary):
@@ -35,7 +37,7 @@ def inventory(track, primary, secondary):
 def documents(root):
     units = sorted((read(path) for path in unit_files(root)), key=lambda unit: unit["id"])
     lines = [
-        "# Verification dashboard", "", BANNER, "",
+        "# Verification dashboard", "", PROGRAMME_NOTICE, "",
         "Every unit appears once in the totals, under its primary track. The grade records the "
         "highest level supported for that unit and edition. The final three columns count the extent of "
         "the available human-readable exposition. A single declaration can appear in several units.", "",
@@ -59,7 +61,7 @@ def documents(root):
     from snapshot import pipeline
     aggregate = pipeline(root)["counts"]
     total = aggregate["all"]
-    lines[4:4] = [f"**{total['units']} units:** {total['full']} Full arguments under stated inputs, {total['outlined']} outlines and "
+    lines[4:4] = dashboard_table(counters(root)) + [f"**{total['units']} units:** {total['full']} Full arguments under stated inputs, {total['outlined']} outlines and "
                   f"{total['statement_only']} statements only. **{total['written_steps']} active steps:** "
                   f"{total['ai_reviewed_steps']} with a step-specific AI review and {total['human_checked_steps']} with a human check.", ""]
     lines += ["## Six stages", "", "| Field | Lean pinned | Statement compared | In prose | In steps | AI-reviewed | Human-checked |",

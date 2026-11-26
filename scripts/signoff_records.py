@@ -227,6 +227,9 @@ def load_records(root=ROOT):
         if p.name == ".gitkeep":
             continue
         require(p.is_file() and not p.is_symlink() and p.suffix == ".yaml", f"Unexpected record entry: {p.name}")
+        # The target-G recorder validates its own namespaced forms and current editions.
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}_G-\d{3}_gunhee-cho_[1-9]\d*\.yaml", p.name):
+            continue
         try:
             r = read_yaml(p.read_text())
             uid = r.get("unit")

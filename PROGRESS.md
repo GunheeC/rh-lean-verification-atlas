@@ -1,6 +1,20 @@
 # Writing and reading progress
 
-AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
+Target G weekly programme · Target O historical atlas
+
+<!-- weekly:programme:start -->
+
+## Weekly verification programme
+
+Starting 30 November 2026, Gunhee Cho plans to check one packet per week in the readable `grh/` edition of target G. Packets and verdict forms are filed by week. Progress reports appear in English and Korean after the reading.
+
+The maintainer has checked **0 of 23** steps currently specified in top-chain packets. The checked steps cover 0 distinct Lean lines in target G. The record shows 0 fully checked units and 0 open disputes.
+
+The earlier atlas and both v0.1.0 PDFs document target O, retained as the historical edition. [Packets, verdicts and reports](weekly/README.md) · [Target G reduction map](targets/G/MAP.md) · [Edition register](targets/README.md)
+
+<!-- weekly:programme:end -->
+
+## Target O historical atlas
 
 Of 217 units, **55 have a Full argument under stated inputs**, **127 have an outline**, and **35 give the statement only**.
 

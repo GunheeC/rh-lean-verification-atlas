@@ -2,6 +2,7 @@
 """Build a local HTML edition of the atlas. Uses only the Python standard library."""
 from atlas_files import unit_files
 from edition_links import blueprint_page
+from weekly_public import evidence_notice
 import argparse
 from collections import defaultdict
 import hashlib
@@ -319,8 +320,10 @@ class Edition:
             i+=1
             if not line.strip():
                 continue
-            if line == NOTICE:
-                out.append('<p class="notice">'+NOTICE+'</p>')
+            if line == evidence_notice(src, NOTICE):
+                out.append('<p class="notice">'+escape(line)+'</p>')
+            elif line.startswith("<!-- weekly:") or (src.parts[0] == "weekly" and line.startswith("<!--")):
+                continue
             elif (match:=HEADING.match(line)):
                 level=len(match[1])
                 anchor=slug(match[2])
@@ -398,7 +401,7 @@ class Edition:
         if src==Path('lookup/declarations.md'):
             first=body.index('</h1>')+5
             body=body[:first]+'<p><a href="search.html">Search all pinned declarations by name or unit</a></p>'+body[first:]
-        return page_layout(self.pages[src], title, body, lang='ko' if src.name=='README.ko.md' or 'ko' in src.parts else 'en', math='class="math' in body)
+        return page_layout(self.pages[src], title, body, lang='ko' if src.name.endswith('.ko.md') or 'ko' in src.parts else 'en', math='class="math' in body)
 
     def build(self):
         index = self.root/'data/declarations.json'
@@ -411,6 +414,9 @@ class Edition:
         for pattern in ('*.md','units/*.md','tracks/*/*.md','dashboard/*.md','questions/*.md','notes/README.md',
                         'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
             selected.update(p.relative_to(self.root) for p in self.root.glob(pattern))
+        for folder in ("weekly", "targets", "questions/weekly"):
+            selected.update(p.relative_to(self.root) for p in (self.root/folder).rglob("*.md")
+                            if "evidence" not in p.relative_to(self.root).parts)
         self.pages={p:output_name(p) for p in sorted(selected)}
         for src, dest in self.pages.items():
             self.files[dest]=self.markdown(src).encode()

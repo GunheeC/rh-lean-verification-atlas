@@ -8,6 +8,8 @@ import re
 from snapshot import ROOT, pipeline, read
 
 from atlas_labels import TRACK_NAMES
+from weekly_public import check_programme, programme, update_programme, week_index
+from weekly_records import counters, get_metas
 
 KOREAN_NAMES = {
     "analytic": "해석적 수론",
@@ -174,14 +176,32 @@ def documents(root):
     data = snapshot["counts"]
     route, itinerary = reading_orders(root, units)
     result = {route: itinerary}
+    g = counters(root)
+    metas = get_metas(root)
+    for name in ("README.md", "README.ko.md"):
+        path = root / "weekly" / name
+        table = week_index(root, metas, ".ko." in name)
+        result[path] = replace_once(
+            path.read_text(), r"<!-- weekly:index:start -->.*?<!-- weekly:index:end -->",
+            "<!-- weekly:index:start -->\n\n" + table + "\n\n<!-- weekly:index:end -->", re.S)
     for name in ["README.md", "README.ko.md"]:
         file = root/name
-        result[file] = entry(file.read_text(), data["all"], grades, name.endswith(".ko.md"))
+        ko = name.endswith(".ko.md")
+        result[file] = update_programme(entry(file.read_text(), data["all"], grades, ko), programme(g, ko))
     result[root/"docs/ko/README.md"] = mirror(result[root/"README.ko.md"])
     for name in ["STATUS.md", "docs/ko/STATUS.md"]:
         path = root/name
         block = "<!-- front:status:start -->\n"+status(data, grades, units, snapshot["units"], snapshot["suppliers"], name.startswith("docs/"))+"\n<!-- front:status:end -->"
-        result[path] = replace_once(path.read_text(), r"<!-- front:status:start -->.*?<!-- front:status:end -->", block, re.S)
+        ko = name.startswith("docs/")
+        text = replace_once(path.read_text(), r"<!-- front:status:start -->.*?<!-- front:status:end -->", block, re.S)
+        result[path] = update_programme(text, programme(g, ko, "../../" if ko else ""))
+    for name in ["OVERVIEW.md", "docs/ko/OVERVIEW.md"]:
+        path = root/name
+        ko = name.startswith("docs/")
+        result[path] = update_programme(path.read_text(), programme(g, ko, "../../" if ko else ""))
+    for name in ("README.md", "README.ko.md", "STATUS.md", "docs/ko/STATUS.md", "OVERVIEW.md", "docs/ko/OVERVIEW.md"):
+        ko = ".ko." in name or "docs/ko/" in name
+        check_programme(result[root/name], programme(g, ko, "../../" if "docs/ko/" in name else ""))
     counts = data["all"]
     for name in ["FAQ.md", "docs/ko/FAQ.md"]:
         path = root / name

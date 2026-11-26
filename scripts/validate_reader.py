@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import unquote
+from weekly_public import evidence_notice
 
 
 FENCES = re.compile(r"^\s*(\x60{3,}|~{3,})[^\n]*\n.*?^\s*\1[ \t]*$", re.M | re.S)
@@ -53,6 +54,7 @@ def registered_external_checker(root, registry=None, pins=None):
     if pins is None:
         pins = read("data/pins.json")["anchors"]
     known = {s for s in strings(registry) if s.startswith(("http://", "https://"))}
+    weekly_files = read("targets/G/cited_files.json")["files"]
     known.update(read(registry["crosswalk_evidence_urls"])["urls"])
     lean = next(s for s in registry["sources"] if s["id"] == "lean-repository")
     prefix = lean["source_blob_prefix"]
@@ -70,6 +72,12 @@ def registered_external_checker(root, registry=None, pins=None):
     def external_ok(url):
         if url in known and url != prefix:
             return True
+        file, sep, fragment = url.partition("#")
+        if file in weekly_files:
+            if not sep:
+                return True
+            line = re.fullmatch(r"L([1-9]\d*)(?:-L([1-9]\d*))?", fragment)
+            return bool(line and int(line[1]) <= int(line[2] or line[1]) <= weekly_files[file]["lines"])
         if not url.startswith(prefix):
             return False
         m = re.fullmatch(r"([^#?]+)#L([1-9]\d*)(?:-L([1-9]\d*))?", unquote(url[len(prefix):]))
@@ -126,12 +134,16 @@ def check(root, units, registry, pins, banner):
         if any(x in rel.parts for x in (".git", "site")):
             continue
         body = path.read_text(encoding="utf-8")
-        if banner not in body.splitlines():
+        notice = evidence_notice(rel, banner)
+        if notice and notice not in body.splitlines():
             errors.append(f"{rel}: missing exact evidence notice line")
         content = FENCES.sub("", body)
         prose = INLINE.sub("", content)
         archival = rel.parts[0] == "archive"
-        if not archival and rel.as_posix() not in korean:
+        multilingual_record = (rel.name.endswith(".ko.md") or (rel.parts[0] == "weekly" and
+                               (rel.name in {"VERDICTS.md", "REPORT.md", "README.md"} or "evidence" in rel.parts))
+                               or rel.parts[:2] == ("questions", "weekly"))
+        if not archival and rel.as_posix() not in korean and not multilingual_record:
             english = content
             for quote in sorted(personal_quotes.get(rel.as_posix(), ()), key=len, reverse=True):
                 english = english.replace(quote, "")

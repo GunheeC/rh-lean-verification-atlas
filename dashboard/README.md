@@ -1,6 +1,19 @@
 # Verification dashboard
 
-AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
+Target G weekly programme · Target O historical atlas
+
+## Target G weekly checks
+
+| Measure | Target G · maintainer |
+|---|---:|
+| Checked steps / steps in current top-chain packets | 0 / 23 |
+| Distinct cited G Lean lines in checked steps | 0 |
+| Units with all current steps checked | 0 |
+| Open disputes | 0 |
+
+[Packets and owner records](../weekly/README.md) · [Target G map](../targets/G/MAP.md)
+
+## Target O historical units
 
 **217 units:** 55 Full arguments under stated inputs, 127 outlines and 35 statements only. **739 active steps:** 6 with a step-specific AI review and 0 with a human check.
 

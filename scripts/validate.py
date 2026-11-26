@@ -261,6 +261,8 @@ def validate(root, lean_src=None):
     from validate_round6 import check as validate_round6
     errors.extend(validate_round6(root, units, lean_src))
     from validate_reader import check as validate_reader
+    from weekly_records import validate as validate_weekly
+    errors.extend(validate_weekly(root))
     errors.extend(validate_reader(root, units, sources, expected_pins, BANNER))
     return errors, {"units":len(units),"indexed_declarations":len(expected_pins),"distinct_unit_declarations":len(pins),"declaration_entries":total_anchors,
                     "grades":dict(sorted(Counter(u["grade"] for u in units.values()).items()))}

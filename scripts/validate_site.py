@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from weekly_public import evidence_notice
 
 
 class PageLinks(HTMLParser):
@@ -67,8 +68,9 @@ def validate(root, site):
     if search is None or [r[0] for r in search.search_rows] != [r["name"] for r in expected]:
         errors.append("The search catalog differs from data/declarations.json.")
     for file, page in pages.items():
-        if page.notices != [BANNER]:
-            errors.append(f"{file.relative_to(site)}: expected one visible AI review notice")
+        notice = evidence_notice(file.relative_to(site), BANNER)
+        if page.notices != ([notice] if notice else []):
+            errors.append(f"{file.relative_to(site)}: incorrect edition notice")
         for href in page.links:
             parts = urlsplit(href)
             if parts.scheme or parts.netloc:

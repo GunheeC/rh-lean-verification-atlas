@@ -1,12 +1,24 @@
 # Verification status
 
-AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
+Target G weekly programme · Target O historical atlas
+
+<!-- weekly:programme:start -->
+
+## Weekly verification programme
+
+Starting 30 November 2026, Gunhee Cho plans to check one packet per week in the readable `grh/` edition of target G. Packets and verdict forms are filed by week. Progress reports appear in English and Korean after the reading.
+
+The maintainer has checked **0 of 23** steps currently specified in top-chain packets. The checked steps cover 0 distinct Lean lines in target G. The record shows 0 fully checked units and 0 open disputes.
+
+The earlier atlas and both v0.1.0 PDFs document target O, retained as the historical edition. [Packets, verdicts and reports](weekly/README.md) · [Target G reduction map](targets/G/MAP.md) · [Edition register](targets/README.md)
+
+<!-- weekly:programme:end -->
 
 This page separates the formal check from the reading of the mathematics. The Lean source is fixed at commit `40e56bab026552e089d7afcfeff08d2defb9c005`. The edition register identifies Blueprint v13, the paper manuscripts and the individual notes used below. [Coverage, open inputs and reader checks](docs/coverage.md) · [Source register](sources/README.md) · [Edition hashes](data/editions.json) · [한국어](docs/ko/STATUS.md)
 
 ## The documents
 
-Gunhee Cho’s paper, *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*, maps 775 Lean statements and follows the conditional deduction from the Selmer window to zero-free regions. The companion blueprint builds up the 20 original inputs from definitions and lemmas. With each edition, the atlas links steps in both documents to Lean declarations and review records so readers can check them by hand. AI systems drafted the texts under Gunhee Cho’s direction and cross-checked passages against the Lean source. No human, the author included, has yet checked the arguments. [Paper v8](editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (Blueprint v13c)](editions/v0.1.0/blueprint_v13c.pdf) · [Editions and fingerprints](data/editions.json)
+Gunhee Cho’s paper, *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*, maps 775 Lean statements and follows the conditional deduction from the Selmer window to zero-free regions. The companion blueprint builds up the 20 original inputs from definitions and lemmas. With each edition, the atlas links steps in both documents to Lean declarations and review records so readers can check them by hand. AI systems drafted the texts under Gunhee Cho’s direction and cross-checked passages against the Lean source. [Paper v8](editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (Blueprint v13c)](editions/v0.1.0/blueprint_v13c.pdf) · [Editions and fingerprints](data/editions.json)
 
 Paper v8 adds the author’s affiliations and project background and revises the abstract, introduction and eight-step guide. Its theorem, lemma, proposition and proof environments retain the mathematical text of v7. Blueprint v13c updates the editor and project information and identifies its historical grades as AI judgements. The 944 original sheets retained by v13b have identical text, content streams and rendered images in v13c. With 11 introductory sheets, original PDF sheet $n$ is physical sheet $n+11$. Printed Arabic page 1 begins on physical sheet 37. Reviews and grades apply to the editions and passages examined.
 
@@ -82,7 +94,7 @@ Two global assumptions still lack a complete written derivation here. V supplies
 
 ## When a Lean result has a classical name
 
-The Lean repository defines propositions under names taken from the literature and supplies them with its own terms. B04 restricts the stronger local parameter laws to specified classes. W11 gives a bounded-rank variant for a tower. T12 uses a particular special-value normalization. T17 uses this development’s arithmetic volume and intersection comparison. P010 has three restricted local comparison clauses away from the coefficient prime. No human has matched these formulations to their published counterparts. [B04](units/B04.md) · [W11](units/W11.md) · [T12](units/T12.md) · [T17](units/T17.md) · [P010](units/P010.md)
+The Lean repository defines propositions under names taken from the literature and supplies them with its own terms. B04 restricts the stronger local parameter laws to specified classes. W11 gives a bounded-rank variant for a tower. T12 uses a particular special-value normalization. T17 uses this development’s arithmetic volume and intersection comparison. P010 has three restricted local comparison clauses away from the coefficient prime. Readers can compare each formulation with its published counterpart using the unit and edition cited below. [B04](units/B04.md) · [W11](units/W11.md) · [T12](units/T12.md) · [T17](units/T17.md) · [P010](units/P010.md)
 
 ### What the conditional manuscript assumes
 

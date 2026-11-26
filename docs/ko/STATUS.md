@@ -1,12 +1,24 @@
 # 검증 현황
 
-AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
+대상 G 주간 검증 · 대상 O 역사 판본
+
+<!-- weekly:programme:start -->
+
+## 주간 검증 프로그램
+
+2026년 11월 30일부터 Gunhee Cho가 매주 대상 G의 읽기용 판 `grh/`에서 한 패킷씩 직접 검증할 계획이다. 패킷과 판정 기록지를 주별로 두고, 읽기를 마친 뒤 진행 상황을 한국어와 영어로 공개한다.
+
+지금까지 패킷에 수록한 23단계 중 소유자가 확인한 단계는 **0개**다. 확인된 단계가 인용한 G의 Lean 원문은 중복을 제외하고 0줄이다. 모든 단계가 확인된 단위는 0개, 열린 쟁점은 0건이다.
+
+아래 기존 아틀라스와 v0.1.0 논문·블루프린트 PDF는 역사 자료인 대상 O를 다룬다. [주별 패킷과 기록](../../weekly/README.ko.md) · [G의 환원 단계 지도](../../targets/G/MAP.md) · [두 판본](../../targets/README.md)
+
+<!-- weekly:programme:end -->
 
 형식 검사와 수학적 해설의 독해는 대상이 다르다. Lean 원문은 커밋 `40e56bab026552e089d7afcfeff08d2defb9c005`에 고정했다. 판본 장부에서 블루프린트 v13, 논문 원고와 개별 해설의 지문을 찾을 수 있다. [서술 범위·남은 입력·독자가 확인할 과제](coverage.md) · [출처](../../sources/README.md) · [판본 지문](../../data/editions.json) · [English](../../STATUS.md)
 
 ## 두 문서
 
-Gunhee Cho의 논문 *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*은 Lean 명제 775개를 정리하고 셀머 창에서 영점 없는 영역까지의 조건부 논증을 따라간다. 블루프린트는 원래의 입력 20개를 각각의 정의와 보조정리에서부터 설명한다. 아틀라스는 독자가 손으로 한 단계씩 검산할 수 있도록 판본마다 두 문서의 논증을 Lean 선언 및 검토 기록과 연결한다. Gunhee Cho의 지도로 AI가 초고를 쓰고 Lean 원문과 교차 대조했다. 저자를 포함해 아직 사람이 이 논증을 확인한 적은 없다. [논문 v8](../../editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (블루프린트 v13c)](../../editions/v0.1.0/blueprint_v13c.pdf) · [판본과 지문](../../data/editions.json)
+Gunhee Cho의 논문 *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*은 Lean 명제 775개를 정리하고 셀머 창에서 영점 없는 영역까지의 조건부 논증을 따라간다. 블루프린트는 원래의 입력 20개를 각각의 정의와 보조정리에서부터 설명한다. 아틀라스는 독자가 손으로 한 단계씩 검산할 수 있도록 판본마다 두 문서의 논증을 Lean 선언 및 검토 기록과 연결한다. Gunhee Cho의 지도로 AI가 초고를 쓰고 Lean 원문과 교차 대조했다. [논문 v8](../../editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (블루프린트 v13c)](../../editions/v0.1.0/blueprint_v13c.pdf) · [판본과 지문](../../data/editions.json)
 
 논문 v8에서는 저자와 프로젝트의 배경을 소개하고 초록·서론·여덟 단계 안내를 다시 썼다. v7과 비교해 정리·보조정리·명제·증명의 수학 본문은 같다. 블루프린트 v13c에서는 편집자와 프로젝트 소개를 갱신하고 과거 등급이 AI의 판정임을 명시했다. v13b에 수록된 원래 944면은 v13c에서도 텍스트·내용 스트림·렌더링이 모두 같다. 원래 PDF의 $n$번째 면은 v13c의 $n+11$번째 면이며, 인쇄된 아라비아 숫자 1쪽은 PDF의 37번째 면이다. 검토와 등급은 실제로 읽은 판본과 구간에만 적용된다.
 
@@ -62,7 +74,7 @@ Lean 원문 미러, 원본 Lean 배포본, jae-63/rh-alpoge-blueprint, Alpöge�
 
 ## 문헌 정리 이름의 의미
 
-Lean 원문은 문헌 정리의 이름을 붙인 명제들을 직접 정의하고 저장소 안의 항으로 공급한다. B04는 조건을 만족하는 지표에만 강한 국소 법칙을 준다. W11은 탑의 랭크 유계성 변형이다. T12는 정규화를 지정한 특수값 공식이고, T17은 이 프로젝트의 산술적 부피와 교차수 비교다. P010의 away 조건은 세 가지 제한된 비교다. 이들 명제를 출판된 정리와 대조한 사람은 없다. [B04](../../units/B04.md) · [W11](../../units/W11.md) · [T12](../../units/T12.md) · [T17](../../units/T17.md) · [P010](../../units/P010.md)
+Lean 원문은 문헌 정리의 이름을 붙인 명제들을 직접 정의하고 저장소 안의 항으로 공급한다. B04는 조건을 만족하는 지표에만 강한 국소 법칙을 준다. W11은 탑의 랭크 유계성 변형이다. T12는 정규화를 지정한 특수값 공식이고, T17은 이 프로젝트의 산술적 부피와 교차수 비교다. P010의 away 조건은 세 가지 제한된 비교다. 각 단위의 원문을 열어 이 명제와 출판된 정리의 가정을 대조할 수 있다. [B04](../../units/B04.md) · [W11](../../units/W11.md) · [T12](../../units/T12.md) · [T17](../../units/T17.md) · [P010](../../units/P010.md)
 
 ## 조건부 원고가 가정하는 것
 

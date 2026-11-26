@@ -1,10 +1,22 @@
 # 조건부 연역의 개요
 
-AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
+대상 G 주간 검증 · 대상 O 역사 판본
+
+<!-- weekly:programme:start -->
+
+## 주간 검증 프로그램
+
+2026년 11월 30일부터 Gunhee Cho가 매주 대상 G의 읽기용 판 `grh/`에서 한 패킷씩 직접 검증할 계획이다. 패킷과 판정 기록지를 주별로 두고, 읽기를 마친 뒤 진행 상황을 한국어와 영어로 공개한다.
+
+지금까지 패킷에 수록한 23단계 중 소유자가 확인한 단계는 **0개**다. 확인된 단계가 인용한 G의 Lean 원문은 중복을 제외하고 0줄이다. 모든 단계가 확인된 단위는 0개, 열린 쟁점은 0건이다.
+
+아래 기존 아틀라스와 v0.1.0 논문·블루프린트 PDF는 역사 자료인 대상 O를 다룬다. [주별 패킷과 기록](../../weekly/README.ko.md) · [G의 환원 단계 지도](../../targets/G/MAP.md) · [두 판본](../../targets/README.md)
+
+<!-- weekly:programme:end -->
 
 ## 두 문서
 
-Gunhee Cho의 논문 *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*은 Lean 명제 775개를 정리하고 셀머 창에서 영점 없는 영역까지의 조건부 논증을 따라간다. 블루프린트는 원래의 입력 20개를 각각의 정의와 보조정리에서부터 설명한다. 아틀라스는 독자가 손으로 한 단계씩 검산할 수 있도록 판본마다 두 문서의 논증을 Lean 선언 및 검토 기록과 연결한다. Gunhee Cho의 지도로 AI가 초고를 쓰고 Lean 원문과 교차 대조했다. 저자를 포함해 아직 사람이 이 논증을 확인한 적은 없다. [논문 v8](../../editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (블루프린트 v13c)](../../editions/v0.1.0/blueprint_v13c.pdf) · [판본과 지문](../../data/editions.json)
+Gunhee Cho의 논문 *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*은 Lean 명제 775개를 정리하고 셀머 창에서 영점 없는 영역까지의 조건부 논증을 따라간다. 블루프린트는 원래의 입력 20개를 각각의 정의와 보조정리에서부터 설명한다. 아틀라스는 독자가 손으로 한 단계씩 검산할 수 있도록 판본마다 두 문서의 논증을 Lean 선언 및 검토 기록과 연결한다. Gunhee Cho의 지도로 AI가 초고를 쓰고 Lean 원문과 교차 대조했다. [논문 v8](../../editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (블루프린트 v13c)](../../editions/v0.1.0/blueprint_v13c.pdf) · [판본과 지문](../../data/editions.json)
 
 원시 디리클레 지표 $\psi$를 고정하자. $L(s,\psi)$가 실수부 $1/2$ 오른쪽에 영점을 갖지 않으려면 어떤 산술 정보가 충분한가? 논증은 하나의 산술적 족에서 셀머 길이 상계, 기하적 비교, 명시적 공식 추정을 함께 사용한다. 두 전역 가정 V와 F의 역할은 아래에 나온다. v4 원고는 Green의 유한체 지표 명제와 국소 함의 31개(A 10개, B 8개, C 13개)도 열거했다. 수정된 개요와 v5 원고는 추가 입력을 명시한다. 논문 v8 · [조건부 정리, 2쪽](../../editions/v0.1.0/paper_v8.pdf#page=2) · [가정 표, 51–52쪽](../../editions/v0.1.0/paper_v8.pdf#page=51) · [마지막 유도, 52–53쪽](../../editions/v0.1.0/paper_v8.pdf#page=52). 수정 원고는 독립 검토 대기 중이다. 선택한 자료의 랭크는 충분히 큰 척도에서 $x^{400}$ 이하여야 한다. 점별 격자 추정, 나눗셈과 기울기 비교, 창에서의 준위 판정, L함수의 고전적 성질도 사용한다. 이 가정들은 서면 조건부 유도에 속한다. 공개 Lean 선언 다섯 개의 타입은 각각 결론을 직접 진술한다. [조건부 논증과 가정](../../units/V4-COND.md) · [공통 자료](../../units/T02.md) · [English](../../OVERVIEW.md)
 

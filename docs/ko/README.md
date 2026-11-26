@@ -1,14 +1,26 @@
 # RH Lean 검증 아틀라스
 
-AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
+대상 G 주간 검증 · 대상 O 역사 판본
+
+<!-- weekly:programme:start -->
+
+## 주간 검증 프로그램
+
+2026년 11월 30일부터 Gunhee Cho가 매주 대상 G의 읽기용 판 `grh/`에서 한 패킷씩 직접 검증할 계획이다. 패킷과 판정 기록지를 주별로 두고, 읽기를 마친 뒤 진행 상황을 한국어와 영어로 공개한다.
+
+지금까지 패킷에 수록한 23단계 중 소유자가 확인한 단계는 **0개**다. 확인된 단계가 인용한 G의 Lean 원문은 중복을 제외하고 0줄이다. 모든 단계가 확인된 단위는 0개, 열린 쟁점은 0건이다.
+
+아래 기존 아틀라스와 v0.1.0 논문·블루프린트 PDF는 역사 자료인 대상 O를 다룬다. [주별 패킷과 기록](../../weekly/README.ko.md) · [G의 환원 단계 지도](../../targets/G/MAP.md) · [두 판본](../../targets/README.md)
+
+<!-- weekly:programme:end -->
 
 Levent Alpöge의 Lean 개발은 제타 함수의 리만 가설과 제타 함수 또는 디리클레 L함수의 영점에 관한 네 가지 추가 진술을 선언한다. 제3자의 감사 기록은 Lean 커널의 승인을 보고하며, 이 프로젝트는 그 실행을 재현하지 않았다. 서면 유도는 V, F, Green의 유한체 지표 명제, 국소 함의 31개, 보충 입력 S1–S6을 가정한다. S6에는 Mathlib의 고전적 결과가 들어 있다. Lean 원문은 V와 F를 항으로 공급한다. 둘이 각각 지배하는 서로 겹치지 않는 영역은 측정한 코어 줄 수의 47.73%다. 아틀라스는 두 영역의 읽기 지도를 제공하며, 손으로 따라갈 전체 유도는 아직 없다. [MainConclusion.lean:10–11](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean#L10-L11) · [RowSrc.lean:6–6](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean#L6-L6) · [EveryCharacterOfLiteratureOfVWin.lean:810–813](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean#L810-L813)
 
-이 자료는 AI가 작성하고 AI가 교차검토했다. 사람의 확인은 없으며 리만 가설이 증명됐다는 주장을 하지 않는다. [어디까지 서술됐고, 무엇이 남았고, 내가 무엇을 확인할 수 있나](coverage.md) · [외부 검사](../../sources/kernel-audit.md) · [검증 현황](STATUS.md) · [English](../../README.md)
+[어디까지 서술됐고, 무엇이 남았고, 내가 무엇을 확인할 수 있나](coverage.md) · [외부 검사](../../sources/kernel-audit.md) · [검증 현황](STATUS.md) · [English](../../README.md)
 
 ## 두 문서
 
-Gunhee Cho의 논문 *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*은 Lean 명제 775개를 정리하고 셀머 창에서 영점 없는 영역까지의 조건부 연역을 개괄한다. 일부 단계는 가정에서 결론까지 자세히 풀어 썼다. 블루프린트는 원래의 입력 20개를 각각의 정의와 보조정리에서부터 설명한다. 아틀라스는 독자가 손으로 한 단계씩 검산할 수 있도록 판본마다 두 문서의 논증을 Lean 선언 및 검토 기록과 연결한다. Gunhee Cho의 지도로 AI가 초고를 쓰고 Lean 원문과 교차 대조했다. 저자를 포함해 아직 이 논증을 확인한 사람은 없다. [논문 v8](../../editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (블루프린트 v13c)](../../editions/v0.1.0/blueprint_v13c.pdf) · [판본과 지문](../../data/editions.json)
+Gunhee Cho의 논문 *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*은 Lean 명제 775개를 정리하고 셀머 창에서 영점 없는 영역까지의 조건부 연역을 개괄한다. 일부 단계는 가정에서 결론까지 자세히 풀어 썼다. 블루프린트는 원래의 입력 20개를 각각의 정의와 보조정리에서부터 설명한다. 아틀라스는 독자가 손으로 한 단계씩 검산할 수 있도록 판본마다 두 문서의 논증을 Lean 선언 및 검토 기록과 연결한다. Gunhee Cho의 지도로 AI가 초고를 쓰고 Lean 원문과 교차 대조했다. [논문 v8](../../editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (블루프린트 v13c)](../../editions/v0.1.0/blueprint_v13c.pdf) · [판본과 지문](../../data/editions.json)
 
 Levent Alpöge의 Lean 개발에서 관심 있는 명제를 하나 고를 수 있다. 한 명제나 밀접한 명제들을 모은 읽기 항목을 ‘단위’라고 한다. 각 단위에서 가정과 Lean 선언을 확인한다. 서면 논증이 있는 경우 해당 판본도 연결된다. 검토 기록은 어느 글의 어느 주장까지 살폈는지 명시한다. 외부 커널 검사는 컴파일한 Lean 개발에 관한 기록이다. [진척](../../PROGRESS.md) · [읽기 대기열](../../ROADMAP.md) · [기여자](../../AUTHORS.md)
 
@@ -63,7 +75,7 @@ Full은 명시된 가정에서 논증을 끝까지 썼다는 뜻이다. Outlined
 Gunhee Cho가 아틀라스를 관리합니다. 소속은 Texas State University 수학과(`wvx17@txstate.edu`)와 TranscendQ(`geonhee@transcendq.com`)입니다.
 견해와 오류에 대한 책임은 저자에게 있습니다. [저자와 배경 문헌](../../AUTHORS.md)
 
-저자는 [EnjoyingMath](https://www.youtube.com/@enjoyingmath9346) 채널 커뮤니티에서 이어지는 토론을 바탕으로, 수학 전공 학생과 수학자들과 함께 Alpöge의 Lean 증명을 한 단계씩 손으로 확인하고자 합니다. 얼마나 오래 걸리더라도 이 작업을 이어 가는 것이 목표입니다. 검증이 어디까지 진행됐는지는 아틀라스의 각 판본과 진행 현황 페이지, 채널을 통해 영어와 한국어로 공개할 계획입니다. 현재 아틀라스에 기록된 사람의 확인은 0건입니다. [진행 현황](../../PROGRESS.md)
+저자는 [EnjoyingMath](https://www.youtube.com/@enjoyingmath9346) 채널 커뮤니티에서 이어지는 토론을 바탕으로, 수학 전공 학생과 수학자들과 함께 Alpöge의 Lean 증명을 한 단계씩 손으로 확인하고자 합니다. 얼마나 오래 걸리더라도 이 작업을 이어 가는 것이 목표입니다. 검증이 어디까지 진행됐는지는 아틀라스의 각 판본과 진행 현황 페이지, 채널을 통해 영어와 한국어로 공개할 계획입니다. [진행 현황](../../PROGRESS.md)
 
 ## 인용
 

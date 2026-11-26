@@ -354,7 +354,10 @@ def render(root, data, rows):
     written = cited["written"]
     shared = cited["full"]["all_files"] + cited["outlined"]["all_files"] - written["all_files"]
     groups = [("**All**", all_units)] + [(f"[{t}](tracks/{t}/README.md)", counts["tracks"][t]) for t in TRACKS]
-    lines = ["# Writing and reading progress", "", NOTICE, "",
+    from weekly_public import programme, PROGRAMME_NOTICE
+    from weekly_records import counters
+    lines = ["# Writing and reading progress", "", PROGRAMME_NOTICE, "", programme(counters(root)), "",
+             "## Target O historical atlas", "",
              f"Of {all_units['units']} units, **{all_units['full']} have a Full argument under stated inputs**, "
              f"**{all_units['outlined']} have an outline**, and **{all_units['statement_only']} give the statement only**.", "",
              f"The notes contain **{all_units['written_steps']} active proof steps**. "

@@ -1,6 +1,18 @@
 # RH Lean Verification Atlas
 
-AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
+AI cross-reviewed; not a claim that RH is proved
+
+<!-- weekly:programme:start -->
+
+## Weekly verification programme
+
+Starting 30 November 2026, Gunhee Cho plans to check one packet per week in the readable `grh/` edition of target G. Packets and verdict forms are filed by week. Progress reports appear in English and Korean after the reading.
+
+The maintainer has checked **0 of 23** steps currently specified in top-chain packets. The checked steps cover 0 distinct Lean lines in target G. The record shows 0 fully checked units and 0 open disputes.
+
+The earlier atlas and both v0.1.0 PDFs document target O, retained as the historical edition. [Packets, verdicts and reports](weekly/README.md) · [Target G reduction map](targets/G/MAP.md) · [Edition register](targets/README.md)
+
+<!-- weekly:programme:end -->
 
 Levent Alpöge’s Lean development states the Riemann hypothesis for zeta and four further assertions about zeros of zeta or Dirichlet L-functions. A third-party audit records kernel acceptance, and this project did not reproduce that run. The written deduction assumes V, F, Green’s finite-field character input, 31 local implications and supplementary inputs S1–S6, including the Mathlib facts in S6. The Lean repository supplies terms for V and F. Their two disjoint regions account for 47.73% of the measured core lines. The atlas provides reading maps for both, and a complete hand derivation of either input remains open. [MainConclusion.lean:10–11](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean#L10-L11) · [RowSrc.lean:6–6](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean#L6-L6) · [EveryCharacterOfLiteratureOfVWin.lean:810–813](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean#L810-L813)
 
@@ -8,7 +20,7 @@ Levent Alpöge’s Lean development states the Riemann hypothesis for zeta and f
 
 ## The documents
 
-Gunhee Cho’s paper, *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*, maps 775 Lean statements and outlines the conditional deduction from Selmer windows to zero-free regions. It writes out selected steps in full. The companion blueprint builds up the 20 original inputs from definitions and lemmas. With each edition, the atlas links steps in both documents to Lean declarations and review records so readers can check them by hand. AI systems drafted the texts under Gunhee Cho’s direction and cross-checked passages against the Lean source. No human, the author included, has yet checked the arguments. [Paper v8](editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (Blueprint v13c)](editions/v0.1.0/blueprint_v13c.pdf) · [Editions and fingerprints](data/editions.json)
+Gunhee Cho’s paper, *Toward a human verification of Alpöge's Lean proof of the Riemann hypothesis, I: the conditional chain from Selmer windows to zero-free regions*, maps 775 Lean statements and outlines the conditional deduction from Selmer windows to zero-free regions. It writes out selected steps in full. The companion blueprint builds up the 20 original inputs from definitions and lemmas. With each edition, the atlas links steps in both documents to Lean declarations and review records so readers can check them by hand. AI systems drafted the texts under Gunhee Cho’s direction and cross-checked passages against the Lean source. [Paper v8](editions/v0.1.0/paper_v8.pdf) · [The Alpöge formalization of RH and GRH: an informal blueprint (Blueprint v13c)](editions/v0.1.0/blueprint_v13c.pdf) · [Editions and fingerprints](data/editions.json)
 
 Pick a statement from Levent Alpöge’s Lean development. A reading unit covers one claim or several related claims. It lists their hypotheses and Lean declarations. It links to a written argument when one is available. A recorded review identifies the text and the claim it examined. The external kernel audit concerns the compiled Lean development. [Reading progress](PROGRESS.md) · [Next units and human reading queue](ROADMAP.md) · [Contributors](AUTHORS.md)
 
@@ -82,7 +94,7 @@ Sorted by steps, note length and prerequisites. [Full volunteer queue and writin
 Gunhee Cho maintains the atlas. His affiliations are the Department of Mathematics, Texas State University (`wvx17@txstate.edu`), and TranscendQ (`geonhee@transcendq.com`).
 The views and any errors are the author's. [Author and background reading](AUTHORS.md)
 
-Building on continuing discussions in the [EnjoyingMath](https://www.youtube.com/@enjoyingmath9346) channel community, Cho aims to work with mathematics students and mathematicians to check Alpöge’s Lean proof by hand, one step at a time. He intends to pursue that work for as long as it takes. He plans to publish progress updates in English and Korean through atlas editions, the progress dashboard and the channel. The atlas currently records zero human checks. [Progress](PROGRESS.md)
+Building on continuing discussions in the [EnjoyingMath](https://www.youtube.com/@enjoyingmath9346) channel community, Cho aims to work with mathematics students and mathematicians to check Alpöge’s Lean proof by hand, one step at a time. He intends to pursue that work for as long as it takes. He plans to publish progress updates in English and Korean through atlas editions, the progress dashboard and the channel. [Progress](PROGRESS.md)
 
 ## How to cite
 

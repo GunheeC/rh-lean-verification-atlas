@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Target G reading map · RH verification atlas</title><link rel="stylesheet" href="../../atlas.css"></head><body><header><div class="bar"><a class="brand" href="../../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../../index.html">Home</a> <a href="../../STATUS.html">Status</a> <a href="../../MAP.html">Map</a> <a href="../../dashboard/index.html">Tracks</a> <a href="../../lookup/search.html">Search declarations</a></nav></div></header><main><h1 id="target-g-reading-map">Target G reading map</h1>
+<p>Read from the five public statements toward their inputs. The labels G-001 through G-012 are stable atlas unit IDs. The prose gives informal readings of the cited declarations. A line count measures source size. Each weekly packet identifies its individual steps and records their editions. <a href="../index.html">Target pins</a> · <a href="../../weekly/index.html">Weekly packets</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L9-L26">Upstream last-step table</a>.</p>
+<p><a href="#g-001">G-001</a> uses <a href="#g-005">G-005</a>. <a href="#g-005">G-005</a> brings together <a href="#g-002">G-002</a>, <a href="#g-004">G-004</a>, <a href="#g-006">G-006</a>, <a href="#g-007">G-007</a> and <a href="#g-008">G-008</a>. <a href="#g-002">G-002</a> and <a href="#g-004">G-004</a> use the remainder of <a href="#g-003">G-003</a>. <a href="#g-006">G-006</a> combines A (<a href="#g-009">G-009</a>), B (<a href="#g-010">G-010</a>) and C (<a href="#g-012">G-012</a>). C in turn uses the twisted determinant inequality (<a href="#g-011">G-011</a>) on the target lattice of <a href="#g-007">G-007</a>. The links below locate those calls.</p>
+<h3 id="g-001">G-001</h3>
+<p><strong>Public statements and reflection.</strong> <a href="../../weekly/2026-W49/PACKET.html">W49 packet</a>. The half-plane statement is the input to both reflections. The zeta statement gives Mathlib’s RH and the primitive-character statement specializes the general strip result.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>RiemannZetaZerosOnLine</code>, <code>DirichletLNonvanishingRightOfHalf</code>, <code>DirichletLZerosOnLine</code>, <code>PrimitiveDirichletLZerosOnLine</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean#L3-L16">Statements.lean:3–16</a></td><td>11</td></tr>
+<tr><td><code>riemannHypothesis</code>, <code>riemannZeta_eq_zero_re</code>, <code>LFunction_ne_zero_of_half_lt_re</code>, <code>LFunction_eq_zero_re</code>, <code>LFunction_eq_zero_re_of_isPrimitive</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L5-L22">Main.lean:5–22</a></td><td>6</td></tr>
+<tr><td><code>New.zeros_on_line</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Main.lean#L28-L42">New/Main.lean:28–42</a></td><td>12</td></tr>
+<tr><td><code>New.zeta_zeros_on_line</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Main.lean#L47-L65">New/Main.lean:47–65</a></td><td>16</td></tr>
+</tbody></table></div>
+<h3 id="g-002">G-002</h3>
+<p><strong>One-sided criterion.</strong> <a href="../../weekly/2026-W50/PACKET.html">W50 packet</a>. Take β &gt; 1/2, a positive multiple q₀ of 8, and a class d₀ coprime to q₀ with d₀ ≡ 7 modulo 8. A one-sided bound for every prime in that class excludes a zero at ρ ≠ 1 with Re ρ &gt; β for each character modulo q₀. The pole calculation for the transform enters from G-003.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.LFunction_ne_zero_of_primeRemainder_le</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L91">New/Reduction/Zeros/Criterion.lean:37–91</a></td><td>49</td></tr>
+</tbody></table></div>
+<h3 id="g-003">G-003</h3>
+<p><strong>The prime remainder and its poles.</strong> The weighted sums define the remainder. The residue supplied to the criterion is expressed through the orders of the entire L-functions for the characters and their quadratic twists.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.lambdaKResidueClass</code>, <code>New.lambdaKSum</code>, <code>New.logDerivMean</code>, <code>New.primeRemainder</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L45-L66">New/Reduction/Zeros/PrimeError.lean:45–66</a></td><td>8</td></tr>
+<tr><td><code>New.isPolar_primeRemainder</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L414-L441">New/Reduction/Zeros/PrimeError.lean:414–441</a></td><td>27</td></tr>
+</tbody></table></div>
+<h3 id="g-004">G-004</h3>
+<p><strong>Prime number theorem at the second cutoff.</strong> For an odd prime d coprime to the nonzero modulus q, the absolute remainder is eventually bounded by the inverse of every natural power of log y. G-005 uses this at q₀ and at 1.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>[Fact d.Prime]</code>, <code>[NeZero q]</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L36">New/Reduction/Zeros/PrimeNumberTheorem.lean:36–36</a></td><td>1</td></tr>
+<tr><td><code>New.eventually_abs_primeRemainder_le</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L217-L228">New/Reduction/Zeros/PrimeNumberTheorem.lean:217–228</a></td><td>11</td></tr>
+<tr><td><code>New.eventually_abs_primeRemainder_exp_le (applications)</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L95-L105">New/Reduction/OneSidedBound.lean:95–105</a></td><td>11</td></tr>
+</tbody></table></div>
+<h3 id="g-005">G-005</h3>
+<p><strong>One-sided bound and the half-plane conclusion.</strong> The main inequality and the identity for the total remainder in G-007 bound the value at the first cutoff. The argument uses G-004 at the second cutoff and data from G-008. New.grh applies G-002 at the induced modulus 18480q, then returns to χ.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.Data.primeRemainder_le</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33-L67">New/Reduction/OneSidedBound.lean:33–67</a></td><td>33</td></tr>
+<tr><td><code>New.eventually_exists_data_scales</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L74-L91">New/Reduction/OneSidedBound.lean:74–91</a></td><td>16</td></tr>
+<tr><td><code>New.eventually_primeRemainder_le_rpow</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L235">New/Reduction/OneSidedBound.lean:200–235</a></td><td>35</td></tr>
+<tr><td><code>New.grh</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239-L267">New/Reduction/OneSidedBound.lean:239–267</a></td><td>23</td></tr>
+</tbody></table></div>
+<h3 id="g-006">G-006</h3>
+<p><strong>Main inequality.</strong> For data D, m times the total remainder is bounded above by f a (log b)⁵. The proof uses B at line 94, the two parts of A at lines 101 and 126, and C at line 134.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.star_inequality</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L156">New/Reduction/MainInequality.lean:87–156</a></td><td>60</td></tr>
+</tbody></table></div>
+<h3 id="g-007">G-007</h3>
+<p><strong>Prime sums and the target lattice.</strong> The remainder identity in G-005 separates the contributions at the two cutoffs. The target lattice uses the twist maps and their integral forms. Its volume is the chain determinant.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.Data.totalRemainder_eq</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L177-L182">New/Reduction/PrimeSums.lean:177–182</a></td><td>6</td></tr>
+<tr><td><code>New.Data.targetLattice</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean#L64-L83">New/Reduction/IntegralTargetForms.lean:64–83</a></td><td>19</td></tr>
+<tr><td><code>New.Data.volume_targetLattice</code>, <code>New.Data.injective_lift_targetLattice</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean#L108-L116">New/Reduction/IntegralTargetForms.lean:108–116</a></td><td>6</td></tr>
+</tbody></table></div>
+<h3 id="g-008">G-008</h3>
+<p><strong>Data and scales.</strong> The data package records the scales, ranks, primes and arithmetic constraints used by the main inequality. Existence for every sufficiently large integer x supplies G-005 with the necessary parameters.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.Data</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L77-L165">New/Reduction/Data/AdmissibleData.lean:77–165</a></td><td>45</td></tr>
+<tr><td><code>New.eventually_exists_data</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L898-L923">New/Reduction/Data/Existence.lean:898–923</a></td><td>25</td></tr>
+</tbody></table></div>
+<h3 id="g-009">G-009</h3>
+<p><strong>Theorem A.</strong> The short integral ramified forms span the source. For a family in the images of the indicated translates of integral forms, the lattice index has the stated uniform bound.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.Data.span_short_integralRamified_eq_top</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L286">New/Reduction/ShortAndEnough.lean:254–286</a></td><td>28</td></tr>
+<tr><td><code>New.Data.indexLe_normalizedPoincare</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L379">New/Reduction/ShortAndEnough.lean:373–379</a></td><td>6</td></tr>
+</tbody></table></div>
+<h3 id="g-010">G-010</h3>
+<p><strong>Theorem B.</strong> There is a set of translates with controlled cardinality times source dimension. Together their images span at least (1 − 4/b²) times the target dimension.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.Data.enough_forms</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L453">New/Reduction/ShortAndEnough.lean:448–453</a></td><td>6</td></tr>
+</tbody></table></div>
+<h3 id="g-011">G-011</h3>
+<p><strong>The twist identity and its inequality.</strong> The proof factors the Gram determinant with a twist chosen for each prime (lines 491–498) and applies the height bound in the product formula. Its exported conclusion is the nonnegativity inequality used by G-012.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.TwistedLattice.covolume_add_index_nonneg</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L477-L508">New/Reduction/Lattices/TwistedLattice.lean:477–508</a></td><td>30</td></tr>
+</tbody></table></div>
+<h3 id="g-012">G-012</h3>
+<p><strong>Theorem C.</strong> For an independent family occupying the required share of the target, the covolume bound plus twice the index bound is at least the stated multiple of the target dimension. Lines 239–242 apply G-011 after choosing twists and a completion to a basis.</p>
+<div class="scroll"><table>
+<thead><tr><th>Lean declaration</th><th>Pinned source range</th><th>Code lines in range</th></tr></thead>
+<tbody><tr><td><code>New.Data.integral_forms_long</code></td><td><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L248">New/Determinant/Twist/LongForms.lean:214–248</a></td><td>32</td></tr>
+</tbody></table></div>
+<h2 id="reading-the-upstream-qualifications">Reading the upstream qualifications</h2>
+<ul><li><strong>Seesaw.</strong> The existential scalar belongs to ℂˣ. The equality allows the composite lift applied to a form to vanish. <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L57">Guide, seesaw</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L624-L628">New.Data.seesaw_identity</a>.</li><li><strong>Exchange around a square.</strong> The numerator κ is existential. The statement gives nonvanishing for the denominator c and leaves the value and nonvanishing of κ open. <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L61">Guide, square</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/OneSquare.lean#L965-L996">New.Exchange.one_square_identity_of_isEdgeFamily</a>.</li><li><strong>Galois compatibility.</strong> For each positive tolerance, the coefficient bound holds eventually in the specified Frobenius filter. At a split place the local condition is annihilation by the Hecke polynomial. The guide describes the limits of this formulation, including the absence of a constructed Weil–Deligne representation. <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L30">Guide, Galois input</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean#L62-L87">New.GaloisRep.Attached and IsCompatibleAt</a>.</li><li><strong>Global automation.</strong> Lib/Speed changes instance priorities and simp rules. The guide reports a test with the file emptied on Lean 4.33.1. The weekly target pins Lean 4.35.0. Statements.lean imports Mathlib directly. <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L139-L147">Guide, global settings</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Speed.lean#L13-L77">Settings and New.isEmpty_iff_isVoid</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean#L1">Public definitions import</a>.</li></ul>
+<h2 id="counting-convention">Counting convention</h2>
+<p>Each table entry counts physical lines with source code in the cited interval. Different rows can point to the same source. For the two whole-tree totals and the counting script see the <a href="../index.html">target register</a>.</p></main><footer><a href="../../help.html">Using the local edition</a></footer></body></html>

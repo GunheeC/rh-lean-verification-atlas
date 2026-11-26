@@ -2,13 +2,14 @@ AI-written, AI cross-reviewed; no human sign-off; not a claim that RH is proved
 
 # Rights, attribution and provenance
 
-Copyright © 2026 Gunhee Cho, to the extent copyright subsists in AI-generated text. CC BY 4.0 covers original atlas writing, editorial arrangement and original data to the extent of rights held. The grant does not cover material derived from the Lean source. No licence file found at the pinned commit. The matching archive contains 175,187 Lean files and three project files. Original scripts and workflow code use the MIT License. [License scope](LICENSE) · [Script license](LICENSE-MIT) · [Source editions](sources/README.md).
+Copyright © 2026 Gunhee Cho, to the extent copyright subsists in AI-generated text. CC BY 4.0 covers original atlas writing, editorial arrangement and original data to the extent of rights held. Third-party Lean material retains its source terms. For the historical target O, no licence file was found at the pinned commit. The matching archive contains 175,187 Lean files and three project files. Original scripts and workflow code use the MIT License. [License scope](LICENSE) · [Script license](LICENSE-MIT) · [Source editions](sources/README.md).
 
 Gunhee Cho maintains the repository and decides what is released. AI systems drafted the text. The project’s own blueprint editions v13, v13a and v13b and papers v3 through v7 are AI-written, unpublished drafts with no human review. Levent Alpöge did not author these manuscripts. [Editions and available excerpts](data/editions.json) · [PDFs in release v0.1.0](RELEASE_NOTES_v0.1.0.md).
 
 | Referenced material | Source terms at the pin | Atlas use |
 |---|---|---|
-| Lean source mirror and Original Lean distribution | No licence file found at the pinned commit | Declaration names, locations, hashes, measurements and the public goal signatures. |
+| Target G, readable edition and Mathlib | Apache License 2.0 | Weekly packets quote Lean source ranges. [Licenses and source notices](targets/G/third_party/README.md). |
+| Target O, Lean source mirror and Original Lean distribution | No licence file found at the pinned commit | Declaration names, locations, hashes, measurements and the public goal signatures. |
 | MIT verification record, signed Andrew Sutherland (MIT) | Redistribution terms unverified | Dated outcomes, checker names and primary links. |
 | Adriazola’s reconstruction | CC BY 4.0 at the root | Manuscript numbers, declaration names and corresponding unit IDs. |
 | Naskręcki’s reading project | 0BSD at the root | Node IDs, names, locations and links. |
