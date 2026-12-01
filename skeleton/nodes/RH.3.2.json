@@ -1,0 +1,111 @@
+{
+  "id": "RH.3.2",
+  "parent": "RH.1.3.1",
+  "title": "A growth bound suffices for the window method",
+  "title_ko": "구간 선택에 필요한 성장 상계",
+  "statement_md": "Let d be prime with d≡7 mod 8 and let M≥1 be coprime to d. Write E(v)=R_M(exp v), c=Re G_M(1), where G_M is the compact average of regularized logarithmic derivatives. The polar-transform construction supplies measurability and |E(v)|≤(|c|+5)exp v on v≥0. These data control moments in the window argument.",
+  "statement_md_ko": "소수 d≡7 (mod 8)과 d에 서로소인 양의 법 M을 고정한다. G_M은 정칙화한 로그 미분들의 압축판 평균, c=Re G_M(1), E(v)=R_M(exp v)라 쓴다. 극 조건을 갖는 변환을 만드는 과정에서 가측성과 v≥0일 때 |E(v)|≤(|c|+5)exp v가 나온다. 이 상계는 구간 논증의 모멘트를 제어한다.",
+  "proof_md": "For r=0,1 set Sᵣ(y)=y^(−r)Σ_{1≤n≤y}λ(n)n^(r−1), with λ the residue-class weight. The finite sums use floor cutoffs and are measurable. Substituting y=exp v gives |Sᵣ|≤2exp v for each r. In E=S₀−S₁−v/φ(M)−c, bound v/φ(M) by exp v and |c| by |c|exp v for v≥0. The resulting exponential envelope dominates each differentiated Laplace integrand far enough to the right. This is the growth component of the polar predicate; the independent continuation component is also required by the window theorem.",
+  "proof_md_ko": "r=0,1마다 Sᵣ(y)=y^(−r)Σ_{1≤n≤y}λ(n)n^(r−1)라 놓는다. λ는 해당 잉여류의 가중치이다. 바닥함수로 자른 유한합은 가측이고 y=exp v이면 각각 |Sᵣ|≤2exp v이다. E=S₀−S₁−v/φ(M)−c에서 v≥0이면 v/φ(M)≤exp v, |c|≤|c|exp v이다. 따라서 오른쪽 충분히 먼 곳에서 각 라플라스 적분을 미분할 때 필요한 지배를 얻는다. 이는 극 조건의 성장 부분이며 구간 정리를 쓸 때는 별도로 해석적 연장 부분도 충족해야 한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "isPolar_primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 34,
+        "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91",
+        "role": "Polar witness; its proof selects the growth constant |c|+5 and verifies it at lines 88–89."
+      },
+      {
+        "declaration": "primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 38,
+        "line_end": 39,
+        "end_column": 5,
+        "statement_sha256": "cab2612ce0d224c673a755517cb67b9876c7a586b4a784dc7af521a45cc38298",
+        "role": "Remainder obtained by subtracting the two weighted sums, logarithm and constant."
+      },
+      {
+        "declaration": "abs_lambdaSum_exp_le",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 45,
+        "line_end": 45,
+        "end_column": 74,
+        "statement_sha256": "2e3a18ae2b8c2661f34b202d96cc7bcee2c104a2efdc959d9075d859b0e7bb1a",
+        "role": "Bound on each weighted sum."
+      },
+      {
+        "declaration": "IsPolar.eventually_moment_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 41,
+        "line_end": 42,
+        "end_column": 57,
+        "statement_sha256": "9d455b436a6ceef1fefcbce55af1534c7945e1e9e80fed38ea13153e9ca2ef59",
+        "role": "Consumer of the exponential envelope in differentiation under the integral."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: G follows the pointwise PNT route at RH.1.3.1; identify an exact G declaration for this compact branch if one is found."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "Reading proposal for RH.1.3.1: G’s integral of its counting error makes the constants 13 and 26 straightforward if local differences matter. Compact is shorter on the way to a selected cutoff since its moment argument uses growth and no Lipschitz constant. The growth estimate alone implies neither G’s modulus of continuity nor pointwise decay at every cutoff. The two editions feed the first-cutoff one-sided criterion after controlling the second-cutoff contribution (G OneSidedBound.lean:200; compact New/Main.lean:149–167).",
+  "edition_notes_md_ko": "RH.1.3.1 읽기 제안. 국소 차분이 관심사라면 계수 오차를 적분해 13과 26을 얻는 G 쪽이 직접적이다. 한 절단점 선택까지 따라가려면 립시츠 상수 없이 성장만으로 모멘트를 다루는 압축판이 짧다. 이 성장 추정 자체에서 G의 연속성 계수나 모든 절단점의 점별 감쇠가 나오지는 않는다. 두 판은 두 번째 절단점의 기여를 제어한 뒤 첫 절단점의 한쪽 상계를 영점 배제 기준에 넣는 단계에서 합류한다(G OneSidedBound.lean:200, 압축판 New/Main.lean:149–167).",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "isPolar_primeError (compact project argument)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

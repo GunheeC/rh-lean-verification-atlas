@@ -450,6 +450,14 @@
         ],
         "additionalProperties": false
       }
+    },
+    "compact_route_relation": {
+      "enum": [
+        "same-strategy",
+        "variant",
+        "bypass"
+      ],
+      "description": "Editorial comparison for a baseline G node with an anchored route in the compact edition. A bypass joins downstream without proving the G intermediate statement."
     }
   },
   "required": [

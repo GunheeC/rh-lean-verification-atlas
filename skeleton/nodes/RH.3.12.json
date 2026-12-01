@@ -1,0 +1,122 @@
+{
+  "id": "RH.3.12",
+  "parent": "RH.2.B.4",
+  "title": "Unfold individual entries and take the inner product of two dyad sums",
+  "title_ko": "각 행렬 성분을 전개해 두 다이애드 합의 내적 계산",
+  "statement_md": "Take an admissible compact filling S with the stably unramified CM-field hypothesis, a compatible form space as in Filling.Fits, and a level element with reduction s. For coordinate columns x,y, the Petersson product of the translated column y with column x equals the real standard principal-level volume c times the (x,y)-entry of the full amplitude sum at s (Filling.Fits.petersson_poincare, grh-compact/src/New/Filling/PoincareSeries.lean:173–179).",
+  "statement_md_ko": "압축판의 허용 자료 S, 안정 비분기 조건을 갖춘 CM체, Filling.Fits의 조건을 만족하는 형식 공간이 주어졌다고 하자. 레벨 원소의 환원이 s이면 평행 이동한 좌표 열 y와 열 x의 페터슨 내적은 주 레벨의 실부피 c와 전체 진폭의 (x,y) 성분을 곱한 값이다.",
+  "proof_md": "In the unfolding integral, the principal-level indicator selects the rational terms above the pair of classes and s. Integrating over that level contributes c. In the spread argument write ν for the unipotent covolume. Rescale the column map Q to P=tQ with t²cν=1. For two translates a,b the entry of the resulting Gram block is then the amplitude at a⁻¹b divided by ν. Summing the squared absolute values of the entries pairs two dyad sums, since their inner product is exactly the double sum of squared coordinate inner products. Thus the inner product depends only on a⁻¹b and is the compact singleton energy at a⁻¹b. See Filling.Fits.petersson_poincare (PoincareSeries.lean:180–196), inner_dyadSum (grh-compact/src/New/Heights/OneDeterminant.lean:60–62), and Filling.Fits.exists_translate_finrank_comap_le (grh-compact/src/New/Filling/Moments.lean:308–314,328–337).",
+  "proof_md_ko": "전개 적분의 주 레벨 지시함수는 두 류와 s 위에 놓이는 항을 고른다. ν를 유니포텐트 부피라 하고 t²cν=1인 t로 열 사상을 P=tQ로 바꾸면 두 이동 a,b의 그람 성분은 a⁻¹b에서의 진폭을 ν로 나눈 값이다. 열벡터 각각에서 만든 다이애드를 더한 두 벡터의 내적을 전개하면 그람 성분들의 절댓값 제곱합이다. 따라서 이 내적은 한 원소 a⁻¹b에서의 에너지가 된다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Filling.Fits.petersson_poincare",
+        "path": "grh-compact/src/New/Filling/PoincareSeries.lean",
+        "line_start": 177,
+        "line_end": 179,
+        "end_column": 87,
+        "statement_sha256": "de6f46e936af3f6a89a55f2e4a1937df642bd032063b25da0c071021d92bfa15",
+        "role": "Concrete unscaled entry identity after unfolding.",
+        "proof_span": {
+          "line_start": 180,
+          "line_end": 196,
+          "sha256": "e7a9289f4fa06dbdd60b3b163af3f309f33cd49da77c7a482c60b8d8cf573628"
+        }
+      },
+      {
+        "declaration": "inner_dyadSum",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 60,
+        "line_end": 61,
+        "end_column": 44,
+        "statement_sha256": "3c9077c71bb1d4519033093397f8d921aea46f8da8dd6aab27aeb62be641635e",
+        "role": "Dyad pairing gives a double sum of absolute squares."
+      },
+      {
+        "declaration": "Filling.Fits.exists_translate_finrank_comap_le",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 301,
+        "line_end": 307,
+        "end_column": 100,
+        "statement_sha256": "128aee1125f0579e254f01ec140fd4d3a76d6a9733998bbd593a51a48eeb3bb1",
+        "role": "Normalize the column Gram blocks and use their singleton energy.",
+        "proof_span": {
+          "line_start": 312,
+          "line_end": 314,
+          "sha256": "c2fe751f20118733a62b5efcc2f4e22a90333919ffcfe2c2316ce1f67b523bde"
+        }
+      },
+      {
+        "declaration": "Filling.energy",
+        "path": "grh-compact/src/New/Filling/SchurTest.lean",
+        "line_start": 20,
+        "line_end": 20,
+        "end_column": 24,
+        "statement_sha256": "a95630309b06663c286244a23d1329ad09c7bfc3736d4f5ecf54fe22fa68a13f",
+        "role": "Normalization of compact energy on a set of group elements."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: this branch follows a compact-edition argument. See RH.2.B.4 for the distinct readable-edition statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "RH.2.B.4 takes a normalized amplitude-block identity as input and names the Hilbert–Schmidt identity for every s. Compact unfolds the unscaled Petersson product, then uses the coordinate identity inside a proof about translates. For checking the scaling, the compact route exposes both c and ν; for reusing the singleton result, G gives the shorter interface. G writes its block using complex conjugation, which preserves the squared norm (New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment, grh/src/New/Spanning/Unfolding/Moments.lean:137–152). This compares the normalized coordinate sum, without identifying the two column spaces.",
+  "edition_notes_md_ko": "RH.2.B.4에서는 정규화된 진폭 블록을 가정해 각 s의 힐베르트–슈미트 등식을 한 정리로 준다. 압축판은 c와 ν가 어떻게 상쇄되는지 볼 때 유리하다. 이미 얻은 등식을 다른 곳에 적용하려는 독자에게는 읽기판의 독립 정리가 더 짧다. 두 판의 열 공간을 동일시할 필요는 없다. 읽기판 블록의 복소켤레는 노름 제곱값을 보존한다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Filling.Fits.petersson_poincare (grh-compact/src/New/Filling/PoincareSeries.lean:177–179); project proof in G-compact.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean#L177-L179"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

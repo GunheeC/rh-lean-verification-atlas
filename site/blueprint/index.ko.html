@@ -1,8 +1,9 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주간 수학 블루프린트 · RH verification atlas</title><link rel="stylesheet" href="../atlas.css"><script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]],processEscapes:true},options:{ignoreHtmlClass:"no-math"}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script></head><body><header><div class="bar"><a class="brand" href="../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../index.html">Home</a> <a href="../STATUS.html">Status</a> <a href="../MAP.html">Map</a> <a href="../dashboard/index.html">Tracks</a> <a href="../lookup/search.html">Search declarations</a></nav></div></header><main><h1>주간 수학 블루프린트</h1><p><a href="index.html">English</a></p>
 <p>노드의 수학적 진술과 판본별 Lean 대응을 따로 읽을 수 있다. 각 단락에는 작성자가 표시된다.</p>
 <p><a href="../skeleton/evidence/index.html">출처와 판정 기록 방식</a> · <a href="../skeleton/legacy_map.json">기존 단위·단계 대응표</a></p>
+<p><a href="../skeleton/evidence/compact_routes.html">압축판의 다른 논증 · 25개 노드 대조표</a> · provenance: ai</p>
 <p><a href="../skeleton/FIELDS.html">검토에 필요한 분야</a></p>
-<nav aria-label="Nodes"><a href="#RH.0">RH.0</a> · <a href="#RH.2">RH.2</a> · <a href="#RH.2.A">RH.2.A</a> · <a href="#RH.2.B">RH.2.B</a> · <a href="#RH.2.C">RH.2.C</a> · <a href="#RH.2.T">RH.2.T</a></nav>
+<nav aria-label="Nodes"><a href="#RH.0">RH.0</a> · <a href="#RH.2">RH.2</a> · <a href="#RH.2.A">RH.2.A</a> · <a href="#RH.2.B">RH.2.B</a> · <a href="#RH.2.C">RH.2.C</a> · <a href="#RH.2.T">RH.2.T</a> · <a href="#RH.3.8">RH.3.8</a> · <a href="#RH.3.9">RH.3.9</a> · <a href="#RH.3.10">RH.3.10</a> · <a href="#RH.3.11">RH.3.11</a> · <a href="#RH.3.18">RH.3.18</a> · <a href="#RH.3.19">RH.3.19</a> · <a href="#RH.3.20">RH.3.20</a> · <a href="#RH.3.21">RH.3.21</a> · <a href="#RH.3.22">RH.3.22</a> · <a href="#RH.3.23">RH.3.23</a> · <a href="#RH.3.24">RH.3.24</a> · <a href="#RH.3.25">RH.3.25</a></nav>
 <details><summary>환원 (52)</summary><ul><li><a href="#RH.1.1">RH.1.1</a> · 한쪽 소수합 경계와 비소멸</li><li><a href="#RH.1.1.1">RH.1.1.1</a> · 모든 꼬임에 공통인 소수</li><li><a href="#RH.1.1.1.1">RH.1.1.1.1</a> · 이차 꼬임에서 영점을 갖는 소수의 개수</li><li><a href="#RH.1.1.2">RH.1.1.2</a> · 변환의 유수를 없애는 란다우 논증</li><li><a href="#RH.1.1.2.1">RH.1.1.2.1</a> · 테일러 항의 양성과 수렴 구간 연장</li><li><a href="#RH.1.1.3">RH.1.1.3</a> · 유수의 부호와 소멸에서 영점 차수 읽기</li><li><a href="#RH.1.1.3.1">RH.1.1.3.1</a> · 닫힌 우반평면의 비소멸</li><li><a href="#RH.1.2">RH.1.2</a> · 가중 소수합 나머지의 유리형 연장</li><li><a href="#RH.1.2.1">RH.1.2.1</a> · 잉여류 가중치의 디리클레 급수</li><li><a href="#RH.1.2.1.1">RH.1.2.1.1</a> · 폰 망골트 급수와 로그 미분</li><li><a href="#RH.1.2.2">RH.1.2.2</a> · 최초 수렴 반평면의 라플라스 변환</li><li><a href="#RH.1.2.3">RH.1.2.3</a> · 국소 영점 차수로 정하는 유수 부호</li><li><a href="#RH.1.2.4">RH.1.2.4</a> · 중심화 상수가 1에서 극을 없애는 이유</li><li><a href="#RH.1.3">RH.1.3</a> · 두 번째 절단점에서의 점별 소수 정리</li><li><a href="#RH.1.3.1">RH.1.3.1</a> · 두 절단점 사이의 차와 로그 변수의 변화량</li><li><a href="#RH.1.3.1.1">RH.1.3.1.1</a> · 폰 망골트 합의 체비쇼프 상계</li><li><a href="#RH.1.3.2">RH.1.3.2</a> · 고정 지표의 영점 없는 영역</li><li><a href="#RH.1.3.3">RH.1.3.3</a> · 분할차 변환의 타우버 정리</li><li><a href="#RH.1.4">RH.1.4</a> · 실수 절단점에서의 한쪽 추정</li><li><a href="#RH.1.4.1">RH.1.4.1</a> · 주어진 자료의 주부등식</li><li><a href="#RH.1.4.2">RH.1.4.2</a> · 큰 정수마다 허용 자료의 존재</li><li><a href="#RH.1.4.2.1">RH.1.4.2.1</a> · 지정된 로그 구간에서의 소수</li><li><a href="#RH.1.4.2.2">RH.1.4.2.2</a> · 필요한 밀도의 희소 무한 자리 집합</li><li><a href="#RH.1.4.2.2.1">RH.1.4.2.2.1</a> · 한 구면 위의 자릿수 벡터</li><li><a href="#RH.1.4.2.2.2">RH.1.4.2.2.2</a> · 지정된 2의 거듭제곱 위수</li><li><a href="#RH.1.4.2.2.3">RH.1.4.2.2.3</a> · 지수 집합을 희소 자리 집합으로 보내기</li><li><a href="#RH.1.4.2.2.4">RH.1.4.2.2.4</a> · 정육면체 한 변의 선택과 여섯제곱 손실</li><li><a href="#RH.1.4.2.2.5">RH.1.4.2.2.5</a> · 순위 곱과 순환군 위수의 비교</li><li><a href="#RH.1.4.2.3">RH.1.4.2.3</a> · 충분히 큰 모든 절단점에 공통인 지수</li><li><a href="#RH.1.4.2.3.1">RH.1.4.2.3.1</a> · 동시에 필요한 아홉 척도 조건</li><li><a href="#RH.1.4.2.4">RH.1.4.2.4</a> · 주어진 허용 튜플과 자료 구조의 성분 일치</li><li><a href="#RH.1.4.2.4.1">RH.1.4.2.4.1</a> · 두 순위를 정하는 최소 거듭제곱</li><li><a href="#RH.1.4.2.4.2">RH.1.4.2.4.2</a> · 로그 오차 1 이내에서 두 절단점을 정수화하기</li><li><a href="#RH.1.4.2.4.3">RH.1.4.2.4.3</a> · 정수화 전에 등차수열의 법 제어</li><li><a href="#RH.1.4.2.4.4">RH.1.4.2.4.4</a> · 주어진 튜플과 지수에 의존하는 성분</li><li><a href="#RH.1.4.2.5">RH.1.4.2.5</a> · 소수 구간에서 허용 튜플 구성</li><li><a href="#RH.1.4.2.5.1">RH.1.4.2.5.1</a> · 같은 유수류에서 두 아이디얼 짝짓기</li><li><a href="#RH.1.4.2.5.2">RH.1.4.2.5.2</a> · 주 아이디얼 곱을 주는 서로 다른 두 레벨 소수</li><li><a href="#RH.1.4.2.5.2.1">RH.1.4.2.5.2.1</a> · 이차체 소아이디얼 분해와 생성원의 노름</li><li><a href="#RH.1.4.2.5.3">RH.1.4.2.5.3</a> · 레벨 소수를 켤레곱으로 쓰기</li><li><a href="#RH.1.4.2.5.4">RH.1.4.2.5.4</a> · 마지막 로그 구간의 위치</li><li><a href="#RH.1.4.2.5.5">RH.1.4.2.5.5</a> · 자연수 나눗셈으로 정한 가중치</li><li><a href="#RH.1.4.2.6">RH.1.4.2.6</a> · 충분히 큰 모든 점에서 임의의 허용 튜플 담기</li><li><a href="#RH.1.4.3">RH.1.4.3</a> · 고정한 두 법의 두 번째 절단점</li><li><a href="#RH.1.4.4">RH.1.4.4</a> · 정수 절단점에서의 세 오차항</li><li><a href="#RH.1.4.5">RH.1.4.5</a> · 바닥함수로 정수 경계를 실수 경계로 보간</li><li><a href="#RH.1.5">RH.1.5</a> · 반평면 비소멸에서 공개 정리 다섯 개로</li><li><a href="#RH.1.5.1">RH.1.5.1</a> · 원래 법으로 되돌려 얻는 반평면 비소멸</li><li><a href="#RH.1.5.2">RH.1.5.2</a> · 임의 디리클레 지표의 영점 반사</li><li><a href="#RH.1.5.2.1">RH.1.5.2.1</a> · 원시 지표 완성 L 함수의 함수방정식</li><li><a href="#RH.1.5.3">RH.1.5.3</a> · 제타의 비자명 영점 반사</li><li><a href="#RH.1.5.3.1">RH.1.5.3.1</a> · 완성 제타 함수의 함수방정식</li></ul></details>
 <details><summary>Theorem A (11)</summary><ul><li><a href="#RH.2.A.1">RH.2.A.1</a> · 분기 원천 형식의 시소 항등식</li><li><a href="#RH.2.A.2">RH.2.A.2</a> · 소행렬식 곱의 제트 가분성</li><li><a href="#RH.2.A.3">RH.2.A.3</a> · 국소 크기를 달성하는 계수</li><li><a href="#RH.2.A.4">RH.2.A.4</a> · 인접 블록 결손 조건의 차원</li><li><a href="#RH.2.A.5">RH.2.A.5</a> · 국소 가분성 손실의 가중 예산</li><li><a href="#RH.2.A.6">RH.2.A.6</a> · 게이지를 동시에 제어하는 국소 격자</li><li><a href="#RH.2.A.7">RH.2.A.7</a> · 유리수 정규화의 비용</li><li><a href="#RH.2.A.8">RH.2.A.8</a> · 정규화 전후의 켤레 노름</li><li><a href="#RH.2.A.9">RH.2.A.9</a> · 짧은 정수적 원천 형식의 생성</li><li><a href="#RH.2.A.10">RH.2.A.10</a> · 국소 게이지에서 표적 정수 벡터로</li><li><a href="#RH.2.A.11">RH.2.A.11</a> · 유한 개 상에서 고른 형식족의 지표</li></ul></details>
 <details><summary>Theorem B (11)</summary><ul><li><a href="#RH.2.B.1">RH.2.B.1</a> · 각 올림 공간의 좋은 형식 차원</li><li><a href="#RH.2.B.2">RH.2.B.2</a> · 질량에 의한 표적 차원 상계</li><li><a href="#RH.2.B.3">RH.2.B.3</a> · 정규화된 베셀 평균의 절단</li><li><a href="#RH.2.B.4">RH.2.B.4</a> · 작용소 노름과 진폭의 이차 모멘트</li><li><a href="#RH.2.B.5">RH.2.B.5</a> · 열린 원소의 기여</li><li><a href="#RH.2.B.6">RH.2.B.6</a> · 절단 후 나머지 항</li><li><a href="#RH.2.B.7">RH.2.B.7</a> · 제외되는 국소 유형의 희소성</li><li><a href="#RH.2.B.8">RH.2.B.8</a> · 사영 뒤의 준등거리 하계</li><li><a href="#RH.2.B.9">RH.2.B.9</a> · 이동된 작용소 모멘트의 합</li><li><a href="#RH.2.B.10">RH.2.B.10</a> · 부분공간의 역상이 작은 이동</li><li><a href="#RH.2.B.11">RH.2.B.11</a> · 적은 이동으로 얻는 큰 차원</li></ul></details>
@@ -422,6 +423,11 @@
 <p>검토 분야 · analytic NT</p>
 <p><code>machine_computation: true</code> · 원문에서 식별한 계산. 커널 실측 대기.</p>
 <p>하위 노드 · <a href="#RH.1.3.1">RH.1.3.1</a>, <a href="#RH.1.3.2">RH.1.3.2</a>, <a href="#RH.1.3.3">RH.1.3.3</a>, <a href="#RH.1.2.2">RH.1.2.2</a>, <a href="#RH.1.2.4">RH.1.2.4</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.1">RH.3.1</a> · 데이터를 얻은 뒤 두 번째 절단점 선택하기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify a declaration in O proving this precise statement or matching this local argument.</p>
@@ -447,6 +453,11 @@
 <p>검토 분야 · analytic NT</p>
 <p><code>machine_computation: true</code> · 원문에서 식별한 계산. 커널 실측 대기.</p>
 <p>하위 노드 · <a href="#RH.1.3.1.1">RH.1.3.1.1</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.2">RH.3.2</a> · 구간 선택에 필요한 성장 상계</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify a declaration in O proving this precise statement or matching this local argument.</p>
@@ -471,6 +482,11 @@
 <p>검토 분야 · analytic NT</p>
 <p><code>machine_computation: true</code> · 원문에서 식별한 계산. 커널 실측 대기.</p>
 <p>mathlib · <a href="https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Chebyshev.lean#L453">Chebyshev.psi_le_const_mul_self</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.3">RH.3.3</a> · 소수 가중치를 항별로 제어하기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify a declaration in O proving this precise statement or matching this local argument.</p>
@@ -493,6 +509,11 @@
 <p>검토 분야 · analytic NT</p>
 <p><code>machine_computation: true</code> · 원문에서 식별한 계산. 커널 실측 대기.</p>
 <p>literature-backed · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L168">New.eventually_norm_logDeriv_entireL_le. REFERENCES.md:168 lists Montgomery–Vaughan for this module. The specific exponents and constants are G’s formulation; literature match unverified.</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.4">RH.3.4</a> · 고정 원판 하나로 변환 모멘트 제어하기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify a declaration in O proving this precise statement or matching this local argument.</p>
@@ -517,6 +538,11 @@
 <p>검토 분야 · analytic NT</p>
 <p><code>machine_computation: true</code> · 원문에서 식별한 계산. 커널 실측 대기.</p>
 <p>literature-backed · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L104">New.eventually_abs_le_inv_pow_of_transform. REFERENCES.md:104 identifies Montgomery–Vaughan for the module. G cites §6.2 as a contour method for the passage to PNT; the gamma/Taylor proof and exact hypothesis match are unverified against the book.</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.5">RH.3.5</a> · 긴 구간에서 부호 있는 결합이 작은 한 점 찾기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify a declaration in O proving this precise statement or matching this local argument.</p>
@@ -1092,6 +1118,11 @@
 <p>G-compact uses a different input: IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73) selects one u where a signed combination is small, and grh-compact/src/New/Main.lean:152–167 changes the data to that u.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.1.4">RH.1.4</a></p>
 <p>하위 노드 · <a href="#RH.1.3">RH.1.3</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.6">RH.3.6</a> · 자리 수의 비율을 정한 뒤 둘째 절단점 선택</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify an original-edition declaration with these hypotheses and conclusion.</p>
@@ -1137,6 +1168,11 @@
 <p>G gives separate floor-error and floor-power lemmas. The real-cutoff argument of G-compact (grh-compact/src/New/Main.lean:149–167) does not perform this interpolation.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.1.4">RH.1.4</a></p>
 <p>하위 노드 · <a href="#RH.1.3.1">RH.1.3.1</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.7">RH.3.7</a> · 실수 절단점 자체에 맞는 자료 선택</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify an original-edition declaration with these hypotheses and conclusion.</p>
@@ -1833,6 +1869,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.A">RH.2.A</a></p>
 <p>검토 분야 · analytic NT, automorphic forms/theta lifts</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>같은 전략 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.8">RH.3.8</a> · 열두 방향에서 국소 하계를 달성하는 지시함수 제트</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the a coefficient realizing the local scale statement.</p>
@@ -1841,7 +1882,7 @@
 <li><code>New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/BoundAttained.lean#L381-L390">grh/src/New/Derivatives/Sharpness/BoundAttained.lean:381–390</a><br><small>SHA-256 <code>c6dd9c924c039fea0d4f29a73064c0dd2b6c10f172ea8f0effb8ddc5b3b8a333</code></small></li>
 </ul>
 <h4>G-compact</h4>
-<p>TODO: Locate a separate compact lower bound attaining the twelve-variable coefficient scale.</p>
+<p>TODO: Identify an exact transport of the two editions’ weights, modulus generators and local exponents. See RH.3.8 for the compared route.</p>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
 <section id="RH.2.A.4"><h2>RH.2.A.4 · 인접 블록 결손 조건의 차원</h2><p>진술 초안</p>
@@ -1851,6 +1892,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.A">RH.2.A</a></p>
 <p>검토 분야 · harmonic analysis/representation theory, algebra/linear algebra</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.9">RH.3.9</a> · 인접한 두 블록의 초과 조건과 원뿔 부피</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the dimension lost to adjacent-block defect conditions statement.</p>
@@ -1859,7 +1905,7 @@
 <li><code>New.FrobeniusCycle.index_mul_finrank_defectConditions_le</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean#L939-L943">grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean:939–943</a><br><small>SHA-256 <code>3661c185c099dca3e6d9dfb4e0e9a73ff790034725c6bcb5d27d2463683c117e</code></small></li>
 </ul>
 <h4>G-compact</h4>
-<p>TODO: Match the precise adjacent-block parahoric index and defect-space count.</p>
+<p>TODO: Compare the compact excess space and HeckeSizes with the precise G defect space and its threshold. See RH.3.9 for the compared route.</p>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
 <section id="RH.2.A.5"><h2>RH.2.A.5 · 국소 가분성 손실의 가중 예산</h2><p>진술 초안</p>
@@ -1929,6 +1975,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.A">RH.2.A</a></p>
 <p>검토 분야 · automorphic forms/theta lifts, lattices/geometry of numbers</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.10">RH.3.10</a> · 짧은 형식의 상계에서 유리수 스칼라를 처리하는 방법</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the conjugate norm under normalization statement.</p>
@@ -1937,7 +1988,7 @@
 <li><code>New.Data.normSqAt_normalizedPoincare</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L231-L233">grh/src/New/Reduction/ShortAndEnough.lean:231–233</a><br><small>SHA-256 <code>5f40a9686433bb1e2f31cdbfd74479f4da15a88070abdee024b730391f300bf5</code></small></li>
 </ul>
 <h4>G-compact</h4>
-<p>TODO: Locate the isolated conjugate squared-norm identity with rational rescaling in the compact presentation.</p>
+<p>TODO: Identify a separate compact declaration about the squared norm of the normalized map on every ramified source form. See RH.3.10 for the compared route.</p>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
 <section id="RH.2.A.9"><h2>RH.2.A.9 · 짧은 정수적 원천 형식의 생성</h2><p>진술 초안</p>
@@ -1967,6 +2018,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.A">RH.2.A</a></p>
 <p>검토 분야 · lattices/geometry of numbers, automorphic forms/theta lifts</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.11">RH.3.11</a> · 사영된 이동의 적분성을 각 국소 검사에서 확인하기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the from local gauges to an integral target vector statement.</p>
@@ -1975,7 +2031,7 @@
 <li><code>New.Data.normalizedPoincare_mem_integralVectors</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L304-L309">grh/src/New/Reduction/ShortAndEnough.lean:304–309</a><br><small>SHA-256 <code>2f1adadbcc7d6f33367107e93a5ccde6e387996f060caaccc42f14c177d9cf1d</code></small></li>
 </ul>
 <h4>G-compact</h4>
-<p>TODO: Identify the compact prime-identification integrality implication for individual normalized columns.</p>
+<p>TODO: Compare simultaneous target-lattice membership with the compact fixed-twist test used inside its index proof. See RH.3.11 for the compared route.</p>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
 <section id="RH.2.A.11"><h2>RH.2.A.11 · 유한 개 상에서 고른 형식족의 지표</h2><p>진술 초안</p>
@@ -2086,6 +2142,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.B">RH.2.B</a></p>
 <p>검토 분야 · harmonic analysis/representation theory, algebra/linear algebra</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.12">RH.3.12</a> · 각 행렬 성분을 전개해 두 다이애드 합의 내적 계산</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the an operator norm as an amplitude moment statement.</p>
@@ -2104,6 +2165,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.B">RH.2.B</a></p>
 <p>검토 분야 · harmonic analysis/representation theory, analytic NT</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.13">RH.3.13</a> · 틀벡터를 고정하는 원소 집합의 에너지 체 추정</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the the open-element contribution statement.</p>
@@ -2122,6 +2188,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.B">RH.2.B</a></p>
 <p>검토 분야 · harmonic analysis/representation theory, analytic NT</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.14">RH.3.14</a> · 정규형 단계별로 분리하고 전체 진폭 복원</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the the remaining cut terms statement.</p>
@@ -2140,6 +2211,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.B">RH.2.B</a></p>
 <p>검토 분야 · harmonic analysis/representation theory</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>같은 전략 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.15">RH.3.15</a> · 제외한 다항식 표지의 비중과 텐서 사영</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the rare discarded local types statement.</p>
@@ -2158,6 +2234,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.B">RH.2.B</a></p>
 <p>검토 분야 · harmonic analysis/representation theory, algebra/linear algebra</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.16">RH.3.16</a> · 다이애드 내적으로 역상의 차원 직접 제어</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the near isometry after projection statement.</p>
@@ -2176,6 +2257,11 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.B">RH.2.B</a></p>
 <p>검토 분야 · harmonic analysis/representation theory</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.17">RH.3.17</a> · 양의 형 커널에서 고정할 벡터 수에 대한 귀납</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the summing translated operator moments statement.</p>
@@ -2315,15 +2401,22 @@
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.C">RH.2.C</a></p>
 <p>검토 분야 · automorphic forms/theta lifts</p>
+<h3>다른 논증과 적용 범위</h3>
+<p>같은 전략 · 이 G 노드에 직접 대응시킨 압축판 선언이 있다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.18">RH.3.18</a> · 압축판의 페테르손 노름을 통한 전체 사슬의 단사성</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the injectivity along the lower chain statement.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.lowerChainAtLevel_injective</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean#L794-L795">grh/src/New/Determinant/Chain/ChainNorms.lean:794–795</a><br><small>SHA-256 <code>956579893ceca0eb1306da8120c253c4fd07071c8e17aa5884785863a989bc3a</code></small></li>
+<li><code>New.Data.lowerChainAtLevel_injective</code> · Readable full-chain injectivity via its inner identity and the triangle kernel lemma. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean#L794-L795">grh/src/New/Determinant/Chain/ChainNorms.lean:794–795</a><br><small>SHA-256 <code>956579893ceca0eb1306da8120c253c4fd07071c8e17aa5884785863a989bc3a</code></small></li>
 </ul>
 <h4>G-compact</h4>
-<p>TODO: Locate injectivity for the full lower chain in compact, distinguished from injectivity of a single auxiliary lift.</p>
+<ul>
+<li><code>Data.iotaAtLevel_injective</code> · Compact also proves injectivity of the full principal-level m-step chain using its norm and triangular kernel formula. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean#L53">grh-compact/src/New/Exchange/ChainNorms.lean:53–53</a><br><small>SHA-256 <code>ad9561a2d0c16db337eec57b8382faf6712df9f4dd8c42f356e9e7e973a196bb</code></small></li>
+</ul>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
 <section id="RH.2.C.5"><h2>RH.2.C.5 · 스칼라를 동반한 사각형 교환</h2><p>진술 초안</p>
@@ -3583,6 +3676,11 @@
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · analytic NT, lattices/geometry of numbers</p>
 <p>하위 노드 · <a href="#RH.2.T.16">RH.2.T.16</a>, <a href="#RH.2.T.17">RH.2.T.17</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.19">RH.3.19</a> · 압축판에서 두 체적비를 상쇄한 뒤 곱공식 적용</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the height versus every complex conjugate statement.</p>
@@ -3602,6 +3700,11 @@
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · lattices/geometry of numbers, algebra/linear algebra</p>
 <p>하위 노드 · <a href="#RH.2.T.12">RH.2.T.12</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.20">RH.3.20</a> · 에르미트 블록으로 지표의 약수 구하기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the one divisibility condition costs one factor statement.</p>
@@ -3621,6 +3724,11 @@
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · lattices/geometry of numbers, analytic NT</p>
 <p>하위 노드 · <a href="#RH.2.T.12">RH.2.T.12</a>, <a href="#RH.2.T.18">RH.2.T.18</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.21">RH.3.21</a> · 정규화된 열의 나눗셈을 구체적 행 지표로 옮기기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the from local colengths to global logarithmic index statement.</p>
@@ -3640,6 +3748,11 @@
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · lattices/geometry of numbers</p>
 <p>하위 노드 · <a href="#RH.2.T.18">RH.2.T.18</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.22">RH.3.22</a> · 평행이동 벡터들의 생성공간으로 지표를 합치기</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the combining two index budgets statement.</p>
@@ -3703,6 +3816,11 @@
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · algebra/linear algebra, lattices/geometry of numbers</p>
 <p>mathlib · <a href="https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L294-L295">LinearMap.normDet_sq</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.23">RH.3.23</a> · 헤케 작용소와의 쌍을 이용한 체적 계산</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the volume as the determinant of a positive operator statement.</p>
@@ -3723,6 +3841,11 @@
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · algebra/linear algebra, lattices/geometry of numbers</p>
 <p>mathlib · <a href="https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L111-L113">LinearMap.normDet_eq_zero_iff_ker_ne_bot</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.24">RH.3.24</a> · 기준 올림에서 먼저 필요한 비영성</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the injectivity excludes a zero volume statement.</p>
@@ -3742,6 +3865,11 @@
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · lattices/geometry of numbers, algebra/linear algebra</p>
 <p>하위 노드 · <a href="#RH.2.T.16">RH.2.T.16</a>, <a href="#RH.2.T.20">RH.2.T.20</a></p>
+<h3>다른 논증과 적용 범위</h3>
+<p>우회 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
+<ul>
+<li><a href="#RH.3.25">RH.3.25</a> · 체적 제곱의 비에 곧바로 주는 높이 증거</li>
+</ul><p>각 가지에서 두 판본이 공유하는 결론과 서로 다른 가정을 확인한다. 이 연결은 사람 판정을 기록하지 않는다. · provenance: ai</p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: locate an original-edition declaration for the height of a scaled gram determinant statement.</p>
@@ -4014,6 +4142,769 @@
 <h4>G-compact</h4>
 <ul>
 <li><code>Data.short_forms</code> · Compact gives a corresponding finite-union conclusion for the concrete short forms and their row index. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141</a><br><small>SHA-256 <code>a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.1"><h2>RH.3.1 · 데이터를 얻은 뒤 두 번째 절단점 선택하기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.1.3">RH.1.3</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판 매개변수 N₀,d가 18480 ∣ N₀, 소수 d, N₀ ∣ 2(d+1), N₀ ∤ d+1을 만족한다고 하고 0&lt;ε&lt;1/100을 고정한다. R_M을 법 M에서의 중심화한 가중 소수 오차라 쓰면, 모든 충분히 큰 실수 x에 대해 R_{N₀}(x)≤x^(8ε−1/2)라는 한쪽 상계가 나온다. 두 번째 절단점은 x마다 따로 택한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>첫 절단점 x에서 압축판의 존재 정리로 데이터 D를 고른다. t=10⁶ log x, X=towerDeg(s)/|thick|로 놓는다. 여기서 s는 탑의 층이고 thick은 선택된 자리들의 집합이다. 크기와 밀도 조건으로 0≤X≤exp t이다. E(v)=R_{N₀}(exp v), E′(v)=R₁(exp v)는 둘 다 극 조건을 만족한다. 구간 정리로 E(u)−XE′(u)≤exp(−t)인 u∈[t,t²]를 얻는다. D의 두 번째 로그 크기를 u로 바꾸고 새 D′의 크기 조건을 확인한다. 나머지 항등식은 첫 오차를 D′의 정규화된 나머지와 이 한쪽 보정항의 합으로 나타낸다. 프로젝트의 주 부등식과 크기 상계로 첫 항을 제어하면 결론을 얻는다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.1.3 읽기 제안. 두 번째 절단점의 보정만을 보려면 선택한 한 점에서 부호 있는 결합 하나를 제어하는 압축판이 짧다. 미리 지정한 모든 충분히 큰 두 번째 절단점과 두 법 각각에 대한 절댓값 상계를 확인하려면 G의 명제가 필요하다. 두 경로는 영점 배제 기준에 넣을 첫 절단점의 한쪽 상계에서 합류한다(압축판 New/Main.lean:149–167, G OneSidedBound.lean:200).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.1.3">RH.1.3</a></p>
+<p>검토 분야 · analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">eventually_primeError_le_rpow (compact project argument)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: G follows the pointwise PNT route at RH.1.3; identify an exact G declaration for this compact branch if one is found.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>eventually_primeError_le_rpow</code> · Downstream rejoin: one-sided first-cutoff conclusion and the choice of the second scale in the proof. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">grh-compact/src/New/Main.lean:149–150</a><br><small>SHA-256 <code>ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma eventually_primeError_le_rpow (P : Parameters) {ε : ℝ} (h : 0 &lt; ε / 6 ∧ ε &lt; 1 / 100) :
+    ∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1)</code></pre></details></li>
+<li><code>IsPolar.exists_window_sub_mul_le</code> · Selects one logarithmic point for the given multiplier. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L75">grh-compact/src/New/Endgame/OneSidedCriterion.lean:73–75</a><br><small>SHA-256 <code>415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsPolar.exists_window_sub_mul_le {E r E&#x27; r&#x27;} (h : IsPolar E r) (h&#x27; :
+  IsPolar E&#x27; r&#x27;) : ∀ᶠ t in atTop, ∀ X ∈ Icc 0
+  t.exp, ∃ u ∈ Icc t (t ^ 2), E u - X * E&#x27; u ≤ (-t).exp</code></pre></details></li>
+<li><code>isPolar_primeError</code> · Supplies both polar functions at d≡7 mod 8. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71">grh-compact/src/New/Endgame/PrimeError.lean:69–71</a><br><small>SHA-256 <code>3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦
+    (∑ ξ, (analyticOrderNatAt (@entireL M _ ξ) s - analyticOrderNatAt (entireL (quadTwist ξ d))
+  s : ℂ)) / φ M / (s * (1 - s))</code></pre></details></li>
+<li><code>star_inequality</code> · Main inequality applied to the modified admissible datum. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121">grh-compact/src/New/Main.lean:121–121</a><br><small>SHA-256 <code>672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.2"><h2>RH.3.2 · 구간 선택에 필요한 성장 상계</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.1.3.1">RH.1.3.1</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>소수 d≡7 (mod 8)과 d에 서로소인 양의 법 M을 고정한다. G_M은 정칙화한 로그 미분들의 압축판 평균, c=Re G_M(1), E(v)=R_M(exp v)라 쓴다. 극 조건을 갖는 변환을 만드는 과정에서 가측성과 v≥0일 때 |E(v)|≤(|c|+5)exp v가 나온다. 이 상계는 구간 논증의 모멘트를 제어한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>r=0,1마다 Sᵣ(y)=y^(−r)Σ_{1≤n≤y}λ(n)n^(r−1)라 놓는다. λ는 해당 잉여류의 가중치이다. 바닥함수로 자른 유한합은 가측이고 y=exp v이면 각각 |Sᵣ|≤2exp v이다. E=S₀−S₁−v/φ(M)−c에서 v≥0이면 v/φ(M)≤exp v, |c|≤|c|exp v이다. 따라서 오른쪽 충분히 먼 곳에서 각 라플라스 적분을 미분할 때 필요한 지배를 얻는다. 이는 극 조건의 성장 부분이며 구간 정리를 쓸 때는 별도로 해석적 연장 부분도 충족해야 한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.1.3.1 읽기 제안. 국소 차분이 관심사라면 계수 오차를 적분해 13과 26을 얻는 G 쪽이 직접적이다. 한 절단점 선택까지 따라가려면 립시츠 상수 없이 성장만으로 모멘트를 다루는 압축판이 짧다. 이 성장 추정 자체에서 G의 연속성 계수나 모든 절단점의 점별 감쇠가 나오지는 않는다. 두 판은 두 번째 절단점의 기여를 제어한 뒤 첫 절단점의 한쪽 상계를 영점 배제 기준에 넣는 단계에서 합류한다(G OneSidedBound.lean:200, 압축판 New/Main.lean:149–167).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.1.3.1">RH.1.3.1</a></p>
+<p>검토 분야 · analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71">isPolar_primeError (compact project argument)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: G follows the pointwise PNT route at RH.1.3.1; identify an exact G declaration for this compact branch if one is found.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>isPolar_primeError</code> · Polar witness; its proof selects the growth constant |c|+5 and verifies it at lines 88–89. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71">grh-compact/src/New/Endgame/PrimeError.lean:69–71</a><br><small>SHA-256 <code>3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦
+    (∑ ξ, (analyticOrderNatAt (@entireL M _ ξ) s - analyticOrderNatAt (entireL (quadTwist ξ d))
+  s : ℂ)) / φ M / (s * (1 - s))</code></pre></details></li>
+<li><code>primeError</code> · Remainder obtained by subtracting the two weighted sums, logarithm and constant. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38-L39">grh-compact/src/New/Endgame/PrimeError.lean:38–39</a><br><small>SHA-256 <code>cab2612ce0d224c673a755517cb67b9876c7a586b4a784dc7af521a45cc38298</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def primeError [NeZero M]
+    x</code></pre></details></li>
+<li><code>abs_lambdaSum_exp_le</code> · Bound on each weighted sum. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L45">grh-compact/src/New/Endgame/PrimeError.lean:45–45</a><br><small>SHA-256 <code>2e3a18ae2b8c2661f34b202d96cc7bcee2c104a2efdc959d9075d859b0e7bb1a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma abs_lambdaSum_exp_le r v : |lambdaSum d M r (rexp v)| ≤ 2 * rexp v</code></pre></details></li>
+<li><code>IsPolar.eventually_moment_le</code> · Consumer of the exponential envelope in differentiation under the integral. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L41-L42">grh-compact/src/New/Endgame/OneSidedCriterion.lean:41–42</a><br><small>SHA-256 <code>9d455b436a6ceef1fefcbce55af1534c7945e1e9e80fed38ea13153e9ca2ef59</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsPolar.eventually_moment_le {E r} (h : IsPolar E r) : ∀ᶠ R in 𝓝[&gt;] 3, ∀ᶠ t in atTop,
+    (∀ v ≥ 0, |E v| ≤ t * v.exp) ∧ ∀ k, let F v</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.3"><h2>RH.3.3 · 소수 가중치를 항별로 제어하기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.1.3.1.1">RH.1.3.1.1</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>소수 d와 자연수 법 M에 대해 n≡1 (mod M)일 때 λ(n)=Λ(n)(1−χ_d(n)), 그 밖에서 λ(n)=0이라 하자. 그러면 λ(n)≥0, |λ(n)|≤2n이다. 따라서 자연수 r과 실수 v에서 |Sᵣ(exp v)|≤2exp v이다. 여기서 Sᵣ(y)=y^(−r)Σ_{1≤n≤y}λ(n)n^(r−1)이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>이차 지표의 값은 0,1,−1이다. 잉여류 지시함수에 1−χ_d(n)를 곱하면 항은 음이 아니고 크기는 많아야 두 배가 된다. n≥1이면 Λ(n)≤log n≤n이며 n=0에서는 계수가 0이다. y=exp v&gt;0, 1≤n≤y일 때 정규화한 각 항의 절댓값은 2(n/y)ʳ≤2이다. 항은 많아야 ⌊y⌋개이므로 원하는 상계를 얻는다. 이렇게 극 조건의 성장 추정에 들어갈 두 합을 처리한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.1.3.1.1 읽기 제안. 압축판의 절단점 논증에는 계수의 개별 상계를 확인하고 항 수를 세는 편이 짧다. 정규화하지 않은 합 Σ_{n≤t}Λ(n)≤6t 자체를 확인할 때는 체비쇼프 상계를 쓰는 G 쪽이 직접적이다. 압축판에서 분모의 정규화를 빼고 개별 상계만 더하면 기껏해야 이차 규모의 상계가 나온다. 두 판은 두 번째 절단점의 기여를 제어한 뒤 첫 절단점의 한쪽 상계를 영점 배제 기준에 넣는 단계에서 합류한다(G OneSidedBound.lean:200, 압축판 New/Main.lean:149–167).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.1.3.1.1">RH.1.3.1.1</a></p>
+<p>검토 분야 · analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L41">lambdaClass_nonneg_and_abs_le (compact project argument)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: G follows the pointwise PNT route at RH.1.3.1.1; identify an exact G declaration for this compact branch if one is found.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>lambdaClass_nonneg_and_abs_le</code> · Pointwise arithmetic bound in place of a Chebyshev estimate for the whole counting function. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L41">grh-compact/src/New/Endgame/PrimeError.lean:41–41</a><br><small>SHA-256 <code>e799582f20b0fab4729ccaabbb1880437145e5d56bdcb6ea9e862dfbbe9d516e</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma lambdaClass_nonneg_and_abs_le ν : 0 ≤ lambdaClass d M ν ∧ |lambdaClass d M ν| ≤ 2 * ν</code></pre></details></li>
+<li><code>lambdaSum</code> · Normalization of Sᵣ, including the factor 1/n. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L29">grh-compact/src/New/Endgame/PrimeError.lean:29–29</a><br><small>SHA-256 <code>52f73d4a5d7802d0449651e175e22f8850eea6c1ad73c59d6a082b8b6d2ac66a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def lambdaSum r y</code></pre></details></li>
+<li><code>abs_lambdaSum_exp_le</code> · Passes from individual coefficients to the exponential growth of the normalized sums. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L45">grh-compact/src/New/Endgame/PrimeError.lean:45–45</a><br><small>SHA-256 <code>2e3a18ae2b8c2661f34b202d96cc7bcee2c104a2efdc959d9075d859b0e7bb1a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma abs_lambdaSum_exp_le r v : |lambdaSum d M r (rexp v)| ≤ 2 * rexp v</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.4"><h2>RH.3.4 · 고정 원판 하나로 변환 모멘트 제어하기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.1.3.2">RH.1.3.2</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판의 IsPolar(E,r)를 가정한다. 특히 E는 실수값 가측함수이고 v≥0에서 O(exp v)이며, 라플라스 변환 Φ는 Re s&gt;2에서 유리형 연장과 일치하고 (s−1)Φ(s)는 Re s≥1의 각 점 근방에서 해석적이다. 3보다 크고 3에 충분히 가까운 각 R에 대해 이어서 충분히 큰 모든 t를 취하면, 모든 k≥0에 대해 |∫₀^∞vᵏexp(−3v)E(v)dv|≤k!t/Rᵏ이고 적분함수는 적분 가능하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>중심 4, 반지름 3인 닫힌 원판은 경계선과 1에서만 만난다. (s−1)Φ(s)는 그 점에서 정의상 0이고 해석적이므로 몫의 특이점이 제거된다. 콤팩트성을 쓰면 고정 원판 전체에 걸쳐 반지름을 조금 키울 수 있다. 조금 더 큰 원판의 테일러 계수에 코시 추정을 적용하면 4에서의 k계 도함수가 고정 상수의 k!/Rᵏ배 이하이다. Re s&gt;2에서 E의 성장 상계는 적분 안의 반복 미분을 정당화하며, 4에서는 (−v)ᵏexp(−3v)가 남는다. 해석 상수와 성장 상수를 함께 덮도록 t를 잡으면 모든 k에 통한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.1.3.2 읽기 제안. 구간 선택의 검토에는 고정 원판으로 충분해, 높이가 커지는 영역의 지표별 상수를 추적하는 부담이 줄어든다. Re s≥1−ℓ⁻²⁵, |s|≤exp ℓ에서 로그 미분의 수치 상계를 보려면 G가 적합하다. 고정 원판 근방의 연장으로 그러한 균일 직사각형이 주어지는 것은 아니다. 두 판은 두 번째 절단점의 기여를 제어한 뒤 첫 절단점의 한쪽 상계를 영점 배제 기준에 넣는 단계에서 합류한다(G OneSidedBound.lean:200, 압축판 New/Main.lean:149–167).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.1.3.2">RH.1.3.2</a></p>
+<p>검토 분야 · analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L41-L42">IsPolar.eventually_moment_le (compact project argument)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: G follows the pointwise PNT route at RH.1.3.2; identify an exact G declaration for this compact branch if one is found.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>IsPolar.eventually_moment_le</code> · Fixed-disc moment theorem with radius and threshold in the stated order. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L41-L42">grh-compact/src/New/Endgame/OneSidedCriterion.lean:41–42</a><br><small>SHA-256 <code>9d455b436a6ceef1fefcbce55af1534c7945e1e9e80fed38ea13153e9ca2ef59</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsPolar.eventually_moment_le {E r} (h : IsPolar E r) : ∀ᶠ R in 𝓝[&gt;] 3, ∀ᶠ t in atTop,
+    (∀ v ≥ 0, |E v| ≤ t * v.exp) ∧ ∀ k, let F v</code></pre></details></li>
+<li><code>IsPolar</code> · Exact polar hypotheses; multiplication by s−1 removes the possible exceptional point. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L34">grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:34–34</a><br><small>SHA-256 <code>fb6adf1b1ff10ff56d31073373d81deb06b06d793f9df743843bd78ef4003cec</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def IsPolar (E : ℝ → ℝ) (r : ℂ → ℂ)</code></pre></details></li>
+<li><code>isPolar_primeError</code> · Conditional application to a prime error, d≡7 mod 8 and M coprime to d. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71">grh-compact/src/New/Endgame/PrimeError.lean:69–71</a><br><small>SHA-256 <code>3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦
+    (∑ ξ, (analyticOrderNatAt (@entireL M _ ξ) s - analyticOrderNatAt (entireL (quadTwist ξ d))
+  s : ℂ)) / φ M / (s * (1 - s))</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.5"><h2>RH.3.5 · 긴 구간에서 부호 있는 결합이 작은 한 점 찾기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.1.3.3">RH.1.3.3</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>실수함수 E,E′가 각각 자신의 유수 함수에 대해 압축판의 극 조건을 만족한다고 하자. 충분히 큰 모든 실수 t와 각 실수 0≤X≤exp t에 대해 E(u)−XE′(u)≤exp(−t)인 u∈[t,t²]가 존재한다. u는 t와 X 양쪽에 의존할 수 있다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>두 모멘트 추정에 공통으로 쓸 수 있도록 3에 가까운 3&lt;R&lt;4를 택한다. 구간 내내 E(v)−XE′(v)&gt;exp(−t)라고 가정하고 k=⌈t²/9⌉로 놓는다. exp(−3v)(E(v)−XE′(v)−exp(−t))에 양의 보정항 exp(7t−Rv), exp(2t−t²−v)를 더한 뒤 vᵏ를 곱해 적분한다. 구간 안에서는 가정에 의해 음이 아니고, 구간 밖에서는 성장 상계와 X≤exp t 때문에 보정항들이 음의 부분을 덮는다. 두 보정항의 적분은 k!exp(7t)/R^(k+1)와 k!exp(2t−t²)이며, 부호 있는 모멘트는 k!t(1+X)/Rᵏ 이하이다. k≈t²/9, R&gt;3 및 1−log(3)/9&gt;0을 쓰면 t가 클 때 세 양이 각각 빼는 항 k!exp(−t)/3^(k+1)의 3분의 1보다 작다. 적분이 음이 아니라는 사실과 모순이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.1.3.3 읽기 제안. 보조 절단점 하나를 고를 수 있으면 압축판의 구간 추정이 직접적이다. 그 결론은 한 점에서 결합의 한쪽만 제어한다. 모든 큰 점에서 두 함수 각각의 절댓값이 거듭제곱 역수 이하임을 확인하려면 G의 분할차 정리가 알맞다. 압축판의 응용에서는 u=log x₁로 놓는다(New/Main.lean:157–165). 이를 주 부등식과 합치면 G의 OneSidedBound.lean:200에서도 목표로 하는 첫 절단점의 상계에 도달한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.1.3.3">RH.1.3.3</a></p>
+<p>검토 분야 · analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L75">IsPolar.exists_window_sub_mul_le (compact project argument)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: G follows the pointwise PNT route at RH.1.3.3; identify an exact G declaration for this compact branch if one is found.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>IsPolar.exists_window_sub_mul_le</code> · Two-function window conclusion; the positive envelopes and moment contradiction are in lines 76–99. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L75">grh-compact/src/New/Endgame/OneSidedCriterion.lean:73–75</a><br><small>SHA-256 <code>415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsPolar.exists_window_sub_mul_le {E r E&#x27; r&#x27;} (h : IsPolar E r) (h&#x27; :
+  IsPolar E&#x27; r&#x27;) : ∀ᶠ t in atTop, ∀ X ∈ Icc 0
+  t.exp, ∃ u ∈ Icc t (t ^ 2), E u - X * E&#x27; u ≤ (-t).exp</code></pre></details></li>
+<li><code>IsPolar.eventually_moment_le</code> · Bounds the two signed moments with a shared R&gt;3. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L41-L42">grh-compact/src/New/Endgame/OneSidedCriterion.lean:41–42</a><br><small>SHA-256 <code>9d455b436a6ceef1fefcbce55af1534c7945e1e9e80fed38ea13153e9ca2ef59</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsPolar.eventually_moment_le {E r} (h : IsPolar E r) : ∀ᶠ R in 𝓝[&gt;] 3, ∀ᶠ t in atTop,
+    (∀ v ≥ 0, |E v| ≤ t * v.exp) ∧ ∀ k, let F v</code></pre></details></li>
+<li><code>laplace_pow</code> · Exact gamma integrals giving the three explicit comparison masses. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L47">grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:47–47</a><br><small>SHA-256 <code>c60dbefe72e612ac4ee00c4299d9c0804b4e9d171f29af660014a3e8660809ef</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma laplace_pow (h : (-s).re &lt; 0) k : ∫ t : ℝ in Ioi 0, t ^ k * exp (-s * t) = k ! / s ^ (k + 1)</code></pre></details></li>
+<li><code>eventually_primeError_le_rpow</code> · Uses the resulting point to choose log x₁. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">grh-compact/src/New/Main.lean:149–150</a><br><small>SHA-256 <code>ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma eventually_primeError_le_rpow (P : Parameters) {ε : ℝ} (h : 0 &lt; ε / 6 ∧ ε &lt; 1 / 100) :
+    ∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1)</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.6"><h2>RH.3.6 · 자리 수의 비율을 정한 뒤 둘째 절단점 선택</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.1.4.3">RH.1.4.3</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판 매개변수 P에서 양의 법 N₀는 18480의 배수이고 소수 d는 N₀∣2(d+1), N₀∤d+1을 만족한다. R_M(y)=primeError d M y라 쓰고 0&lt;ε&lt;1/100을 고정한다. 충분히 큰 실수 x마다 그 x의 압축판 자료 D를 택하고 t=10⁶ log x, c=towerDeg(D.s)/|D.thick|라 둔다. R_N₀(exp u)−cR₁(exp u) ≤ exp(−t)를 만족하는 u∈[t,t²]가 존재한다. D의 logX₁만 u로 바꾸어도 허용 자료이다. 이는 eventually_primeError_le_rpow의 증명 내부에 등장하는 증인과 부등식이다(grh-compact/src/New/Main.lean:149–165).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>M=N₀, 1에 대해 d≡7 mod 8이고 gcd(M,d)=1이어서 isPolar_primeError가 E_M(v)=R_M(exp v)의 극 표현을 준다(grh-compact/src/New/Endgame/PrimeError.lean:66–71). 모멘트 논증은 모든 0≤c≤exp t에 대해 두 함수의 부호 있는 차를 제어하는 점 u 하나를 준다(IsPolar.exists_window_sub_mul_le, grh-compact/src/New/Endgame/OneSidedCriterion.lean:69–82). 여기서 c≥0이며 두꺼운 자리의 개수 하계로부터 충분히 큰 x에서 c≤log b=x^ε≤exp t이다. 원래 log x₁=x^(ε/6)는 t² 이상이므로 u로 낮추어도 크기의 상계가 유지되고, u≥t가 하계를 준다(exists_data, grh-compact/src/New/Data/DataExist.lean:47–51 및 Data.scale, grh-compact/src/New/Data/AdmissibleData.lean:22–30). 바꾼 자료 D′의 정확한 항등식은 R_N₀(x)=D′.remainder/(D′.a·|D.thick|)+R_N₀(exp u)−cR₁(exp u)이다. 첫째 항에 압축판 주부등식을 쓰고 마지막 두 항은 합친 채 창 추정을 적용한다. 이로써 eventually_primeError_le_rpow의 한쪽 추정에 도달한다(grh-compact/src/New/Main.lean:157–167).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>둘째 절단점이면 충분한 이유를 사람이 확인할 때는 G부터 읽기를 제안한다. New.eventually_abs_primeRemainder_exp_le의 두 절댓값 상계는 문턱 이후 전체에서 성립하므로 이미 정해진 절단점을 대입할 수 있다(grh/src/New/Reduction/OneSidedBound.lean:95–99). 창 정리를 받아들이면 압축판의 대입은 짧지만 logX₁을 바꿔도 크기 조건이 모두 성립하는지 다시 확인해야 한다. 두 경로는 첫 절단점의 최종 한쪽 추정에서 합류한다. 유리한 u 하나의 존재로는 임의의 둘째 절단점에서의 두 절댓값을 제어할 수 없다(eventually_primeError_le_rpow, grh-compact/src/New/Main.lean:149–167).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.1.4.3">RH.1.4.3</a></p>
+<p>검토 분야 · analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">eventually_primeError_le_rpow</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: locate this route and verify its intermediate hypotheses in the historical edition.</p>
+<h4>G</h4>
+<p>TODO: this compact route bypasses the G intermediate statement. Its G comparison is the origin node RH.1.4.3.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>eventually_primeError_le_rpow</code> · Application inside the compact proof: choose u after the data, update one logarithm, and apply the bound to the signed combination. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L151-L167">grh-compact/src/New/Main.lean:151–167</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">grh-compact/src/New/Main.lean:149–150</a><br><small>증명 구간 SHA-256 <code>d051b7af670fe9adcfa0e8ffeabb23c4c96557f4ea0ec0ca51b7f7315daf9c86</code><br>선언부 SHA-256 <code>ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma eventually_primeError_le_rpow (P : Parameters) {ε : ℝ} (h : 0 &lt; ε / 6 ∧ ε &lt; 1 / 100) :
+    ∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1)</code></pre></details></li>
+<li><code>IsPolar.exists_window_sub_mul_le</code> · Window theorem for two polar functions and a coefficient chosen after the scale. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L75">grh-compact/src/New/Endgame/OneSidedCriterion.lean:73–75</a><br><small>SHA-256 <code>415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsPolar.exists_window_sub_mul_le {E r E&#x27; r&#x27;} (h : IsPolar E r) (h&#x27; :
+  IsPolar E&#x27; r&#x27;) : ∀ᶠ t in atTop, ∀ X ∈ Icc 0
+  t.exp, ∃ u ∈ Icc t (t ^ 2), E u - X * E&#x27; u ≤ (-t).exp</code></pre></details></li>
+<li><code>isPolar_primeError</code> · Polar input at the two fixed moduli. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71">grh-compact/src/New/Endgame/PrimeError.lean:69–71</a><br><small>SHA-256 <code>3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦
+    (∑ ξ, (analyticOrderNatAt (@entireL M _ ξ) s - analyticOrderNatAt (entireL (quadTwist ξ d))
+  s : ℂ)) / φ M / (s * (1 - s))</code></pre></details></li>
+<li><code>exists_data</code> · Initial logarithmic cutoff and thick-place density. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49-L51">grh-compact/src/New/Data/DataExist.lean:49–51</a><br><small>SHA-256 <code>d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma exists_data P {ε : ℝ} (e0 : 0 &lt; ε / 6) (e1 : ε &lt; 1 / 100) : ∀ᶠ x in atTop, ∃ D : Data P,
+    D.x = x ∧ log D.x₁ = x ^ (ε / 6) ∧ (1e6 * log x) ^ 2 ≤ log D.x₁ ∧
+    log (log D.b) = ε * log x ∧ towerDeg D.s / log D.b ≤ #D.thick</code></pre></details></li>
+<li><code>Data.remainder_eq</code> · Exact signed remainder identity before the second cutoff is replaced. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L86-L87">grh-compact/src/New/Endgame/ShortAndEnough.lean:86–87</a><br><small>SHA-256 <code>a350614f7ecdc00c25ec78b508895f3f04afa2b9ffa9f1315c4db956d67961cb</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *
+  (primeError P.d P.N₀ D.x - primeError P.d P.N₀ D.x₁) + #D.tops * primeError P.d 1 D.x₁)</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.7"><h2>RH.3.7 · 실수 절단점 자체에 맞는 자료 선택</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.1.4.5">RH.1.4.5</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판에서 N₀는 18480의 양의 배수이고 소수 d는 N₀∣2(d+1), N₀∤d+1을 만족한다고 하자. 0&lt;ε&lt;1/100이면 충분히 큰 모든 실수 x에서 primeError d N₀ x ≤ x^(8ε−1/2)이다. 구성은 바로 그 실수 x에 대해 D.x=x인 자료에서 출발한다. 따라서 한쪽 기준 정리가 요구하는 실수 절단점의 추정을 직접 얻는다(exists_data, grh-compact/src/New/Data/DataExist.lean:47–55 및 eventually_primeError_le_rpow, grh-compact/src/New/Main.lean:149–155).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>압축판 Data에서 logX는 실수이고 x=exp(logX)이다(Data, Data.x, grh-compact/src/New/Data/AdmissibleData.lean:22–25,52). exists_data의 증명은 실수 지수함수를 따라 충분히 큰 값에 대한 명제를 옮긴다. 증인은 D.x=x, log x₁=x^(ε/6), (10⁶ log x)²≤log x₁, log log b=ε log x를 만족한다(grh-compact/src/New/Data/DataExist.lean:49–60). 이 존재 명제를 창 정리와 함께 쓰면 임의의 충분히 큰 실수 x를 고정할 수 있다. 갱신하는 값은 logX₁뿐이어서 첫 절단점은 계속 x다. 기하 부등식과 둘째 절단점의 부호 있는 추정을 적용한 뒤 크기 조건을 대입하면 같은 x에서 지수 8ε−1/2를 얻는다(eventually_primeError_le_rpow, grh-compact/src/New/Main.lean:151–167). 반평면 논증에서 쓰는 β=1/2+8ε는 기준 정리가 요구하는 β−1=8ε−1/2를 준다(New.grh, grh-compact/src/New/Main.lean:174–190).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>검토할 추론이 모든 실수 절단점으로 넘어가는 단계라면 압축판을 권한다. 자료를 한 번 갱신해도 등식 D.x=x가 유지되므로 바닥함수 보간을 생략할 수 있다(exists_data, grh-compact/src/New/Data/DataExist.lean:49–51 및 eventually_primeError_le_rpow, grh-compact/src/New/Main.lean:155–165). 임의의 법에 대한 증가분 R_q(y)−R_q(⌊y⌋)≤26/y 및 −1≤t≤0에서 ⌊y⌋^t≤2y^t 자체를 확인하려면 G의 New.primeRemainder_sub_primeRemainder_floor_le와 New.natFloor_rpow_le_two_mul_rpow가 해당 근거다(grh/src/New/Reduction/OneSidedBound.lean:159–180). 압축판은 두 중간 명제를 우회하고, 허용된 잉여류에서 충분히 큰 모든 실수 절단점의 한쪽 추정에 이르러 G와 합류한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.1.4.5">RH.1.4.5</a></p>
+<p>검토 분야 · analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49-L51">exists_data</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: locate this route and verify its intermediate hypotheses in the historical edition.</p>
+<h4>G</h4>
+<p>TODO: this compact route bypasses the G intermediate statement. Its G comparison is the origin node RH.1.4.5.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>exists_data</code> · Real-cutoff existence D.x=x. The beginning of its proof pulls back the real filter along exp. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L52-L60">grh-compact/src/New/Data/DataExist.lean:52–60</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49-L51">grh-compact/src/New/Data/DataExist.lean:49–51</a><br><small>증명 구간 SHA-256 <code>945a77bf5ac8cbaa9218f04ba857469ee1e992716e97956a62910563dabeaa2c</code><br>선언부 SHA-256 <code>d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma exists_data P {ε : ℝ} (e0 : 0 &lt; ε / 6) (e1 : ε &lt; 1 / 100) : ∀ᶠ x in atTop, ∃ D : Data P,
+    D.x = x ∧ log D.x₁ = x ^ (ε / 6) ∧ (1e6 * log x) ^ 2 ≤ log D.x₁ ∧
+    log (log D.b) = ε * log x ∧ towerDeg D.s / log D.b ≤ #D.thick</code></pre></details></li>
+<li><code>Data.x</code> · The real-valued first cutoff is the exponential of the real logX field. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean#L52">grh-compact/src/New/Data/AdmissibleData.lean:52–52</a><br><small>SHA-256 <code>24c30bbbe45f71a629aff3e549d0b0ccd68dc2bc162c1e0c7b03e99b28205714</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>abbrev x</code></pre></details></li>
+<li><code>eventually_primeError_le_rpow</code> · The update of the second logarithmic cutoff leaves D.x fixed, so the geometric estimate already applies at the requested real x. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L155-L167">grh-compact/src/New/Main.lean:155–167</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">grh-compact/src/New/Main.lean:149–150</a><br><small>증명 구간 SHA-256 <code>3bf4e815261f719cf7b86eebbe6c1ed0d40dce9ff001fc464400fd3dda056864</code><br>선언부 SHA-256 <code>ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma eventually_primeError_le_rpow (P : Parameters) {ε : ℝ} (h : 0 &lt; ε / 6 ∧ ε &lt; 1 / 100) :
+    ∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1)</code></pre></details></li>
+<li><code>New.grh</code> · The half-plane application consumes exactly this real-cutoff one-sided bound. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L181-L190">grh-compact/src/New/Main.lean:181–190</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174">grh-compact/src/New/Main.lean:174–174</a><br><small>증명 구간 SHA-256 <code>699ab134f51f2466da62c4a66bd86ef3f4d560ffb0adc6d61dab8e08fde27fd4</code><br>선언부 SHA-256 <code>5aa358ee1a2ca20624bb61e54a938e6f52ffae48defd33694bb064da85094690</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma New.grh : DirichletLNonvanishingRightOfHalf</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.8"><h2>RH.3.8 · 열두 방향에서 국소 하계를 달성하는 지시함수 제트</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.A.3">RH.2.A.3</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판 허용 자료 D와 자연수 차수 lᵥ를 고정하고 각 무한소점에서 명목 무게 w(v)에 대해 w(v)≤lᵥ≤w(v)+x⁴²라 하자. 모든 복소수체 자기동형 σ에 대해 |σ(t)|≤exp(fmb/k)인 하나의 0이 아닌 t가 있다. 아이디얼이 (piGBar)인 각 모듈러스와 p진 자리가 주어진 각 소수 p에 대해, 각 v에서 총차수 lᵥ인 지수 배열과 잉여류를 고를 수 있다. 대응하는 지시함수 제트 계수에 vacuumScale¹²·∏ᵥlᵥ!/t를 곱한 p진 절댓값은 p^(−forcedPart(p)) 이상이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>먼저 열두 좌표를 가진 목표의 정수 진공 벡터에서 0이 아닌 값을 택하고 Q=gProd^(24f)·∏ᵥdepthLossInt(lᵥ)를 곱한다. 진공 벡터 상계와 차수 제한으로 p를 정하기 전에 이 곱의 모든 켤레값을 제한한다. 이제 모듈러스와 p를 고정한다. 전체 차수의 세 배 이상인 중복도를 갖는 타이트 프레임에서 p진 단위원 방향을 얻는다. 다중차수를 열두 인자에 배분해 계수 노름의 최댓값에 대한 하계를 구한다. 분해 소수에는 Katz 계수 추정을 사용하고, 비분해 소수에는 프로베니우스 배치와 여섯 인자 분할 추정을 더한다. 유한 프레임 단면으로 선택한 계수를 나타낸 뒤 잉여류별 합으로 전개하면 비아르키메데스 삼각부등식으로 같은 하계를 만족하는 항이 있다. 계승과 depthLossInt의 부가값을 정리하면 지수가 나온다. (GluedFormTheta.lean:39–143.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>두 판 모두 각 소수의 증인을 고르기 전에 하나의 t를 정한다. 압축판은 nominalWeight·piGBar·forcedPart를, G는 정확한 무게와 piM·localPrimeSumTotal을 쓴다. 처음 손으로 검토할 때는 G가 더 명료하다. BoundAttained.lean:391–416에서 열두 인자의 부가값 보조정리와 지시함수 계수로의 변환을 구분하기 때문이다. 압축판은 여섯 인자 추정이 전체 증명에 들어가는 위치를 살피기에 적합하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>G-compact 72fead10 · Data.depth_indicator_jet (grh-compact/src/New/Rows/GluedFormTheta.lean:33) · Data.forcedPart (grh-compact/src/New/Curve/LiveSum.lean:24) · Parameters.exists_isTightFrame (grh-compact/src/New/Curve/TightFrameExists.lean:90) · exists_hasLargeSplit_of_pairs (grh-compact/src/New/Curve/DepthPairs.lean:101).</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p>검토 분야 · analytic NT, automorphic forms/theta lifts</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33-L38">Data.depth_indicator_jet (G-compact project proof)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: trace the historical edition at this same comparison boundary.</p>
+<h4>G</h4>
+<p>TODO: Identify an exact transport of the two editions’ weights, modulus generators and local exponents.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.depth_indicator_jet</code> · Main compact endpoint: one common scalar, twelve Taylor directions, and separate witnesses for each prime and modulus. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33-L38">grh-compact/src/New/Rows/GluedFormTheta.lean:33–38</a><br><small>SHA-256 <code>c6f061d631ec1d759db4f5611fc9e6351182a6e4572b4887c169ccbaff538010</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.depth_indicator_jet {P} (D : Data P) (m : _ → ℕ) (hm : ∀ σ, D.nominalWeight σ ≤ m σ ∧
+  m σ ≤ D.nominalWeight σ + D.x ^ 42) : ∃ t ≠ 0, (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ exp (D.f * D.m / D.k *
+  D.b)) ∧ ∀ 𝔪, 𝔪.ideal = .span {D.piGBar} → ∀ p [Fact p.Prime] [PadicPlace p], ∃ α x₀,
+  (∀ σ, ∑ i, α (σ, i, ()) = m σ) ∧ p ^ (-D.forcedPart p) ≤ ‖ιₚ (P.vacuumScale D.s ^ 12 / t * (∏ σ,
+  (m σ)!) * coeff α (Space.jetSeries _ (conj ↑D.piG * P.jetScale D.s)
+  (modDatum (stdSpace _ _) (stdSpace _ (Fin 12)) 𝔪 (Pi.single x₀ 1) vacVector)))‖</code></pre></details></li>
+<li><code>Data.forcedPart</code> · Defines the compact local exponent using the nominal weights. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean#L24">grh-compact/src/New/Curve/LiveSum.lean:24–24</a><br><small>SHA-256 <code>a5407a55b5b7fe8864c50932eb272f93243015edaf1bfd852902aff446a739fa</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def forcedPart</code></pre></details></li>
+<li><code>Parameters.exists_isTightFrame</code> · For the current prime constructs a tight frame containing a direction which is a unit at all embeddings. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/TightFrameExists.lean#L90-L92">grh-compact/src/New/Curve/TightFrameExists.lean:90–92</a><br><small>SHA-256 <code>d06c0cc3dd3b8cd397b8df432c7e7b06a15fe80b1d92b433e8e6ac4ebb1a3669</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Parameters.exists_isTightFrame {m R} (hR : (P.d * P.N₁ s) ^ 6 * (R + 1) ≤ m) :
+    ∃ I, ∃ (_ : Fintype I) (v c : I → _), IsTightFrame v c m ∧ (∀ i, R ≤ c i) ∧ ∃ i, ∀ τ, ‖ιₚ
+    (P.periodFactor s * conj (Φ τ (v i : P.E s)))‖ = 1</code></pre></details></li>
+<li><code>exists_hasLargeSplit_of_pairs</code> · Provides the six-fold splitting estimate used in the nonsplit-prime case. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/DepthPairs.lean#L101-L106">grh-compact/src/New/Curve/DepthPairs.lean:101–106</a><br><small>SHA-256 <code>ca1ffb3b535bf23aabbbb2078e31f3f69e905a2b246d098634d95c56c8179f2d</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (l :
+  chiK (Parameters.d P) p ≠ 1)
+  {N Θ i y} {n : _ →₀ ℕ} (A : IsFrobPacking p (fun σ ↦ n (σ, ())) i y) (h0 : IsCarriedBy N 1 Θ)
+  (h1 : constantCoeff Θ = 1) (r : IsCarriedBy N 5 Θ⁻¹) (H : Θ ∈ P.thetaProducts s 1 1 _) : ∃ b ≤ n,
+  ∃ τ ≤ n, b.degree = ∑ σ, y σ * (p ^ i σ + 1) ∧ τ.degree = ∑ σ, y σ ∧ HasLargeSplit N 6 b (p ^ ((1
+  - 1 / (p - 1)) * τ.degree + nonsplitWeight P.d p * b.degree + ∑ x, ↑(padicValNat p (τ x)!)))</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.9"><h2>RH.3.9 · 인접한 두 블록의 초과 조건과 원뿔 부피</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.A.4">RH.2.A.4</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판 꼬임 자료 T에서 문자 위치 수를 N, 변수 수를 k, 잉여 표수를 p라 하고 계수체 K의 표수가 p라 하자. a+1=a′인 인접 첨자를 고른다. 차수 n과 ℓ,h,κ,z에 대해 Counting.lean:163–166의 HeckeSizes(T.P,T.o₀,N,k,n,a′,ℓ,κ,h,z) 전체를 가정한다. 가령 2ℓ=N, 0&lt;a′≤k/2, (h+N(k+1))kP^(3a′)+k+2≤n/h가 필요하며 P=T.P이다. 두 블록에 대한 파라호릭 부분군의 지표와 excessCond(n,a,a′,0,h)의 K-차원을 곱하면 k변수 차수 n 단항식 수의 N제곱에 1+κ를 곱한 값 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>깃발을 바꾼 뒤 계수를 평가하면 제약이 걸린 다항식 공간을 깃발 수와 선형 초과 조건의 원뿔로 제한할 수 있다. 문턱값 −1인 원뿔 안에는 각 성분이 P^(3a′) 이하인 음이 아닌 벡터 σ가 있다. (h+N(k+1))σ를 더해 두꺼워진 영역을 문턱값 0인 원뿔로 보내면 차수 절편의 경계만 바뀐다. 파라호릭 지표와 Levi 부분군의 깃발 수를 곱한 값은 전체 깃발 수 이하이다. 깃발과 부피 사이의 항등식으로 이 인자를 소거하고, 남은 단체 절편 부피의 곱에서 HeckeSizes를 사용해 늘어난 몫을 1+κ에 흡수한다. (Counting.lean:173–203.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>두 논증 모두 지표를 곱한 차원이 전체 단항식 수에 가까운 상계를 갖는다는 결론을 얻는다. 압축판은 문턱값 h의 excessCond와 HeckeSizes 전체를, G는 문턱값 3t의 defectConditions와 8NktP^(2a′)≤θn을 쓴다. 상수를 점검할 때는 G가 더 명료하다. DefectCount.lean:944–966이 절편 오차 E=4tP^(2a′)를 떼어내고 지수 손실 ≤1+θ를 따로 보이기 때문이다. 압축판의 원뿔 이동은 깃발 인자를 해설하지만 수치 가정이 다르다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>G-compact 72fead10 · TwistingData.index_mul_finrank_excessCond_le (grh-compact/src/New/TwistedHecke/Counting.lean:173) · HeckeSizes (grh-compact/src/New/TwistedHecke/Counting.lean:163) · TwistingData.finrank_excessCond_le_volume (grh-compact/src/New/TwistedHecke/Counting.lean:49) · TwistingData.exists_mem_excessCone_mem_Icc (grh-compact/src/New/TwistedHecke/Counting.lean:131) · volume_sum_mem_Icc_le (grh-compact/src/New/TwistedHecke/Counting.lean:149).</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p>검토 분야 · harmonic analysis/representation theory, algebra/linear algebra</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/Counting.lean#L173-L175">TwistingData.index_mul_finrank_excessCond_le (G-compact project proof)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: trace the historical edition at this same comparison boundary.</p>
+<h4>G</h4>
+<p>TODO: Compare the compact excess space and HeckeSizes with the precise G defect space and its threshold.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>TwistingData.index_mul_finrank_excessCond_le</code> · Bounds the parahoric index times the dimension of the excess-condition space. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/Counting.lean#L173-L175">grh-compact/src/New/TwistedHecke/Counting.lean:173–175</a><br><small>SHA-256 <code>d84a8cad63f26411c2869a36c8297bb0d3af71ab5d78566e72eef7512a2555fa</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma TwistingData.index_mul_finrank_excessCond_le [CharP K T.p] (ha : a.1 + 1 = a&#x27;) {n ℓ h κ z}
+  (big : HeckeSizes T.P T.o₀ N k n a&#x27; ℓ κ h z) : (parahoric W (twoBlock k a&#x27;)).index * finrank K
+  (T.excessCond n a a&#x27; ⊥ h) ≤ (1 + κ) * Fintype.card (Monomials (Fin k) n) ^ N</code></pre></details></li>
+<li><code>HeckeSizes</code> · Lists every numerical hypothesis of the compact dimension estimate. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/Counting.lean#L163">grh-compact/src/New/TwistedHecke/Counting.lean:163–163</a><br><small>SHA-256 <code>71c085b1fff8db8f0921a8ea78922834f969403be578a3c1e50f9f3e71171b1f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def HeckeSizes (P d N k n r ℓ : ℕ) (κ y z : ℝ)</code></pre></details></li>
+<li><code>TwistingData.finrank_excessCond_le_volume</code> · Controls dimension by cone volume and a flag index. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/Counting.lean#L49-L51">grh-compact/src/New/TwistedHecke/Counting.lean:49–51</a><br><small>SHA-256 <code>9d3317e6391a1e434f41c4a42ef7c3d88f63c7ece32ba86014bf69a220428991</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a&#x27;) n h :
+    finrank K (T.excessCond n a a&#x27; ⊥ h) ≤ (parahoric W (↑)).relIndex (levi W (twoBlock k a&#x27;)) *
+  volume.real (T.excessCone a&#x27; (h + N * (k + 1)) ∩ slab k fun _ ↦ n + k + 1)</code></pre></details></li>
+<li><code>TwistingData.exists_mem_excessCone_mem_Icc</code> · Constructs the nonnegative shift that moves the enlarged cone into the zero-excess cone. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/Counting.lean#L131-L132">grh-compact/src/New/TwistedHecke/Counting.lean:131–132</a><br><small>SHA-256 <code>1dd5321351ff34e0561a1172fc440794be9e836f6ee2124fcbcc4962c33f9201</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma TwistingData.exists_mem_excessCone_mem_Icc (ha : a.1 + 1 = a&#x27;) :
+    ∃ σ ∈ T.excessCone a&#x27; (-1), σ ∈ Set.Icc 0 fun _ ↦ (T.P ^ (3 * a&#x27;.1) : ℝ)</code></pre></details></li>
+<li><code>volume_sum_mem_Icc_le</code> · Bounds the volume of one simplex slab. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/Counting.lean#L149-L150">grh-compact/src/New/TwistedHecke/Counting.lean:149–150</a><br><small>SHA-256 <code>4f91ab2d5fbbdeebfcaeab3617026c85dde8f1859d5c0df6a0954bc97b4c5d04</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma volume_sum_mem_Icc_le {n} {d D : ℝ} (hd : d ≤ D) : volume
+    {y : Fin n.succ → ℝ | (∀ b, 0 ≤ y b) ∧ univ.sum y ∈ Set.Icc (d - 1) d} ≤ ‖D ^ n / n !‖ₑ</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.10"><h2>RH.3.10 · 짧은 형식의 상계에서 유리수 스칼라를 처리하는 방법</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.A.8">RH.2.A.8</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판 자료 D에서 Pₛ=projectedPoincare(s)를 이동 s에 대한 사영 사상이라 하자. 압축판 정리 A는 양의 유리수 q를 택해 Bₛ=qPₛ로 둔다. 적분적인 분기 열 형식의 한 생성 집합에 속하는 φ에 대해 모든 s와 복소수체 자기동형 σ에서 Bₛφ의 자명한 꼬임 리프트의 켤레 제곱 노름은 exp(mainHeight−m·remainder+log b·budget) 이하이다. 스칼라에 따르는 비용의 국소 공식은 Weyl 좌표 벡터 ξ에 대한 ‖σ(q·ξ)‖²=|σ(q)|²‖σ(ξ)‖²이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>형식의 제곱 노름은 각 점의 그람 제곱 노름을 류별로 합친 값이다. q를 선형 사상 안으로 옮기면 σ가 유리수를 고정하므로 각 점의 제곱 노름이 q²배가 된다. 입력의 제곱 상계 exp(budget)는 exp(2 log q+budget)로 바뀐다. short_forms에서는 시소 항등식으로 적절한 자료를 고르고 열 형식 추정으로 이 커진 상계를 전달한 뒤, 이동·사영 부등식으로 류합을 제한한다. 선택된 q의 로그는 지정한 소수 지수와 log p의 곱을 더한 값이다. 이를 행의 높이와 허용 손실의 상계에 합치면 위 결론이 된다. (ShortAndEnough.lean:138–153.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>압축판은 정규화된 사상에 대한 등식을 따로 세우지 않고 같은 제곱배 법칙을 뒤의 생성 집합 추정에 넣는다. 계수 2만 검토할 때는 G가 더 짧다. New.Data.normSqAt_normalizedPoincare(ShortAndEnough.lean:231–238)가 모든 분기 φ에 대한 등식을 분리해 주기 때문이다. 압축판에서는 2 log q가 전체 길이 상계에 들어가는 지점이 보인다. 마지막 부등식만으로 앞의 등식을 복원할 수는 없다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>G-compact 72fead10 · Data.short_forms (grh-compact/src/New/Endgame/ShortAndEnough.lean:138) · weylNormSq_comp_smul (grh-compact/src/Lib/GLn/Branching/BranchingVector.lean:31) · LevelPlaces.LevelForm.normSqAt (grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean:164) · Data.weylNormSq_Bmu_le (grh-compact/src/New/Columns/LocalStatement.lean:201) · Data.normSqAt_goodProjTranslate_le (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:58).</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p>검토 분야 · automorphic forms/theta lifts, lattices/geometry of numbers</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">Data.short_forms (G-compact project proof)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: trace the historical edition at this same comparison boundary.</p>
+<h4>G</h4>
+<p>TODO: Identify a separate compact declaration about the squared norm of the normalized map on every ramified source form.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.short_forms</code> · Chooses B=q·projectedPoincare and carries the 2 log q cost through the short-form proof at lines 143–153. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141</a><br><small>SHA-256 <code>a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.short_forms : ∃ q &gt; (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
+  D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
+  - D.m * D.remainder + D.logB * D.budget)) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
+  Set.image2 (B ·) t D.integralRamified) → D.IndexLe y (#t * finrank ℂ D.Column * D.budget)</code></pre></details></li>
+<li><code>weylNormSq_comp_smul</code> · Exact pointwise homogeneity after application of a field automorphism. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/Branching/BranchingVector.lean#L31-L32">grh-compact/src/Lib/GLn/Branching/BranchingVector.lean:31–32</a><br><small>SHA-256 <code>983ebb195453a8c2fecdd508d27c74d1e15c27243afca2f0ae6e6b47cba94953</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>@[simp] lemma weylNormSq_comp_smul {F} [FunLike F ℂ ℂ] [MulHomClass F ℂ ℂ] (σ : F) t :
+  weylNormSq (σ ∘ (t • ξ)) = ‖σ t‖ ^ 2 * weylNormSq (σ ∘ ξ)</code></pre></details></li>
+<li><code>LevelPlaces.LevelForm.normSqAt</code> · Defines the conjugate squared norm by summing the pointwise squared norms. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L164">grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean:164–164</a><br><small>SHA-256 <code>0a753844452c7ce622f610ec4e8a0572be6e2b33deff1bb57c6f64c51bfb6461</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def normSqAt</code></pre></details></li>
+<li><code>Data.weylNormSq_Bmu_le</code> · Carries a squared column bound exp(B) through the good datum for the trivial twist. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean#L201-L203">grh-compact/src/New/Columns/LocalStatement.lean:201–203</a><br><small>SHA-256 <code>4663c0fe3d3b0529c1792c5a813c929ffd39a39c967e824af374e721f6bb172f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.weylNormSq_Bmu_le (H : IsGoodDatum 1 Ψ) {σ : ℂ ≃+* ℂ} {φ B} (hB : ∀ g,
+  weylNormSq (σ ∘ φ.1.1 g) ≤ exp B) h : weylNormSq (σ ∘ (D.Bμ .one Ψ φ).1 h) ≤
+  exp (B + D.heightPerRow + 2 * ∑ p ∈ D.nonsplitPrimes, D.gain p * log p + D.budget)</code></pre></details></li>
+<li><code>Data.normSqAt_goodProjTranslate_le</code> · Bounds the squared norm after projection and translation. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L58-L60">grh-compact/src/New/Rows/MonomialCoefficientVector.lean:58–60</a><br><small>SHA-256 <code>447973a9911e47fb204957bc0029a78e951d4b5db63af736fdbad8d24595f9f7</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {z s B} (h : ∀ g,
+  weylNormSq (σ ∘ (D.ι .one z).1 g)
+  ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).1).normSqAt σ ≤ exp (D.x ^ 99 + B)</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.11"><h2>RH.3.11 · 사영된 이동의 적분성을 각 국소 검사에서 확인하기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.A.10">RH.2.A.10</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판 자료 D에서 소수 ℓ, 그 위의 자리 j, 꼬임 ϑ, 복소수 스칼라 c와 주형식 z를 고정한다. c·iotaAtLevel(ϑ,z)가 j에서 적분적이라 하자. 그러면 각 이동 s에서 c·iotaAtLevel(ϑ,goodProjTranslate(s,z))도 j에서 적분적이다. 압축판 정리 A는 이를 국소 열 부분가군에서 레벨 노름이 ℓ과 서로소인 꼬임에 적용한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>사영한 이동을 유한군 G 위의 합으로 전개하면 계수는 중심 사영 e₀로부터 나온 |G|e₀(t)이다. 이 계수들은 적분적이고 군 원소의 리프트는 국소 레벨을 보존한다. Weyl 게이지의 비아르키메데스 삼각부등식으로 상계 1이 남는다. short_forms에서는 exists_indexDvd_Bmu_divisible이 주는 부분가군을 쓴다. 그 위에서 레벨이 서로소인 모든 적절한 자료마다 ℓ^(−β)를 곱한 열 리프트가 적분적이다. 정규화 유리수는 소수별 지수의 선택에 의해 필요한 ℓ진 노름을 갖는다. 시소 항등식으로 검사를 행으로 옮기고 앞의 보조정리로 사영 후에도 적분적임을 얻는다. 선택한 이동들의 합을 취하면 IndexLe가 요구하는 국소 행렬과 행렬식 하계가 나온다. (LocalStatement.lean:285–307; ShortAndEnough.lean:143–168.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>두 경로 모두 게이지 상계에서 이동한 리프트의 적분성을 얻는다. 압축판은 고정 꼬임의 함의를 증명하고 이를 벡터족의 지표 논증 안에서 쓴다. G는 서로소인 모든 꼬임의 검사를 targetLattice.integralVectors 소속 조건으로 묶는다. 처음에는 한 유한합의 계수를 모두 볼 수 있는 압축판의 사영 보조정리가 더 짧다. 꼬임과 열 자료에 대한 전칭 조건은 G의 New.Data.normalizedPoincare_mem_integralVectors(ShortAndEnough.lean:304 이하)에서 보는 편이 명료하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>G-compact 72fead10 · Data.goodProjTranslate_mem_integralForms (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:47) · Data.iota_goodProjTranslate_apply (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:38) · Data.exists_indexDvd_Bmu_divisible (grh-compact/src/New/Columns/LocalStatement.lean:285) · Data.IndexLe (grh-compact/src/New/Endgame/ShortAndEnough.lean:130) · Data.short_forms (grh-compact/src/New/Endgame/ShortAndEnough.lean:138).</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p>검토 분야 · lattices/geometry of numbers, automorphic forms/theta lifts</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L47-L49">Data.goodProjTranslate_mem_integralForms (G-compact project proof)</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: trace the historical edition at this same comparison boundary.</p>
+<h4>G</h4>
+<p>TODO: Compare simultaneous target-lattice membership with the compact fixed-twist test used inside its index proof.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.goodProjTranslate_mem_integralForms</code> · Preserves integrality at a fixed place and twist under good projection and translation. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L47-L49">grh-compact/src/New/Rows/MonomialCoefficientVector.lean:47–49</a><br><small>SHA-256 <code>d3f703b4ad825a988aed80a1782030962dc7c0ffabff273923c7426900ad6246</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.goodProjTranslate_mem_integralForms {P} {D : Data P} {l} [Fact l.Prime] (j :
+  PadicPlace l) {ϑ} {a : ℂ} {z} (h : a • iotaAtLevel ϑ z ∈ LevelForm.integralForms j) s :
+  a • iotaAtLevel ϑ (D.goodProjTranslate s z).1 ∈ LevelForm.integralForms j</code></pre></details></li>
+<li><code>Data.iota_goodProjTranslate_apply</code> · Expands that operation as a finite sum of translated values with coefficients |G|e₀(t). · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L38-L39">grh-compact/src/New/Rows/MonomialCoefficientVector.lean:38–39</a><br><small>SHA-256 <code>f2f2360601090dff7175a833a8fb2bbfe59d548bb40e1d441b3e6ba027fdeccc</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.iota_goodProjTranslate_apply {P} {D : Data P} ϑ s z g : (ι ϑ (D.goodProjTranslate s
+  z).1).1 g = ∑ t, (Nat.card D.G * D.e₀.coeff t) • (ι ϑ z).1 (g * groupLift ϑ (t * s))</code></pre></details></li>
+<li><code>Data.exists_indexDvd_Bmu_divisible</code> · Constructs a submodule on which the scaled column lift is integral for all allowed twists. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean#L285-L288">grh-compact/src/New/Columns/LocalStatement.lean:285–288</a><br><small>SHA-256 <code>641e42a819a1739148a7f9c55c8ac263a254390e384f76ffb021e661d22cc537</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.exists_indexDvd_Bmu_divisible {β : ℤ} (hc : β &lt; ite (p ∈ D.nonsplitPrimes) (D.gain p) 0 -
+  D.allowedLoss p + 1) : ∃ l : ℕ, l ≤ D.allowedLoss p * finrank ℂ D.Column ∧ ∃ S,
+  IndexDvd integralColumns S (p ^ l) ∧ ∀ ϑ Ψ, IsGoodDatum ϑ Ψ → p.Coprime ϑ.levelNorm → ∀ φ
+  ∈ S, φ ∈ D.ramifiedColumns → (p : ℂ) ^ (-β) • Bμ ϑ Ψ φ ∈ integralFormsAt ⊤ 1</code></pre></details></li>
+<li><code>Data.IndexLe</code> · Records the determinant bound and integrality of row combinations for each allowed twist. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130">grh-compact/src/New/Endgame/ShortAndEnough.lean:130–130</a><br><small>SHA-256 <code>bec2303907f621ab67e8147a8e7f991edc7f92f909d8a7f879ba9536f6d986cb</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def Data.IndexLe {n} (y : Fin n → D.rows) δ</code></pre></details></li>
+<li><code>Data.short_forms</code> · Applies the local test inside the proof of the translated-family index bound at lines 154–168. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141</a><br><small>SHA-256 <code>a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.short_forms : ∃ q &gt; (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
+  D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
+  - D.m * D.remainder + D.logB * D.budget)) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
+  Set.image2 (B ·) t D.integralRamified) → D.IndexLe y (#t * finrank ℂ D.Column * D.budget)</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.12"><h2>RH.3.12 · 각 행렬 성분을 전개해 두 다이애드 합의 내적 계산</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.B.4">RH.2.B.4</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판의 허용 자료 S, 안정 비분기 조건을 갖춘 CM체, Filling.Fits의 조건을 만족하는 형식 공간이 주어졌다고 하자. 레벨 원소의 환원이 s이면 평행 이동한 좌표 열 y와 열 x의 페터슨 내적은 주 레벨의 실부피 c와 전체 진폭의 (x,y) 성분을 곱한 값이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>전개 적분의 주 레벨 지시함수는 두 류와 s 위에 놓이는 항을 고른다. ν를 유니포텐트 부피라 하고 t²cν=1인 t로 열 사상을 P=tQ로 바꾸면 두 이동 a,b의 그람 성분은 a⁻¹b에서의 진폭을 ν로 나눈 값이다. 열벡터 각각에서 만든 다이애드를 더한 두 벡터의 내적을 전개하면 그람 성분들의 절댓값 제곱합이다. 따라서 이 내적은 한 원소 a⁻¹b에서의 에너지가 된다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.2.B.4에서는 정규화된 진폭 블록을 가정해 각 s의 힐베르트–슈미트 등식을 한 정리로 준다. 압축판은 c와 ν가 어떻게 상쇄되는지 볼 때 유리하다. 이미 얻은 등식을 다른 곳에 적용하려는 독자에게는 읽기판의 독립 정리가 더 짧다. 두 판의 열 공간을 동일시할 필요는 없다. 읽기판 블록의 복소켤레는 노름 제곱값을 보존한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.2.B.4">RH.2.B.4</a></p>
+<p>검토 분야 · harmonic analysis/representation theory, algebra/linear algebra</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean#L177-L179">Filling.Fits.petersson_poincare (grh-compact/src/New/Filling/PoincareSeries.lean:177–179); project proof in G-compact.</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: this branch follows a compact-edition argument. See RH.2.B.4 for the distinct readable-edition statement.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Filling.Fits.petersson_poincare</code> · Concrete unscaled entry identity after unfolding. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean#L180-L196">grh-compact/src/New/Filling/PoincareSeries.lean:180–196</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean#L177-L179">grh-compact/src/New/Filling/PoincareSeries.lean:177–179</a><br><small>증명 구간 SHA-256 <code>e7a9289f4fa06dbdd60b3b163af3f309f33cd49da77c7a482c60b8d8cf573628</code><br>선언부 SHA-256 <code>de6f46e936af3f6a89a55f2e4a1937df642bd032063b25da0c071021d92bfa15</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma petersson_poincare [StablyUnram E] {k s} (hs : Kf.reduceFamily _ k = Sigma.uncurry s) :
+  inner ℂ (V.formRep _ k (X.poincareMap.1 (.single a&#x27; 1)).1) (X.poincareMap.1 (.single a 1)) =
+  volume.real S.stdPrincipalLevel.carrier * S.amplitudeSum .univ a.1 s a&#x27;.1 (a.2, a&#x27;.2)</code></pre></details></li>
+<li><code>inner_dyadSum</code> · Dyad pairing gives a double sum of absolute squares. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L60-L61">grh-compact/src/New/Heights/OneDeterminant.lean:60–61</a><br><small>SHA-256 <code>3c9077c71bb1d4519033093397f8d921aea46f8da8dd6aab27aeb62be641635e</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>@[simp] lemma inner_dyadSum {l} [Fintype l] (v : n → H) (w : l → H) : ⟪dyadSum b v, dyadSum b w⟫_ℂ =
+  ∑ x, ∑ y, ‖⟪w y, v x⟫_ℂ‖ ^ 2</code></pre></details></li>
+<li><code>Filling.Fits.exists_translate_finrank_comap_le</code> · Normalize the column Gram blocks and use their singleton energy. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L312-L314">grh-compact/src/New/Filling/Moments.lean:312–314</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301-L307">grh-compact/src/New/Filling/Moments.lean:301–307</a><br><small>증명 구간 SHA-256 <code>c2fe751f20118733a62b5efcc2f4e22a90333919ffcfe2c2316ce1f67b523bde</code><br>선언부 SHA-256 <code>128aee1125f0579e254f01ec140fd4d3a76d6a9733998bbd593a51a48eeb3bb1</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite ℂ V] {ρ :
+  Representation ℂ _ V} (hρ : ∀ s x y, ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {Q :
+  EuclideanSpace ℂ (_ × _) →ₗ[ℂ] V} (hQ : ∀ s x y, ⟪ρ s (Q (.single y 1)), Q (.single x 1)⟫_ℂ =
+  ofReal c * S.amplitudeSum .univ x.1 s y.1 (x.2, y.2)) (hg : ∀ i, IsCentralProj (g i)) (hb : ∀ i,
+  ((1 - g i).coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) (hc : 0 &lt; c) (hD : finrank ℂ (ρ.asAlgebraHom
+  (piTensorElem g)).range ≤ Nat.card S.GRes * S.besselDegree * mass E 𝔰.r) : IsSpread
+  ((ρ.asAlgebraHom (piTensorElem g)).rangeRestrict ∘ₗ ρ · ∘ₗ Q) (19 / 2 * (S.b ^ 4)⁻¹)</code></pre></details></li>
+<li><code>Filling.energy</code> · Normalization of compact energy on a set of group elements. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/SchurTest.lean#L20">grh-compact/src/New/Filling/SchurTest.lean:20–20</a><br><small>SHA-256 <code>a95630309b06663c286244a23d1329ad09c7bfc3736d4f5ecf54fe22fa68a13f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>noncomputable def energy</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.13"><h2>RH.3.13 · 틀벡터를 고정하는 원소 집합의 에너지 체 추정</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.B.5">RH.2.B.5</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>WeilData를 갖는 압축판의 허용 자료에서 첫 레벨 소수 위 자리의 부분집합 J와 각 자리의 쪽 및 영이 아닌 틀벡터를 정한다. Ω는 이 벡터들을 고정하고, J가 전체가 아니면 어느 한 자리에서 필요한 모든 선도 소행렬식이 영이 아닌 원소를 모은다. Ω에서 전체 진폭의 정규화 에너지는 (1−b⁻⁴)(1+9b⁻⁴)D b^(−6k|J|) 이하이다. 여기서 D는 열 차원의 제곱을 베셀 차수와 질량의 곱으로 나눈 값이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>y=b^(−6k|J|)라 쓰면 링크에 배정할 상한은 (1+b⁻⁴)yD이다. 영이 아닌 링크들의 유한 부분합에서 시작하여 코셋 진폭으로 바꾸고, 해당 성분을 필요로 하는 자리들을 보조 집합에 넣는다. 유한 체 추정과 커널 상한을 적용한 뒤 극한을 취한다. 허용 자료의 크기 부등식으로 잔여항까지 흡수해 전체 에너지를 얻는다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.2.B.5는 열린 원소의 비영 판별식 링크 블록만 다루며 오른쪽에 ν²가 있다. 압축판은 J가 전체인 경우 조건도 바꾸고, ν²를 나눈 전체 에너지까지 계산한다. 자리 하나당 b^(−6k)의 절감은 두 논증에 공통이다. 열린 블록 자체를 점검하려면 읽기판, Ω 전체 추정만 쓰려면 압축판이 읽기 쉽다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.2.B.5">RH.2.B.5</a></p>
+<p>검토 분야 · harmonic analysis/representation theory, analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L105-L107">Filling.energy_fixingSet_le (grh-compact/src/New/Filling/Moments.lean:105–107); project proof in G-compact.</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: this branch follows a compact-edition argument. See RH.2.B.5 for the distinct readable-edition statement.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Filling.energy_fixingSet_le</code> · Whole-energy bound on the compact fixing set. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L114-L131">grh-compact/src/New/Filling/Moments.lean:114–131</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L105-L107">grh-compact/src/New/Filling/Moments.lean:105–107</a><br><small>증명 구간 SHA-256 <code>c2ed5500cd788c8a6d086903d64abe9e4ebccbafa53ce88b293d78c7c4ffee84</code><br>선언부 SHA-256 <code>777d47346f0a10c5b6abcb24a9241129b1de26418c8771c9eb430ac91dbc9813</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] Sg D :
+  energy (S.amplitudeSum .univ) (fixingSet Sg D) ≤ (1 - (S.b ^ 4)⁻¹) *
+  ((1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg)</code></pre></details></li>
+<li><code>Filling.fixingSet</code> · Fixer and conditional nonvanishing of leading minors. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeBoundDefs.lean#L38">grh-compact/src/New/Filling/CrudeBoundDefs.lean:38–38</a><br><small>SHA-256 <code>a7801a9732c234fd11651c0885a748be1a461cccda5482d0641eab35c423c123</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def Filling.fixingSet Sg (d : ∀ _, _)</code></pre></details></li>
+<li><code>Filling.energy_le_of_linkEnergy_le</code> · Interface converting a link budget to a full-energy estimate. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L180-L183">grh-compact/src/New/Filling/CrudeEnergy.lean:180–183</a><br><small>SHA-256 <code>dcd2ab03d6b2b5a52d76bed764bf996e2c366ce6271558ddc34fe28a833ed078</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →
+  S.tailScale ^ 12 / X ^ 𝔰.k * S.mainEnergy ≤ C)
+  (h : linkEnergy (T ∩ {γ | S.termDisc γ ≠ 0}) Ω R ≤ .ofReal (w * S.unipCovolume ^ 2)) :
+  energy (S.amplitudeSum (σ := .full) T) Ω ≤ (1 + (S.b ^ 4)⁻¹) ^ 2 * w + (S.b ^ 12)⁻¹ * C</code></pre></details></li>
+<li><code>Filling.mainEnergy</code> · Scale for the compact main energy. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Setup.lean#L276">grh-compact/src/New/Filling/Setup.lean:276–276</a><br><small>SHA-256 <code>03524534c53c97fb80a39df7fb076b8104dae93dfccf49fd876f0b5add4e7014</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def mainEnergy</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.14"><h2>RH.3.14 · 정규형 단계별로 분리하고 전체 진폭 복원</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.B.6">RH.2.B.6</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>안정 비분기 CM체의 허용 자료에서 T는 양쪽 베셀 유니포텐트 작용에 안정이고 Ω의 각 잉여 원소가 노름 곱 X 이상인 자리들에서 벡터를 고정한다고 하자. 링크 집합 R, 음이 아닌 C,w에 대하여 D₁≤C를 가정한다. 참여하는 단계 0 정규형이 있으면 τ²⁰D₁≤C, R 밖 링크가 있으면 τ¹²D/Xᵏ≤C도 요구한다. 여기서 ν,τ,D,D₁은 각각 유니포텐트 부피, 꼬리 척도, 주 에너지, 베셀 에너지다. T의 비영 판별식 절단 링크 에너지가 wν² 이하면 전체 에너지는 (1+b⁻⁴)²w+b⁻¹²C 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>지표가 맞는 항이 하나도 없는 안정 부분집합에서는 지표 상쇄로 진폭합이 0이다. 지표가 맞고 판별식이 0인 항은 정규형의 한 단계에 배정된다. 단계마다 제곱을 링크 쌍으로 전개하면 대각에는 입력 상한을 쓰고 나머지 쌍은 가중 개수로 막는다. 낮은 단계에 대한 귀납 후 전체와 절단의 차이, 최고 단계와 낮은 단계를 분리해 가중 제곱합 부등식을 두 번 적용한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.2.B.6는 절단한 잔여항을 w와 항등원 기여의 합으로 막는다. 압축판에는 T의 안정성, C,X,R 조건과 곱셈 손실이 들어가며 전체 진폭을 다룬다. 두 추정은 전체 모멘트에서 만나지만 서로 대입할 수는 없다. 가법 오차 하나를 검토할 때는 읽기판, 퇴화항의 정규형 단계 추적에는 압축판의 귀납이 더 명시적이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.2.B.6">RH.2.B.6</a></p>
+<p>검토 분야 · harmonic analysis/representation theory, analytic NT</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L180-L183">Filling.energy_le_of_linkEnergy_le (grh-compact/src/New/Filling/CrudeEnergy.lean:180–183); project proof in G-compact.</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: this branch follows a compact-edition argument. See RH.2.B.6 for the distinct readable-edition statement.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Filling.energy_le_of_linkEnergy_le</code> · Stable-subset, full-amplitude conclusion and bounds on omitted links. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L184-L191">grh-compact/src/New/Filling/CrudeEnergy.lean:184–191</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L180-L183">grh-compact/src/New/Filling/CrudeEnergy.lean:180–183</a><br><small>증명 구간 SHA-256 <code>99e861373620cb68d1138bb915c96e0b670b7aef6659dcc7a238b2b34be1b1a8</code><br>선언부 SHA-256 <code>dcd2ab03d6b2b5a52d76bed764bf996e2c366ce6271558ddc34fe28a833ed078</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →
+  S.tailScale ^ 12 / X ^ 𝔰.k * S.mainEnergy ≤ C)
+  (h : linkEnergy (T ∩ {γ | S.termDisc γ ≠ 0}) Ω R ≤ .ofReal (w * S.unipCovolume ^ 2)) :
+  energy (S.amplitudeSum (σ := .full) T) Ω ≤ (1 + (S.b ^ 4)⁻¹) ^ 2 * w + (S.b ^ 12)⁻¹ * C</code></pre></details></li>
+<li><code>Filling.energy_le_of_level_lt</code> · Induction over lower levels. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L166-L167">grh-compact/src/New/Filling/CrudeEnergy.lean:166–167</a><br><small>SHA-256 <code>3a40ef6c7a0dd670d52148da9be5b2f488725bafaa30c90ea93e551fc86101e6</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Filling.energy_le_of_level_lt n (h : ∀ γ ∈ T, S.CharsAgree γ → ∃ j &lt; n, S.HasLevel j γ) :
+    energy (S.amplitudeSum T) Ω ≤ C / S.b ^ 30 / 4 ^ n.rev.1</code></pre></details></li>
+<li><code>Filling.energy_le_of_level_pairs</code> · Link diagonal and level error. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L108-L111">grh-compact/src/New/Filling/CrudeEnergy.lean:108–111</a><br><small>SHA-256 <code>95752246abe937b723a21064321bfc688968b2eafe775511b89bd6b9f006723b</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) (h₂ : 𝔰.ϱ &lt; j →
+  (∃ Λ, Λ ∉ R) → S.tailScale ^ 12 / X ^
+  𝔰.k * S.mainEnergy ≤ C) (h : linkEnergy T Ω R ≤ .ofReal (w * S.unipCovolume ^ 2)) : energy
+  (S.amplitudeSum T) Ω ≤ w + C / S.b ^ 30 / 4 ^ j.rev.1</code></pre></details></li>
+<li><code>Filling.CharsAgree.exists_hasLevel</code> · An agreeing degenerate term has a level. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L67-L68">grh-compact/src/New/Filling/CrudeEnergy.lean:67–68</a><br><small>SHA-256 <code>f8055e37254c2e1d7fd80de2171d0e31d2784a19f571cdad505231470b9c385f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Filling.CharsAgree.exists_hasLevel {γ} (hr : S.CharsAgree γ) (h : S.termDisc γ = 0) : ∃ j,
+  S.HasLevel j γ</code></pre></details></li>
+<li><code>Filling.energy_sub_cut_le</code> · Error for full minus cut amplitudes. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/SchurTest.lean#L43-L44">grh-compact/src/New/Filling/SchurTest.lean:43–44</a><br><small>SHA-256 <code>c7601b1c36ec188f865d09481dedad756550ae415821b05ef160dc9291ebfba3</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma energy_sub_cut_le : energy (S.amplitudeSum U - S.amplitudeSum (σ := .cut) U) Ω ≤
+  (S.b ^ 30)⁻¹ * S.besselEnergy</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.15"><h2>RH.3.15 · 제외한 다항식 표지의 비중과 텐서 사영</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.B.7">RH.2.B.7</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>크기가 q인 유한체 f개와 1&lt;r&lt;q를 고정한다. 양의 정수 M에 대해 유효한 표지 조건을 모두 만족하고 M차 단위근을 뿌리로 갖지 않으며 한 자리 이상에서 원시인 표지 튜플들의 멱등원을 더해 g를 만든다. (1+M+2r)/q≤ε≤1이고 2r(2r log q+1)L≤f이면 1−g의 항등원 계수 실수부는 fε+exp(−L) 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>각 자리에서 금지된 뿌리나 제곱 인수를 가진 표지를 세고 합집합 상계로 fε를 얻는다. 원시근의 최소다항식 개수를 별도로 추정하면 모든 자리가 동시에 비원시일 비중은 exp(−L) 이하이다. 직교하는 표지 멱등원들의 곱과 합이 해당 계수와 사영을 준다. 압축판 채움 정리는 각 레벨 소수 q에 M=P.Mω(s), L=9log b를 대입하여 b⁻⁸/2를 얻고, 유한합의 첨자를 재배열해 텐서 사영과 e₀의 작용을 맞춘다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.2.B.7은 중심성, 보충 사영의 비중, 두 사영의 작용 일치를 한곳에 명시한다. 압축판은 평행 이동 정리를 적용하는 자리에서 세 사실을 조립한다. 세 조건을 한꺼번에 확인하려면 읽기판이 짧고, 금지근과 비원시 표지의 오차가 갈라지는 이유를 보려면 압축판의 계수 정리가 유리하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.2.B.7">RH.2.B.7</a></p>
+<p>검토 분야 · harmonic analysis/representation theory</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean#L92-L96">bad_share_le (grh-compact/src/New/Trace/BadShare.lean:92–96); project proof in G-compact.</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: this branch follows a compact-edition argument. See RH.2.B.7 for the distinct readable-edition statement.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>bad_share_le</code> · Finite-field label count controlling the identity coefficient. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean#L97-L114">grh-compact/src/New/Trace/BadShare.lean:97–114</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean#L92-L96">grh-compact/src/New/Trace/BadShare.lean:92–96</a><br><small>증명 구간 SHA-256 <code>9fb9b1d5d6d7b062ec4ec0a819f958f76fc414c219d41eded3967b62a3e5fec0</code><br>선언부 SHA-256 <code>d9ef860ec735e25da35999cfa113256e6c216e7522e7221452bfb73c9baaab9c</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma bad_share_le {n ι} [Fintype n] [Fintype ι] {k : ι → _}
+    [∀ w, Field (k w)] [∀ w, Finite (k w)] {q M r f : ℕ} [NeZero M] (ε L : ℝ) (hq : ∀ w, .card (k w)
+    = q) (hr : card n = r) (hf : card ι = f) (hn : 1 &lt; r) (h2 : r &lt; q) (hε : ε ≤ 1)
+    (hs : (1 + M + 2 * r) / q ≤ ε) (hL : 2 * r * (2 * (r * .log q) + 1) * L ≤ f) :
+    ((1 - ∑ c ∈ goodTuples M r, tupleIdem (k := k) n c).coeff 1).re ≤ f * ε + exp (-L)</code></pre></details></li>
+<li><code>isCentralProj_sum_tupleIdem</code> · Central sum of orthogonal tuple idempotents. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean#L124">grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean:124–124</a><br><small>SHA-256 <code>d2195dcc7a641ffdef838bfe68872c55b785b3212023076d5ee7945532e51700</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma isCentralProj_sum_tupleIdem {s} : IsCentralProj (∑ c ∈ s, tupleIdem (k := k) n c)</code></pre></details></li>
+<li><code>Data.e₀</code> · The global sum defining the compact good projector. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L314">grh-compact/src/New/Seesaw/IndexTypes.lean:314–314</a><br><small>SHA-256 <code>1d7ae5736032c85a50b917530d0166b3918a99443e889444bc5aa55dfa44ba1e</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def e₀</code></pre></details></li>
+<li><code>Data.ramifiedColumns_fill_rows</code> · Specializes the local bound and reindexes the projected action. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L24-L40">grh-compact/src/New/Filling/FillingTheorem.lean:24–40</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L22-L23">grh-compact/src/New/Filling/FillingTheorem.lean:22–23</a><br><small>증명 구간 SHA-256 <code>2f3cee6de02b8c0809953a6f0e407cb388485b72c60826446a08f75885fd17c5</code><br>선언부 SHA-256 <code>b50948183470428788b416df0324a9e4f2e5b250deb2d4b770136f4765cfb6b5</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.ramifiedColumns_fill_rows :
+  IsSpread (D.goodProjTranslate · ∘ₗ D.poincare ∘ₗ (c.1 • D.ramifyingOp .univ)) (D.b ^ 2)⁻¹</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.16"><h2>RH.3.16 · 다이애드 내적으로 역상의 차원 직접 제어</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.B.8">RH.2.B.8</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>WeilData와 허용 채움 자료를 고정하고 ρ는 유니터리, Q의 행렬 성분은 c&gt;0배의 전체 진폭이라고 하자. 국소 중심 사영의 보충 항등원 계수 실수부가 각각 b⁻⁸/2 이하이고, 그 텐서 사영 R의 상 차원이 |GRes|·베셀 차수·질량 이하라고 가정한다. F⊆im R마다 한 이동 s가 존재해 Rρ(s)Q에 대한 역상 차원은 [(1+φ)/2+19/(2b⁴)]·열 차원 이하이다. φ는 F가 차지하는 차원 비율이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>F를 고른 뒤 s는 아직 임의로 두고 U를 해당 역상으로 놓는다. 정규화한 P의 이동에서 버려지는 성분 (1−R)을 빼면 U의 상이 F에 들어간다. 차원 부등식에는 P*P와 항등원의 오차, 버린 성분의 제곱합, F의 정규직교기저가 만드는 다이애드 합과의 내적이 나온다. 앞의 오차는 베셀 대각합과 여집합 행노름으로, 평균 내적은 양의 형 에너지로 누른다. 유한평균 이하인 s를 고른다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.2.B.8은 모든 원천 부분공간에 대해 5/b⁴ 오차의 하계를 준다. 압축판은 표적 부분공간을 고정하고 한 이동의 역상을 제어하여 생성에 쓰이는 분산 조건에서 합류한다. 한 이동의 존재로 G의 전칭 하계까지 얻지는 못한다. 5라는 상수의 검토에는 읽기판, 생성까지의 경로를 추적하는 데에는 압축판이 간결하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.2.B.8">RH.2.B.8</a></p>
+<p>검토 분야 · harmonic analysis/representation theory, algebra/linear algebra</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301-L307">Filling.Fits.exists_translate_finrank_comap_le (grh-compact/src/New/Filling/Moments.lean:301–307); project proof in G-compact.</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: this branch follows a compact-edition argument. See RH.2.B.8 for the distinct readable-edition statement.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Filling.Fits.exists_translate_finrank_comap_le</code> · Compact target-subspace spread conclusion. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L308-L345">grh-compact/src/New/Filling/Moments.lean:308–345</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301-L307">grh-compact/src/New/Filling/Moments.lean:301–307</a><br><small>증명 구간 SHA-256 <code>66632178e2a3511e1c26e3055a9781353091791a2211c9e0b7a8477cf5e418ef</code><br>선언부 SHA-256 <code>128aee1125f0579e254f01ec140fd4d3a76d6a9733998bbd593a51a48eeb3bb1</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite ℂ V] {ρ :
+  Representation ℂ _ V} (hρ : ∀ s x y, ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {Q :
+  EuclideanSpace ℂ (_ × _) →ₗ[ℂ] V} (hQ : ∀ s x y, ⟪ρ s (Q (.single y 1)), Q (.single x 1)⟫_ℂ =
+  ofReal c * S.amplitudeSum .univ x.1 s y.1 (x.2, y.2)) (hg : ∀ i, IsCentralProj (g i)) (hb : ∀ i,
+  ((1 - g i).coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) (hc : 0 &lt; c) (hD : finrank ℂ (ρ.asAlgebraHom
+  (piTensorElem g)).range ≤ Nat.card S.GRes * S.besselDegree * mass E 𝔰.r) : IsSpread
+  ((ρ.asAlgebraHom (piTensorElem g)).rangeRestrict ∘ₗ ρ · ∘ₗ Q) (19 / 2 * (S.b ^ 4)⁻¹)</code></pre></details></li>
+<li><code>finrank_sub_le_re_inner_dyadSum</code> · Linear algebra: rank deficit bounded by the dyadic pairing after projection. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L67-L70">grh-compact/src/New/Heights/OneDeterminant.lean:67–70</a><br><small>SHA-256 <code>617444784900346f015c8c89c09b2935db5e07255ba3dbf1df91f63152292f5d</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma finrank_sub_le_re_inner_dyadSum [FiniteDimensional ℂ H] (P : EuclideanSpace ℂ n →ₗ[ℂ] H) (R :
+  End ℂ H) (U A : Submodule ℂ _) {ε} (k : ∑ x, ‖(P.adjoint ∘ₗ P - 1) (.single x 1)‖ ≤ ε)
+  (h : ∀ v ∈ U, P v - R (P v) ∈ A) : finrank ℂ U - ε - ∑ x, ‖R (P (.single x 1))‖ ^ 2 ≤
+  re ⟪dyadSum b (P &lt;| .single · 1), dyadSum b (stdOrthonormalBasis ℂ A ·)⟫_ℂ</code></pre></details></li>
+<li><code>Filling.re_trace_besselS_le</code> · Bessel contribution of a central projector with small identity coefficient. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L40-L43">grh-compact/src/New/Filling/Moments.lean:40–43</a><br><small>SHA-256 <code>f5a01d7c4d52fe3a6bc63f897a3240faa15130d35da62102a11652b152842558</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdmissible] {i x} (hx :
+  IsCentralProj x) (b : (x.coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) :
+  (∑ s, x.coeff s * ∑ y : _ × _, S.amplitudeSum (S.ratMiddle E).besselS y.1
+  (Pi.mulSingle i s)⁻¹ y.1 (y.2, y.2) / S.unipCovolume).re ≤ (S.b ^ 4)⁻¹ * S.columnDim</code></pre></details></li>
+<li><code>Filling.sum_norm_amplitudeSum_le</code> · Row-norm bound on the complementary Bessel amplitudes. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L262-L264">grh-compact/src/New/Filling/Moments.lean:262–264</a><br><small>SHA-256 <code>1c97c1c9bc43429927137e43bea473177012d1f54278c3e4b9e9b9fd48264307</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : ∑ a :
+  _ × _, ‖WithLp.toLp 2 fun b : _ × _ ↦ ∑ t, x.coeff t * (S.amplitudeSum (S.ratMiddle E).besselSᶜ
+  a.1 (Pi.mulSingle i t)⁻¹ b.1 (a.2, b.2) / S.unipCovolume)‖ ≤ (S.b ^ 4)⁻¹ * S.columnDim</code></pre></details></li>
+<li><code>IsSpread</code> · Translate quantifier and dimension fraction defining spread. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L90">grh-compact/src/New/Heights/OneDeterminant.lean:90–90</a><br><small>SHA-256 <code>04d395fbda25ea4ae04172305497615beabf1eb6c57538c5af85b9c37a329534</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def IsSpread {W} [AddCommMonoid W] [Module ℂ W] (B : S → V →ₗ[ℂ] W) η</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.17"><h2>RH.3.17 · 양의 형 커널에서 고정할 벡터 수에 대한 귀납</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.B.9">RH.2.B.9</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>WeilData를 갖춘 허용 채움 자료의 유한 잉여군에서 Θ≥0이고 Θ(a⁻¹b)가 벡터들의 그람 커널이라고 하자. 어느 부분집합 Ω에서도 Θ의 합은 Ω의 전체 진폭 에너지 이하이고, Θ의 지지가 첫 소수 위에서 택한 J의 벡터들을 고정한다고 가정한다. 그러면 Θ의 총합은 (1+9/b⁴)·mainEnergy·b^(−6k|J|) 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>큰 J에서 작은 J로 내려온다. 필요한 소행렬식이 영이 아닌 부분에는 고정 집합 추정을 사용한다. J가 전체면 여기서 끝난다. 아니면 빠진 자리의 퇴화 소행렬식별로 나눈다. u에 이동한 틀벡터를 표시하는 기저 벡터를 텐서곱하면 지지가 벡터 하나를 더 고정하는 새 양의 형 커널이 된다. 더 큰 J의 귀납 가정을 적용해 합치고 1−b⁻⁴의 여유분으로 손실을 흡수한다. J가 공집합일 때 한 원소의 에너지를 Θ로 삼으면 다이애드 그람 내적과 에너지의 가법성이 가정을 채운다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>RH.2.B.9는 특정 정규화 사상의 힐베르트–슈미트 합을 정리로 제공한다. 읽기판도 양의 형 조건을 사용하며 항등원에서 2·원천 차원의 상계를 별도로 넣는다. 압축판은 지배되는 임의의 양의 형 커널에 대해 먼저 증명해 차원 논증 안에서 J=∅으로 대입한다. 작용소 정리를 인용하기에는 읽기판이 짧고, 양의 형 조건과 자리별 절감을 확인하는 데에는 압축판이 더 분명하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>상위 노드 · <a href="#RH.2.B.9">RH.2.B.9</a></p>
+<p>검토 분야 · harmonic analysis/representation theory</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L226-L229">Filling.sum_le_of_positive_type (grh-compact/src/New/Filling/Moments.lean:226–229); project proof in G-compact.</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: this branch follows a compact-edition argument. See RH.2.B.9 for the distinct readable-edition statement.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Filling.sum_le_of_positive_type</code> · General positive-type inequality and empty-set specialization. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L230-L257">grh-compact/src/New/Filling/Moments.lean:230–257</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L226-L229">grh-compact/src/New/Filling/Moments.lean:226–229</a><br><small>증명 구간 SHA-256 <code>4eaa8c9a8c3d5f39e3f60ee397c79aaf1da02221d0443e8545239c610f098d9f</code><br>선언부 SHA-256 <code>7d56e6f5b43291dafbd2c8109974fb871e81e200cc82bc02affc2133b72b3ac0</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ Θ s) (u : _ → V) (hu :
+  ∀ a b, ⟪u a, u b⟫_ℂ = Θ (a⁻¹ * b)) A (D : ∀ _, _) (hB : ∀ Ω, ∑ s with s ∈ Ω, Θ s ≤ energy
+  (S.amplitudeSum .univ) Ω) (hA : ∀ s, Θ s ≠ 0 → ∀ w ∈ A, s ∈ S.vectorFixer (i := 0) w (D w)) :
+  ∑ s, Θ s ≤ (1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #A</code></pre></details></li>
+<li><code>Filling.energy_fixingSet_le</code> · Strict slack on the fixing set. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L105-L107">grh-compact/src/New/Filling/Moments.lean:105–107</a><br><small>SHA-256 <code>777d47346f0a10c5b6abcb24a9241129b1de26418c8771c9eb430ac91dbc9813</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] Sg D :
+  energy (S.amplitudeSum .univ) (fixingSet Sg D) ≤ (1 - (S.b ^ 4)⁻¹) *
+  ((1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg)</code></pre></details></li>
+<li><code>Filling.Fits.exists_translate_finrank_comap_le</code> · Application to singleton energies in the proof of translate spread. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L328-L337">grh-compact/src/New/Filling/Moments.lean:328–337</a> · 선언부 <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301-L307">grh-compact/src/New/Filling/Moments.lean:301–307</a><br><small>증명 구간 SHA-256 <code>e31d71ed92d714742141b59dbf3494340c458fccbf1d87caeb75d03c4955b6bc</code><br>선언부 SHA-256 <code>128aee1125f0579e254f01ec140fd4d3a76d6a9733998bbd593a51a48eeb3bb1</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite ℂ V] {ρ :
+  Representation ℂ _ V} (hρ : ∀ s x y, ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {Q :
+  EuclideanSpace ℂ (_ × _) →ₗ[ℂ] V} (hQ : ∀ s x y, ⟪ρ s (Q (.single y 1)), Q (.single x 1)⟫_ℂ =
+  ofReal c * S.amplitudeSum .univ x.1 s y.1 (x.2, y.2)) (hg : ∀ i, IsCentralProj (g i)) (hb : ∀ i,
+  ((1 - g i).coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) (hc : 0 &lt; c) (hD : finrank ℂ (ρ.asAlgebraHom
+  (piTensorElem g)).range ≤ Nat.card S.GRes * S.besselDegree * mass E 𝔰.r) : IsSpread
+  ((ρ.asAlgebraHom (piTensorElem g)).rangeRestrict ∘ₗ ρ · ∘ₗ Q) (19 / 2 * (S.b ^ 4)⁻¹)</code></pre></details></li>
+<li><code>inner_dyadSum</code> · Gram representation for the singleton energy. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L60-L61">grh-compact/src/New/Heights/OneDeterminant.lean:60–61</a><br><small>SHA-256 <code>3c9077c71bb1d4519033093397f8d921aea46f8da8dd6aab27aeb62be641635e</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>@[simp] lemma inner_dyadSum {l} [Fintype l] (v : n → H) (w : l → H) : ⟪dyadSum b v, dyadSum b w⟫_ℂ =
+  ∑ x, ∑ y, ‖⟪w y, v x⟫_ℂ‖ ^ 2</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.18"><h2>RH.3.18 · 압축판의 페테르손 노름을 통한 전체 사슬의 단사성</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.C.4">RH.2.C.4</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판의 자료 D와 m중 꼬임 ϑ에 대해 주요 수준의 사상 D.iotaAtLevel ϑ는 단사이다. 이는 행 공간으로 제한하기 전, m개 올림을 모두 합성한 사상에 대한 명제이다. (Data.iotaAtLevel_injective, grh-compact/src/New/Exchange/ChainNorms.lean:53)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>핵에 속한 y를 잡아 올림의 페테르손 내적 공식에 (y,y)를 넣으면 좌변이 0이다. 우변은 수준 지수와 바일 지표의 개수에 가중 삼각 사슬의 노름 제곱을 곱한 값이다. 0이 아닌 인자들을 제거하면 사슬의 값이 0이다. 시작점 0, 길이 m인 구간에 삼각 사슬 보조정리를 적용해 y=0을 얻는다. Data.inner_iotaAtLevel(New/Exchange/ChainNorms.lean:42–47)과 New/Exchange/TriangleNorms.lean:47 참조. (Data.iotaAtLevel_injective, grh-compact/src/New/Exchange/ChainNorms.lean:53)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>두 판 모두 전체 수준 사상의 단사성을 같은 논증으로 보인다. 처음에는 G의 C.4(794–803행)를 권한다. 사슬이 0이라는 중간 식과 지수의 영이 아님을 쓰는 자리가 드러난다. 두 번째로 압축판 53–55행을 대조하면 짧다. 이번에 찾은 선언은 전체 사슬을 다룬다. 두 판의 수준 표기를 대조할 때에는 행 공간으로 제한하기 전 iotaAtLevel의 정의역을 확인하면 된다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean#L53">Data.iotaAtLevel_injective</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.C.4; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.iotaAtLevel_injective</code> · Full composite on principal-level forms; tests the zero kernel. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean#L53">grh-compact/src/New/Exchange/ChainNorms.lean:53–53</a><br><small>SHA-256 <code>ad9561a2d0c16db337eec57b8382faf6712df9f4dd8c42f356e9e7e973a196bb</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>@[simp] lemma iotaAtLevel_injective : Function.Injective (D.iotaAtLevel ϑ)</code></pre></details></li>
+<li><code>Data.inner_iotaAtLevel</code> · Identifies the inner product with the weighted-chain norm. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean#L42">grh-compact/src/New/Exchange/ChainNorms.lean:42–42</a><br><small>SHA-256 <code>cf284fc5d87fef9b0022932ea43b228e2067cebc81d77c0218ac1c9ae5155dd8</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma inner_iotaAtLevel x y : let u</code></pre></details></li>
+<li><code>IsTriangle.eq_zero_of_weightedChain</code> · A zero weighted triangle chain forces its source to vanish. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean#L47-L48">grh-compact/src/New/Exchange/TriangleNorms.lean:47–48</a><br><small>SHA-256 <code>cae243d437e3a52eaa30162d2c61509d01a62001a3a4fe6cdc41fdea75f651b8</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsTriangle.eq_zero_of_weightedChain {t} : ∀ n i, i + n ≤ m → ∀ y,
+  weightedChain w a t i n (j i y) = 0 → y = 0</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.19"><h2>RH.3.19 · 압축판에서 두 체적비를 상쇄한 뒤 곱공식 적용</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.T.2">RH.2.T.2</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>독립인 n개의 행이 행 공간 차원 r의 (1−4/b²)배 이상이고, 지표가 δ 이하이며 모든 자기동형에서 비틀지 않은 여체적 제곱이 exp(V) 이하라고 하자. 그러면 r(mainHeight−3 logB·budget)≤V+2δ이다. (Data.integral_forms_long, grh-compact/src/New/Endgame/LongForms.lean:63)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>각 동형에서 적합한 꼬임을 골라 R=𝔷(θ)/𝔷(1)로 둔다. 행의 높이 추정으로 R의 예산은 V+2δ+rb이다. 구체적 올림의 분해로 R⁻²의 예산은 2r(2 logB·budget−mainHeight)이다. 체적이 0이 아니므로 R²R⁻²는 상수족 1이다. 첫 경계를 2배한 뒤 둘째와 더하고 HeightLe.nonneg와 b≤logB·budget을 적용한다(LongForms.lean:65–71). (Data.integral_forms_long, grh-compact/src/New/Endgame/LongForms.lean:63)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>두 경로는 긴 정수적 형식의 하계를 얻는다. 압축판에서는 높이의 비음성을 1에 적용하고, G의 T.2는 아르키메데스 상계가 있는 임의의 0 아닌 상수 z를 다룬다. 응용을 읽을 때는 R²R⁻²=1에서 비영 조건의 쓰임이 바로 보이는 압축판 65–69행을 먼저 권한다. 임의의 z에 대해서는 G를 읽는 편이 명확하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">Data.integral_forms_long</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.T.2; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.integral_forms_long</code> · Rejoins the downstream lower bound through the product of opposite ratio heights. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.integral_forms_long : D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) ≤
+  V + 2 * δ</code></pre></details></li>
+<li><code>Data.heightLe_volume_rows</code> · Bounds R from the almost-full row family. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L39-L40">grh-compact/src/New/Endgame/LongForms.lean:39–40</a><br><small>SHA-256 <code>d31d33259638299e055d9ef0f6cec2882ee53b44fcc2f0a59f26ada6bb8b4592</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.heightLe_volume_rows {θ} (o : D.IsFitFamily θ) :
+    HeightLe (V + 2 * δ + D.rowDim * D.b) fun ι ↦ D.𝔷 (θ ι) / D.𝔷 (1 : D.MFoldTwist)</code></pre></details></li>
+<li><code>Data.heightLe_volume_ratio_sq</code> · Bounds the inverse square using lift-volume factorization. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L19-L20">grh-compact/src/New/Endgame/LongForms.lean:19–20</a><br><small>SHA-256 <code>2db0e6ad40f0e263ab54cdc2e67a2a728d1126e6781db95a2effd6e6d577eefd</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.heightLe_volume_ratio_sq {θ} (o : D.IsFitFamily θ) : HeightLe (2 * D.rowDim *
+  (2 * (D.logB * D.budget) - D.mainHeight)) fun ι ↦ D.𝔷 (1 : D.MFoldTwist) ^ 2 / D.𝔷 (θ ι) ^ 2</code></pre></details></li>
+<li><code>HeightLe.nonneg</code> · Nonnegativity of the height of 1 via the rational product formula. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L65">grh-compact/src/New/Heights/Heights.lean:65–65</a><br><small>SHA-256 <code>4c68674689b2fa5ce98341fab9c056e04fc0d04e302c268338c2501c665694af</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma HeightLe.nonneg (h : HeightLe c 1) : 0 ≤ c</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.20"><h2>RH.3.20 · 에르미트 블록으로 지표의 약수 구하기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.T.3">RH.2.T.3</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>값매김 정역 위에서 정사각행렬 A의 상이 N에 들고 det A가 z를 나눈다고 하자. 좌표 모듈의 임의의 유한 족 Φ에 대해 행렬식이 z를 나누고 Φ의 행 결합들을 N 안으로 보내는 정사각행렬이 있다. (IndexDvd.of_det_dvd, grh-compact/src/New/Core/ModuleIndex.lean:68)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>대각 블록이 I와 Aᵀ, 오른쪽 위가 −Φ인 블록 행렬을 만든다. 첫 블록에 가중치 1, 둘째에 0을 주고 값매김 쌍의 에르미트 분해를 적용하면 삼각 행렬의 오른쪽 위 블록이 0이다. 정수적 가역 좌표변환의 행렬식 등식에서 첫 블록 행렬식이 det A를 나눔을 얻는다. 사라진 비대각 블록의 방정식을 읽으면 해당 Φ의 행 결합들은 A의 상에 있고 따라서 N에 있다(ModuleIndex.lean:68–73). (IndexDvd.of_det_dvd, grh-compact/src/New/Core/ModuleIndex.lean:68)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>다시 만나는 명제는 행렬의 상에 대한 G의 T.14이다. G는 스미스 분해 후 각 좌표에서 T.3을 반복하고 압축판은 한 블록 행렬을 바로 다룬다. 압축판의 이 결론은 임의의 부분모듈과 선형함수에 대한 T.3 자체를 주지는 않는다. 국소 합동조건은 G의 피벗 계산을 먼저 권하고, 에르미트 분해에 익숙한 경우에는 행렬의 상을 압축판 블록 식 하나로 대조하기 쉽다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L68-L69">IndexDvd.of_det_dvd</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.T.3; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>IndexDvd.of_det_dvd</code> · Reaches the square-matrix image bound via Hermite elimination. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L68-L69">grh-compact/src/New/Core/ModuleIndex.lean:68–69</a><br><small>SHA-256 <code>a55eb4fe92095bbf7d013d2059e3ddc71d908bf7ce4d496969dd1bbabb4c6f69</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IndexDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] {A : Matrix ι ι O} {N}
+    (h : A.det ∣ z) (e : .map A.mulVecLin ⊤ ≤ N) : IndexDvd ⊤ N z</code></pre></details></li>
+<li><code>IndexDvd</code> · Defines the finite-tuple IndexDvd predicate. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L20">grh-compact/src/New/Core/ModuleIndex.lean:20–20</a><br><small>SHA-256 <code>7f66a7c71e46ba6ec144d8a5a80556b1707ce418dd8266f2ec2e3dc27a33a7d1</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def IndexDvd</code></pre></details></li>
+<li><code>IsValuationPair.hermite</code> · Supplies the integral change of basis with the required triangular zero block. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Witt/FrameAction.lean#L58-L59">grh-compact/src/Lib/Adelic/Witt/FrameAction.lean:58–59</a><br><small>SHA-256 <code>b26767d95e9207f9f856c799f2525d7ccb2eeb6478e38f79afb593ed7c7e6229</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IsValuationPair.hermite y (wt : k → ℕ := 0) : ∃ᵉ (U ∈ intGL n R) (D : Matrix k k A),
+    D.BlockTriangular wt ∧ y = U.1.submatrix id ι * D ∧ U⁻¹.1.submatrix ι id * y = D</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.21"><h2>RH.3.21 · 정규화된 열의 나눗셈을 구체적 행 지표로 옮기기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.T.4">RH.2.T.4</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판의 짧은 형식 구성에서 양의 유리수 q와 사영 푸앵카레 사상에 q를 곱한 Bₛ들이 있다. 유한 평행이동 집합 t에서 Bₛ로 정수적 분기 열을 보낸 상들의 합집합 안에 있는 행들의 압축판 지표는 |t|·dim(Column)·budget 이하이다. (Data.short_forms, grh-compact/src/New/Endgame/ShortAndEnough.lean:138)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>소수 p마다 Bμ 보조정리는 j≤allowedLoss(p)·dim(Column)인 지수와 지표가 pʲ의 약수인 열 부분모듈을 준다. 그 안에서는 지정한 p의 거듭제곱으로 올림이 정수적이 된다. 이득과 허용 손실의 차이를 내림한 값에 맞춘 유리수 q로 정규화한다. 분기 열의 포함사상으로 조건을 당기고 택한 꼬임의 사영 푸앵카레 사상을 거친다. 유한 생성공간에 대한 지표 경계로 주어진 행을 보내는 행렬의 행렬식이 p의 거듭제곱을 나눈다. pᵃ의 약수의 국소 노름은 p⁻ᵃ 이상이다. log p를 곱하고 허용 손실을 합하면 결론이다(ShortAndEnough.lean:142–145,153–168). (Data.short_forms, grh-compact/src/New/Endgame/ShortAndEnough.lean:138)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>두 경로는 정리 A에서 필요한 행 지표 경계를 준다. G의 T.4에서는 ι 하나당 같은 행렬이 모든 허용 꼬임에 통해야 한다. 압축판 Data.IndexLe에서는 ι와 서로소 꼬임을 먼저 고른 뒤 행렬을 고른다. 양화 순서는 G에서 먼저 확인하고 압축판 153–168행에서 실제 지표를 주는 국소 나눗셈을 확인하기를 권한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">Data.short_forms</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.T.4; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.short_forms</code> · Supplies the index assertion for concrete short rows. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141</a><br><small>SHA-256 <code>a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.short_forms : ∃ q &gt; (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
+  D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
+  - D.m * D.remainder + D.logB * D.budget)) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
+  Set.image2 (B ·) t D.integralRamified) → D.IndexLe y (#t * finrank ℂ D.Column * D.budget)</code></pre></details></li>
+<li><code>Data.IndexLe</code> · Places the matrix existential after the local twist. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130">grh-compact/src/New/Endgame/ShortAndEnough.lean:130–130</a><br><small>SHA-256 <code>bec2303907f621ab67e8147a8e7f991edc7f92f909d8a7f879ba9536f6d986cb</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>def Data.IndexLe {n} (y : Fin n → D.rows) δ</code></pre></details></li>
+<li><code>Data.exists_indexDvd_Bmu_divisible</code> · Gives the column-side determinant divisor and p-adic integrality gain. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean#L285-L288">grh-compact/src/New/Columns/LocalStatement.lean:285–288</a><br><small>SHA-256 <code>641e42a819a1739148a7f9c55c8ac263a254390e384f76ffb021e661d22cc537</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.exists_indexDvd_Bmu_divisible {β : ℤ} (hc : β &lt; ite (p ∈ D.nonsplitPrimes) (D.gain p) 0 -
+  D.allowedLoss p + 1) : ∃ l : ℕ, l ≤ D.allowedLoss p * finrank ℂ D.Column ∧ ∃ S,
+  IndexDvd integralColumns S (p ^ l) ∧ ∀ ϑ Ψ, IsGoodDatum ϑ Ψ → p.Coprime ϑ.levelNorm → ∀ φ
+  ∈ S, φ ∈ D.ramifiedColumns → (p : ℂ) ^ (-β) • Bμ ϑ Ψ φ ∈ integralFormsAt ⊤ 1</code></pre></details></li>
+<li><code>IndexDvd.sup</code> · Passes the common local divisor through a finite union of images. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L46-L47">grh-compact/src/New/Core/ModuleIndex.lean:46–47</a><br><small>SHA-256 <code>f58b3686c0fc5a5f094a79e0a7c02ccb5a754cd95f50ff9b6f553ab53db6a239</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IndexDvd.sup {f : ι → V →ₗ[O] U} (h : ∀ i, IndexDvd M (.comap (f i) N&#x27;) z) (s : Finset ι) :
+    IndexDvd (span O (.image2 (f ·) s M ∪ N&#x27;)) N&#x27; (z ^ #s)</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.22"><h2>RH.3.22 · 평행이동 벡터들의 생성공간으로 지표를 합치기</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.T.5">RH.2.T.5</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>가환환 O 위 선형사상 fᵢ들과 정의역·공역의 부분모듈 M,N′를 잡는다. M의 유한 족을 각 fᵢ⁻¹(N′)로 보내는 행렬의 행렬식을 z의 약수로 잡을 수 있으면, N′와 유한 집합 t의 모든 fᵢ(M)이 생성하는 공간에서 N′로 보낼 때에는 z의 |t|제곱을 지표 경계로 잡을 수 있다. (IndexDvd.sup, grh-compact/src/New/Core/ModuleIndex.lean:46)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>t에 관해 귀납한다. 빈 집합일 때 남는 공간 N′에는 단위행렬을 쓴다. i를 추가할 때 기존 생성공간은 N′를 포함하므로 이를 법으로 fᵢ를 따라 국소 증거를 옮긴다. 이어 기존 공간에서 N′로 가는 귀납 증거를 합성한다. 행렬식은 곱해져 평행이동 하나당 z가 하나 더 든다. Data.short_forms는 정규화한 푸앵카레 사상에 이를 적용하므로 합집합 안의 어떤 행 족에도 같은 경계가 성립한다(ShortAndEnough.lean:153–168). (IndexDvd.sup, grh-compact/src/New/Core/ModuleIndex.lean:46)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>공통 응용은 평행이동 상들의 합집합에서 비용이 |t|배가 된다는 점이다. G T.5는 두 벡터족의 행렬을 대각 블록에 놓고 T.21에서 합집합의 족을 분할한다. 압축판은 공통 약수와 공통 정의역 모듈을 고정하여 생성공간 전체를 먼저 제어한다. 서로 다른 두 예산의 합산은 G, 유한 평행이동에 적용하는 귀납은 압축판을 먼저 권한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L46-L47">IndexDvd.sup</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.T.5; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>IndexDvd.sup</code> · Recombines translates by induction on their span. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L46-L47">grh-compact/src/New/Core/ModuleIndex.lean:46–47</a><br><small>SHA-256 <code>f58b3686c0fc5a5f094a79e0a7c02ccb5a754cd95f50ff9b6f553ab53db6a239</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IndexDvd.sup {f : ι → V →ₗ[O] U} (h : ∀ i, IndexDvd M (.comap (f i) N&#x27;) z) (s : Finset ι) :
+    IndexDvd (span O (.image2 (f ·) s M ∪ N&#x27;)) N&#x27; (z ^ #s)</code></pre></details></li>
+<li><code>IndexDvd.map</code> · Pushes a tuple certificate through a linear map modulo a target. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L37-L38">grh-compact/src/New/Core/ModuleIndex.lean:37–38</a><br><small>SHA-256 <code>cf67a04eac6638b12241cb4006396eba0871a067f32b39564d18f8bb687cf88e</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IndexDvd.map (h : IndexDvd M N z) (f : V →ₗ[O] U) : M&#x27; ≤ M.map f ⊔ N&#x27; → N.map f ≤ N&#x27; →
+  IndexDvd M&#x27; N&#x27; z</code></pre></details></li>
+<li><code>IndexDvd.trans</code> · Multiplies the determinant divisors of two transfers. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L31">grh-compact/src/New/Core/ModuleIndex.lean:31–31</a><br><small>SHA-256 <code>a9c3e23e2304175c46b50e97c9b8fb58b44aa97f45fc70fccaa0cf45616ab984</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma IndexDvd.trans (h : IndexDvd M N z) (g : IndexDvd N P a) : IndexDvd M P (z * a)</code></pre></details></li>
+<li><code>Data.short_forms</code> · Applies the span lemma to the concrete finite-translate budget. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141</a><br><small>SHA-256 <code>a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.short_forms : ∃ q &gt; (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
+  D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
+  - D.m * D.remainder + D.logB * D.budget)) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
+  Set.image2 (B ·) t D.integralRamified) → D.IndexLe y (#t * finrank ℂ D.Column * D.budget)</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.23"><h2>RH.3.23 · 헤케 작용소와의 쌍을 이용한 체적 계산</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.T.8">RH.2.T.8</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>압축판의 유한차원 조건 아래에서 정의역 U의 모든 x,y에 대해 ⟨ux,uy⟩=a⟨x,Sy⟩이면 normDet(u)²=a^dim(U)det(S)이다. 프로젝트에서는 이 식으로 전체 행 체적을 개별 올림 체적들의 곱과 비교한다. (normDet_sq_eq_pow_mul_det, grh-compact/src/New/Rows/RowVolume.lean:15)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>수반 관계로 u<em>uy와 각 벡터의 내적을 구한 다음 aSy의 내적과 비교한다. 모든 벡터에 대해 같으므로 u</em>u=aS이다. 행렬식을 취하고 노름 행렬식 제곱 공식을 적용한다. 압축판은 goodLift 각각과 Θ 양쪽에 이 계산을 적용하고 대응하는 헤케 행렬식을 비교하여 스칼라 거듭제곱과 개별 올림 체적의 곱을 남긴다(RowVolume.lean:50–58). (normDet_sq_eq_pow_mul_det, grh-compact/src/New/Rows/RowVolume.lean:15)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>체적과 수반 행렬식의 동일성만 볼 때는 G T.8이 짧다. 체적의 정의를 펴고 같은 노름 행렬식 항등식을 쓴다. 압축판 분기는 S와의 쌍 가정을 더하여 체적비에 필요한 실제 계산으로 이어진다. 이후 높이 예산에 a^dim(U)가 들어가는 이유를 확인할 때에는 압축판을 권한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L15-L17">normDet_sq_eq_pow_mul_det</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.T.8; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>normDet_sq_eq_pow_mul_det</code> · Uses a specified pairing operator to evaluate the norm determinant square. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L15-L17">grh-compact/src/New/Rows/RowVolume.lean:15–17</a><br><small>SHA-256 <code>86f9286707cea87d0a50bc01e62555c2ea10b0e3aced8e37512b19e02d157a00</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma normDet_sq_eq_pow_mul_det [Module.Finite ℂ U]
+    (u : U →ₗ[ℂ] V) (S : End ℂ U) {a} (h : ∀ x y, inner ℂ (u x) (u y) =
+  a * inner ℂ x (S y)) : u.normDet ^ 2 = a ^ finrank ℂ U * S.det</code></pre></details></li>
+<li><code>Data.liftVolume</code> · Defines each concrete auxiliary lift volume. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L23">grh-compact/src/New/Rows/RowVolume.lean:23–23</a><br><small>SHA-256 <code>1a1fe014ee1d8878ecc20bd7e9a60e3d280371208332492d8d0300303202d828</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>noncomputable def Data.liftVolume (ϑ : D.MFoldTwist) j</code></pre></details></li>
+<li><code>Data.𝔷</code> · Defines the whole-chain volume on rows. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L30">grh-compact/src/New/Rows/RowVolume.lean:30–30</a><br><small>SHA-256 <code>dd2339812268a58e965ec648c79ee34290727c442148e18a944844130f5027c8</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>noncomputable def Data.𝔷 ϑ</code></pre></details></li>
+<li><code>Data.volume_iota_eq_prod_liftVolume</code> · Compares the individual and whole-chain Hecke determinants. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37-L38">grh-compact/src/New/Rows/RowVolume.lean:37–38</a><br><small>SHA-256 <code>ac4774638c5188d1772bb0855e0fad4bd61623d6067a910123c75e3e3f0e52fa</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c ∧ ∀ ϑ, D.𝔷 ϑ ≠ 0 ∧
+  D.𝔷 ϑ = ‖c ϑ‖ ^ D.rowDim * ∏ j ∈ Icc 1 D.m, D.liftVolume ϑ j</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.24"><h2>RH.3.24 · 기준 올림에서 먼저 필요한 비영성</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.T.9">RH.2.T.9</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>one_determinant의 정방향 체적비에서는 W의 기저 x와 기준 올림 u₀의 단사성을 가정한다. 켤레 그람 경계, 국소 쌍의 정수성, 행렬식 경계와 비영 분모 스칼라의 높이 경계가 주어지면 normDet(uθ)²/normDet(u₀)²에 높이 경계가 생긴다. 이 추정에는 분자의 올림이 단사라는 가정이 없다. (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>x의 독립성과 u₀의 단사성으로 기준 올림의 기저상도 독립이며 그 그람 행렬식은 0이 아니다. 이 값을 높이 증거의 공통 승수로 쓴다. 최종 부등식의 역방향 비에는 각 𝔷(ϑ)≠0이 별도로 필요하다. 압축판은 행들에 제한한 전체 사슬의 단사성과 normDet의 핵 판정으로 이를 얻는다(RowVolume.lean:27–30,50–51 및 LongForms.lean:65–69). (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>두 분기는 올림의 체적으로 나눌 근거를 준다. G T.9는 임의의 단사 꼬임에 재사용할 함의를 준다. 압축판은 정방향 비의 분모 하나와 두 방향 비의 상쇄에 필요한 전체 체적의 비영성을 서로 다른 자리에서 확보한다. 정방향 나눗셈은 압축판 137행, 모든 꼬임에 쓸 판정은 G의 두 줄을 먼저 권한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136">one_determinant</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.T.9; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>one_determinant</code> · Requires only reference-lift injectivity for the forward volume-height bound. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136">grh-compact/src/New/Heights/OneDeterminant.lean:129–136</a><br><small>SHA-256 <code>eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma one_determinant {θ : _ → Θ} {H : Θ → Type} [∀ ϑ, NormedAddCommGroup (H ϑ)] [∀ ϑ,
+  InnerProductSpace ℂ (H ϑ)] (u : ∀ ϑ, W →ₗ[ℂ] H ϑ) {o} (hu : (⇑(u o)).Injective) [Fintype S] {x :
+  S → W} (i : LinearIndependent ℂ x) (hk : finrank ℂ W = card S) {α δ g} (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ
+  (gram ℂ (u o ∘ x)).det‖ ≤ Real.exp α) {γ : _ → ℂ} (γ0 : ∀ ι, γ ι ≠ 0) (hγ : HeightLe g fun ι ↦ (‖γ
+  ι‖ ^ 2 :)⁻¹) {e : ℕ → ℝ} (he : ∀ U, ∑ l ∈ U, e l ≤ δ) (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) →
+  Set (H (θ ι))) (k : ℕ) (w : ∀ ι j, ∀ x ∈ Λ ι (j.comp (starRingEnd ℂ)), ∀ y ∈ Λ ι j, ‖j ⟪x, y⟫_ℂ‖ ≤
+  1) (l : ∀ ι j, ∃ m, Real.exp (-e ι.1) * ‖j (γ ι)‖ ^ k ≤ ‖j (det m)‖ ∧ ∀ i, ∑ l, m i l • u _ (x
+  l) ∈ Λ ι j) : HeightLe (α + 2 * δ + k * g) fun ι ↦ (u (θ ι)).normDet ^ 2 / (u o).normDet ^ 2</code></pre></details></li>
+<li><code>Data.volume_iota_eq_prod_liftVolume</code> · Supplies nonvanishing of every concrete volume for the later inverse ratio. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37-L38">grh-compact/src/New/Rows/RowVolume.lean:37–38</a><br><small>SHA-256 <code>ac4774638c5188d1772bb0855e0fad4bd61623d6067a910123c75e3e3f0e52fa</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c ∧ ∀ ϑ, D.𝔷 ϑ ≠ 0 ∧
+  D.𝔷 ϑ = ‖c ϑ‖ ^ D.rowDim * ∏ j ∈ Icc 1 D.m, D.liftVolume ϑ j</code></pre></details></li>
+<li><code>Data.iotaAtLevel_injective</code> · Provides the concrete full-chain injection. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean#L53">grh-compact/src/New/Exchange/ChainNorms.lean:53–53</a><br><small>SHA-256 <code>ad9561a2d0c16db337eec57b8382faf6712df9f4dd8c42f356e9e7e973a196bb</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>@[simp] lemma iotaAtLevel_injective : Function.Injective (D.iotaAtLevel ϑ)</code></pre></details></li>
+<li><code>Data.integral_forms_long</code> · Uses all-twist nonvanishing when opposite ratios cancel. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.integral_forms_long : D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) ≤
+  V + 2 * δ</code></pre></details></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.3.25"><h2>RH.3.25 · 체적 제곱의 비에 곧바로 주는 높이 증거</h2><p>증명 초안</p>
+<p>G-compact의 논증. G에서 읽는 식이나 보조정리와의 관계 및 어느 경로를 먼저 읽을지는 아래 판본 대조에 설명한다. · <a href="#RH.2.T.10">RH.2.T.10</a> · provenance: ai</p>
+<h3>진술</h3>
+<p>기저 x와 단사인 기준 올림을 택하고 기준 그람 행렬식의 켤레 노름이 exp(α) 이하라 하자. 0이 아닌 국소 스칼라의 노름 제곱 역수의 높이는 g 이하라고 하자. 국소 손실의 비용 합이 δ 이하이고 각 동형에서 쌍과 행 결합 행렬들이 보조 방향 k개에 대한 one_determinant의 두 국소 조건을 만족하면 노름 행렬식 제곱들의 비의 압축판 높이는 α+2δ+kg 이하이다. (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>기준 그람 행렬식을 0이 아닌 공통 승수로 쓴다. 동형 j와 켤레를 먼저 취한 j 각각에서 주어진 행렬로 비튼 기저상을 다시 결합한다. 혼합 내적 행렬의 각 성분이 정수적이므로 그 행렬식의 노름은 1 이하이다. 행렬식을 전개하면 그람 행렬식과 두 행 결합 행렬식이 나타나며, 둘의 하계에서 2e(ℓ)의 비용이 든다. 스칼라 인자는 k개 보조 방향에 대응한다. 그람 행렬식을 올림 체적과 원래 그람 행렬식의 곱으로 바꾸어 공통 인자를 지우고, 스칼라 노름 제곱 역수의 높이 증거를 k제곱해 곱한다(OneDeterminant.lean:137–149). (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<h3>판본 차이와 읽기 제안</h3>
+<p>양쪽 모두 두 국소 행렬에서 손실이 두 번 들어간다. G T.10은 정규화한 비튼 그람 행렬식의 높이 ≤2δ를 떼어내고, 압축판은 기준 켤레 경계와 스칼라 높이를 추가로 받아 곧바로 비를 제어한다. 계수 2를 점검할 때는 G의 T.10과 T.20을, 분모와 최종 예산 세 항을 함께 점검할 때는 압축판을 권한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136">one_determinant</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify the corresponding statement in the historical O edition.</p>
+<h4>G</h4>
+<p>TODO: the readable baseline and its hypotheses are recorded on RH.2.T.10; this branch records the compact presentation.</p>
+<h4>G-compact</h4>
+<ul>
+<li><code>one_determinant</code> · Builds the global ratio witness from two local determinants and the reference Gram multiplier. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136">grh-compact/src/New/Heights/OneDeterminant.lean:129–136</a><br><small>SHA-256 <code>eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma one_determinant {θ : _ → Θ} {H : Θ → Type} [∀ ϑ, NormedAddCommGroup (H ϑ)] [∀ ϑ,
+  InnerProductSpace ℂ (H ϑ)] (u : ∀ ϑ, W →ₗ[ℂ] H ϑ) {o} (hu : (⇑(u o)).Injective) [Fintype S] {x :
+  S → W} (i : LinearIndependent ℂ x) (hk : finrank ℂ W = card S) {α δ g} (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ
+  (gram ℂ (u o ∘ x)).det‖ ≤ Real.exp α) {γ : _ → ℂ} (γ0 : ∀ ι, γ ι ≠ 0) (hγ : HeightLe g fun ι ↦ (‖γ
+  ι‖ ^ 2 :)⁻¹) {e : ℕ → ℝ} (he : ∀ U, ∑ l ∈ U, e l ≤ δ) (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) →
+  Set (H (θ ι))) (k : ℕ) (w : ∀ ι j, ∀ x ∈ Λ ι (j.comp (starRingEnd ℂ)), ∀ y ∈ Λ ι j, ‖j ⟪x, y⟫_ℂ‖ ≤
+  1) (l : ∀ ι j, ∃ m, Real.exp (-e ι.1) * ‖j (γ ι)‖ ^ k ≤ ‖j (det m)‖ ∧ ∀ i, ∑ l, m i l • u _ (x
+  l) ∈ Λ ι j) : HeightLe (α + 2 * δ + k * g) fun ι ↦ (u (θ ι)).normDet ^ 2 / (u o).normDet ^ 2</code></pre></details></li>
+<li><code>Data.heightLe_volume_rows</code> · Applies the ratio bound after adjoining short auxiliary rows. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L39-L40">grh-compact/src/New/Endgame/LongForms.lean:39–40</a><br><small>SHA-256 <code>d31d33259638299e055d9ef0f6cec2882ee53b44fcc2f0a59f26ada6bb8b4592</code></small><details><summary>고정한 압축판 선언부 · provenance: ai</summary><pre><code>lemma Data.heightLe_volume_rows {θ} (o : D.IsFitFamily θ) :
+    HeightLe (V + 2 * δ + D.rowDim * D.b) fun ι ↦ D.𝔷 (θ ι) / D.𝔷 (1 : D.MFoldTwist)</code></pre></details></li>
 </ul>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section></main><footer><a href="../help.html">Using the local edition</a></footer></body></html>

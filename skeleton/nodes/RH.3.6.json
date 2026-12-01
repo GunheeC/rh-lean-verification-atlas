@@ -1,0 +1,125 @@
+{
+  "id": "RH.3.6",
+  "parent": "RH.1.4.3",
+  "title": "Choose the second cutoff after fixing the place ratio",
+  "title_ko": "자리 수의 비율을 정한 뒤 둘째 절단점 선택",
+  "statement_md": "Fix compact parameters P with a positive modulus N₀ divisible by 18480 and a prime d satisfying N₀∣2(d+1) and N₀∤d+1. Write R_M(y)=primeError d M y. Fix 0<ε<1/100. For all sufficiently large real x select compact data D at x. Put t=10⁶ log x and c=towerDeg(D.s)/|D.thick|. There is u∈[t,t²] with R_N₀(exp u)−cR₁(exp u) ≤ exp(−t), and the same D with its logX₁ replaced by u is admissible. This witness and inequality occur inside eventually_primeError_le_rpow (grh-compact/src/New/Main.lean:149–165).",
+  "statement_md_ko": "압축판 매개변수 P에서 양의 법 N₀는 18480의 배수이고 소수 d는 N₀∣2(d+1), N₀∤d+1을 만족한다. R_M(y)=primeError d M y라 쓰고 0<ε<1/100을 고정한다. 충분히 큰 실수 x마다 그 x의 압축판 자료 D를 택하고 t=10⁶ log x, c=towerDeg(D.s)/|D.thick|라 둔다. R_N₀(exp u)−cR₁(exp u) ≤ exp(−t)를 만족하는 u∈[t,t²]가 존재한다. D의 logX₁만 u로 바꾸어도 허용 자료이다. 이는 eventually_primeError_le_rpow의 증명 내부에 등장하는 증인과 부등식이다(grh-compact/src/New/Main.lean:149–165).",
+  "proof_md": "For M=N₀ and 1 the hypotheses d≡7 mod 8 and gcd(M,d)=1 give the polar representations of E_M(v)=R_M(exp v) via isPolar_primeError (grh-compact/src/New/Endgame/PrimeError.lean:66–71). The moment argument works for every 0≤c≤exp t and gives one u for the signed difference of the two functions (IsPolar.exists_window_sub_mul_le, grh-compact/src/New/Endgame/OneSidedCriterion.lean:69–82). Here c≥0 and the thick-place count gives c≤log b=x^ε≤exp t on the eventual tail. The original log x₁=x^(ε/6) is at least t². Hence lowering it to u preserves the required upper scale bounds, and u≥t supplies the lower one (exists_data, grh-compact/src/New/Data/DataExist.lean:47–51, and Data.scale, grh-compact/src/New/Data/AdmissibleData.lean:22–30). With the modified datum D′ the exact remainder identity reads R_N₀(x)=D′.remainder/(D′.a·|D.thick|)+R_N₀(exp u)−cR₁(exp u). Use the compact main inequality for the first term and the window estimate for the last two together. They give the one-sided estimate in eventually_primeError_le_rpow (grh-compact/src/New/Main.lean:157–167).",
+  "proof_md_ko": "M=N₀, 1에 대해 d≡7 mod 8이고 gcd(M,d)=1이어서 isPolar_primeError가 E_M(v)=R_M(exp v)의 극 표현을 준다(grh-compact/src/New/Endgame/PrimeError.lean:66–71). 모멘트 논증은 모든 0≤c≤exp t에 대해 두 함수의 부호 있는 차를 제어하는 점 u 하나를 준다(IsPolar.exists_window_sub_mul_le, grh-compact/src/New/Endgame/OneSidedCriterion.lean:69–82). 여기서 c≥0이며 두꺼운 자리의 개수 하계로부터 충분히 큰 x에서 c≤log b=x^ε≤exp t이다. 원래 log x₁=x^(ε/6)는 t² 이상이므로 u로 낮추어도 크기의 상계가 유지되고, u≥t가 하계를 준다(exists_data, grh-compact/src/New/Data/DataExist.lean:47–51 및 Data.scale, grh-compact/src/New/Data/AdmissibleData.lean:22–30). 바꾼 자료 D′의 정확한 항등식은 R_N₀(x)=D′.remainder/(D′.a·|D.thick|)+R_N₀(exp u)−cR₁(exp u)이다. 첫째 항에 압축판 주부등식을 쓰고 마지막 두 항은 합친 채 창 추정을 적용한다. 이로써 eventually_primeError_le_rpow의 한쪽 추정에 도달한다(grh-compact/src/New/Main.lean:157–167).",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "eventually_primeError_le_rpow",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 149,
+        "line_end": 150,
+        "end_column": 76,
+        "statement_sha256": "ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a",
+        "role": "Application inside the compact proof: choose u after the data, update one logarithm, and apply the bound to the signed combination.",
+        "proof_span": {
+          "line_start": 151,
+          "line_end": 167,
+          "sha256": "d051b7af670fe9adcfa0e8ffeabb23c4c96557f4ea0ec0ca51b7f7315daf9c86"
+        }
+      },
+      {
+        "declaration": "IsPolar.exists_window_sub_mul_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 73,
+        "line_end": 75,
+        "end_column": 61,
+        "statement_sha256": "415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3",
+        "role": "Window theorem for two polar functions and a coefficient chosen after the scale."
+      },
+      {
+        "declaration": "isPolar_primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 34,
+        "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91",
+        "role": "Polar input at the two fixed moduli."
+      },
+      {
+        "declaration": "exists_data",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "Initial logarithmic cutoff and thick-place density."
+      },
+      {
+        "declaration": "Data.remainder_eq",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 86,
+        "line_end": 87,
+        "end_column": 97,
+        "statement_sha256": "a350614f7ecdc00c25ec78b508895f3f04afa2b9ffa9f1315c4db956d67961cb",
+        "role": "Exact signed remainder identity before the second cutoff is replaced."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "G": "TODO: this compact route bypasses the G intermediate statement. Its G comparison is the origin node RH.1.4.3.",
+    "O": "TODO: locate this route and verify its intermediate hypotheses in the historical edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "For checking why a second cutoff suffices, I would start with G (New.eventually_abs_primeRemainder_exp_le, grh/src/New/Reduction/OneSidedBound.lean:95–99). Its two absolute bounds hold throughout a tail, so substituting an already fixed cutoff needs no new witness. The compact route is shorter once the window theorem is granted, but asks the reader to recheck the scale conditions after changing logX₁. It meets G at the eventual one-sided bound for the first cutoff. A single favorable u gives no pointwise absolute estimate at an arbitrary second cutoff (eventually_primeError_le_rpow, grh-compact/src/New/Main.lean:149–167).",
+  "edition_notes_md_ko": "둘째 절단점이면 충분한 이유를 사람이 확인할 때는 G부터 읽기를 제안한다. New.eventually_abs_primeRemainder_exp_le의 두 절댓값 상계는 문턱 이후 전체에서 성립하므로 이미 정해진 절단점을 대입할 수 있다(grh/src/New/Reduction/OneSidedBound.lean:95–99). 창 정리를 받아들이면 압축판의 대입은 짧지만 logX₁을 바꿔도 크기 조건이 모두 성립하는지 다시 확인해야 한다. 두 경로는 첫 절단점의 최종 한쪽 추정에서 합류한다. 유리한 u 하나의 존재로는 임의의 둘째 절단점에서의 두 절댓값을 제어할 수 없다(eventually_primeError_le_rpow, grh-compact/src/New/Main.lean:149–167).",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "eventually_primeError_le_rpow",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

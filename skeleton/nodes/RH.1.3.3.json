@@ -11,7 +11,9 @@
   "proof_md": "For large u set k=floor(u^(2B+4)) and H=(k+1)/u. Differentiate the transform k times at 1+H and normalize by the constant turning v^kexp(−Hv) into a gamma density. This coefficient averages R around the mean u with standard deviation u/√(k+1). Chaining the given unit-step bounds makes R Lipschitz on the whole ray. The moment bound then controls the difference between the coefficient and R(u) by 2L/u^(B+1).\n\nPut l=(2B+5)log u and η=l^(−A). The disc of radius H+η about 1+H fits in the controlled region for large u. Use the removable divided difference of F at 1 and Cauchy’s estimate there. The extra η in the radius yields a geometric gain in k, bounding the same normalized coefficient by 1/u^(B+1). Adding the errors gives (1+2L)/u^(B+1), which is ≤1/u^B eventually.",
   "edition_notes_md": "G’s gamma/Taylor proof uses explicit k, H, l and η (Tauberian.lean:319–376). The module describes the book’s comparison as a contour argument. G: `New.eventually_abs_le_inv_pow_of_transform` (grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean:319–325), `New.norm_taylorCoeff_dslope_le_inv_pow` (grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean:292–296). TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73).",
   "children": [],
-  "alt_proofs": [],
+  "alt_proofs": [
+    "RH.3.5"
+  ],
   "anchors": {
     "O": null,
     "G": [
@@ -85,5 +87,6 @@
     "kind": "literature-backed",
     "reference": "New.eventually_abs_le_inv_pow_of_transform. REFERENCES.md:104 identifies Montgomery–Vaughan for the module. G cites §6.2 as a contour method for the passage to PNT; the gamma/Taylor proof and exact hypothesis match are unverified against the book.",
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L104"
-  }
+  },
+  "compact_route_relation": "bypass"
 }

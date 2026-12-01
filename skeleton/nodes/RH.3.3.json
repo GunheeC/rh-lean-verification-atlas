@@ -1,0 +1,102 @@
+{
+  "id": "RH.3.3",
+  "parent": "RH.1.3.1.1",
+  "title": "Bounding each prime weight before summing",
+  "title_ko": "소수 가중치를 항별로 제어하기",
+  "statement_md": "For a prime d and natural modulus M let λ(n)=Λ(n)(1−χ_d(n)) on n≡1 mod M and zero elsewhere. Then λ(n)≥0 and |λ(n)|≤2n. Consequently |Sᵣ(exp v)|≤2exp v for r a natural number and v real, with Sᵣ(y)=y^(−r)Σ_{1≤n≤y}λ(n)n^(r−1).",
+  "statement_md_ko": "소수 d와 자연수 법 M에 대해 n≡1 (mod M)일 때 λ(n)=Λ(n)(1−χ_d(n)), 그 밖에서 λ(n)=0이라 하자. 그러면 λ(n)≥0, |λ(n)|≤2n이다. 따라서 자연수 r과 실수 v에서 |Sᵣ(exp v)|≤2exp v이다. 여기서 Sᵣ(y)=y^(−r)Σ_{1≤n≤y}λ(n)n^(r−1)이다.",
+  "proof_md": "The quadratic character takes values 0,1,−1. Multiplying the residue indicator by 1−χ_d(n) cannot introduce a negative summand and costs at most a factor of two. Use Λ(n)≤log n≤n for n≥1; the n=0 coefficient is zero. For y=exp v>0 and 1≤n≤y, each normalized term has absolute value ≤2(n/y)ʳ≤2. There are at most ⌊y⌋ such terms, yielding the displayed estimate. This gives the two sums needed in the polar growth bound.",
+  "proof_md_ko": "이차 지표의 값은 0,1,−1이다. 잉여류 지시함수에 1−χ_d(n)를 곱하면 항은 음이 아니고 크기는 많아야 두 배가 된다. n≥1이면 Λ(n)≤log n≤n이며 n=0에서는 계수가 0이다. y=exp v>0, 1≤n≤y일 때 정규화한 각 항의 절댓값은 2(n/y)ʳ≤2이다. 항은 많아야 ⌊y⌋개이므로 원하는 상계를 얻는다. 이렇게 극 조건의 성장 추정에 들어갈 두 합을 처리한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "lambdaClass_nonneg_and_abs_le",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 41,
+        "line_end": 41,
+        "end_column": 101,
+        "statement_sha256": "e799582f20b0fab4729ccaabbb1880437145e5d56bdcb6ea9e862dfbbe9d516e",
+        "role": "Pointwise arithmetic bound in place of a Chebyshev estimate for the whole counting function."
+      },
+      {
+        "declaration": "lambdaSum",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 29,
+        "line_end": 29,
+        "end_column": 17,
+        "statement_sha256": "52f73d4a5d7802d0449651e175e22f8850eea6c1ad73c59d6a082b8b6d2ac66a",
+        "role": "Normalization of Sᵣ, including the factor 1/n."
+      },
+      {
+        "declaration": "abs_lambdaSum_exp_le",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 45,
+        "line_end": 45,
+        "end_column": 74,
+        "statement_sha256": "2e3a18ae2b8c2661f34b202d96cc7bcee2c104a2efdc959d9075d859b0e7bb1a",
+        "role": "Passes from individual coefficients to the exponential growth of the normalized sums."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: G follows the pointwise PNT route at RH.1.3.1.1; identify an exact G declaration for this compact branch if one is found."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "Reading proposal for RH.1.3.1.1: for the compact cutoff argument, checking the pointwise coefficient and counting terms is shorter than checking Chebyshev’s bound. G remains the direct reading for the stronger unweighted conclusion Σ_{n≤t}Λ(n)≤6t. Applying the compact coefficient bound without the normalizing division gives only a quadratic-size estimate by term counting. The two editions feed the first-cutoff one-sided criterion after controlling the second-cutoff contribution (G OneSidedBound.lean:200; compact New/Main.lean:149–167).",
+  "edition_notes_md_ko": "RH.1.3.1.1 읽기 제안. 압축판의 절단점 논증에는 계수의 개별 상계를 확인하고 항 수를 세는 편이 짧다. 정규화하지 않은 합 Σ_{n≤t}Λ(n)≤6t 자체를 확인할 때는 체비쇼프 상계를 쓰는 G 쪽이 직접적이다. 압축판에서 분모의 정규화를 빼고 개별 상계만 더하면 기껏해야 이차 규모의 상계가 나온다. 두 판은 두 번째 절단점의 기여를 제어한 뒤 첫 절단점의 한쪽 상계를 영점 배제 기준에 넣는 단계에서 합류한다(G OneSidedBound.lean:200, 압축판 New/Main.lean:149–167).",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "lambdaClass_nonneg_and_abs_le (compact project argument)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L41"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

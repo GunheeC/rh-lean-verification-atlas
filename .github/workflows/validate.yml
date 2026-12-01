@@ -25,6 +25,7 @@ jobs:
       - run: python scripts/feasibility.py --check
       - run: python scripts/blueprint.py --check
       - run: python scripts/field_counts.py --check
+      - run: python scripts/compact_routes.py --check
       - run: python scripts/lib_matching.py --check
       - run: python scripts/paper_from_skeleton.py --check
       - run: python -m unittest discover -s scripts

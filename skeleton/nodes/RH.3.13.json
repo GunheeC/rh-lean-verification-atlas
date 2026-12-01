@@ -1,0 +1,117 @@
+{
+  "id": "RH.3.13",
+  "parent": "RH.2.B.5",
+  "title": "A sieve bound for the energy of a set of frame fixers",
+  "title_ko": "틀벡터를 고정하는 원소 집합의 에너지 체 추정",
+  "statement_md": "Let S be compact admissible filling data over a CM field with WeilData. For a finite set J of chosen places above the first level prime, choose for each place a side (the place or its conjugate) and a nonzero frame vector. The set Ω fixes each prescribed vector; it also requires a place with every tested leading minor nonzero unless J is all the chosen places. For full amplitudes on Ω the normalized energy is at most (1−b⁻⁴)(1+9b⁻⁴)D b^(−6k|J|), where k is the frame rank parameter and D=columnDim²/(besselDegree·mass). See Filling.fixingSet (grh-compact/src/New/Filling/CrudeBoundDefs.lean:36–39), Filling.mainEnergy (Setup.lean:276), and Filling.energy_fixingSet_le (Moments.lean:102–107).",
+  "statement_md_ko": "WeilData를 갖는 압축판의 허용 자료에서 첫 레벨 소수 위 자리의 부분집합 J와 각 자리의 쪽 및 영이 아닌 틀벡터를 정한다. Ω는 이 벡터들을 고정하고, J가 전체가 아니면 어느 한 자리에서 필요한 모든 선도 소행렬식이 영이 아닌 원소를 모은다. Ω에서 전체 진폭의 정규화 에너지는 (1−b⁻⁴)(1+9b⁻⁴)D b^(−6k|J|) 이하이다. 여기서 D는 열 차원의 제곱을 베셀 차수와 질량의 곱으로 나눈 값이다.",
+  "proof_md": "Write y=b^(−6k|J|). The general link-to-energy inequality is invoked with link budget (1+b⁻⁴)yD. For the nonzero link blocks take finite subsums, represent them by coset amplitudes, and enlarge the auxiliary set of places until the entries and inverses needed in these subsums are integral away from it. On that set the finite sieve and top-kernel estimate control the filtered block sum. Passing to the limit gives the link budget; the remaining-energy estimates are absorbed using the size inequalities of admissibility. In particular the final assertion is already about the full normalized energy. See Filling.energy_fixingSet_le (grh-compact/src/New/Filling/Moments.lean:108–123,133–162) and Filling.energy_le_of_linkEnergy_le (grh-compact/src/New/Filling/CrudeEnergy.lean:180–190).",
+  "proof_md_ko": "y=b^(−6k|J|)라 쓰면 링크에 배정할 상한은 (1+b⁻⁴)yD이다. 영이 아닌 링크들의 유한 부분합에서 시작하여 코셋 진폭으로 바꾸고, 해당 성분을 필요로 하는 자리들을 보조 집합에 넣는다. 유한 체 추정과 커널 상한을 적용한 뒤 극한을 취한다. 허용 자료의 크기 부등식으로 잔여항까지 흡수해 전체 에너지를 얻는다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Filling.energy_fixingSet_le",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 105,
+        "line_end": 107,
+        "end_column": 70,
+        "statement_sha256": "777d47346f0a10c5b6abcb24a9241129b1de26418c8771c9eb430ac91dbc9813",
+        "role": "Whole-energy bound on the compact fixing set.",
+        "proof_span": {
+          "line_start": 114,
+          "line_end": 131,
+          "sha256": "c2ed5500cd788c8a6d086903d64abe9e4ebccbafa53ce88b293d78c7c4ffee84"
+        }
+      },
+      {
+        "declaration": "Filling.fixingSet",
+        "path": "grh-compact/src/New/Filling/CrudeBoundDefs.lean",
+        "line_start": 38,
+        "line_end": 38,
+        "end_column": 39,
+        "statement_sha256": "a7801a9732c234fd11651c0885a748be1a461cccda5482d0641eab35c423c123",
+        "role": "Fixer and conditional nonvanishing of leading minors."
+      },
+      {
+        "declaration": "Filling.energy_le_of_linkEnergy_le",
+        "path": "grh-compact/src/New/Filling/CrudeEnergy.lean",
+        "line_start": 180,
+        "line_end": 183,
+        "end_column": 99,
+        "statement_sha256": "dcd2ab03d6b2b5a52d76bed764bf996e2c366ce6271558ddc34fe28a833ed078",
+        "role": "Interface converting a link budget to a full-energy estimate."
+      },
+      {
+        "declaration": "Filling.mainEnergy",
+        "path": "grh-compact/src/New/Filling/Setup.lean",
+        "line_start": 276,
+        "line_end": 276,
+        "end_column": 14,
+        "statement_sha256": "03524534c53c97fb80a39df7fb076b8104dae93dfccf49fd876f0b5add4e7014",
+        "role": "Scale for the compact main energy."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: this branch follows a compact-edition argument. See RH.2.B.5 for the distinct readable-edition statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory",
+    "analytic NT"
+  ],
+  "edition_notes_md": "RH.2.B.5 isolates nonzero-discriminant link blocks on open elements, with explicit ν² on its right-hand side. Compact uses a fixing set that changes when J is full and finishes with all terms and ν already divided out. The shared step is the factor b^(−6k|J|). G makes the open-block estimate easier to audit individually; compact is shorter for a reader who needs the total energy on its stated Ω.",
+  "edition_notes_md_ko": "RH.2.B.5는 열린 원소의 비영 판별식 링크 블록만 다루며 오른쪽에 ν²가 있다. 압축판은 J가 전체인 경우 조건도 바꾸고, ν²를 나눈 전체 에너지까지 계산한다. 자리 하나당 b^(−6k)의 절감은 두 논증에 공통이다. 열린 블록 자체를 점검하려면 읽기판, Ω 전체 추정만 쓰려면 압축판이 읽기 쉽다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Filling.energy_fixingSet_le (grh-compact/src/New/Filling/Moments.lean:105–107); project proof in G-compact.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L105-L107"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

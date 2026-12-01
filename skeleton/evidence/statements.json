@@ -9,6 +9,13 @@
       "sha256": "370aefe782b51ed2262685d7fde6432ee7c278f2f2525711fb0e260614e6f499",
       "declarations": [
         {
+          "line_start": 164,
+          "line_end": 164,
+          "end_column": 12,
+          "declaration": "LevelPlaces.LevelForm.normSqAt",
+          "statement": "def normSqAt"
+        },
+        {
           "line_start": 219,
           "line_end": 220,
           "end_column": 7,
@@ -31,10 +38,37 @@
         }
       ]
     },
+    "grh-compact/src/Lib/Adelic/Witt/FrameAction.lean": {
+      "git_blob": "cd3f13d59a5f2351c2fa22267765c723bd3b6001",
+      "sha256": "ba41d42e4bc620fa71a716b022146989c7e50d598bddfb1c2a3fc9b4e692a9b4",
+      "declarations": [
+        {
+          "line_start": 58,
+          "line_end": 59,
+          "end_column": 93,
+          "declaration": "IsValuationPair.hermite",
+          "statement": "lemma IsValuationPair.hermite y (wt : k → ℕ := 0) : ∃ᵉ (U ∈ intGL n R) (D : Matrix k k A),\n    D.BlockTriangular wt ∧ y = U.1.submatrix id ι * D ∧ U⁻¹.1.submatrix ι id * y = D"
+        }
+      ]
+    },
     "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean": {
       "git_blob": "6b80c9062a74ecadcd9c51f9459cb3c71ac2ded9",
       "sha256": "e35bde1b697d2574c802a39830eef54e6bddc34d44ecd644aebc0cc99d83107e",
       "declarations": [
+        {
+          "line_start": 34,
+          "line_end": 34,
+          "end_column": 47,
+          "declaration": "IsPolar",
+          "statement": "def IsPolar (E : ℝ → ℝ) (r : ℂ → ℂ)"
+        },
+        {
+          "line_start": 47,
+          "line_end": 47,
+          "end_column": 102,
+          "declaration": "laplace_pow",
+          "statement": "lemma laplace_pow (h : (-s).re < 0) k : ∫ t : ℝ in Ioi 0, t ^ k * exp (-s * t) = k ! / s ^ (k + 1)"
+        },
         {
           "line_start": 55,
           "line_end": 55,
@@ -111,6 +145,19 @@
         }
       ]
     },
+    "grh-compact/src/Lib/GLn/Branching/BranchingVector.lean": {
+      "git_blob": "aafa94d0795e07118c3133817e4afa4ec795c93b",
+      "sha256": "0d63c294c9ba6edfab02f75a8b6b853b50c9aaeddb3556c754031c00939bf0b5",
+      "declarations": [
+        {
+          "line_start": 31,
+          "line_end": 32,
+          "end_column": 74,
+          "declaration": "weylNormSq_comp_smul",
+          "statement": "@[simp] lemma weylNormSq_comp_smul {F} [FunLike F ℂ ℂ] [MulHomClass F ℂ ℂ] (σ : F) t :\n  weylNormSq (σ ∘ (t • ξ)) = ‖σ t‖ ^ 2 * weylNormSq (σ ∘ ξ)"
+        }
+      ]
+    },
     "grh-compact/src/Lib/General/NumberTheory/ClassNumberBound.lean": {
       "git_blob": "e0078b852468ddabc3c288509bd9a45a79dc4aee",
       "sha256": "8a2d6810be2617a980cbf0f0ef28367c208ac3051aa374ddebc364655424ea9d",
@@ -134,6 +181,19 @@
           "end_column": 86,
           "declaration": "LFunction_one_sub_eq_zero",
           "statement": "lemma LFunction_one_sub_eq_zero s (h0 : s.re ≠ 0) (h1 : s ≠ 1)\n    (hs : LFunction χ s = 0) : χ.gammaFactor s = 0 ∨ LFunction χ⁻¹ (1 - s) = 0"
+        }
+      ]
+    },
+    "grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean": {
+      "git_blob": "15901cb83be961651cb7d38dee539d839dd9d91a",
+      "sha256": "184c331b6f0ec1c679a6a9e72f2d9827bdb585ee4b5d13ec5eb46cb5b614d3a3",
+      "declarations": [
+        {
+          "line_start": 124,
+          "line_end": 124,
+          "end_column": 91,
+          "declaration": "isCentralProj_sum_tupleIdem",
+          "statement": "lemma isCentralProj_sum_tupleIdem {s} : IsCentralProj (∑ c ∈ s, tupleIdem (k := k) n c)"
         }
       ]
     },
@@ -183,6 +243,13 @@
       "sha256": "b994e882a86b554fdf811d8e2aa213a6eef71a50bc1c8331b04fe396be825b2f",
       "declarations": [
         {
+          "line_start": 201,
+          "line_end": 203,
+          "end_column": 88,
+          "declaration": "Data.weylNormSq_Bmu_le",
+          "statement": "lemma Data.weylNormSq_Bmu_le (H : IsGoodDatum 1 Ψ) {σ : ℂ ≃+* ℂ} {φ B} (hB : ∀ g,\n  weylNormSq (σ ∘ φ.1.1 g) ≤ exp B) h : weylNormSq (σ ∘ (D.Bμ .one Ψ φ).1 h) ≤\n  exp (B + D.heightPerRow + 2 * ∑ p ∈ D.nonsplitPrimes, D.gain p * log p + D.budget)"
+        },
+        {
           "line_start": 285,
           "line_end": 288,
           "end_column": 98,
@@ -204,6 +271,60 @@
         }
       ]
     },
+    "grh-compact/src/New/Core/ModuleIndex.lean": {
+      "git_blob": "214cc116f97852925f444db42bfa36cf563af508",
+      "sha256": "dd3174cad977b01f88c1a6cb67b45d08a218cde372d6675d91c558d2889eeb99",
+      "declarations": [
+        {
+          "line_start": 20,
+          "line_end": 20,
+          "end_column": 12,
+          "declaration": "IndexDvd",
+          "statement": "def IndexDvd"
+        },
+        {
+          "line_start": 31,
+          "line_end": 31,
+          "end_column": 85,
+          "declaration": "IndexDvd.trans",
+          "statement": "lemma IndexDvd.trans (h : IndexDvd M N z) (g : IndexDvd N P a) : IndexDvd M P (z * a)"
+        },
+        {
+          "line_start": 37,
+          "line_end": 38,
+          "end_column": 18,
+          "declaration": "IndexDvd.map",
+          "statement": "lemma IndexDvd.map (h : IndexDvd M N z) (f : V →ₗ[O] U) : M' ≤ M.map f ⊔ N' → N.map f ≤ N' →\n  IndexDvd M' N' z"
+        },
+        {
+          "line_start": 46,
+          "line_end": 47,
+          "end_column": 61,
+          "declaration": "IndexDvd.sup",
+          "statement": "lemma IndexDvd.sup {f : ι → V →ₗ[O] U} (h : ∀ i, IndexDvd M (.comap (f i) N') z) (s : Finset ι) :\n    IndexDvd (span O (.image2 (f ·) s M ∪ N')) N' (z ^ #s)"
+        },
+        {
+          "line_start": 68,
+          "line_end": 69,
+          "end_column": 73,
+          "declaration": "IndexDvd.of_det_dvd",
+          "statement": "lemma IndexDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] {A : Matrix ι ι O} {N}\n    (h : A.det ∣ z) (e : .map A.mulVecLin ⊤ ≤ N) : IndexDvd ⊤ N z"
+        }
+      ]
+    },
+    "grh-compact/src/New/Curve/DepthPairs.lean": {
+      "git_blob": "d53a0d9e22baa06916be8cc331c4394340483e3e",
+      "sha256": "af32f40b23f3cfc207363edee3e15f1fc654d028de6b8f35f810ba02d1c81e4f",
+      "declarations": [
+        {
+          "line_start": 101,
+          "line_end": 106,
+          "end_column": 100,
+          "declaration": "exists_hasLargeSplit_of_pairs",
+          "statement": "lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (l :\n  chiK (Parameters.d P) p ≠ 1)\n  {N Θ i y} {n : _ →₀ ℕ} (A : IsFrobPacking p (fun σ ↦ n (σ, ())) i y) (h0 : IsCarriedBy N 1 Θ)\n  (h1 : constantCoeff Θ = 1) (r : IsCarriedBy N 5 Θ⁻¹) (H : Θ ∈ P.thetaProducts s 1 1 _) : ∃ b ≤ n,\n  ∃ τ ≤ n, b.degree = ∑ σ, y σ * (p ^ i σ + 1) ∧ τ.degree = ∑ σ, y σ ∧ HasLargeSplit N 6 b (p ^ ((1\n  - 1 / (p - 1)) * τ.degree + nonsplitWeight P.d p * b.degree + ∑ x, ↑(padicValNat p (τ x)!)))"
+        }
+      ]
+    },
     "grh-compact/src/New/Curve/JetDivisibility.lean": {
       "git_blob": "5f6e6f63dc7bfc35aedc136ae8330510d3493f06",
       "sha256": "77a18b7bc95fada879e0d87de34cb410abf934c6b76dd7e85653e8e0af20a07e",
@@ -214,6 +335,32 @@
           "end_column": 105,
           "declaration": "norm_schurJet_le",
           "statement": "lemma norm_schurJet_le {p : ℕ} [Fact p.Prime] {Φ n n'} [Fintype Φ] [Fintype n] [Fintype n']\n    {κ} (hκ : FitsRanks n n' κ) {pr S ρ ω ϖ θ Θ ev} (hϖ : ‖ϖ‖ = p ^ (-ρ))\n    (hπ : ‖(θ : valRingCp p).1‖ = p ^ ω) (g : Φ → ℕ → _ → ℕ) (hg : ∀ e ∈ S, ∀ σ h b,\n    σ ∈ ev ∨ h = 1 ∧ pr e σ ∈ ev → g σ 1 b ≠ 0 ∨ g (pr e σ) h b ≠ 0) {i'} {i : WeylIndex n κ} :\n  let N := card n'; let B := boxes κ N; let m := ∑ τ, ∑ h : Fin N, ∑ j, ∑ b, g τ h ((i' τ).1 h j b)\n      IsIntegralOnNullCone pr S ϖ θ B Θ → ‖schurJet κ Θ i' i‖ ≤ p ^ (m - ((1 / (p - 1) - ρ) * B + ω\n        * ∑ e ∈ S, ∑ σ, couplingCount p κ N ev σ (pr e σ) e - card Φ * N ^ 3 * (p.log B + 1)))"
+        }
+      ]
+    },
+    "grh-compact/src/New/Curve/LiveSum.lean": {
+      "git_blob": "3efab3907b063bb2c59d182df981ad62862f8a1b",
+      "sha256": "3255b78f09a05c00b117bcac1bda8629ce5053a5eeec418f27ca22a625511abf",
+      "declarations": [
+        {
+          "line_start": 24,
+          "line_end": 24,
+          "end_column": 14,
+          "declaration": "Data.forcedPart",
+          "statement": "def forcedPart"
+        }
+      ]
+    },
+    "grh-compact/src/New/Curve/TightFrameExists.lean": {
+      "git_blob": "4f2e76afa45ba54fe9040704b505b2da1865f2b4",
+      "sha256": "298372609bc10b8b11ef6ad128ddef94f07ca2e13cf81a570d9520e179ddc9a2",
+      "declarations": [
+        {
+          "line_start": 90,
+          "line_end": 92,
+          "end_column": 58,
+          "declaration": "Parameters.exists_isTightFrame",
+          "statement": "lemma Parameters.exists_isTightFrame {m R} (hR : (P.d * P.N₁ s) ^ 6 * (R + 1) ≤ m) :\n    ∃ I, ∃ (_ : Fintype I) (v c : I → _), IsTightFrame v c m ∧ (∀ i, R ≤ c i) ∧ ∃ i, ∀ τ, ‖ιₚ\n    (P.periodFactor s * conj (Φ τ (v i : P.E s)))‖ = 1"
         }
       ]
     },
@@ -234,6 +381,13 @@
           "end_column": 31,
           "declaration": "Data",
           "statement": "structure Data (P : Parameters)"
+        },
+        {
+          "line_start": 52,
+          "line_end": 52,
+          "end_column": 8,
+          "declaration": "Data.x",
+          "statement": "abbrev x"
         },
         {
           "line_start": 88,
@@ -337,6 +491,14 @@
           "end_column": 70,
           "declaration": "exists_data",
           "statement": "lemma exists_data P {ε : ℝ} (e0 : 0 < ε / 6) (e1 : ε < 1 / 100) : ∀ᶠ x in atTop, ∃ D : Data P,\n    D.x = x ∧ log D.x₁ = x ^ (ε / 6) ∧ (1e6 * log x) ^ 2 ≤ log D.x₁ ∧\n    log (log D.b) = ε * log x ∧ towerDeg D.s / log D.b ≤ #D.thick"
+        }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "exists_data",
+          "line_start": 52,
+          "line_end": 60,
+          "text": "  have ⟨n, h⟩ := exists_nat_gt (99 * P.N₀ * P.d / (ε / 6) ⊔ 6)\n  have E (k : ℕ) := tendsto_exp_mul_div_rpow_atTop k _ e0\n  have ev k c := E k (mem_atTop c)\n  rw [← map_exp_atTop, eventually_map]\n  filter_upwards [E 0 (exists_prime_modEq_one_log_mem (P.N₀ * P.d) n (by grind [Parameters])),\n    ev 2 1e12, ev (n + 1)\n    ((P.N₀ * 8019 + 2) * 10368 ^ n), mem_atTop 1, ev 0 (2 * classNumber P.K + 1e6), Ioi_mem_atTop 0,\n    mem_atTop 2, ev 0 (1e12 * P.c).exp, ev 1 (8019 * 2 ^ n * n)] with x hg h3 hL lx h5 x0 _ hf hC\n  simp_all [↓rpow_natCast, le_div_iff₀, div_lt_iff₀, ← exp_mul, mul_comm x]\n"
         }
       ]
     },
@@ -670,6 +832,13 @@
           "statement": "lemma entireL_ne_zero_of_primeError_le {M} [NeZero M] {a : ZMod M} {β} (hβ : 1 / 2 < β)\n  (ha : IsUnit a) (h : ∀ d : Primes, d = a → (d.1 % 8 = 7 ∧ M.Coprime d) ∧ ∀ᶠ x in atTop, primeError\n  d M x ≤ x ^ (β - 1)) ρ (hρ : β < ρ.re) (χ : DirichletCharacter ℂ M) : entireL χ ρ ≠ 0"
         },
         {
+          "line_start": 41,
+          "line_end": 42,
+          "end_column": 57,
+          "declaration": "IsPolar.eventually_moment_le",
+          "statement": "lemma IsPolar.eventually_moment_le {E r} (h : IsPolar E r) : ∀ᶠ R in 𝓝[>] 3, ∀ᶠ t in atTop,\n    (∀ v ≥ 0, |E v| ≤ t * v.exp) ∧ ∀ k, let F v"
+        },
+        {
           "line_start": 73,
           "line_end": 75,
           "end_column": 61,
@@ -682,6 +851,34 @@
       "git_blob": "63eb3d79d95ad815878e623b96f237240058c8e2",
       "sha256": "2c82bf09ecc6ab9810f456a8e6ab15c79460c19d31c33abec2612d8667240ec5",
       "declarations": [
+        {
+          "line_start": 29,
+          "line_end": 29,
+          "end_column": 17,
+          "declaration": "lambdaSum",
+          "statement": "def lambdaSum r y"
+        },
+        {
+          "line_start": 38,
+          "line_end": 39,
+          "end_column": 5,
+          "declaration": "primeError",
+          "statement": "def primeError [NeZero M]\n    x"
+        },
+        {
+          "line_start": 41,
+          "line_end": 41,
+          "end_column": 101,
+          "declaration": "lambdaClass_nonneg_and_abs_le",
+          "statement": "lemma lambdaClass_nonneg_and_abs_le ν : 0 ≤ lambdaClass d M ν ∧ |lambdaClass d M ν| ≤ 2 * ν"
+        },
+        {
+          "line_start": 45,
+          "line_end": 45,
+          "end_column": 74,
+          "declaration": "abs_lambdaSum_exp_le",
+          "statement": "lemma abs_lambdaSum_exp_le r v : |lambdaSum d M r (rexp v)| ≤ 2 * rexp v"
+        },
         {
           "line_start": 52,
           "line_end": 52,
@@ -795,6 +992,26 @@
         }
       ]
     },
+    "grh-compact/src/New/Exchange/ChainNorms.lean": {
+      "git_blob": "81063837780f8c2663c14fba08a403b82adaa49e",
+      "sha256": "1dae6d8f7cabbb684eb4e7cee40ee441c1f6cd7e33597af7c52e216ada98d49b",
+      "declarations": [
+        {
+          "line_start": 42,
+          "line_end": 42,
+          "end_column": 35,
+          "declaration": "Data.inner_iotaAtLevel",
+          "statement": "lemma inner_iotaAtLevel x y : let u"
+        },
+        {
+          "line_start": 53,
+          "line_end": 53,
+          "end_column": 75,
+          "declaration": "Data.iotaAtLevel_injective",
+          "statement": "@[simp] lemma iotaAtLevel_injective : Function.Injective (D.iotaAtLevel ϑ)"
+        }
+      ]
+    },
     "grh-compact/src/New/Exchange/CrudeRows.lean": {
       "git_blob": "e84f4b0e67ed7dbfd727f8ec2dbf05a8d1e5440c",
       "sha256": "5414216baabfea71ca9c8ae5c7dd1116671b5d1320e4becd83347fbed60a44a2",
@@ -848,6 +1065,74 @@
         }
       ]
     },
+    "grh-compact/src/New/Exchange/TriangleNorms.lean": {
+      "git_blob": "7fbffde1546ee8fb2cf919567908a89a7c80de07",
+      "sha256": "3e0e8fbd919a4522c4b8b9210204eb7bd35f7fe80429aefdb8d11e64811f0fd1",
+      "declarations": [
+        {
+          "line_start": 47,
+          "line_end": 48,
+          "end_column": 47,
+          "declaration": "IsTriangle.eq_zero_of_weightedChain",
+          "statement": "lemma IsTriangle.eq_zero_of_weightedChain {t} : ∀ n i, i + n ≤ m → ∀ y,\n  weightedChain w a t i n (j i y) = 0 → y = 0"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/CrudeBoundDefs.lean": {
+      "git_blob": "0ba0d2532b14c414b9032466b79e10d4d60c3d18",
+      "sha256": "426dc66d26c19ddd9049ff86232c8de90d437b186975afce662cacdbf0dce9c0",
+      "declarations": [
+        {
+          "line_start": 38,
+          "line_end": 38,
+          "end_column": 39,
+          "declaration": "Filling.fixingSet",
+          "statement": "def Filling.fixingSet Sg (d : ∀ _, _)"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/CrudeEnergy.lean": {
+      "git_blob": "da67bf862a4c5e72ab6a81a7dfb462545cd8833f",
+      "sha256": "39a94206f2ed66b09554454c68328963d5f20fb08bdf990673b8cfa95722104f",
+      "declarations": [
+        {
+          "line_start": 67,
+          "line_end": 68,
+          "end_column": 17,
+          "declaration": "Filling.CharsAgree.exists_hasLevel",
+          "statement": "lemma Filling.CharsAgree.exists_hasLevel {γ} (hr : S.CharsAgree γ) (h : S.termDisc γ = 0) : ∃ j,\n  S.HasLevel j γ"
+        },
+        {
+          "line_start": 108,
+          "line_end": 111,
+          "end_column": 58,
+          "declaration": "Filling.energy_le_of_level_pairs",
+          "statement": "lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) (h₂ : 𝔰.ϱ < j →\n  (∃ Λ, Λ ∉ R) → S.tailScale ^ 12 / X ^\n  𝔰.k * S.mainEnergy ≤ C) (h : linkEnergy T Ω R ≤ .ofReal (w * S.unipCovolume ^ 2)) : energy\n  (S.amplitudeSum T) Ω ≤ w + C / S.b ^ 30 / 4 ^ j.rev.1"
+        },
+        {
+          "line_start": 166,
+          "line_end": 167,
+          "end_column": 63,
+          "declaration": "Filling.energy_le_of_level_lt",
+          "statement": "lemma Filling.energy_le_of_level_lt n (h : ∀ γ ∈ T, S.CharsAgree γ → ∃ j < n, S.HasLevel j γ) :\n    energy (S.amplitudeSum T) Ω ≤ C / S.b ^ 30 / 4 ^ n.rev.1"
+        },
+        {
+          "line_start": 180,
+          "line_end": 183,
+          "end_column": 99,
+          "declaration": "Filling.energy_le_of_linkEnergy_le",
+          "statement": "lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →\n  S.tailScale ^ 12 / X ^ 𝔰.k * S.mainEnergy ≤ C)\n  (h : linkEnergy (T ∩ {γ | S.termDisc γ ≠ 0}) Ω R ≤ .ofReal (w * S.unipCovolume ^ 2)) :\n  energy (S.amplitudeSum (σ := .full) T) Ω ≤ (1 + (S.b ^ 4)⁻¹) ^ 2 * w + (S.b ^ 12)⁻¹ * C"
+        }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "Filling.energy_le_of_linkEnergy_le",
+          "line_start": 184,
+          "line_end": 191,
+          "text": "  obtain ⟨⟨y, _, e⟩, p⟩ := exists_nonneg_add_of_le S.thousand_le_b,\n    (by bound [S.thousand_le_b] : 0 < S.b ^ 4)\n  grw [← sub_add_cancel (S.amplitudeSum (σ := _) T) (S.amplitudeSum T), energy_add_le p,\n    energy_sub_cut_le, amplitudeSum_split, energy_add_le p, energy_le_of_level_pairs hC _ _ hx _ _ _\n    (last _) R _ _ h, energy_le_of_level_lt hC _ _ hx _ _ (last _), hz, ← e, ← sub_nonneg]\n  simp [field, -sub_nonneg]; ring_nf; positivity\n  all_goals grind [CharsAgree.exists_hasLevel, HasLevel, IsStable, frameDisc_frameGram_besselU_mul,\n    hasLevel_last]\n"
+        }
+      ]
+    },
     "grh-compact/src/New/Filling/FillingTheorem.lean": {
       "git_blob": "801448ae9b895babd0d69dc4f7967d86eb006e76",
       "sha256": "03a0afc3fbedd7d4618cf8f4efbc5f0fb27028538ebc7cf2fecb7a91b4c49b5a",
@@ -858,6 +1143,108 @@
           "end_column": 105,
           "declaration": "Data.ramifiedColumns_fill_rows",
           "statement": "lemma Data.ramifiedColumns_fill_rows :\n  IsSpread (D.goodProjTranslate · ∘ₗ D.poincare ∘ₗ (c.1 • D.ramifyingOp .univ)) (D.b ^ 2)⁻¹"
+        }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "Data.ramifiedColumns_fill_rows",
+          "line_start": 24,
+          "line_end": 40,
+          "text": "  have := D.hasLogLower_of_le (le_sub_iff_add_le.2 D.le_of_hasLogBound : D.b ^ 9 ≤ D.N - 1)\n  have h := Fits.exists_translate_finrank_comap_le (ρ :=\n    .comp (D.principalRep _) (.mk' _ (by tauto))) (fun _ _ _ ↦ Space.inner_formRep ..) (fun _ ↦\n    (D.filling_fits.petersson_poincare · · (@reduceFamily_liftResidue ..))) (fun _ ↦\n    isCentralProj_sum_tupleIdem) (fun i ↦ (bad_share_le (M := P.Mω D.s) (q := D.g i) _ (9 * D.logB)\n    (card_resField_eq_levelPrime _ i) rfl (card_chosenPlaces _ i) D.nat_lt_of_hasLogBound\n    D.nat_lt_of_hasLogBound D.le_of_hasLogBound le_rfl D.le_of_hasLogBound).trans\n    (filling.eq_1 D ▸ D.le_of_hasLogBound)) (measureReal_pos_of_isLevel (K := D.chosenLevel))\n  erw [(?_ : Representation.asAlgebraHom _ _ = (principalRep ..).asAlgebraHom D.e₀), Shape.r,\n    card_rowIndex, ← Nat.card_congr (.piCurry _)] at h\n  simp_rw [IsSpread, ← D.columnCoords.finrank_eq, ← (D.columnCoords.ofSubmodule' _).finrank_eq] at h\n  refine fun F ↦ (h D.finrank_rows_le_mass F).imp' Sigma.uncurry fun _ h ↦\n    .trans (mod_cast finrank_mono fun _ ↦ by simpa using!\n    id) (((D.ramifyingOp_finrank_comap_and_short .univ _).1.trans (add_le_add h le_rfl)).trans ?_)\n  simp [← add_mul, add_assoc, card_piPlaces, filling]; gcongr; use D.le_of_hasLogBound\n  open Fint in simp_rw [asAlgebraHom_eq_sum, reindex_equiv (Equiv.piCurry _)]\n  simp [e₀, goodTupleFamilies, tupleIdem, Finset.prod_univ_sum, Fintype.prod_sigma]; rfl\n"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/Moments.lean": {
+      "git_blob": "ec2cb964ede0d5eeae41a077dc6dbfface9c0444",
+      "sha256": "8f270747f723ba07ae66bd21d245dd900c21b6762a60653b1f5be34045fa4925",
+      "declarations": [
+        {
+          "line_start": 40,
+          "line_end": 43,
+          "end_column": 94,
+          "declaration": "Filling.re_trace_besselS_le",
+          "statement": "lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdmissible] {i x} (hx :\n  IsCentralProj x) (b : (x.coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) :\n  (∑ s, x.coeff s * ∑ y : _ × _, S.amplitudeSum (S.ratMiddle E).besselS y.1\n  (Pi.mulSingle i s)⁻¹ y.1 (y.2, y.2) / S.unipCovolume).re ≤ (S.b ^ 4)⁻¹ * S.columnDim"
+        },
+        {
+          "line_start": 105,
+          "line_end": 107,
+          "end_column": 70,
+          "declaration": "Filling.energy_fixingSet_le",
+          "statement": "lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] Sg D :\n  energy (S.amplitudeSum .univ) (fixingSet Sg D) ≤ (1 - (S.b ^ 4)⁻¹) *\n  ((1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg)"
+        },
+        {
+          "line_start": 226,
+          "line_end": 229,
+          "end_column": 83,
+          "declaration": "Filling.sum_le_of_positive_type",
+          "statement": "lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ Θ s) (u : _ → V) (hu :\n  ∀ a b, ⟪u a, u b⟫_ℂ = Θ (a⁻¹ * b)) A (D : ∀ _, _) (hB : ∀ Ω, ∑ s with s ∈ Ω, Θ s ≤ energy\n  (S.amplitudeSum .univ) Ω) (hA : ∀ s, Θ s ≠ 0 → ∀ w ∈ A, s ∈ S.vectorFixer (i := 0) w (D w)) :\n  ∑ s, Θ s ≤ (1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #A"
+        },
+        {
+          "line_start": 262,
+          "line_end": 264,
+          "end_column": 98,
+          "declaration": "Filling.sum_norm_amplitudeSum_le",
+          "statement": "lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : ∑ a :\n  _ × _, ‖WithLp.toLp 2 fun b : _ × _ ↦ ∑ t, x.coeff t * (S.amplitudeSum (S.ratMiddle E).besselSᶜ\n  a.1 (Pi.mulSingle i t)⁻¹ b.1 (a.2, b.2) / S.unipCovolume)‖ ≤ (S.b ^ 4)⁻¹ * S.columnDim"
+        },
+        {
+          "line_start": 301,
+          "line_end": 307,
+          "end_column": 100,
+          "declaration": "Filling.Fits.exists_translate_finrank_comap_le",
+          "statement": "lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite ℂ V] {ρ :\n  Representation ℂ _ V} (hρ : ∀ s x y, ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {Q :\n  EuclideanSpace ℂ (_ × _) →ₗ[ℂ] V} (hQ : ∀ s x y, ⟪ρ s (Q (.single y 1)), Q (.single x 1)⟫_ℂ =\n  ofReal c * S.amplitudeSum .univ x.1 s y.1 (x.2, y.2)) (hg : ∀ i, IsCentralProj (g i)) (hb : ∀ i,\n  ((1 - g i).coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) (hc : 0 < c) (hD : finrank ℂ (ρ.asAlgebraHom\n  (piTensorElem g)).range ≤ Nat.card S.GRes * S.besselDegree * mass E 𝔰.r) : IsSpread\n  ((ρ.asAlgebraHom (piTensorElem g)).rangeRestrict ∘ₗ ρ · ∘ₗ Q) (19 / 2 * (S.b ^ 4)⁻¹)"
+        }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "Filling.Fits.exists_translate_finrank_comap_le",
+          "line_start": 308,
+          "line_end": 345,
+          "text": "  set R := ρ.asAlgebraHom (piTensorElem g); intro F φ; apply S.of_size_bounds; intros\n  obtain ⟨⟨t, ht⟩, G, B, o⟩ := (isSquare_iff.2 (mul_pos hc S.unipCovolume_pos).le).inv,\n    IsCentralProj.piTensorElem hg, S.amplitudeSum_split .univ (S.ratMiddle E).besselSᶜ,\n    (hg · |>.one_sub); let P := t • Q\n  have hu a b x y : ⟪ρ b (P (.single y 1)), ρ a (P (.single x 1))⟫_ℂ =\n      S.amplitudeSum .univ x.1 (a⁻¹ * b) y.1 (x.2, y.2) / S.unipCovolume := hρ a⁻¹ .. ▸ by\n    simp [← End.mul_apply, ← map_mul, P, ← mul_assoc, ← ofReal_mul, ← ht, hQ, field, hc.ne']\n  have pr {z} (hz : IsCentralProj z) y : ⟪_, _⟫_ℂ = _ :=\n    (hz.self_adjoint ρ 1 (innerₛₗ ℂ) hρ y _).trans congr(⟪y, $(hz.1.map ρ.asAlgebraHom) y⟫_ℂ)\n  have hb' i := add_le_add (S.re_trace_besselS_le (o i) (hb i)) ((sum_norm_amplitudeSum_le i\n    (o i)).trans' (sum_le_sum fun a _ ↦ (PiLp.norm_apply_le _ a).trans' (re_le_norm _)))\n  refine (exists_le_of_sum_le univ_nonempty (g := fun _ ↦ S.columnDim / 2 * (1 + 9 * (S.b ^ 4)⁻¹ +\n    φ)) ((sum_le_sum fun s _ ↦ finrank_sub_le_re_inner_dyadSum (stdOrthonormalBasis ..) (ρ s ∘ₗ P)\n    (ρ.asAlgebraHom (1 - piTensorElem g)) (F.comap (R.rangeRestrict ∘ₗ ρ s ∘ₗ Q)) (F.map\n    R.range.subtype) (Eq.trans_le ?_ (S.sum_norm_amplitudeSum_le 0 (.one_sub ⟨.zero, by simp⟩)))\n    fun _ ↦ (⟨_, F.smul_mem t ·, by simp [P, R]⟩)).trans ?_)).imp fun s h ↦ ?_\n  · congr! 2; ext; rw [← basisFun_inner]\n    simp [inner_sub_right, LinearMap.adjoint_inner_right, inner_single_left, hu,\n      amplitudeSum_besselS_one, ite_div, add_div, B, apply_ite, S.unipCovolume_pos.ne',\n      Finsupp.single_apply, MonoidAlgebra.one_def]; grind\n  · grw [← re_sum, ← sum_inner, re_le_norm, norm_inner_le_norm, ← sq_le_sq₀, mul_pow,\n      @norm_sq_eq_re_inner ℂ, inner_sum_sum_eq_card_mul (energy (S.amplitudeSum .univ) {·}) ?H]\n    simp [@norm_sq_eq_re_inner ℂ, ↓inner_dyadSum, apply_ite, ← Submodule.coe_inner, mul_pow,\n      ← show φ *\n      _ = _ from div_mul_cancel_of_imp (mod_cast by bound [F.finrank_le]), orthonormal_iff_ite.1]\n    grw [sum_le_of_positive_type (fun _ ↦ by unfold energy; positivity) _ ?H ∅ (fun _ ↦\n      ⟨⊤, 1, by simp⟩) _ nofun, hD, ← four_mul_le_sq_add]\n    simp [mainEnergy]; field_simp [mass_pos, besselDegree_pos, ne_of_gt]; any_goals positivity\n    repeat norm_num [energy, sum_filter, norm_sq_eq, sum_prod_type, sum_div, hu, div_pow,\n      @sum_comm S.Classes _ S.BesselCoord, @sum_comm S.GRes]\n  have k := univ.sum_nonneg' fun y ↦ pr (.piTensorElem o) (P (.single y 1)) ▸ inner_self_nonneg\n  simp [add_div, show piTensorElem (1 - g ·) = ∑ i,\n    piTensorElem (Pi.mulSingle i (1 - g i)) - (1 - piTensorElem g) by\n    ext; simp [← map_one piTensorElem, -map_one]; ring, ↓@norm_sq_eq_re_inner ℂ, ↓hρ, columnDim,\n    ↓pr G.one_sub, mul_add, mul_sum, @sum_comm (_ × _), asAlgebraHom_piTensorElem_mulSingle, B, (by\n    simpa using congr(ρ.asAlgebraHom $(G.2.commute (.single s 1)) ·).symm),\n    asAlgebraHom_eq_sum (ρ.comp _), by simpa using (hu · 1)] at *\n  linarith\n"
+        },
+        {
+          "declaration": "Filling.Fits.exists_translate_finrank_comap_le",
+          "line_start": 312,
+          "line_end": 314,
+          "text": "  have hu a b x y : ⟪ρ b (P (.single y 1)), ρ a (P (.single x 1))⟫_ℂ =\n      S.amplitudeSum .univ x.1 (a⁻¹ * b) y.1 (x.2, y.2) / S.unipCovolume := hρ a⁻¹ .. ▸ by\n    simp [← End.mul_apply, ← map_mul, P, ← mul_assoc, ← ofReal_mul, ← ht, hQ, field, hc.ne']\n"
+        },
+        {
+          "declaration": "Filling.Fits.exists_translate_finrank_comap_le",
+          "line_start": 328,
+          "line_end": 337,
+          "text": "  · grw [← re_sum, ← sum_inner, re_le_norm, norm_inner_le_norm, ← sq_le_sq₀, mul_pow,\n      @norm_sq_eq_re_inner ℂ, inner_sum_sum_eq_card_mul (energy (S.amplitudeSum .univ) {·}) ?H]\n    simp [@norm_sq_eq_re_inner ℂ, ↓inner_dyadSum, apply_ite, ← Submodule.coe_inner, mul_pow,\n      ← show φ *\n      _ = _ from div_mul_cancel_of_imp (mod_cast by bound [F.finrank_le]), orthonormal_iff_ite.1]\n    grw [sum_le_of_positive_type (fun _ ↦ by unfold energy; positivity) _ ?H ∅ (fun _ ↦\n      ⟨⊤, 1, by simp⟩) _ nofun, hD, ← four_mul_le_sq_add]\n    simp [mainEnergy]; field_simp [mass_pos, besselDegree_pos, ne_of_gt]; any_goals positivity\n    repeat norm_num [energy, sum_filter, norm_sq_eq, sum_prod_type, sum_div, hu, div_pow,\n      @sum_comm S.Classes _ S.BesselCoord, @sum_comm S.GRes]\n"
+        },
+        {
+          "declaration": "Filling.energy_fixingSet_le",
+          "line_start": 114,
+          "line_end": 131,
+          "text": "  grw [energy_le_of_linkEnergy_le _ (by tauto) (by tauto) (by simp) (fun s k ↦ ⟨Sg.image\n    fun w ↦ (⟨0, w⟩, (D w).1), (prod_image (by simp)).ge, forall_mem_image.2 (⟨_, k.1 · ·⟩)⟩)\n    (w := (1 + (S.b ^ 4)⁻¹) * y * S.mainEnergy) _ (by grw [← hy, ← ‹2 ≤ S.tailScale›]; bound)\n    {_Λ | Sg ≠ univ} (by\n    simp; intro; grw [← le_levelPrime, pow_mul _ 4 3, tailScale_pow_four]; simp [y, field,\n      S.card_chosenPlaces, *]\n    ring_nf; gcongr; lia), ← e, ← sub_nonneg]; field_simp; ring_nf; any_goals positivity\n  simp_rw [linkEnergy, Set.univ_inter, ← ENNReal.tsum_prod]\n  refine (tsum_subtype_support _).ge.trans (ENNReal.summable.tsum_le_of_sum_le fun F ↦ ?_)\n  choose t σ n ht L H H' using fun j : F ↦ S.exists_hasSum_cosetAmplitude (j.1.2 ∘ sq_eq_zero_iff.2\n    ∘ enorm_eq_zero.2) fun _ ⟨k, r, f⟩ l e ↦ j.1.1.2.2.1.2.2.elim j.1.1.2.2.2.2 fun ⟨w, z⟩ ↦ z l (by\n    erw [← r, leadingMinor, submatrix_submatrix, ← map_splitGram_latMiddle (reduceAt _),\n      ← Matrix.map_mul, submatrix_map,\n      ← RingHom.map_det, Subtype.ext (((Ô E).subtype.map_det _).trans _), map_zero]\n    erw [RingHom.mapMatrix_apply, ← submatrix_map, Matrix.map_mul, map_splitGram_latMiddle,\n      ← submatrix_submatrix, ← frameGram, congr(frameGram _ ($f).1.1), frameGram_termPosition,\n      submatrix_map, ← RingHom.map_det]; simpa)\n  simp (disch := bound) only [← ofReal_norm, ← ENNReal.ofReal_pow, ← F.sum_coe_sort,\n"
+        },
+        {
+          "declaration": "Filling.sum_le_of_positive_type",
+          "line_start": 230,
+          "line_end": 257,
+          "text": "  induction' A using WellFoundedGT.induction with A ih generalizing V Θ D\n  obtain ⟨hq, q, _⟩ := S.levelPrime_le 0, S.le_levelPrime 0, S.thousand_le_b, univ.sum_nonneg' h0,\n    S.ϱ_le_k; by_contra! hK\n  apply hK.not_ge\n    (le_of_mul_le_mul_left (.trans _ (energy_fixingSet_le A D)) (by bound [@one_lt_pow₀ ℝ]))\n  grw [← hB, one_sub_mul, sub_le_comm, ← sum_sdiff_eq_sub (by simp), ← sum_filter_ne_zero]\n  obtain hw | ⟨w, hw⟩ := em' (Exists (· ∉ A))\n  · rw [Finset.sum_eq_zero (by simp; grind [fixingSet])]; bound\n  choose! L hL using fun s (e : s ∉ S.fixingSet A D) h ↦ by simpa using (e ⟨hA s h, .inr ⟨w, ·⟩⟩)\n  grw [← Finset.sum_fiberwise _ L, sum_le_card_nsmul _ _ (3 * univ.sum Θ / S.b ^ 10)\n    fun l _ ↦ let F b := frameImage (cond b (S.latMiddle (ResField w.1)).splitGram 1) *\n      inclMatrix (ResField w.1) (Fin.castLE l.is_le)\n    (le_div_iff₀' (by bound)).2 (.trans ?_ ((card_mul_sum_det_le (.mk' (· 0 w) (by simp)) F h0 hu\n    (univ.sum Θ / S.b ^ (6 * 𝔰.k)) (by bound) fun b v hv ↦ by\n    grw [sum_filter, ih _ (ssubset_insert hw) _ (fun a ↦\n      basisFun _ ℂ (cond b invTransposeGL 1 (a 0 w) • F b *ᵥ v) ⊗ₜ[ℂ] u a) _\n      (Function.update D w ⟨b, _, (map_ne_zero_iff _ (inclMatrix_mulVecLin_injective (Fin.castLEEmb\n      l.is_le) _)).2 hv⟩) (.trans (by gcongr; bound) <| hB ·), ← hK] <;> simp\n      [*, apply_ite ofReal, ite_nonneg, pow_succ, field, inner, smul_smul, ← eq_inv_smul_iff]\n    · exact fun s h _ ↦ ⟨by cases b <;> simp [vectorFixer] <;> (repeat erw [mul_smul]) <;>\n        simpa [F, ← mul_inclMatrix, ← mulVec_mulVec, inv_smul_eq_iff] using! h.symm, by grind⟩\n    tauto).trans ?_))]\n  · simp [field]; grw [← le_self_pow₀, ← k_le_b, ← S.ϱ_le_k] <;> push_cast <;> nlinarith\n  · gcongr <;> simp [*, sum_nonneg', subset_iff, F, transpose_splitGram, mul_inclMatrix,\n      ← inclMatrix.eq_1, card_eq_nat_card, ↓card_resField_eq_levelPrime]; bound\n  grw [mul_div_left_comm, div_le_one_of_le₀]; linarith\n  grw [← sq_le_sq₀, mul_pow, sq_sqrt, card_eq_nat_card, card_resField_eq_levelPrime, hq, hq]\n  simp [← pow_mul, ← pow_add]; repeat bound [l.2]\n"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/PoincareSeries.lean": {
+      "git_blob": "737911da73203b5704ef225eec5ffe7c26cfc899",
+      "sha256": "edb910801e1254a61890a96ead60ffab5f87ce0cbb00939fe4a4b6edd2d4bd3b",
+      "declarations": [
+        {
+          "line_start": 177,
+          "line_end": 179,
+          "end_column": 87,
+          "declaration": "Filling.Fits.petersson_poincare",
+          "statement": "lemma petersson_poincare [StablyUnram E] {k s} (hs : Kf.reduceFamily _ k = Sigma.uncurry s) :\n  inner ℂ (V.formRep _ k (X.poincareMap.1 (.single a' 1)).1) (X.poincareMap.1 (.single a 1)) =\n  volume.real S.stdPrincipalLevel.carrier * S.amplitudeSum .univ a.1 s a'.1 (a.2, a'.2)"
+        }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "Filling.Fits.petersson_poincare",
+          "line_start": 180,
+          "line_end": 196,
+          "text": "  ((X.poincareMap.2 _).symm ▸\n  (integral_poincare _ le_rfl ((X.poincareMap.1 _).1.2.comp_mul_right k).conj).2 :).trans (by\n  erw [tsum_integral_apply (by fun_prop)\n    (by grw [enorm_toReal_smul_le]; use ((amplitudeAbs_lt_top_and_cut_le ..).1 _).2)]\n  simp [X.poincareMap.2, ← ((Equiv.inv _).trans X.ratEquiv.1).tsum_eq, conj_tsum,\n    cutBessel_ratEquiv_mul, -map_inv]\n  rw [mul_comm, ← integral_indicator_one S.stdPrincipalLevel.2.measurableSet,\n    ← integral_complex_ofReal, ← integral_mul_left_eq_self _\n    (X.finiteEquiv.symm ((S.h a.1)⁻¹ * S.inclHFin η)), ← ((volume_preserving_pi\n    fun _ ↦ measurePreserving_frameEquiv.comp (measurePreserving_mul_left ..)).symm\n    X.realHomeo.symm.toMeasurableEquiv).integral_comp', ← integral_prod_mul]\n  congr with g; simp [cutBessel, Set.indicator, X.mem_stdPrincipalLevel_iff,\n    ← tsum_mul_right]; split <;> simp\n  obtain ⟨⟨m, _⟩, n, _⟩ := ‹_›, (X.reduction_finiteEquiv_iff ..).2 ⟨_, hs⟩\n  rw [← tsum_subtype_eq_of_support_subset]; congr with γ\n  rw [ite_eq_left (.imp' (·⁻¹ * m * ⟨_, n⟩) (by simp_all) γ.2.2)]; simp [besselKernel]; ring\n  simp; intros; refine .imp' (m * ⟨_, n⟩ * ·⁻¹) ?_ ‹_ ∈ S.principalLevel›; simp_all)\n"
         }
       ]
     },
@@ -871,6 +1258,39 @@
           "end_column": 54,
           "declaration": "Data.finrank_rows_le_mass",
           "statement": "lemma Data.finrank_rows_le_mass : D.rowDim ≤\n  Nat.card D.G * D.filling.besselDegree * mass D.E D.r"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/SchurTest.lean": {
+      "git_blob": "bcb1fd28783bdeb4d0e3c7d83559d0ef99cecdea",
+      "sha256": "e36efec4c7ad6c7056c68f57d4b13ea37cb785a57664570ae4127ca86ed7c7dc",
+      "declarations": [
+        {
+          "line_start": 20,
+          "line_end": 20,
+          "end_column": 24,
+          "declaration": "Filling.energy",
+          "statement": "noncomputable def energy"
+        },
+        {
+          "line_start": 43,
+          "line_end": 44,
+          "end_column": 34,
+          "declaration": "Filling.energy_sub_cut_le",
+          "statement": "lemma energy_sub_cut_le : energy (S.amplitudeSum U - S.amplitudeSum (σ := .cut) U) Ω ≤\n  (S.b ^ 30)⁻¹ * S.besselEnergy"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/Setup.lean": {
+      "git_blob": "622e7ebe5c04b7ae87652e460762da7fb2e40727",
+      "sha256": "148ddf866f4f739c1ca72c8b3338043a4bea3713068b53d844cf5940d4c11706",
+      "declarations": [
+        {
+          "line_start": 276,
+          "line_end": 276,
+          "end_column": 14,
+          "declaration": "Filling.mainEnergy",
+          "statement": "def mainEnergy"
         }
       ]
     },
@@ -920,6 +1340,27 @@
       "sha256": "f639f87dd549954a36f7723b31c108b4dae9e0106dbd0b7969f0c14c78b386b7",
       "declarations": [
         {
+          "line_start": 60,
+          "line_end": 61,
+          "end_column": 44,
+          "declaration": "inner_dyadSum",
+          "statement": "@[simp] lemma inner_dyadSum {l} [Fintype l] (v : n → H) (w : l → H) : ⟪dyadSum b v, dyadSum b w⟫_ℂ =\n  ∑ x, ∑ y, ‖⟪w y, v x⟫_ℂ‖ ^ 2"
+        },
+        {
+          "line_start": 67,
+          "line_end": 70,
+          "end_column": 86,
+          "declaration": "finrank_sub_le_re_inner_dyadSum",
+          "statement": "lemma finrank_sub_le_re_inner_dyadSum [FiniteDimensional ℂ H] (P : EuclideanSpace ℂ n →ₗ[ℂ] H) (R :\n  End ℂ H) (U A : Submodule ℂ _) {ε} (k : ∑ x, ‖(P.adjoint ∘ₗ P - 1) (.single x 1)‖ ≤ ε)\n  (h : ∀ v ∈ U, P v - R (P v) ∈ A) : finrank ℂ U - ε - ∑ x, ‖R (P (.single x 1))‖ ^ 2 ≤\n  re ⟪dyadSum b (P <| .single · 1), dyadSum b (stdOrthonormalBasis ℂ A ·)⟫_ℂ"
+        },
+        {
+          "line_start": 90,
+          "line_end": 90,
+          "end_column": 80,
+          "declaration": "IsSpread",
+          "statement": "def IsSpread {W} [AddCommMonoid W] [Module ℂ W] (B : S → V →ₗ[ℂ] W) η"
+        },
+        {
           "line_start": 129,
           "line_end": 136,
           "end_column": 105,
@@ -967,6 +1408,26 @@
           "declaration": "New.zeta_zeros_on_line",
           "statement": "lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) :\n    RiemannZetaZerosOnLine"
         }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "New.grh",
+          "line_start": 181,
+          "line_end": 190,
+          "text": "  refine entireL_ne_zero_of_primeError_le (β := 8 * ε + 2⁻¹) (by grind)\n    (.of_mul_eq_one (9240 * q - 1) (by grind [natCast_self (18480 * q)]) :\n    IsUnit (9240 * q - 1 : ZMod (_ * q))) (fun d h ↦ ?_) ρ (by grind) _ induced\n  -- each prime `d` of the class gives parameters, and `eventually_primeError_le_rpow` is the bound\n  -- that is asked for\n  let P := mk _ d ⟨q, rfl⟩ d.2 (by\n    simp [← natCast_eq_zero_iff, h]; norm_cast; simp [↓natCast_eq_zero_iff, ← mul_assoc,\n      mul_dvd_mul_iff_right])\n  exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,\n    eventually_primeError_le_rpow P (by grind)⟩\n"
+        },
+        {
+          "declaration": "eventually_primeError_le_rpow",
+          "line_start": 151,
+          "line_end": 167,
+          "text": "  filter_upwards [h.elim (exists_data P), tendsto_log_atTop.const_mul_atTop (r := 1e6) (by bound)\n    ((isPolar_primeError PrimeSevenModEight.mod_eight (P.coprime_N₁_d\n    0).coprime_mul_right).exists_window_sub_mul_le (isPolar_primeError PrimeSevenModEight.mod_eight\n    P.d.coprime_one_left))] with x ⟨D, _, _, l, e, H'⟩ W\n  subst x; simp only [log_exp, Set.mem_preimage, ← exp_mul] at *\n  obtain := D.hasLogLower_of_le H', D.scale\n  -- move `log x₁` to a point `u` of the window where `R_{N₀} - (#tops / #thick) R₁ ≤ x ^ (-10⁶)`\n  obtain ⟨u, ⟨a, b⟩, w⟩ := W (towerDeg D.s / #D.thick) ⟨by bound, D.le_of_hasLogBound⟩\n  let D' := {D with logX₁ := u, scale := by grw [b, l] <;> grind}\n  have := D'.hasLogLower_of_le H'\n  calc primeError P.d P.N₀ D.x = D'.m * D'.remainder / D'.m / D'.a / #D.thick + (primeError P.d P.N₀\n      D'.x₁ - towerDeg D.s / #D.thick * primeError P.d 1 D'.x₁) := by simp [remainder_eq, tops,\n      card_placeClass_eq, field, HasLogBound.pos D', ne_of_gt]\n    _ ≤ D'.logB ^ 2 * D'.budget / D'.m / D'.a / #D.thick + exp\n      (-(1e6 * D.logX)) := by grw [star_inequality, w]\n    -- the first term is `f log⁵ b / (m #thick) ≤ φ(N₀) log⁶ b / √x`, and `log b = x ^ ε`\n    _ ≤ _ := D'.le_of_hasLogBound (by grind)\n"
+        },
+        {
+          "declaration": "eventually_primeError_le_rpow",
+          "line_start": 155,
+          "line_end": 167,
+          "text": "  subst x; simp only [log_exp, Set.mem_preimage, ← exp_mul] at *\n  obtain := D.hasLogLower_of_le H', D.scale\n  -- move `log x₁` to a point `u` of the window where `R_{N₀} - (#tops / #thick) R₁ ≤ x ^ (-10⁶)`\n  obtain ⟨u, ⟨a, b⟩, w⟩ := W (towerDeg D.s / #D.thick) ⟨by bound, D.le_of_hasLogBound⟩\n  let D' := {D with logX₁ := u, scale := by grw [b, l] <;> grind}\n  have := D'.hasLogLower_of_le H'\n  calc primeError P.d P.N₀ D.x = D'.m * D'.remainder / D'.m / D'.a / #D.thick + (primeError P.d P.N₀\n      D'.x₁ - towerDeg D.s / #D.thick * primeError P.d 1 D'.x₁) := by simp [remainder_eq, tops,\n      card_placeClass_eq, field, HasLogBound.pos D', ne_of_gt]\n    _ ≤ D'.logB ^ 2 * D'.budget / D'.m / D'.a / #D.thick + exp\n      (-(1e6 * D.logX)) := by grw [star_inequality, w]\n    -- the first term is `f log⁵ b / (m #thick) ≤ φ(N₀) log⁶ b / √x`, and `log b = x ^ ε`\n    _ ≤ _ := D'.le_of_hasLogBound (by grind)\n"
+        }
       ]
     },
     "grh-compact/src/New/RealPlace/BesselCut.lean": {
@@ -979,6 +1440,19 @@
           "end_column": 95,
           "declaration": "HasPeakAt.exists_cut_isCutPair",
           "statement": "lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ a, |l a| ≤\n  L) f [NeZero f] {n Y b x}\n  (H : HasPeakAt (I := I) l rep Y x (b ^ n)) (hR : besselSize x ≤ b ^ (5 * 𝔰.n)) (b2 : 2000 ≤ b)\n  (hM : n + 99 * 𝔰.r ^ 2 ≤ 𝔰.r ^ 3) (hb : 𝔰.r + L + 1 ≤ b ^ 4) (hf : 3 * 𝔰.r ^ 3 * f ≤ A) : ∃ F V :\n  C(_, _), convolve F (l.formalDegree * l.psiInFrame ·) = F ∧ IsCutPair b f rep (·.rec F V)"
+        }
+      ]
+    },
+    "grh-compact/src/New/Rows/GluedFormTheta.lean": {
+      "git_blob": "c5f883f964a7a968320874ac8edad52a14678c3e",
+      "sha256": "6de1aeb367cb92dc71b5c154f69c8a7e57f6fa2c81dd201f03a732470de3a790",
+      "declarations": [
+        {
+          "line_start": 33,
+          "line_end": 38,
+          "end_column": 88,
+          "declaration": "Data.depth_indicator_jet",
+          "statement": "lemma Data.depth_indicator_jet {P} (D : Data P) (m : _ → ℕ) (hm : ∀ σ, D.nominalWeight σ ≤ m σ ∧\n  m σ ≤ D.nominalWeight σ + D.x ^ 42) : ∃ t ≠ 0, (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ exp (D.f * D.m / D.k *\n  D.b)) ∧ ∀ 𝔪, 𝔪.ideal = .span {D.piGBar} → ∀ p [Fact p.Prime] [PadicPlace p], ∃ α x₀,\n  (∀ σ, ∑ i, α (σ, i, ()) = m σ) ∧ p ^ (-D.forcedPart p) ≤ ‖ιₚ (P.vacuumScale D.s ^ 12 / t * (∏ σ,\n  (m σ)!) * coeff α (Space.jetSeries _ (conj ↑D.piG * P.jetScale D.s)\n  (modDatum (stdSpace _ _) (stdSpace _ (Fin 12)) 𝔪 (Pi.single x₀ 1) vacVector)))‖"
         }
       ]
     },
@@ -995,10 +1469,51 @@
         }
       ]
     },
+    "grh-compact/src/New/Rows/MonomialCoefficientVector.lean": {
+      "git_blob": "18eefab455e1da09f1ad14995afb31a9da4c1959",
+      "sha256": "340113c64f839b09e2f7551f768598110bd27f1a9245bcc1177b0db1629dae9d",
+      "declarations": [
+        {
+          "line_start": 38,
+          "line_end": 39,
+          "end_column": 95,
+          "declaration": "Data.iota_goodProjTranslate_apply",
+          "statement": "lemma Data.iota_goodProjTranslate_apply {P} {D : Data P} ϑ s z g : (ι ϑ (D.goodProjTranslate s\n  z).1).1 g = ∑ t, (Nat.card D.G * D.e₀.coeff t) • (ι ϑ z).1 (g * groupLift ϑ (t * s))"
+        },
+        {
+          "line_start": 47,
+          "line_end": 49,
+          "end_column": 80,
+          "declaration": "Data.goodProjTranslate_mem_integralForms",
+          "statement": "lemma Data.goodProjTranslate_mem_integralForms {P} {D : Data P} {l} [Fact l.Prime] (j :\n  PadicPlace l) {ϑ} {a : ℂ} {z} (h : a • iotaAtLevel ϑ z ∈ LevelForm.integralForms j) s :\n  a • iotaAtLevel ϑ (D.goodProjTranslate s z).1 ∈ LevelForm.integralForms j"
+        },
+        {
+          "line_start": 58,
+          "line_end": 60,
+          "end_column": 98,
+          "declaration": "Data.normSqAt_goodProjTranslate_le",
+          "statement": "lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {z s B} (h : ∀ g,\n  weylNormSq (σ ∘ (D.ι .one z).1 g)\n  ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).1).normSqAt σ ≤ exp (D.x ^ 99 + B)"
+        }
+      ]
+    },
     "grh-compact/src/New/Rows/RowVolume.lean": {
       "git_blob": "925de9c592b40763516e70ddeae48b4ad1a35b88",
       "sha256": "430308a571735bfa3e62639ea23cee1ddb667f88bc80e50a606e73f7ec1deecd",
       "declarations": [
+        {
+          "line_start": 15,
+          "line_end": 17,
+          "end_column": 68,
+          "declaration": "normDet_sq_eq_pow_mul_det",
+          "statement": "lemma normDet_sq_eq_pow_mul_det [Module.Finite ℂ U]\n    (u : U →ₗ[ℂ] V) (S : End ℂ U) {a} (h : ∀ x y, inner ℂ (u x) (u y) =\n  a * inner ℂ x (S y)) : u.normDet ^ 2 = a ^ finrank ℂ U * S.det"
+        },
+        {
+          "line_start": 23,
+          "line_end": 23,
+          "end_column": 55,
+          "declaration": "Data.liftVolume",
+          "statement": "noncomputable def Data.liftVolume (ϑ : D.MFoldTwist) j"
+        },
         {
           "line_start": 27,
           "line_end": 27,
@@ -1081,6 +1596,13 @@
           "end_column": 76,
           "declaration": "Data.mu₀_hasWeight",
           "statement": "lemma mu₀_hasWeight : (D.μ₀ j).HasWeight (-D.w j ·) (D.ω ^ (j : ℤ))"
+        },
+        {
+          "line_start": 314,
+          "line_end": 314,
+          "end_column": 8,
+          "declaration": "Data.e₀",
+          "statement": "def e₀"
         }
       ]
     },
@@ -1149,6 +1671,27 @@
         }
       ]
     },
+    "grh-compact/src/New/Trace/BadShare.lean": {
+      "git_blob": "c11125394c77115db75179ba513fbcfce13e5d39",
+      "sha256": "ad3d8e9ae6d0904baabb18a0542f8ad5a1ef9d8b407f6f4690a44d43f03bea1f",
+      "declarations": [
+        {
+          "line_start": 92,
+          "line_end": 96,
+          "end_column": 93,
+          "declaration": "bad_share_le",
+          "statement": "lemma bad_share_le {n ι} [Fintype n] [Fintype ι] {k : ι → _}\n    [∀ w, Field (k w)] [∀ w, Finite (k w)] {q M r f : ℕ} [NeZero M] (ε L : ℝ) (hq : ∀ w, .card (k w)\n    = q) (hr : card n = r) (hf : card ι = f) (hn : 1 < r) (h2 : r < q) (hε : ε ≤ 1)\n    (hs : (1 + M + 2 * r) / q ≤ ε) (hL : 2 * r * (2 * (r * .log q) + 1) * L ≤ f) :\n    ((1 - ∑ c ∈ goodTuples M r, tupleIdem (k := k) n c).coeff 1).re ≤ f * ε + exp (-L)"
+        }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "bad_share_le",
+          "line_start": 97,
+          "line_end": 114,
+          "text": "  rw [← le_div_iff₀' (by positivity)] at hL; let m : ℝ := (1 - r / q) / q ^ r\n  have h1 := hn.trans h2\n  obtain ⟨_ : 0 ≤ m, _⟩ := by simp [field, h2.le], one_lt_pow hn.ne_bot h1\n  have B w : #{c ∈ monicsOfDegree (k w) r | ¬IsPrimitiveLabel r c} • m ≤ 1 - L / f := by\n    grw [hL, div_right_comm, div_self_le_one, (by simp [field] : m ≤ 1 / ↑(q ^ r)), nsmul_eq_mul,\n      filter_not, cast_card_sdiff (by simp), sub_mul]\n    gcongr; simp_all [monicsOfDegree, ofEquiv_card, field]; field\n    grw [(by lia : q ^ r ≤ (q ^ r - 1) * 2), cast_mul, le_totient_mul_log, ←\n      (@hasEnoughRootsOfUnity (k w) _ _ ⟨by simp [Ne.pos, hn.ne_zero, ← hq\n      w]⟩).1.choose_spec.card_primitiveRoots, sub_le] <;> simp [field, ← cast_mul, *]\n    apply card_le_mul_card_image_of_maps_to (f := minpoly _) <;>\n      simp_intro ξ g [monicsOfDegree, IsPrimitiveLabel, IsLabel, *]\n    obtain ⟨⟨⟩, ⟨_, d⟩, i⟩ := hq w, (pow_pred_eq_one_iff ‹_›).1 g.1, (isAlgebraic _).isIntegral.1 ξ\n    have := (g.2 _ (root_pow_card_pow_pred_eq_one (irreducible i) (by aesop) (by simp)).1).antisymm\n      (pow_sub_one_dvd_pow_sub_one _\n      ((root_pow_card_pow_eq_self_iff (irreducible i) (by simp)).1 d))\n    simp_all [monic, irreducible]; use Nat.pow_right_injective h1 (by lia), ξ, by simp\n    grw [card_le_degree_of_subset_roots (p := ξ.map (algebraMap ..)) fun _ ↦ _] <;> aesop\n"
+        }
+      ]
+    },
     "grh-compact/src/New/Trace/GoodFormTransfer.lean": {
       "git_blob": "464999652ab3053d94e62b0da003053ed5820d41",
       "sha256": "461f22cd40b4e243bf067c3c9d0394cab62d8be2ef387cb2c0f6e8d240667930",
@@ -1159,6 +1702,47 @@
           "end_column": 42,
           "declaration": "Data.finrank_rows_eq_finrank_goodForms",
           "statement": "lemma finrank_rows_eq_finrank_goodForms (j : D.LiftIndex) : D.rowDim =\n    finrank ℂ (D.goodForms (D.spaceW j))"
+        }
+      ]
+    },
+    "grh-compact/src/New/TwistedHecke/Counting.lean": {
+      "git_blob": "42f70c497698b45ac20533664cb50929222151b9",
+      "sha256": "4f53c209c08f8c7d9229b11c308bbef45ef508c5f6e2e26a83de69f78ea010e4",
+      "declarations": [
+        {
+          "line_start": 49,
+          "line_end": 51,
+          "end_column": 80,
+          "declaration": "TwistingData.finrank_excessCond_le_volume",
+          "statement": "lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a') n h :\n    finrank K (T.excessCond n a a' ⊥ h) ≤ (parahoric W (↑)).relIndex (levi W (twoBlock k a')) *\n  volume.real (T.excessCone a' (h + N * (k + 1)) ∩ slab k fun _ ↦ n + k + 1)"
+        },
+        {
+          "line_start": 131,
+          "line_end": 132,
+          "end_column": 88,
+          "declaration": "TwistingData.exists_mem_excessCone_mem_Icc",
+          "statement": "lemma TwistingData.exists_mem_excessCone_mem_Icc (ha : a.1 + 1 = a') :\n    ∃ σ ∈ T.excessCone a' (-1), σ ∈ Set.Icc 0 fun _ ↦ (T.P ^ (3 * a'.1) : ℝ)"
+        },
+        {
+          "line_start": 149,
+          "line_end": 150,
+          "end_column": 111,
+          "declaration": "volume_sum_mem_Icc_le",
+          "statement": "lemma volume_sum_mem_Icc_le {n} {d D : ℝ} (hd : d ≤ D) : volume\n    {y : Fin n.succ → ℝ | (∀ b, 0 ≤ y b) ∧ univ.sum y ∈ Set.Icc (d - 1) d} ≤ ‖D ^ n / n !‖ₑ"
+        },
+        {
+          "line_start": 163,
+          "line_end": 163,
+          "end_column": 53,
+          "declaration": "HeckeSizes",
+          "statement": "def HeckeSizes (P d N k n r ℓ : ℕ) (κ y z : ℝ)"
+        },
+        {
+          "line_start": 173,
+          "line_end": 175,
+          "end_column": 83,
+          "declaration": "TwistingData.index_mul_finrank_excessCond_le",
+          "statement": "lemma TwistingData.index_mul_finrank_excessCond_le [CharP K T.p] (ha : a.1 + 1 = a') {n ℓ h κ z}\n  (big : HeckeSizes T.P T.o₀ N k n a' ℓ κ h z) : (parahoric W (twoBlock k a')).index * finrank K\n  (T.excessCond n a a' ⊥ h) ≤ (1 + κ) * Fintype.card (Monomials (Fin k) n) ^ N"
         }
       ]
     },

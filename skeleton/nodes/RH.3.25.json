@@ -1,0 +1,89 @@
+{
+  "id": "RH.3.25",
+  "title": "A height witness directly for the ratio of squared volumes",
+  "title_ko": "체적 제곱의 비에 곧바로 주는 높이 증거",
+  "statement_md": "Let x be a basis, let the reference lift be injective with conjugate Gram bound exp(α), and let the nonzero local scalars have inverse squared norms of height ≤g. Suppose local loss budgets sum to at most δ and for each identification integral pairings and recombining matrices satisfy the two local hypotheses in one_determinant with k auxiliary directions. Then the squared norm-determinant ratios have compact height ≤α+2δ+kg. (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "statement_md_ko": "기저 x와 단사인 기준 올림을 택하고 기준 그람 행렬식의 켤레 노름이 exp(α) 이하라 하자. 0이 아닌 국소 스칼라의 노름 제곱 역수의 높이는 g 이하라고 하자. 국소 손실의 비용 합이 δ 이하이고 각 동형에서 쌍과 행 결합 행렬들이 보조 방향 k개에 대한 one_determinant의 두 국소 조건을 만족하면 노름 행렬식 제곱들의 비의 압축판 높이는 α+2δ+kg 이하이다. (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "proof_md": "Use the reference Gram determinant as a nonzero multiplier. At an identification j and at j after conjugation, recombine the twisted lifted basis using the supplied matrices. Every entry of the mixed pairing matrix is integral, so the determinant has norm ≤1. Its expansion contains the Gram determinant and both carrying determinants; their lower bounds cost 2e(ℓ), with the scalar factors accounting for k directions. Convert each Gram determinant to a squared lift volume times the source Gram determinant, cancel the common factor, and multiply the height witness by the kth power of the one for the inverse squared scalar. See OneDeterminant.lean:137–149. (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "proof_md_ko": "기준 그람 행렬식을 0이 아닌 공통 승수로 쓴다. 동형 j와 켤레를 먼저 취한 j 각각에서 주어진 행렬로 비튼 기저상을 다시 결합한다. 혼합 내적 행렬의 각 성분이 정수적이므로 그 행렬식의 노름은 1 이하이다. 행렬식을 전개하면 그람 행렬식과 두 행 결합 행렬식이 나타나며, 둘의 하계에서 2e(ℓ)의 비용이 든다. 스칼라 인자는 k개 보조 방향에 대응한다. 그람 행렬식을 올림 체적과 원래 그람 행렬식의 곱으로 바꾸어 공통 인자를 지우고, 스칼라 노름 제곱 역수의 높이 증거를 k제곱해 곱한다(OneDeterminant.lean:137–149). (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "one_determinant",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 129,
+        "line_end": 136,
+        "end_column": 105,
+        "statement_sha256": "eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7",
+        "role": "Builds the global ratio witness from two local determinants and the reference Gram multiplier."
+      },
+      {
+        "declaration": "Data.heightLe_volume_rows",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 39,
+        "line_end": 40,
+        "end_column": 96,
+        "statement_sha256": "d31d33259638299e055d9ef0f6cec2882ee53b44fcc2f0a59f26ada6bb8b4592",
+        "role": "Applies the ratio bound after adjoining short auxiliary rows."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: the readable baseline and its hypotheses are recorded on RH.2.T.10; this branch records the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "edition_notes_md": "Both arguments charge the two local matrices twice in total. G T.10 isolates a scaled twisted Gram determinant of height ≤2δ. Compact directly bounds a ratio and takes the reference conjugate and scalar-height budgets as additional inputs. For tracking the factor 2 I would read G T.10 with T.20; for seeing the denominator and all three terms of the final budget in one place I would use compact.",
+  "edition_notes_md_ko": "양쪽 모두 두 국소 행렬에서 손실이 두 번 들어간다. G T.10은 정규화한 비튼 그람 행렬식의 높이 ≤2δ를 떼어내고, 압축판은 기준 켤레 경계와 스칼라 높이를 추가로 받아 곧바로 비를 제어한다. 계수 2를 점검할 때는 G의 T.10과 T.20을, 분모와 최종 예산 세 항을 함께 점검할 때는 압축판을 권한다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "one_determinant",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

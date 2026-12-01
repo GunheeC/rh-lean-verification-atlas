@@ -1,0 +1,107 @@
+{
+  "id": "RH.3.24",
+  "title": "Require nonvanishing first at the reference lift",
+  "title_ko": "기준 올림에서 먼저 필요한 비영성",
+  "statement_md": "For the forward volume ratio in one_determinant take a basis x of W and assume injectivity of the reference lift u₀. Given the conjugate Gram bound, local pairing integrality, matrix determinant bounds and nonzero denominator scalars of the indicated heights, normDet(uθ)²/normDet(u₀)² has the stated height bound. The numerator lift need not be assumed injective in that estimate. (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "statement_md_ko": "one_determinant의 정방향 체적비에서는 W의 기저 x와 기준 올림 u₀의 단사성을 가정한다. 켤레 그람 경계, 국소 쌍의 정수성, 행렬식 경계와 비영 분모 스칼라의 높이 경계가 주어지면 normDet(uθ)²/normDet(u₀)²에 높이 경계가 생긴다. 이 추정에는 분자의 올림이 단사라는 가정이 없다. (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "proof_md": "Independence of x and injectivity of u₀ imply independence of its lifts; the Gram determinant at the reference lift is therefore nonzero. Use it as the common multiplier in the height witness. For the reverse ratio used in the final inequality, compact separately obtains nonvanishing of each concrete 𝔷(ϑ) from the full-chain injection restricted to rows and the kernel criterion for normDet (RowVolume.lean:27–30,50–51; LongForms.lean:65–69). (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "proof_md_ko": "x의 독립성과 u₀의 단사성으로 기준 올림의 기저상도 독립이며 그 그람 행렬식은 0이 아니다. 이 값을 높이 증거의 공통 승수로 쓴다. 최종 부등식의 역방향 비에는 각 𝔷(ϑ)≠0이 별도로 필요하다. 압축판은 행들에 제한한 전체 사슬의 단사성과 normDet의 핵 판정으로 이를 얻는다(RowVolume.lean:27–30,50–51 및 LongForms.lean:65–69). (one_determinant, grh-compact/src/New/Heights/OneDeterminant.lean:129)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "one_determinant",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 129,
+        "line_end": 136,
+        "end_column": 105,
+        "statement_sha256": "eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7",
+        "role": "Requires only reference-lift injectivity for the forward volume-height bound."
+      },
+      {
+        "declaration": "Data.volume_iota_eq_prod_liftVolume",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 37,
+        "line_end": 38,
+        "end_column": 76,
+        "statement_sha256": "ac4774638c5188d1772bb0855e0fad4bd61623d6067a910123c75e3e3f0e52fa",
+        "role": "Supplies nonvanishing of every concrete volume for the later inverse ratio."
+      },
+      {
+        "declaration": "Data.iotaAtLevel_injective",
+        "path": "grh-compact/src/New/Exchange/ChainNorms.lean",
+        "line_start": 53,
+        "line_end": 53,
+        "end_column": 75,
+        "statement_sha256": "ad9561a2d0c16db337eec57b8382faf6712df9f4dd8c42f356e9e7e973a196bb",
+        "role": "Provides the concrete full-chain injection."
+      },
+      {
+        "declaration": "Data.integral_forms_long",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 63,
+        "line_end": 64,
+        "end_column": 12,
+        "statement_sha256": "9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d",
+        "role": "Uses all-twist nonvanishing when opposite ratios cancel."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: the readable baseline and its hypotheses are recorded on RH.2.T.9; this branch records the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "edition_notes_md": "Both branches justify division by lift volumes. G T.9 gives a reusable implication for any injective twist, while compact separates the forward ratio's single nonzero denominator from the stronger nonvanishing required to cancel opposite ratios. For the division in the forward estimate I would read compact line 137 first; for all twists the two-line G criterion is clearer.",
+  "edition_notes_md_ko": "두 분기는 올림의 체적으로 나눌 근거를 준다. G T.9는 임의의 단사 꼬임에 재사용할 함의를 준다. 압축판은 정방향 비의 분모 하나와 두 방향 비의 상쇄에 필요한 전체 체적의 비영성을 서로 다른 자리에서 확보한다. 정방향 나눗셈은 압축판 137행, 모든 꼬임에 쓸 판정은 G의 두 줄을 먼저 권한다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "one_determinant",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

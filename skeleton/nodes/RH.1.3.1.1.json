@@ -11,7 +11,9 @@
   "proof_md": "Apply the pinned Chebyshev inequality to t. The zero-index term and the term at 1 vanish. Since exp 2>4, log 4<2 and log 4+4<6. Multiplying this numerical bound by the nonnegative t gives the version used to control the weighted counting error.",
   "edition_notes_md": "G bounds log 4 by 2 explicitly to replace the library constant by 6. G: `New.sum_Icc_vonMangoldt_le_six_mul` (grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:39–39). TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73).",
   "children": [],
-  "alt_proofs": [],
+  "alt_proofs": [
+    "RH.3.3"
+  ],
   "anchors": {
     "O": null,
     "G": [
@@ -73,5 +75,6 @@
       "line_start": 38,
       "line_end": 43
     }
-  ]
+  ],
+  "compact_route_relation": "bypass"
 }

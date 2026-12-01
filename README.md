@@ -8,16 +8,17 @@ AI cross-reviewed; not a claim that RH is proved
 
 [Weekly packet · draft](weekly/2026-W49/PACKET.md) · [Packet calendar and PDFs](weekly/README.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
 
-[Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [Reduction line coverage](skeleton/evidence/reduction_coverage.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
+[Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [Compact proof routes](skeleton/evidence/compact_routes.md) · [Reduction line coverage](skeleton/evidence/reduction_coverage.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
 
 | Indicator | Evidence |
 |---|---|
-| Nodes (total / statement only / drafted / open / judged) | 172 / 37 / 135 / 0 / 0 |
+| Nodes (total / statement only / drafted / open / judged) | 197 / 37 / 160 / 0 / 0 |
 | Logged human hours (week / cumulative) | 0 / 0 |
 | Median hours per judged node | insufficient data |
 | Active judges / specialists (4 weeks) | 0 / 0 |
 | Matched / estimated Lib units | 0 / 300 |
 | Projected finish year | insufficient data |
+| Compact-only comparison nodes within the total | 25 |
 | O | 40e56bab · 175,187 files · 17,374,215 physical lines |
 | G | 72fead10 · 803 files · 477,124 physical lines · 299,902 code lines |
 | G-compact | 72fead10 · 794 files · 112,827 physical lines · 76,149 code lines |

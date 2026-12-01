@@ -1,0 +1,107 @@
+{
+  "id": "RH.3.19",
+  "title": "Cancel both compact volume ratios before taking the product formula",
+  "title_ko": "압축판에서 두 체적비를 상쇄한 뒤 곱공식 적용",
+  "statement_md": "Suppose n independent rows occupy at least (1−4/b²) times the row dimension r, have index bounded by δ and untwisted squared covolume at most exp(V) at each automorphism. Then r(mainHeight−3 logB·budget) ≤ V+2δ. (Data.integral_forms_long, grh-compact/src/New/Endgame/LongForms.lean:63)",
+  "statement_md_ko": "독립인 n개의 행이 행 공간 차원 r의 (1−4/b²)배 이상이고, 지표가 δ 이하이며 모든 자기동형에서 비틀지 않은 여체적 제곱이 exp(V) 이하라고 하자. 그러면 r(mainHeight−3 logB·budget)≤V+2δ이다. (Data.integral_forms_long, grh-compact/src/New/Endgame/LongForms.lean:63)",
+  "proof_md": "Choose a fit twist for each identification and put R=𝔷(θ)/𝔷(1). The row bound gives height ≤V+2δ+rb for R. Factoring the concrete lift gives height ≤2r(2 logB·budget−mainHeight) for R⁻². The checked project formula gives nonzero volumes, so R²R⁻² is the constant family 1. Add the two height budgets after squaring the first; HeightLe.nonneg then supplies the inequality after using b≤logB·budget. LongForms.lean:65–71 performs this cancellation. (Data.integral_forms_long, grh-compact/src/New/Endgame/LongForms.lean:63)",
+  "proof_md_ko": "각 동형에서 적합한 꼬임을 골라 R=𝔷(θ)/𝔷(1)로 둔다. 행의 높이 추정으로 R의 예산은 V+2δ+rb이다. 구체적 올림의 분해로 R⁻²의 예산은 2r(2 logB·budget−mainHeight)이다. 체적이 0이 아니므로 R²R⁻²는 상수족 1이다. 첫 경계를 2배한 뒤 둘째와 더하고 HeightLe.nonneg와 b≤logB·budget을 적용한다(LongForms.lean:65–71). (Data.integral_forms_long, grh-compact/src/New/Endgame/LongForms.lean:63)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Data.integral_forms_long",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 63,
+        "line_end": 64,
+        "end_column": 12,
+        "statement_sha256": "9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d",
+        "role": "Rejoins the downstream lower bound through the product of opposite ratio heights."
+      },
+      {
+        "declaration": "Data.heightLe_volume_rows",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 39,
+        "line_end": 40,
+        "end_column": 96,
+        "statement_sha256": "d31d33259638299e055d9ef0f6cec2882ee53b44fcc2f0a59f26ada6bb8b4592",
+        "role": "Bounds R from the almost-full row family."
+      },
+      {
+        "declaration": "Data.heightLe_volume_ratio_sq",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 19,
+        "line_end": 20,
+        "end_column": 105,
+        "statement_sha256": "2db0e6ad40f0e263ab54cdc2e67a2a728d1126e6781db95a2effd6e6d577eefd",
+        "role": "Bounds the inverse square using lift-volume factorization."
+      },
+      {
+        "declaration": "HeightLe.nonneg",
+        "path": "grh-compact/src/New/Heights/Heights.lean",
+        "line_start": 65,
+        "line_end": 65,
+        "end_column": 50,
+        "statement_sha256": "4c68674689b2fa5ce98341fab9c056e04fc0d04e302c268338c2501c665694af",
+        "role": "Nonnegativity of the height of 1 via the rational product formula."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: the readable baseline and its hypotheses are recorded on RH.2.T.2; this branch records the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "edition_notes_md": "The common destination is the lower bound for long integral forms. Compact changes the intermediate claim: it applies nonnegativity to 1, while G T.2 treats an arbitrary nonzero constant z with an archimedean bound. For this application I would start with compact lines 65–69 because R²R⁻²=1 displays exactly why nonvanishing matters. For the arbitrary-z lemma read G.",
+  "edition_notes_md_ko": "두 경로는 긴 정수적 형식의 하계를 얻는다. 압축판에서는 높이의 비음성을 1에 적용하고, G의 T.2는 아르키메데스 상계가 있는 임의의 0 아닌 상수 z를 다룬다. 응용을 읽을 때는 R²R⁻²=1에서 비영 조건의 쓰임이 바로 보이는 압축판 65–69행을 먼저 권한다. 임의의 z에 대해서는 G를 읽는 편이 명확하다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Data.integral_forms_long",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

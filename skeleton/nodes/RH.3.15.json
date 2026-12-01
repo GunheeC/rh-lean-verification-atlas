@@ -1,0 +1,121 @@
+{
+  "id": "RH.3.15",
+  "parent": "RH.2.B.7",
+  "title": "Count discarded polynomial labels and contract their tensor projections",
+  "title_ko": "제외한 다항식 표지의 비중과 텐서 사영",
+  "statement_md": "For f finite fields of cardinality q and local rank 1<r<q, let g be the sum of the tuple idempotents for the compact good polynomial labels at a positive integer M. They avoid M-th roots of unity as roots, satisfy the label conditions at all places and have at least one primitive label. If (1+M+2r)/q≤ε≤1 and 2r(2r log q+1)L≤f, then Re(1−g)(1)≤fε+exp(−L). Here (1) means the coefficient of the identity in the group algebra; see goodTuples and bad_share_le (grh-compact/src/New/Trace/BadShare.lean:54–57,88–96).",
+  "statement_md_ko": "크기가 q인 유한체 f개와 1<r<q를 고정한다. 양의 정수 M에 대해 유효한 표지 조건을 모두 만족하고 M차 단위근을 뿌리로 갖지 않으며 한 자리 이상에서 원시인 표지 튜플들의 멱등원을 더해 g를 만든다. (1+M+2r)/q≤ε≤1이고 2r(2r log q+1)L≤f이면 1−g의 항등원 계수 실수부는 fε+exp(−L) 이하이다.",
+  "proof_md": "At each place, count degree-r monic polynomials which avoid the forbidden roots and repeated factors. A union bound over f places contributes fε. Count primitive labels separately using primitive roots and their minimal polynomials; the product of the nonprimitive shares at all f places is at most exp(−L). The tuple-idempotent coefficient at one converts these counts into the share removed by the group-algebra projector. Centrality follows from orthogonal label idempotents (isCentralProj_sum_tupleIdem, grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean:114–125). In Data.ramifiedColumns_fill_rows (grh-compact/src/New/Filling/FillingTheorem.lean:24–40), choose q to be each designated level prime, M=P.Mω(s), L=9log b. The data bounds give Re(1−gᵢ)(1)≤b⁻⁸/2. Expanding the product of finite sums and reindexing the tuples identifies the action of their tensor product with e₀. See bad_share_le (BadShare.lean:97–132) and Data.e₀ (grh-compact/src/New/Seesaw/IndexTypes.lean:308–314).",
+  "proof_md_ko": "각 자리에서 금지된 뿌리나 제곱 인수를 가진 표지를 세고 합집합 상계로 fε를 얻는다. 원시근의 최소다항식 개수를 별도로 추정하면 모든 자리가 동시에 비원시일 비중은 exp(−L) 이하이다. 직교하는 표지 멱등원들의 곱과 합이 해당 계수와 사영을 준다. 압축판 채움 정리는 각 레벨 소수 q에 M=P.Mω(s), L=9log b를 대입하여 b⁻⁸/2를 얻고, 유한합의 첨자를 재배열해 텐서 사영과 e₀의 작용을 맞춘다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "bad_share_le",
+        "path": "grh-compact/src/New/Trace/BadShare.lean",
+        "line_start": 92,
+        "line_end": 96,
+        "end_column": 93,
+        "statement_sha256": "d9ef860ec735e25da35999cfa113256e6c216e7522e7221452bfb73c9baaab9c",
+        "role": "Finite-field label count controlling the identity coefficient.",
+        "proof_span": {
+          "line_start": 97,
+          "line_end": 114,
+          "sha256": "9fb9b1d5d6d7b062ec4ec0a819f958f76fc414c219d41eded3967b62a3e5fec0"
+        }
+      },
+      {
+        "declaration": "isCentralProj_sum_tupleIdem",
+        "path": "grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean",
+        "line_start": 124,
+        "line_end": 124,
+        "end_column": 91,
+        "statement_sha256": "d2195dcc7a641ffdef838bfe68872c55b785b3212023076d5ee7945532e51700",
+        "role": "Central sum of orthogonal tuple idempotents."
+      },
+      {
+        "declaration": "Data.e₀",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 314,
+        "line_end": 314,
+        "end_column": 8,
+        "statement_sha256": "1d7ae5736032c85a50b917530d0166b3918a99443e889444bc5aa55dfa44ba1e",
+        "role": "The global sum defining the compact good projector."
+      },
+      {
+        "declaration": "Data.ramifiedColumns_fill_rows",
+        "path": "grh-compact/src/New/Filling/FillingTheorem.lean",
+        "line_start": 22,
+        "line_end": 23,
+        "end_column": 105,
+        "statement_sha256": "b50948183470428788b416df0324a9e4f2e5b250deb2d4b770136f4765cfb6b5",
+        "role": "Specializes the local bound and reindexes the projected action.",
+        "proof_span": {
+          "line_start": 24,
+          "line_end": 40,
+          "sha256": "2f3cee6de02b8c0809953a6f0e407cb388485b72c60826446a08f75885fd17c5"
+        }
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: this branch follows a compact-edition argument. See RH.2.B.7 for the distinct readable-edition statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory"
+  ],
+  "edition_notes_md": "RH.2.B.7 packages centrality, complementary share and equality of represented projectors in one theorem. Compact proves the same three facts where the translate argument needs them, by applying its general polynomial-count estimate at each prime. G is shorter for checking all three statements together; compact is clearer for tracing how the exceptional-root and nonprimitive-label losses enter separately.",
+  "edition_notes_md_ko": "RH.2.B.7은 중심성, 보충 사영의 비중, 두 사영의 작용 일치를 한곳에 명시한다. 압축판은 평행 이동 정리를 적용하는 자리에서 세 사실을 조립한다. 세 조건을 한꺼번에 확인하려면 읽기판이 짧고, 금지근과 비원시 표지의 오차가 갈라지는 이유를 보려면 압축판의 계수 정리가 유리하다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "bad_share_le (grh-compact/src/New/Trace/BadShare.lean:92–96); project proof in G-compact.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean#L92-L96"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

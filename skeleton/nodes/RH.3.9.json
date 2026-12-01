@@ -1,0 +1,132 @@
+{
+  "id": "RH.3.9",
+  "title": "A cone-volume estimate for adjacent excess conditions",
+  "title_ko": "인접한 두 블록의 초과 조건과 원뿔 부피",
+  "statement_md": "Let T be compact twisting data with N letters, k positions, residue characteristic p, and coefficient field K of characteristic p. Take adjacent indices a,a′ with a+1=a′. For degree n and parameters ℓ,h,κ,z, assume the full compact hypothesis HeckeSizes(T.P,T.o₀,N,k,n,a′,ℓ,κ,h,z) of Counting.lean:163–166. For example it requires 2ℓ=N, 0<a′≤k/2 and (h+N(k+1))kP^(3a′)+k+2≤n/h, with P=T.P. The index of the two-block parahoric multiplied by the K-dimension of excessCond(n,a,a′,0,h) is at most (1+κ) times the N-th power of the number of degree-n monomials in k variables.",
+  "statement_md_ko": "압축판 꼬임 자료 T에서 문자 위치 수를 N, 변수 수를 k, 잉여 표수를 p라 하고 계수체 K의 표수가 p라 하자. a+1=a′인 인접 첨자를 고른다. 차수 n과 ℓ,h,κ,z에 대해 Counting.lean:163–166의 HeckeSizes(T.P,T.o₀,N,k,n,a′,ℓ,κ,h,z) 전체를 가정한다. 가령 2ℓ=N, 0<a′≤k/2, (h+N(k+1))kP^(3a′)+k+2≤n/h가 필요하며 P=T.P이다. 두 블록에 대한 파라호릭 부분군의 지표와 excessCond(n,a,a′,0,h)의 K-차원을 곱하면 k변수 차수 n 단항식 수의 N제곱에 1+κ를 곱한 값 이하이다.",
+  "proof_md": "Coefficient evaluation after changes of flag embeds the constrained polynomial space in a space counted by flags and a cone cut out by linear excess inequalities. A nonnegative vector σ in the threshold −1 cone has coordinates at most P^(3a′). Translate by (h+N(k+1))σ to move the thickened region into the threshold-zero cone, changing only the bounds of its degree slabs. The parahoric index times the Levi flag count is at most the full flag count. The flag-volume identity cancels this factor on the zero cone. Bound the remaining product of simplex-slab volumes, then apply the HeckeSizes inequalities to absorb the enlargement in 1+κ. (Counting.lean:173–203.)",
+  "proof_md_ko": "깃발을 바꾼 뒤 계수를 평가하면 제약이 걸린 다항식 공간을 깃발 수와 선형 초과 조건의 원뿔로 제한할 수 있다. 문턱값 −1인 원뿔 안에는 각 성분이 P^(3a′) 이하인 음이 아닌 벡터 σ가 있다. (h+N(k+1))σ를 더해 두꺼워진 영역을 문턱값 0인 원뿔로 보내면 차수 절편의 경계만 바뀐다. 파라호릭 지표와 Levi 부분군의 깃발 수를 곱한 값은 전체 깃발 수 이하이다. 깃발과 부피 사이의 항등식으로 이 인자를 소거하고, 남은 단체 절편 부피의 곱에서 HeckeSizes를 사용해 늘어난 몫을 1+κ에 흡수한다. (Counting.lean:173–203.)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "TwistingData.index_mul_finrank_excessCond_le",
+        "path": "grh-compact/src/New/TwistedHecke/Counting.lean",
+        "line_start": 173,
+        "line_end": 175,
+        "end_column": 83,
+        "statement_sha256": "d84a8cad63f26411c2869a36c8297bb0d3af71ab5d78566e72eef7512a2555fa",
+        "role": "Bounds the parahoric index times the dimension of the excess-condition space."
+      },
+      {
+        "declaration": "HeckeSizes",
+        "path": "grh-compact/src/New/TwistedHecke/Counting.lean",
+        "line_start": 163,
+        "line_end": 163,
+        "end_column": 53,
+        "statement_sha256": "71c085b1fff8db8f0921a8ea78922834f969403be578a3c1e50f9f3e71171b1f",
+        "role": "Lists every numerical hypothesis of the compact dimension estimate."
+      },
+      {
+        "declaration": "TwistingData.finrank_excessCond_le_volume",
+        "path": "grh-compact/src/New/TwistedHecke/Counting.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 80,
+        "statement_sha256": "9d3317e6391a1e434f41c4a42ef7c3d88f63c7ece32ba86014bf69a220428991",
+        "role": "Controls dimension by cone volume and a flag index."
+      },
+      {
+        "declaration": "TwistingData.exists_mem_excessCone_mem_Icc",
+        "path": "grh-compact/src/New/TwistedHecke/Counting.lean",
+        "line_start": 131,
+        "line_end": 132,
+        "end_column": 88,
+        "statement_sha256": "1dd5321351ff34e0561a1172fc440794be9e836f6ee2124fcbcc4962c33f9201",
+        "role": "Constructs the nonnegative shift that moves the enlarged cone into the zero-excess cone."
+      },
+      {
+        "declaration": "volume_sum_mem_Icc_le",
+        "path": "grh-compact/src/New/TwistedHecke/Counting.lean",
+        "line_start": 149,
+        "line_end": 150,
+        "end_column": 111,
+        "statement_sha256": "4f91ab2d5fbbdeebfcaeab3617026c85dde8f1859d5c0df6a0954bc97b4c5d04",
+        "role": "Bounds the volume of one simplex slab."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: trace the historical edition at this same comparison boundary.",
+    "G": "TODO: Compare the compact excess space and HeckeSizes with the precise G defect space and its threshold."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "TwistingData.index_mul_finrank_excessCond_le (G-compact project proof)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/Counting.lean#L173-L175"
+  },
+  "edition_notes_md": "Both arguments bound an index-weighted dimension by almost the full monomial count. Compact uses excessCond at h and the stronger bundled HeckeSizes assumptions; G uses defectConditions at 3t and the displayed condition 8NktP^(2a′)≤θn. For checking constants, G is clearer: DefectCount.lean:944–966 isolates the slab error E=4tP^(2a′) and proves the exponential loss ≤1+θ separately. The compact cone translation explains the flag factor but gives different numerical hypotheses.\n\nG-compact 72fead10 · TwistingData.index_mul_finrank_excessCond_le (grh-compact/src/New/TwistedHecke/Counting.lean:173) · HeckeSizes (grh-compact/src/New/TwistedHecke/Counting.lean:163) · TwistingData.finrank_excessCond_le_volume (grh-compact/src/New/TwistedHecke/Counting.lean:49) · TwistingData.exists_mem_excessCone_mem_Icc (grh-compact/src/New/TwistedHecke/Counting.lean:131) · volume_sum_mem_Icc_le (grh-compact/src/New/TwistedHecke/Counting.lean:149).",
+  "edition_notes_md_ko": "두 논증 모두 지표를 곱한 차원이 전체 단항식 수에 가까운 상계를 갖는다는 결론을 얻는다. 압축판은 문턱값 h의 excessCond와 HeckeSizes 전체를, G는 문턱값 3t의 defectConditions와 8NktP^(2a′)≤θn을 쓴다. 상수를 점검할 때는 G가 더 명료하다. DefectCount.lean:944–966이 절편 오차 E=4tP^(2a′)를 떼어내고 지수 손실 ≤1+θ를 따로 보이기 때문이다. 압축판의 원뿔 이동은 깃발 인자를 해설하지만 수치 가정이 다르다.\n\nG-compact 72fead10 · TwistingData.index_mul_finrank_excessCond_le (grh-compact/src/New/TwistedHecke/Counting.lean:173) · HeckeSizes (grh-compact/src/New/TwistedHecke/Counting.lean:163) · TwistingData.finrank_excessCond_le_volume (grh-compact/src/New/TwistedHecke/Counting.lean:49) · TwistingData.exists_mem_excessCone_mem_Icc (grh-compact/src/New/TwistedHecke/Counting.lean:131) · volume_sum_mem_Icc_le (grh-compact/src/New/TwistedHecke/Counting.lean:149).",
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

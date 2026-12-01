@@ -1,0 +1,98 @@
+{
+  "id": "RH.3.20",
+  "title": "Hermite blocks for an index divisor",
+  "title_ko": "에르미트 블록으로 지표의 약수 구하기",
+  "statement_md": "Over a valuation domain let A be square, with image contained in N and det(A) dividing z. For each tuple Φ in the coordinate module there is a square change of rows whose determinant divides z and whose rows applied to Φ land in N. (IndexDvd.of_det_dvd, grh-compact/src/New/Core/ModuleIndex.lean:68)",
+  "statement_md_ko": "값매김 정역 위에서 정사각행렬 A의 상이 N에 들고 det A가 z를 나눈다고 하자. 좌표 모듈의 임의의 유한 족 Φ에 대해 행렬식이 z를 나누고 Φ의 행 결합들을 N 안으로 보내는 정사각행렬이 있다. (IndexDvd.of_det_dvd, grh-compact/src/New/Core/ModuleIndex.lean:68)",
+  "proof_md": "Form the block matrix with diagonal blocks I, Aᵀ and upper-right block −Φ. Apply the valuation-pair Hermite decomposition with the first block assigned weight 1 and the second weight 0. In the triangular result the upper-right block vanishes. Taking determinants in the integral invertible change of coordinates gives a first-block determinant dividing det A. Reading the vanishing off-block equation gives the corresponding combinations of Φ in the image of A; the hypothesis puts them in N. ModuleIndex.lean:68–73 gives these two consequences. (IndexDvd.of_det_dvd, grh-compact/src/New/Core/ModuleIndex.lean:68)",
+  "proof_md_ko": "대각 블록이 I와 Aᵀ, 오른쪽 위가 −Φ인 블록 행렬을 만든다. 첫 블록에 가중치 1, 둘째에 0을 주고 값매김 쌍의 에르미트 분해를 적용하면 삼각 행렬의 오른쪽 위 블록이 0이다. 정수적 가역 좌표변환의 행렬식 등식에서 첫 블록 행렬식이 det A를 나눔을 얻는다. 사라진 비대각 블록의 방정식을 읽으면 해당 Φ의 행 결합들은 A의 상에 있고 따라서 N에 있다(ModuleIndex.lean:68–73). (IndexDvd.of_det_dvd, grh-compact/src/New/Core/ModuleIndex.lean:68)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "IndexDvd.of_det_dvd",
+        "path": "grh-compact/src/New/Core/ModuleIndex.lean",
+        "line_start": 68,
+        "line_end": 69,
+        "end_column": 73,
+        "statement_sha256": "a55eb4fe92095bbf7d013d2059e3ddc71d908bf7ce4d496969dd1bbabb4c6f69",
+        "role": "Reaches the square-matrix image bound via Hermite elimination."
+      },
+      {
+        "declaration": "IndexDvd",
+        "path": "grh-compact/src/New/Core/ModuleIndex.lean",
+        "line_start": 20,
+        "line_end": 20,
+        "end_column": 12,
+        "statement_sha256": "7f66a7c71e46ba6ec144d8a5a80556b1707ce418dd8266f2ec2e3dc27a33a7d1",
+        "role": "Defines the finite-tuple IndexDvd predicate."
+      },
+      {
+        "declaration": "IsValuationPair.hermite",
+        "path": "grh-compact/src/Lib/Adelic/Witt/FrameAction.lean",
+        "line_start": 58,
+        "line_end": 59,
+        "end_column": 93,
+        "statement_sha256": "b26767d95e9207f9f856c799f2525d7ccb2eeb6478e38f79afb593ed7c7e6229",
+        "role": "Supplies the integral change of basis with the required triangular zero block."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: the readable baseline and its hypotheses are recorded on RH.2.T.3; this branch records the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "edition_notes_md": "Here the rejoin is G's matrix-image bound T.14. G proves it by Smith factorization and repeated applications of T.3 to individual coordinates; compact goes directly to one augmented matrix. Compact does not thereby prove T.3 for an arbitrary functional on an arbitrary submodule. For the local congruence I would read G's explicit pivot first; for the matrix-image result one compact block equation suffices once Hermite reduction is familiar.",
+  "edition_notes_md_ko": "다시 만나는 명제는 행렬의 상에 대한 G의 T.14이다. G는 스미스 분해 후 각 좌표에서 T.3을 반복하고 압축판은 한 블록 행렬을 바로 다룬다. 압축판의 이 결론은 임의의 부분모듈과 선형함수에 대한 T.3 자체를 주지는 않는다. 국소 합동조건은 G의 피벗 계산을 먼저 권하고, 에르미트 분해에 익숙한 경우에는 행렬의 상을 압축판 블록 식 하나로 대조하기 쉽다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "IndexDvd.of_det_dvd",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L68-L69"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -6,7 +6,9 @@
   "statement_md_ko": "모든 m중 비틀림의 수준별 하부 체인 사상은 단사이다.",
   "proof_md": null,
   "children": [],
-  "alt_proofs": [],
+  "alt_proofs": [
+    "RH.3.18"
+  ],
   "anchors": {
     "O": null,
     "G": [
@@ -16,14 +18,24 @@
         "line_start": 794,
         "line_end": 795,
         "end_column": 47,
-        "statement_sha256": "956579893ceca0eb1306da8120c253c4fd07071c8e17aa5884785863a989bc3a"
+        "statement_sha256": "956579893ceca0eb1306da8120c253c4fd07071c8e17aa5884785863a989bc3a",
+        "role": "Readable full-chain injectivity via its inner identity and the triangle kernel lemma."
       }
     ],
-    "G-compact": null
+    "G-compact": [
+      {
+        "declaration": "Data.iotaAtLevel_injective",
+        "path": "grh-compact/src/New/Exchange/ChainNorms.lean",
+        "line_start": 53,
+        "line_end": 53,
+        "end_column": 75,
+        "statement_sha256": "ad9561a2d0c16db337eec57b8382faf6712df9f4dd8c42f356e9e7e973a196bb",
+        "role": "Compact also proves injectivity of the full principal-level m-step chain using its norm and triangular kernel formula."
+      }
+    ]
   },
   "anchor_todos": {
-    "O": "TODO: locate an original-edition declaration for the injectivity along the lower chain statement.",
-    "G-compact": "TODO: Locate injectivity for the full lower chain in compact, distinguished from injectivity of a single auxiliary lift."
+    "O": "TODO: locate an original-edition declaration for the injectivity along the lower chain statement."
   },
   "math_verdicts": [],
   "anchor_verdicts": [],
@@ -45,5 +57,6 @@
   "parent": "RH.2.C",
   "fields": [
     "automorphic forms/theta lifts"
-  ]
+  ],
+  "compact_route_relation": "same-strategy"
 }

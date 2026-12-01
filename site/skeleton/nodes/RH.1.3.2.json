@@ -11,7 +11,9 @@
   "proof_md": "The local zero-free-region module uses a regularized function and compares its value at s with that at s+2η, where η=l⁻²⁵. In the indicated region the shifted lower bound is 12/l²²; the derivative bound on the intervening segment makes the change at most 4/l²². Nonvanishing and a logarithmic-derivative estimate follow. The proof handles a possible real-character difficulty near 1 by an initial neighborhood depending on χ. The regularization is then converted to Eχ and its logarithmic derivative. Choosing l at least 10¹⁰, large enough for that neighborhood and for the fixed modulus, yields the announced eventual assertion.",
   "edition_notes_md": "G explicitly calculates the shifted bounds, estimates a regularizing factor, and requires l≥10¹⁰ (ZeroFreeRegion.lean:111–204). G: `New.eventually_norm_logDeriv_entireL_le` (grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean:196–198), `New.norm_logDeriv_entireL_le` (grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean:163–167). TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73).",
   "children": [],
-  "alt_proofs": [],
+  "alt_proofs": [
+    "RH.3.4"
+  ],
   "anchors": {
     "O": null,
     "G": [
@@ -80,5 +82,6 @@
     "kind": "literature-backed",
     "reference": "New.eventually_norm_logDeriv_entireL_le. REFERENCES.md:168 lists Montgomery–Vaughan for this module. The specific exponents and constants are G’s formulation; literature match unverified.",
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L168"
-  }
+  },
+  "compact_route_relation": "bypass"
 }

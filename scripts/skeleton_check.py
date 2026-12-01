@@ -164,7 +164,14 @@ def check_nodes(root, nodes):
     for key, node in nodes.items():
         parent = node.get("parent")
         if parent is not None:
-            require(parent in nodes and key in nodes[parent]["children"], f"{key}: parent has no edge to this node")
+            require(parent in nodes and key in (nodes[parent]["children"] + nodes[parent]["alt_proofs"]), f"{key}: parent has no edge to this node")
+        if key.startswith("RH.3."):
+            require(node["anchors"]["G-compact"] and all(a.get("role") for a in node["anchors"]["G-compact"])
+                    and all(node.get(field) for field in (*MATH_FIELDS, "edition_notes_md", "edition_notes_md_ko")),
+                    f"{key}: compact route needs roles, both proof texts and a bilingual comparison")
+        if node.get("compact_route_relation"):
+            require(any(nodes[child]["anchors"]["G-compact"] for child in node["alt_proofs"]),
+                    f"{key}: route comparison needs an anchored compact branch")
         if key.startswith("RH.1."):
             require(parent and "machine_computation" in node and "lib_inputs" in node,
                     f"{key}: missing reduction scope or computation flag")
@@ -414,14 +421,16 @@ def leaf_evidence(root, nodes, g=None, mathlib=None, refresh=False):
         if kind == "literature-backed":
             require(path == "grh/REFERENCES.md", f"{node['id']}: expected the upstream reference entry")
         else:
-            scope = "Mathlib/" if kind == "mathlib" else "grh/src/"
+            scope = ("Mathlib/" if kind == "mathlib" else
+                     "grh-compact/src/" if kind == "project-proof" and path.startswith("grh-compact/") else "grh/src/")
             require(path.startswith(scope) and path.endswith(".lean") and ".." not in PurePosixPath(path).parts,
                     f"{node['id']}: invalid leaf source path")
         if kind == "project-proof":
+            edition = "G-compact" if path.startswith("grh-compact/") else "G"
             require(any(path == anchor["path"] and fragment ==
                         (f'L{anchor["line_start"]}' + (f'-L{anchor["line_end"]}' if anchor["line_end"] != anchor["line_start"] else ''))
-                        for anchor in node["anchors"]["G"] or []),
-                    f"{node['id']}: project proof needs its G declaration permalink")
+                        for anchor in node["anchors"][edition] or []),
+                    f"{node['id']}: project proof needs its {edition} declaration permalink")
         if file_url not in files:
             if directory:
                 data = read_blob(directory, revision, path, {})

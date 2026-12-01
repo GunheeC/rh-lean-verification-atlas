@@ -1,0 +1,107 @@
+{
+  "id": "RH.3.23",
+  "title": "Use the pairing with a Hecke operator to compute a volume",
+  "title_ko": "헤케 작용소와의 쌍을 이용한 체적 계산",
+  "statement_md": "Under the compact finite-dimensional hypotheses, suppose ⟨ux,uy⟩=a⟨x,Sy⟩ on the source U. Then normDet(u)²=a^dim(U) det(S). The project applies this identity to compare the whole row volume with the product of individual lift volumes. (normDet_sq_eq_pow_mul_det, grh-compact/src/New/Rows/RowVolume.lean:15)",
+  "statement_md_ko": "압축판의 유한차원 조건 아래에서 정의역 U의 모든 x,y에 대해 ⟨ux,uy⟩=a⟨x,Sy⟩이면 normDet(u)²=a^dim(U)det(S)이다. 프로젝트에서는 이 식으로 전체 행 체적을 개별 올림 체적들의 곱과 비교한다. (normDet_sq_eq_pow_mul_det, grh-compact/src/New/Rows/RowVolume.lean:15)",
+  "proof_md": "Use the adjoint relation to pair each vector with u*uy, and compare with aSy. Equality against every vector identifies u*u=aS. Take determinants and use the norm-determinant square formula. Compact applies this calculation both to each goodLift and to Θ; the matching Hecke determinants then leave a scalar power and a product of lift volumes (RowVolume.lean:50–58). (normDet_sq_eq_pow_mul_det, grh-compact/src/New/Rows/RowVolume.lean:15)",
+  "proof_md_ko": "수반 관계로 u*uy와 각 벡터의 내적을 구한 다음 aSy의 내적과 비교한다. 모든 벡터에 대해 같으므로 u*u=aS이다. 행렬식을 취하고 노름 행렬식 제곱 공식을 적용한다. 압축판은 goodLift 각각과 Θ 양쪽에 이 계산을 적용하고 대응하는 헤케 행렬식을 비교하여 스칼라 거듭제곱과 개별 올림 체적의 곱을 남긴다(RowVolume.lean:50–58). (normDet_sq_eq_pow_mul_det, grh-compact/src/New/Rows/RowVolume.lean:15)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "normDet_sq_eq_pow_mul_det",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 15,
+        "line_end": 17,
+        "end_column": 68,
+        "statement_sha256": "86f9286707cea87d0a50bc01e62555c2ea10b0e3aced8e37512b19e02d157a00",
+        "role": "Uses a specified pairing operator to evaluate the norm determinant square."
+      },
+      {
+        "declaration": "Data.liftVolume",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 23,
+        "line_end": 23,
+        "end_column": 55,
+        "statement_sha256": "1a1fe014ee1d8878ecc20bd7e9a60e3d280371208332492d8d0300303202d828",
+        "role": "Defines each concrete auxiliary lift volume."
+      },
+      {
+        "declaration": "Data.𝔷",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 30,
+        "line_end": 30,
+        "end_column": 30,
+        "statement_sha256": "dd2339812268a58e965ec648c79ee34290727c442148e18a944844130f5027c8",
+        "role": "Defines the whole-chain volume on rows."
+      },
+      {
+        "declaration": "Data.volume_iota_eq_prod_liftVolume",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 37,
+        "line_end": 38,
+        "end_column": 76,
+        "statement_sha256": "ac4774638c5188d1772bb0855e0fad4bd61623d6067a910123c75e3e3f0e52fa",
+        "role": "Compares the individual and whole-chain Hecke determinants."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: the readable baseline and its hypotheses are recorded on RH.2.T.8; this branch records the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "edition_notes_md": "For the identity between a volume and an adjoint determinant, G T.8 is shorter: it unfolds volume and uses the same norm-determinant identity. The compact branch adds the pairing hypothesis with S and rejoins at the computation needed for a twisted volume ratio. I would follow compact when checking how the factor a^dim(U) enters the downstream height budget.",
+  "edition_notes_md_ko": "체적과 수반 행렬식의 동일성만 볼 때는 G T.8이 짧다. 체적의 정의를 펴고 같은 노름 행렬식 항등식을 쓴다. 압축판 분기는 S와의 쌍 가정을 더하여 체적비에 필요한 실제 계산으로 이어진다. 이후 높이 예산에 a^dim(U)가 들어가는 이유를 확인할 때에는 압축판을 권한다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "normDet_sq_eq_pow_mul_det",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L15-L17"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

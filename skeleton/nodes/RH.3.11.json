@@ -1,0 +1,132 @@
+{
+  "id": "RH.3.11",
+  "title": "Integrality after projected translation, one local test at a time",
+  "title_ko": "사영된 이동의 적분성을 각 국소 검사에서 확인하기",
+  "statement_md": "For compact D, fix a prime ℓ and a place j above ℓ, a twist ϑ, a complex scalar c, and a principal form z. Suppose c·iotaAtLevel(ϑ,z) is integral at j. For each translate s, c·iotaAtLevel(ϑ,goodProjTranslate(s,z)) is also integral at j. In compact Theorem A this implication is applied on local column submodules for twists whose level norm is coprime to ℓ.",
+  "statement_md_ko": "압축판 자료 D에서 소수 ℓ, 그 위의 자리 j, 꼬임 ϑ, 복소수 스칼라 c와 주형식 z를 고정한다. c·iotaAtLevel(ϑ,z)가 j에서 적분적이라 하자. 그러면 각 이동 s에서 c·iotaAtLevel(ϑ,goodProjTranslate(s,z))도 j에서 적분적이다. 압축판 정리 A는 이를 국소 열 부분가군에서 레벨 노름이 ℓ과 서로소인 꼬임에 적용한다.",
+  "proof_md": "Expand the projected translate as a sum over the finite group G with coefficients |G|e₀(t), where e₀ is its central projector. These coefficients are integral and the group lifts preserve the local level. The nonarchimedean triangle inequality for the Weyl gauge preserves the bound one. To use this in short_forms, take the submodule furnished by exists_indexDvd_Bmu_divisible: there ℓ^(−β) times the column lift is integral for every good datum of coprime level. The rational normalizing factor has the required ℓ-adic norm by its chosen prime exponents. The seesaw identity transfers the test to the row, and the projection lemma preserves it. Taking the sum over chosen translates then gives the local matrix and determinant bound in IndexLe. (LocalStatement.lean:285–307; ShortAndEnough.lean:143–168.)",
+  "proof_md_ko": "사영한 이동을 유한군 G 위의 합으로 전개하면 계수는 중심 사영 e₀로부터 나온 |G|e₀(t)이다. 이 계수들은 적분적이고 군 원소의 리프트는 국소 레벨을 보존한다. Weyl 게이지의 비아르키메데스 삼각부등식으로 상계 1이 남는다. short_forms에서는 exists_indexDvd_Bmu_divisible이 주는 부분가군을 쓴다. 그 위에서 레벨이 서로소인 모든 적절한 자료마다 ℓ^(−β)를 곱한 열 리프트가 적분적이다. 정규화 유리수는 소수별 지수의 선택에 의해 필요한 ℓ진 노름을 갖는다. 시소 항등식으로 검사를 행으로 옮기고 앞의 보조정리로 사영 후에도 적분적임을 얻는다. 선택한 이동들의 합을 취하면 IndexLe가 요구하는 국소 행렬과 행렬식 하계가 나온다. (LocalStatement.lean:285–307; ShortAndEnough.lean:143–168.)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Data.goodProjTranslate_mem_integralForms",
+        "path": "grh-compact/src/New/Rows/MonomialCoefficientVector.lean",
+        "line_start": 47,
+        "line_end": 49,
+        "end_column": 80,
+        "statement_sha256": "d3f703b4ad825a988aed80a1782030962dc7c0ffabff273923c7426900ad6246",
+        "role": "Preserves integrality at a fixed place and twist under good projection and translation."
+      },
+      {
+        "declaration": "Data.iota_goodProjTranslate_apply",
+        "path": "grh-compact/src/New/Rows/MonomialCoefficientVector.lean",
+        "line_start": 38,
+        "line_end": 39,
+        "end_column": 95,
+        "statement_sha256": "f2f2360601090dff7175a833a8fb2bbfe59d548bb40e1d441b3e6ba027fdeccc",
+        "role": "Expands that operation as a finite sum of translated values with coefficients |G|e₀(t)."
+      },
+      {
+        "declaration": "Data.exists_indexDvd_Bmu_divisible",
+        "path": "grh-compact/src/New/Columns/LocalStatement.lean",
+        "line_start": 285,
+        "line_end": 288,
+        "end_column": 98,
+        "statement_sha256": "641e42a819a1739148a7f9c55c8ac263a254390e384f76ffb021e661d22cc537",
+        "role": "Constructs a submodule on which the scaled column lift is integral for all allowed twists."
+      },
+      {
+        "declaration": "Data.IndexLe",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 130,
+        "line_end": 130,
+        "end_column": 46,
+        "statement_sha256": "bec2303907f621ab67e8147a8e7f991edc7f92f909d8a7f879ba9536f6d986cb",
+        "role": "Records the determinant bound and integrality of row combinations for each allowed twist."
+      },
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Applies the local test inside the proof of the translated-family index bound at lines 154–168."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: trace the historical edition at this same comparison boundary.",
+    "G": "TODO: Compare simultaneous target-lattice membership with the compact fixed-twist test used inside its index proof."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "automorphic forms/theta lifts"
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Data.goodProjTranslate_mem_integralForms (G-compact project proof)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L47-L49"
+  },
+  "edition_notes_md": "Both routes carry a gauge bound to integrality of a translated lift. Compact proves a fixed-twist implication and uses it within a family-index argument; G packages simultaneous coprime-twist tests as membership in targetLattice.integralVectors. For a first reading the compact projection lemma is shorter: all coefficients of one finite sum are visible. For the quantifiers over twists and chain data, use G’s New.Data.normalizedPoincare_mem_integralVectors (ShortAndEnough.lean:304 onward).\n\nG-compact 72fead10 · Data.goodProjTranslate_mem_integralForms (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:47) · Data.iota_goodProjTranslate_apply (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:38) · Data.exists_indexDvd_Bmu_divisible (grh-compact/src/New/Columns/LocalStatement.lean:285) · Data.IndexLe (grh-compact/src/New/Endgame/ShortAndEnough.lean:130) · Data.short_forms (grh-compact/src/New/Endgame/ShortAndEnough.lean:138).",
+  "edition_notes_md_ko": "두 경로 모두 게이지 상계에서 이동한 리프트의 적분성을 얻는다. 압축판은 고정 꼬임의 함의를 증명하고 이를 벡터족의 지표 논증 안에서 쓴다. G는 서로소인 모든 꼬임의 검사를 targetLattice.integralVectors 소속 조건으로 묶는다. 처음에는 한 유한합의 계수를 모두 볼 수 있는 압축판의 사영 보조정리가 더 짧다. 꼬임과 열 자료에 대한 전칭 조건은 G의 New.Data.normalizedPoincare_mem_integralVectors(ShortAndEnough.lean:304 이하)에서 보는 편이 명료하다.\n\nG-compact 72fead10 · Data.goodProjTranslate_mem_integralForms (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:47) · Data.iota_goodProjTranslate_apply (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:38) · Data.exists_indexDvd_Bmu_divisible (grh-compact/src/New/Columns/LocalStatement.lean:285) · Data.IndexLe (grh-compact/src/New/Endgame/ShortAndEnough.lean:130) · Data.short_forms (grh-compact/src/New/Endgame/ShortAndEnough.lean:138).",
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

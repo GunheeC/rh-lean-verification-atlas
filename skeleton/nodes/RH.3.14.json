@@ -1,0 +1,126 @@
+{
+  "id": "RH.3.14",
+  "parent": "RH.2.B.6",
+  "title": "Split by normal-form level before restoring the full amplitude",
+  "title_ko": "정규형 단계별로 분리하고 전체 진폭 복원",
+  "statement_md": "Take admissible compact filling data with the stably unramified CM-field assumption. Let T be stable under the rational Bessel unipotents on both sides, Ω a residue subset, X a positive integer with FixesNormAtLeast(s,X) for every s∈Ω, and R a set of links. Write ν for the unipotent covolume, τ for tailScale, D for mainEnergy, and D₁ for besselEnergy. Assume C,w≥0 and D₁≤C; if a contributing term has normal form of level zero require τ²⁰D₁≤C, and if R omits a link require τ¹²D/Xᵏ≤C. A cut link-energy bound wν² for the nonzero-discriminant terms of T and links in R then yields full energy at most (1+b⁻⁴)²w+b⁻¹²C (Filling.energy_le_of_linkEnergy_le, grh-compact/src/New/Filling/CrudeEnergy.lean:92–99,174–183).",
+  "statement_md_ko": "안정 비분기 CM체의 허용 자료에서 T는 양쪽 베셀 유니포텐트 작용에 안정이고 Ω의 각 잉여 원소가 노름 곱 X 이상인 자리들에서 벡터를 고정한다고 하자. 링크 집합 R, 음이 아닌 C,w에 대하여 D₁≤C를 가정한다. 참여하는 단계 0 정규형이 있으면 τ²⁰D₁≤C, R 밖 링크가 있으면 τ¹²D/Xᵏ≤C도 요구한다. 여기서 ν,τ,D,D₁은 각각 유니포텐트 부피, 꼬리 척도, 주 에너지, 베셀 에너지다. T의 비영 판별식 절단 링크 에너지가 wν² 이하면 전체 에너지는 (1+b⁻⁴)²w+b⁻¹²C 이하이다.",
+  "proof_md": "Character cancellation makes the amplitude sum vanish on a stable subset containing no term with agreeing characters (Filling.amplitudeSum_eq_zero_of_not_charsAgree, grh-compact/src/New/Filling/CrudeEnergy.lean:24–27). A coherent term with zero discriminant has a normal-form level. At a fixed level expand squared sums by links; diagonal link pairs give the input and the weighted count of the other pairs gives the level error. Induction on the allowed levels bounds the degenerate cut part. Finally split full minus cut from cut, and separate the top level from the lower levels, twice applying the weighted inequality for energy of A+B. The admissibility estimates bound what these splittings cost. See Filling.CharsAgree.exists_hasLevel, Filling.energy_le_of_level_pairs, Filling.energy_le_of_level_lt and Filling.energy_le_of_linkEnergy_le (CrudeEnergy.lean:67–69,108–125,166–172,184–191); the cut comparison is Filling.energy_sub_cut_le (grh-compact/src/New/Filling/SchurTest.lean:43–47).",
+  "proof_md_ko": "지표가 맞는 항이 하나도 없는 안정 부분집합에서는 지표 상쇄로 진폭합이 0이다. 지표가 맞고 판별식이 0인 항은 정규형의 한 단계에 배정된다. 단계마다 제곱을 링크 쌍으로 전개하면 대각에는 입력 상한을 쓰고 나머지 쌍은 가중 개수로 막는다. 낮은 단계에 대한 귀납 후 전체와 절단의 차이, 최고 단계와 낮은 단계를 분리해 가중 제곱합 부등식을 두 번 적용한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Filling.energy_le_of_linkEnergy_le",
+        "path": "grh-compact/src/New/Filling/CrudeEnergy.lean",
+        "line_start": 180,
+        "line_end": 183,
+        "end_column": 99,
+        "statement_sha256": "dcd2ab03d6b2b5a52d76bed764bf996e2c366ce6271558ddc34fe28a833ed078",
+        "role": "Stable-subset, full-amplitude conclusion and bounds on omitted links.",
+        "proof_span": {
+          "line_start": 184,
+          "line_end": 191,
+          "sha256": "99e861373620cb68d1138bb915c96e0b670b7aef6659dcc7a238b2b34be1b1a8"
+        }
+      },
+      {
+        "declaration": "Filling.energy_le_of_level_lt",
+        "path": "grh-compact/src/New/Filling/CrudeEnergy.lean",
+        "line_start": 166,
+        "line_end": 167,
+        "end_column": 63,
+        "statement_sha256": "3a40ef6c7a0dd670d52148da9be5b2f488725bafaa30c90ea93e551fc86101e6",
+        "role": "Induction over lower levels."
+      },
+      {
+        "declaration": "Filling.energy_le_of_level_pairs",
+        "path": "grh-compact/src/New/Filling/CrudeEnergy.lean",
+        "line_start": 108,
+        "line_end": 111,
+        "end_column": 58,
+        "statement_sha256": "95752246abe937b723a21064321bfc688968b2eafe775511b89bd6b9f006723b",
+        "role": "Link diagonal and level error."
+      },
+      {
+        "declaration": "Filling.CharsAgree.exists_hasLevel",
+        "path": "grh-compact/src/New/Filling/CrudeEnergy.lean",
+        "line_start": 67,
+        "line_end": 68,
+        "end_column": 17,
+        "statement_sha256": "f8055e37254c2e1d7fd80de2171d0e31d2784a19f571cdad505231470b9c385f",
+        "role": "An agreeing degenerate term has a level."
+      },
+      {
+        "declaration": "Filling.energy_sub_cut_le",
+        "path": "grh-compact/src/New/Filling/SchurTest.lean",
+        "line_start": 43,
+        "line_end": 44,
+        "end_column": 34,
+        "statement_sha256": "c7601b1c36ec188f865d09481dedad756550ae415821b05ef160dc9291ebfba3",
+        "role": "Error for full minus cut amplitudes."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: this branch follows a compact-edition argument. See RH.2.B.6 for the distinct readable-edition statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory",
+    "analytic NT"
+  ],
+  "edition_notes_md": "RH.2.B.6 bounds the cut remaining terms by w plus a specific identity contribution with b^(−k·number of infinite places). Compact bounds the full amplitude of a stable T and introduces C, X, R and the explicit multiplicative loss. Both feed a total moment, but their bounds have different domains. For checking the single additive error G is clearer; for tracing degeneracy by normal-form level the compact induction is more explicit.",
+  "edition_notes_md_ko": "RH.2.B.6는 절단한 잔여항을 w와 항등원 기여의 합으로 막는다. 압축판에는 T의 안정성, C,X,R 조건과 곱셈 손실이 들어가며 전체 진폭을 다룬다. 두 추정은 전체 모멘트에서 만나지만 서로 대입할 수는 없다. 가법 오차 하나를 검토할 때는 읽기판, 퇴화항의 정규형 단계 추적에는 압축판의 귀납이 더 명시적이다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Filling.energy_le_of_linkEnergy_le (grh-compact/src/New/Filling/CrudeEnergy.lean:180–183); project proof in G-compact.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean#L180-L183"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

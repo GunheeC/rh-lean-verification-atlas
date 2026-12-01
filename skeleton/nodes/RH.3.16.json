@@ -1,0 +1,126 @@
+{
+  "id": "RH.3.16",
+  "parent": "RH.2.B.8",
+  "title": "Bound a preimage dimension directly by a dyad pairing",
+  "title_ko": "다이애드 내적으로 역상의 차원 직접 제어",
+  "statement_md": "Let S be admissible compact CM filling data with WeilData, ρ a unitary action of its finite residue group on a finite-dimensional complex inner-product space, and Q a column map. Assume its matrix coefficients are c times the full amplitudes with c>0. For central projections gᵢ with Re(1−gᵢ)(1)≤b⁻⁸/2, let R be the represented tensor projector. If dim(im R)≤|GRes|·besselDegree·mass, then for each F⊆im R some translate has preimage dimension at most [(1+φ)/2+19/(2b⁴)]·columnDim under Rρ(s)Q, with φ=dim F/dim(im R). See Filling.Fits.exists_translate_finrank_comap_le (grh-compact/src/New/Filling/Moments.lean:298–307) and IsSpread (grh-compact/src/New/Heights/OneDeterminant.lean:88–92).",
+  "statement_md_ko": "WeilData와 허용 채움 자료를 고정하고 ρ는 유니터리, Q의 행렬 성분은 c>0배의 전체 진폭이라고 하자. 국소 중심 사영의 보충 항등원 계수 실수부가 각각 b⁻⁸/2 이하이고, 그 텐서 사영 R의 상 차원이 |GRes|·베셀 차수·질량 이하라고 가정한다. F⊆im R마다 한 이동 s가 존재해 Rρ(s)Q에 대한 역상 차원은 [(1+φ)/2+19/(2b⁴)]·열 차원 이하이다. φ는 F가 차지하는 차원 비율이다.",
+  "proof_md": "Normalize Q to P as in the singleton calculation. Fix F and take U to be its preimage under the selected translated projected map, initially with s arbitrary. Apply finrank_sub_le_re_inner_dyadSum (grh-compact/src/New/Heights/OneDeterminant.lean:64–82) with the discarded projector 1−R. On U, subtracting the discarded component lands in F. The dimension bound uses a Gram error ∑ₓ‖(P*P−1)eₓ‖, the squared norms lost to 1−R, and the pairing with the dyad sum of an orthonormal basis of F. Control the losses by the Bessel trace and complementary row-norm estimates; bound the averaged pairing by the positive-type energy estimate and the dimension hypothesis. A finite average provides one s with the claimed bound. See Filling.Fits.exists_translate_finrank_comap_le (Moments.lean:308–345).",
+  "proof_md_ko": "F를 고른 뒤 s는 아직 임의로 두고 U를 해당 역상으로 놓는다. 정규화한 P의 이동에서 버려지는 성분 (1−R)을 빼면 U의 상이 F에 들어간다. 차원 부등식에는 P*P와 항등원의 오차, 버린 성분의 제곱합, F의 정규직교기저가 만드는 다이애드 합과의 내적이 나온다. 앞의 오차는 베셀 대각합과 여집합 행노름으로, 평균 내적은 양의 형 에너지로 누른다. 유한평균 이하인 s를 고른다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Filling.Fits.exists_translate_finrank_comap_le",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 301,
+        "line_end": 307,
+        "end_column": 100,
+        "statement_sha256": "128aee1125f0579e254f01ec140fd4d3a76d6a9733998bbd593a51a48eeb3bb1",
+        "role": "Compact target-subspace spread conclusion.",
+        "proof_span": {
+          "line_start": 308,
+          "line_end": 345,
+          "sha256": "66632178e2a3511e1c26e3055a9781353091791a2211c9e0b7a8477cf5e418ef"
+        }
+      },
+      {
+        "declaration": "finrank_sub_le_re_inner_dyadSum",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 67,
+        "line_end": 70,
+        "end_column": 86,
+        "statement_sha256": "617444784900346f015c8c89c09b2935db5e07255ba3dbf1df91f63152292f5d",
+        "role": "Linear algebra: rank deficit bounded by the dyadic pairing after projection."
+      },
+      {
+        "declaration": "Filling.re_trace_besselS_le",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 40,
+        "line_end": 43,
+        "end_column": 94,
+        "statement_sha256": "f5a01d7c4d52fe3a6bc63f897a3240faa15130d35da62102a11652b152842558",
+        "role": "Bessel contribution of a central projector with small identity coefficient."
+      },
+      {
+        "declaration": "Filling.sum_norm_amplitudeSum_le",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 262,
+        "line_end": 264,
+        "end_column": 98,
+        "statement_sha256": "1c97c1c9bc43429927137e43bea473177012d1f54278c3e4b9e9b9fd48264307",
+        "role": "Row-norm bound on the complementary Bessel amplitudes."
+      },
+      {
+        "declaration": "IsSpread",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 90,
+        "line_end": 90,
+        "end_column": 80,
+        "statement_sha256": "04d395fbda25ea4ae04172305497615beabf1eb6c57538c5af85b9c37a329534",
+        "role": "Translate quantifier and dimension fraction defining spread."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: this branch follows a compact-edition argument. See RH.2.B.8 for the distinct readable-edition statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "RH.2.B.8 supplies a uniform lower Hilbert–Schmidt estimate for every source subspace with error 5/b⁴. Compact instead fixes a target subspace, bounds preimages, and reaches the common spread input used for spanning. That existential translate does not establish the G inequality for every source subspace. For a reader auditing the near-isometry constant, G is clearer; for a reader following only the route to spanning, compact avoids that intermediate predicate.",
+  "edition_notes_md_ko": "RH.2.B.8은 모든 원천 부분공간에 대해 5/b⁴ 오차의 하계를 준다. 압축판은 표적 부분공간을 고정하고 한 이동의 역상을 제어하여 생성에 쓰이는 분산 조건에서 합류한다. 한 이동의 존재로 G의 전칭 하계까지 얻지는 못한다. 5라는 상수의 검토에는 읽기판, 생성까지의 경로를 추적하는 데에는 압축판이 간결하다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Filling.Fits.exists_translate_finrank_comap_le (grh-compact/src/New/Filling/Moments.lean:301–307); project proof in G-compact.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301-L307"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

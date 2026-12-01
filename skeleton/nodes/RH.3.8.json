@@ -1,0 +1,123 @@
+{
+  "id": "RH.3.8",
+  "title": "A sharp indicator jet in twelve directions",
+  "title_ko": "열두 방향에서 국소 하계를 달성하는 지시함수 제트",
+  "statement_md": "Fix compact admissible data D and natural orders lᵥ with w(v)≤lᵥ≤w(v)+x⁴² at every infinite place, where w is the compact nominal weight. There is a single nonzero t with |σ(t)|≤exp(fmb/k) for every complex automorphism σ. For each modulus with ideal (piGBar) and each prime p with a p-adic place, there exist a residue class and an exponent array of total degree lᵥ at v such that the absolute value of the indicator jet coefficient multiplied by vacuumScale¹²·∏ᵥlᵥ!/t is at least p^(−forcedPart(p)).",
+  "statement_md_ko": "압축판 허용 자료 D와 자연수 차수 lᵥ를 고정하고 각 무한소점에서 명목 무게 w(v)에 대해 w(v)≤lᵥ≤w(v)+x⁴²라 하자. 모든 복소수체 자기동형 σ에 대해 |σ(t)|≤exp(fmb/k)인 하나의 0이 아닌 t가 있다. 아이디얼이 (piGBar)인 각 모듈러스와 p진 자리가 주어진 각 소수 p에 대해, 각 v에서 총차수 lᵥ인 지수 배열과 잉여류를 고를 수 있다. 대응하는 지시함수 제트 계수에 vacuumScale¹²·∏ᵥlᵥ!/t를 곱한 p진 절댓값은 p^(−forcedPart(p)) 이상이다.",
+  "proof_md": "First take a nonzero value of the integral vacuum in the twelve-dimensional target and multiply it by Q=gProd^(24f)·∏ᵥdepthLossInt(lᵥ). The vacuum bound and the degree bounds control every conjugate of this product before p is chosen. Now fix the modulus and p. A tight frame with multiplicities at least three times the total degree supplies a p-adic unit direction. Bound the maximal coefficient norms by splitting the multidegree among twelve factors. In the split case the Katz coefficient estimate suffices; in the nonsplit case Frobenius packing and a six-factor splitting estimate enter. Combine the factors, realizing the selected coefficient with a finite frame section. Expand it as a sum over residue data. The ultrametric triangle inequality gives one summand with at least that norm; the factorial and depth-loss valuations give the stated exponent. (GluedFormTheta.lean:39–143.)",
+  "proof_md_ko": "먼저 열두 좌표를 가진 목표의 정수 진공 벡터에서 0이 아닌 값을 택하고 Q=gProd^(24f)·∏ᵥdepthLossInt(lᵥ)를 곱한다. 진공 벡터 상계와 차수 제한으로 p를 정하기 전에 이 곱의 모든 켤레값을 제한한다. 이제 모듈러스와 p를 고정한다. 전체 차수의 세 배 이상인 중복도를 갖는 타이트 프레임에서 p진 단위원 방향을 얻는다. 다중차수를 열두 인자에 배분해 계수 노름의 최댓값에 대한 하계를 구한다. 분해 소수에는 Katz 계수 추정을 사용하고, 비분해 소수에는 프로베니우스 배치와 여섯 인자 분할 추정을 더한다. 유한 프레임 단면으로 선택한 계수를 나타낸 뒤 잉여류별 합으로 전개하면 비아르키메데스 삼각부등식으로 같은 하계를 만족하는 항이 있다. 계승과 depthLossInt의 부가값을 정리하면 지수가 나온다. (GluedFormTheta.lean:39–143.)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Data.depth_indicator_jet",
+        "path": "grh-compact/src/New/Rows/GluedFormTheta.lean",
+        "line_start": 33,
+        "line_end": 38,
+        "end_column": 88,
+        "statement_sha256": "c6f061d631ec1d759db4f5611fc9e6351182a6e4572b4887c169ccbaff538010",
+        "role": "Main compact endpoint: one common scalar, twelve Taylor directions, and separate witnesses for each prime and modulus."
+      },
+      {
+        "declaration": "Data.forcedPart",
+        "path": "grh-compact/src/New/Curve/LiveSum.lean",
+        "line_start": 24,
+        "line_end": 24,
+        "end_column": 14,
+        "statement_sha256": "a5407a55b5b7fe8864c50932eb272f93243015edaf1bfd852902aff446a739fa",
+        "role": "Defines the compact local exponent using the nominal weights."
+      },
+      {
+        "declaration": "Parameters.exists_isTightFrame",
+        "path": "grh-compact/src/New/Curve/TightFrameExists.lean",
+        "line_start": 90,
+        "line_end": 92,
+        "end_column": 58,
+        "statement_sha256": "d06c0cc3dd3b8cd397b8df432c7e7b06a15fe80b1d92b433e8e6ac4ebb1a3669",
+        "role": "For the current prime constructs a tight frame containing a direction which is a unit at all embeddings."
+      },
+      {
+        "declaration": "exists_hasLargeSplit_of_pairs",
+        "path": "grh-compact/src/New/Curve/DepthPairs.lean",
+        "line_start": 101,
+        "line_end": 106,
+        "end_column": 100,
+        "statement_sha256": "ca1ffb3b535bf23aabbbb2078e31f3f69e905a2b246d098634d95c56c8179f2d",
+        "role": "Provides the six-fold splitting estimate used in the nonsplit-prime case."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: trace the historical edition at this same comparison boundary.",
+    "G": "TODO: Identify an exact transport of the two editions’ weights, modulus generators and local exponents."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "automorphic forms/theta lifts"
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Data.depth_indicator_jet (G-compact project proof)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33-L38"
+  },
+  "edition_notes_md": "Comparable endpoint with edition-specific data. Both editions choose t before all local witnesses. Compact uses nominalWeight, piGBar and forcedPart; G uses its exact weight, piM and localPrimeSumTotal. For a first hand check, G is clearer: BoundAttained.lean:391–416 separates the twelve-factor valuation lemma from its conversion to an indicator coefficient. Compact is useful for tracing the origin of the six-factor bound, which is folded into its main proof.\n\nG-compact 72fead10 · Data.depth_indicator_jet (grh-compact/src/New/Rows/GluedFormTheta.lean:33) · Data.forcedPart (grh-compact/src/New/Curve/LiveSum.lean:24) · Parameters.exists_isTightFrame (grh-compact/src/New/Curve/TightFrameExists.lean:90) · exists_hasLargeSplit_of_pairs (grh-compact/src/New/Curve/DepthPairs.lean:101).",
+  "edition_notes_md_ko": "두 판 모두 각 소수의 증인을 고르기 전에 하나의 t를 정한다. 압축판은 nominalWeight·piGBar·forcedPart를, G는 정확한 무게와 piM·localPrimeSumTotal을 쓴다. 처음 손으로 검토할 때는 G가 더 명료하다. BoundAttained.lean:391–416에서 열두 인자의 부가값 보조정리와 지시함수 계수로의 변환을 구분하기 때문이다. 압축판은 여섯 인자 추정이 전체 증명에 들어가는 위치를 살피기에 적합하다.\n\nG-compact 72fead10 · Data.depth_indicator_jet (grh-compact/src/New/Rows/GluedFormTheta.lean:33) · Data.forcedPart (grh-compact/src/New/Curve/LiveSum.lean:24) · Parameters.exists_isTightFrame (grh-compact/src/New/Curve/TightFrameExists.lean:90) · exists_hasLargeSplit_of_pairs (grh-compact/src/New/Curve/DepthPairs.lean:101).",
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

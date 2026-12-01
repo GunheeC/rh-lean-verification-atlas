@@ -6,7 +6,9 @@
   "statement_md_ko": "비틀림 ξ에서 올림의 단사성이 그 체적의 비소멸을 준다.",
   "proof_md": "The kernel of an injective lift is zero. By the imported LinearMap.normDet_eq_zero_iff_ker_ne_bot its norm determinant cannot vanish. Squaring preserves nonvanishing. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:363)",
   "children": [],
-  "alt_proofs": [],
+  "alt_proofs": [
+    "RH.3.24"
+  ],
   "anchors": {
     "O": null,
     "G": [
@@ -75,5 +77,6 @@
   },
   "lib_inputs": [
     "LinearMap.normDet_eq_zero_iff_ker_ne_bot (Mathlib/Analysis/InnerProductSpace/NormDet.lean:111)"
-  ]
+  ],
+  "compact_route_relation": "variant"
 }

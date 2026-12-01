@@ -1,0 +1,102 @@
+{
+  "id": "RH.3.4",
+  "parent": "RH.1.3.2",
+  "title": "One fixed disc controls all transform moments",
+  "title_ko": "고정 원판 하나로 변환 모멘트 제어하기",
+  "statement_md": "Suppose IsPolar(E,r) in the compact sense. In particular E is real measurable of growth O(exp v) on v≥0, its Laplace transform Φ agrees with its meromorphic continuation for Re s>2, and (s−1)Φ(s) is analytic in neighborhoods of the closed half-plane Re s≥1. For every R>3 sufficiently close to 3 and then every sufficiently large t, all k≥0 satisfy |∫₀^∞vᵏexp(−3v)E(v)dv|≤k!t/Rᵏ, with integrable integrands.",
+  "statement_md_ko": "압축판의 IsPolar(E,r)를 가정한다. 특히 E는 실수값 가측함수이고 v≥0에서 O(exp v)이며, 라플라스 변환 Φ는 Re s>2에서 유리형 연장과 일치하고 (s−1)Φ(s)는 Re s≥1의 각 점 근방에서 해석적이다. 3보다 크고 3에 충분히 가까운 각 R에 대해 이어서 충분히 큰 모든 t를 취하면, 모든 k≥0에 대해 |∫₀^∞vᵏexp(−3v)E(v)dv|≤k!t/Rᵏ이고 적분함수는 적분 가능하다.",
+  "proof_md": "The closed disc with center 4 and radius 3 meets the boundary line only at 1. The analytic function (s−1)Φ(s) vanishes there by its pointwise definition, so the quotient has a removable singularity. Compactness permits a small uniform thickening of this fixed disc. Cauchy’s Taylor bound on a slightly larger disc controls the kth derivative at 4 by k! times a fixed constant divided by Rᵏ. On Re s>2 growth of E dominates repeated differentiation in the integral; at 4 the factor becomes (−v)ᵏexp(−3v). Enlarge t once for the analytic constant and the growth constant. The choice works for all k.",
+  "proof_md_ko": "중심 4, 반지름 3인 닫힌 원판은 경계선과 1에서만 만난다. (s−1)Φ(s)는 그 점에서 정의상 0이고 해석적이므로 몫의 특이점이 제거된다. 콤팩트성을 쓰면 고정 원판 전체에 걸쳐 반지름을 조금 키울 수 있다. 조금 더 큰 원판의 테일러 계수에 코시 추정을 적용하면 4에서의 k계 도함수가 고정 상수의 k!/Rᵏ배 이하이다. Re s>2에서 E의 성장 상계는 적분 안의 반복 미분을 정당화하며, 4에서는 (−v)ᵏexp(−3v)가 남는다. 해석 상수와 성장 상수를 함께 덮도록 t를 잡으면 모든 k에 통한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "IsPolar.eventually_moment_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 41,
+        "line_end": 42,
+        "end_column": 57,
+        "statement_sha256": "9d455b436a6ceef1fefcbce55af1534c7945e1e9e80fed38ea13153e9ca2ef59",
+        "role": "Fixed-disc moment theorem with radius and threshold in the stated order."
+      },
+      {
+        "declaration": "IsPolar",
+        "path": "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean",
+        "line_start": 34,
+        "line_end": 34,
+        "end_column": 47,
+        "statement_sha256": "fb6adf1b1ff10ff56d31073373d81deb06b06d793f9df743843bd78ef4003cec",
+        "role": "Exact polar hypotheses; multiplication by s−1 removes the possible exceptional point."
+      },
+      {
+        "declaration": "isPolar_primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 34,
+        "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91",
+        "role": "Conditional application to a prime error, d≡7 mod 8 and M coprime to d."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: G follows the pointwise PNT route at RH.1.3.2; identify an exact G declaration for this compact branch if one is found."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "Reading proposal for RH.1.3.2: the compact fixed disc suffices to audit interval selection and avoids tracking character-dependent constants on domains of growing height. For a numerical logarithmic-derivative bound on Re s≥1−ℓ⁻²⁵, |s|≤exp ℓ, G is the appropriate reading. Local analytic continuation near this fixed disc gives no such uniform rectangle. The two editions feed the first-cutoff one-sided criterion after controlling the second-cutoff contribution (G OneSidedBound.lean:200; compact New/Main.lean:149–167).",
+  "edition_notes_md_ko": "RH.1.3.2 읽기 제안. 구간 선택의 검토에는 고정 원판으로 충분해, 높이가 커지는 영역의 지표별 상수를 추적하는 부담이 줄어든다. Re s≥1−ℓ⁻²⁵, |s|≤exp ℓ에서 로그 미분의 수치 상계를 보려면 G가 적합하다. 고정 원판 근방의 연장으로 그러한 균일 직사각형이 주어지는 것은 아니다. 두 판은 두 번째 절단점의 기여를 제어한 뒤 첫 절단점의 한쪽 상계를 영점 배제 기준에 넣는 단계에서 합류한다(G OneSidedBound.lean:200, 압축판 New/Main.lean:149–167).",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "IsPolar.eventually_moment_le (compact project argument)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L41-L42"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

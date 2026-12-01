@@ -1,0 +1,111 @@
+{
+  "id": "RH.3.5",
+  "parent": "RH.1.3.3",
+  "title": "Finding one small signed combination in a long window",
+  "title_ko": "긴 구간에서 부호 있는 결합이 작은 한 점 찾기",
+  "statement_md": "Let E,E′ be real functions, each satisfying the compact polar predicate for its own residue function. For every sufficiently large real t and each real 0≤X≤exp t, there exists u∈[t,t²] such that E(u)−XE′(u)≤exp(−t). The location may depend on both t and X.",
+  "statement_md_ko": "실수함수 E,E′가 각각 자신의 유수 함수에 대해 압축판의 극 조건을 만족한다고 하자. 충분히 큰 모든 실수 t와 각 실수 0≤X≤exp t에 대해 E(u)−XE′(u)≤exp(−t)인 u∈[t,t²]가 존재한다. u는 t와 X 양쪽에 의존할 수 있다.",
+  "proof_md": "Use a common 3<R<4 sufficiently close to 3 for both moment estimates. Suppose E(v)−XE′(v)>exp(−t) throughout the window. Put k=⌈t²/9⌉. Integrate vᵏ times exp(−3v)(E(v)−XE′(v)−exp(−t)), adding the two positive envelopes exp(7t−Rv) and exp(2t−t²−v) inside the same weighted integral. The hypothesis gives nonnegativity inside the window; outside it the growth bounds and X≤exp t make the envelopes cover the negative part. The two envelopes integrate to k!exp(7t)/R^(k+1) and k!exp(2t−t²). The signed moment contributes at most k!t(1+X)/Rᵏ. For large t, each is strictly below one third of the subtracted mass k!exp(−t)/3^(k+1), using k≈t²/9, R>3 and 1−log(3)/9>0. This contradicts nonnegativity.",
+  "proof_md_ko": "두 모멘트 추정에 공통으로 쓸 수 있도록 3에 가까운 3<R<4를 택한다. 구간 내내 E(v)−XE′(v)>exp(−t)라고 가정하고 k=⌈t²/9⌉로 놓는다. exp(−3v)(E(v)−XE′(v)−exp(−t))에 양의 보정항 exp(7t−Rv), exp(2t−t²−v)를 더한 뒤 vᵏ를 곱해 적분한다. 구간 안에서는 가정에 의해 음이 아니고, 구간 밖에서는 성장 상계와 X≤exp t 때문에 보정항들이 음의 부분을 덮는다. 두 보정항의 적분은 k!exp(7t)/R^(k+1)와 k!exp(2t−t²)이며, 부호 있는 모멘트는 k!t(1+X)/Rᵏ 이하이다. k≈t²/9, R>3 및 1−log(3)/9>0을 쓰면 t가 클 때 세 양이 각각 빼는 항 k!exp(−t)/3^(k+1)의 3분의 1보다 작다. 적분이 음이 아니라는 사실과 모순이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "IsPolar.exists_window_sub_mul_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 73,
+        "line_end": 75,
+        "end_column": 61,
+        "statement_sha256": "415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3",
+        "role": "Two-function window conclusion; the positive envelopes and moment contradiction are in lines 76–99."
+      },
+      {
+        "declaration": "IsPolar.eventually_moment_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 41,
+        "line_end": 42,
+        "end_column": 57,
+        "statement_sha256": "9d455b436a6ceef1fefcbce55af1534c7945e1e9e80fed38ea13153e9ca2ef59",
+        "role": "Bounds the two signed moments with a shared R>3."
+      },
+      {
+        "declaration": "laplace_pow",
+        "path": "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean",
+        "line_start": 47,
+        "line_end": 47,
+        "end_column": 102,
+        "statement_sha256": "c60dbefe72e612ac4ee00c4299d9c0804b4e9d171f29af660014a3e8660809ef",
+        "role": "Exact gamma integrals giving the three explicit comparison masses."
+      },
+      {
+        "declaration": "eventually_primeError_le_rpow",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 149,
+        "line_end": 150,
+        "end_column": 76,
+        "statement_sha256": "ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a",
+        "role": "Uses the resulting point to choose log x₁."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: G follows the pointwise PNT route at RH.1.3.3; identify an exact G declaration for this compact branch if one is found."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "Reading proposal for RH.1.3.3: the compact window estimate is more direct if only one auxiliary scale may be chosen. Its conclusion is one-sided for a combination at one point; it gives no absolute inverse-power bound on each term at all large points. G’s divided-difference theorem is clearer for that stronger pointwise question. The compact application sets u=log x₁ in New/Main.lean:157–165. Combining this with the main inequality yields the first-cutoff bound also sought in G OneSidedBound.lean:200.",
+  "edition_notes_md_ko": "RH.1.3.3 읽기 제안. 보조 절단점 하나를 고를 수 있으면 압축판의 구간 추정이 직접적이다. 그 결론은 한 점에서 결합의 한쪽만 제어한다. 모든 큰 점에서 두 함수 각각의 절댓값이 거듭제곱 역수 이하임을 확인하려면 G의 분할차 정리가 알맞다. 압축판의 응용에서는 u=log x₁로 놓는다(New/Main.lean:157–165). 이를 주 부등식과 합치면 G의 OneSidedBound.lean:200에서도 목표로 하는 첫 절단점의 상계에 도달한다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "IsPolar.exists_window_sub_mul_le (compact project argument)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L75"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

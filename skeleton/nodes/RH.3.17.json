@@ -1,0 +1,121 @@
+{
+  "id": "RH.3.17",
+  "parent": "RH.2.B.9",
+  "title": "Induct on forced fixed vectors for a positive-type kernel",
+  "title_ko": "양의 형 커널에서 고정할 벡터 수에 대한 귀납",
+  "statement_md": "Let S be admissible compact filling data over a CM field with WeilData and finite residue group G. Let Θ:G→ℝ be nonnegative with Θ(a⁻¹b)=⟨uₐ,uᵦ⟩ for vectors in a complex inner-product space. On every Ω assume the sum of Θ over Ω is bounded by the full amplitude energy over Ω. Suppose its support fixes the specified nonzero vectors at each of a set J of chosen places above the first prime. Then ∑ₛΘ(s)≤(1+9/b⁴)·mainEnergy·b^(−6k|J|). See Filling.sum_le_of_positive_type (grh-compact/src/New/Filling/Moments.lean:220–229).",
+  "statement_md_ko": "WeilData를 갖춘 허용 채움 자료의 유한 잉여군에서 Θ≥0이고 Θ(a⁻¹b)가 벡터들의 그람 커널이라고 하자. 어느 부분집합 Ω에서도 Θ의 합은 Ω의 전체 진폭 에너지 이하이고, Θ의 지지가 첫 소수 위에서 택한 J의 벡터들을 고정한다고 가정한다. 그러면 Θ의 총합은 (1+9/b⁴)·mainEnergy·b^(−6k|J|) 이하이다.",
+  "proof_md": "Induct from larger J to smaller J. Apply the compact fixing-set estimate on elements with a suitable nonvanishing minor. If all places are already fixed this exhausts the support. Otherwise group exceptional elements by a degenerate minor at a missing place. The positive-type representation permits a new test kernel formed by tensoring u with an indicator-basis vector of the transported frame vector; its support gains one fixed vector. Use the larger-set induction hypothesis and sum over the finite-field possibilities. The loss fits the slack factor 1−b⁻⁴ in the fixing-set bound. For the application set J=∅ and Θ(s) equal to the singleton energy. Unitary-translated column dyads supply the positive-type kernel and the disjoint singleton sums give the bound on every Ω. This yields the normalized total at 1+9/b⁴, used inside the translate estimate. See Filling.sum_le_of_positive_type (Moments.lean:230–257) and Filling.Fits.exists_translate_finrank_comap_le (same file:328–337).",
+  "proof_md_ko": "큰 J에서 작은 J로 내려온다. 필요한 소행렬식이 영이 아닌 부분에는 고정 집합 추정을 사용한다. J가 전체면 여기서 끝난다. 아니면 빠진 자리의 퇴화 소행렬식별로 나눈다. u에 이동한 틀벡터를 표시하는 기저 벡터를 텐서곱하면 지지가 벡터 하나를 더 고정하는 새 양의 형 커널이 된다. 더 큰 J의 귀납 가정을 적용해 합치고 1−b⁻⁴의 여유분으로 손실을 흡수한다. J가 공집합일 때 한 원소의 에너지를 Θ로 삼으면 다이애드 그람 내적과 에너지의 가법성이 가정을 채운다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Filling.sum_le_of_positive_type",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 226,
+        "line_end": 229,
+        "end_column": 83,
+        "statement_sha256": "7d56e6f5b43291dafbd2c8109974fb871e81e200cc82bc02affc2133b72b3ac0",
+        "role": "General positive-type inequality and empty-set specialization.",
+        "proof_span": {
+          "line_start": 230,
+          "line_end": 257,
+          "sha256": "4eaa8c9a8c3d5f39e3f60ee397c79aaf1da02221d0443e8545239c610f098d9f"
+        }
+      },
+      {
+        "declaration": "Filling.energy_fixingSet_le",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 105,
+        "line_end": 107,
+        "end_column": 70,
+        "statement_sha256": "777d47346f0a10c5b6abcb24a9241129b1de26418c8771c9eb430ac91dbc9813",
+        "role": "Strict slack on the fixing set."
+      },
+      {
+        "declaration": "Filling.Fits.exists_translate_finrank_comap_le",
+        "path": "grh-compact/src/New/Filling/Moments.lean",
+        "line_start": 301,
+        "line_end": 307,
+        "end_column": 100,
+        "statement_sha256": "128aee1125f0579e254f01ec140fd4d3a76d6a9733998bbd593a51a48eeb3bb1",
+        "role": "Application to singleton energies in the proof of translate spread.",
+        "proof_span": {
+          "line_start": 328,
+          "line_end": 337,
+          "sha256": "e31d71ed92d714742141b59dbf3494340c458fccbf1d87caeb75d03c4955b6bc"
+        }
+      },
+      {
+        "declaration": "inner_dyadSum",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 60,
+        "line_end": 61,
+        "end_column": 44,
+        "statement_sha256": "3c9077c71bb1d4519033093397f8d921aea46f8da8dd6aab27aeb62be641635e",
+        "role": "Gram representation for the singleton energy."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: this branch follows a compact-edition argument. See RH.2.B.9 for the distinct readable-edition statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory"
+  ],
+  "edition_notes_md": "RH.2.B.9 exports a Hilbert–Schmidt sum for its particular scaled Poincaré map. G also uses positivity: its auxiliary proof separately supplies the identity-element bound ≤2·sourceDim (New.Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le, grh/src/New/Spanning/Unfolding/Moments.lean:567–581). Compact proves an inequality for any dominated positive-type kernel and specializes it inside its dimension argument, with the same numerical factor at J=∅. G is shorter for quoting the operator bound; compact makes the successive local savings and the dependence on positivity visible.",
+  "edition_notes_md_ko": "RH.2.B.9는 특정 정규화 사상의 힐베르트–슈미트 합을 정리로 제공한다. 읽기판도 양의 형 조건을 사용하며 항등원에서 2·원천 차원의 상계를 별도로 넣는다. 압축판은 지배되는 임의의 양의 형 커널에 대해 먼저 증명해 차원 논증 안에서 J=∅으로 대입한다. 작용소 정리를 인용하기에는 읽기판이 짧고, 양의 형 조건과 자리별 절감을 확인하는 데에는 압축판이 더 분명하다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Filling.sum_le_of_positive_type (grh-compact/src/New/Filling/Moments.lean:226–229); project proof in G-compact.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L226-L229"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

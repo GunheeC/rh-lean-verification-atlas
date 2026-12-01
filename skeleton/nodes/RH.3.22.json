@@ -1,0 +1,107 @@
+{
+  "id": "RH.3.22",
+  "title": "Combine translates by building their span",
+  "title_ko": "평행이동 벡터들의 생성공간으로 지표를 합치기",
+  "statement_md": "Let O be a commutative ring, M and N′ submodules in the source and target, and fᵢ linear maps. If each pullback fᵢ⁻¹(N′) has a row-combination index divisor z relative to M, then the span of N′ and all fᵢ(M) for i in a finite set t has index divisor z^|t| relative to N′. (IndexDvd.sup, grh-compact/src/New/Core/ModuleIndex.lean:46)",
+  "statement_md_ko": "가환환 O 위 선형사상 fᵢ들과 정의역·공역의 부분모듈 M,N′를 잡는다. M의 유한 족을 각 fᵢ⁻¹(N′)로 보내는 행렬의 행렬식을 z의 약수로 잡을 수 있으면, N′와 유한 집합 t의 모든 fᵢ(M)이 생성하는 공간에서 N′로 보낼 때에는 z의 |t|제곱을 지표 경계로 잡을 수 있다. (IndexDvd.sup, grh-compact/src/New/Core/ModuleIndex.lean:46)",
+  "proof_md": "Induct on t. The empty span contribution leaves N′, with identity matrix. On adding i, push the local certificate along fᵢ modulo the previously formed span, which already contains N′. Compose this transfer with the induction hypothesis into N′. Determinants multiply, giving one extra factor z per translate. Data.short_forms applies this statement to the scaled Poincaré maps, so any row family in the union inherits the bound (ShortAndEnough.lean:153–168). (IndexDvd.sup, grh-compact/src/New/Core/ModuleIndex.lean:46)",
+  "proof_md_ko": "t에 관해 귀납한다. 빈 집합일 때 남는 공간 N′에는 단위행렬을 쓴다. i를 추가할 때 기존 생성공간은 N′를 포함하므로 이를 법으로 fᵢ를 따라 국소 증거를 옮긴다. 이어 기존 공간에서 N′로 가는 귀납 증거를 합성한다. 행렬식은 곱해져 평행이동 하나당 z가 하나 더 든다. Data.short_forms는 정규화한 푸앵카레 사상에 이를 적용하므로 합집합 안의 어떤 행 족에도 같은 경계가 성립한다(ShortAndEnough.lean:153–168). (IndexDvd.sup, grh-compact/src/New/Core/ModuleIndex.lean:46)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "IndexDvd.sup",
+        "path": "grh-compact/src/New/Core/ModuleIndex.lean",
+        "line_start": 46,
+        "line_end": 47,
+        "end_column": 61,
+        "statement_sha256": "f58b3686c0fc5a5f094a79e0a7c02ccb5a754cd95f50ff9b6f553ab53db6a239",
+        "role": "Recombines translates by induction on their span."
+      },
+      {
+        "declaration": "IndexDvd.map",
+        "path": "grh-compact/src/New/Core/ModuleIndex.lean",
+        "line_start": 37,
+        "line_end": 38,
+        "end_column": 18,
+        "statement_sha256": "cf67a04eac6638b12241cb4006396eba0871a067f32b39564d18f8bb687cf88e",
+        "role": "Pushes a tuple certificate through a linear map modulo a target."
+      },
+      {
+        "declaration": "IndexDvd.trans",
+        "path": "grh-compact/src/New/Core/ModuleIndex.lean",
+        "line_start": 31,
+        "line_end": 31,
+        "end_column": 85,
+        "statement_sha256": "a9c3e23e2304175c46b50e97c9b8fb58b44aa97f45fc70fccaa0cf45616ab984",
+        "role": "Multiplies the determinant divisors of two transfers."
+      },
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Applies the span lemma to the concrete finite-translate budget."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: the readable baseline and its hypotheses are recorded on RH.2.T.5; this branch records the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "edition_notes_md": "The shared use is the |t|-fold cost for a family in translated images. G T.5 adjoins two labelled vector families by block diagonal matrices; G T.21 then partitions a family over a finite union. Compact first bounds the entire span for a common divisor and a common source module. I would use G to check additivity for two unequal budgets, and compact to audit the finite-translate use in one induction.",
+  "edition_notes_md_ko": "공통 응용은 평행이동 상들의 합집합에서 비용이 |t|배가 된다는 점이다. G T.5는 두 벡터족의 행렬을 대각 블록에 놓고 T.21에서 합집합의 족을 분할한다. 압축판은 공통 약수와 공통 정의역 모듈을 고정하여 생성공간 전체를 먼저 제어한다. 서로 다른 두 예산의 합산은 G, 유한 평행이동에 적용하는 귀납은 압축판을 먼저 권한다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "IndexDvd.sup",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean#L46-L47"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

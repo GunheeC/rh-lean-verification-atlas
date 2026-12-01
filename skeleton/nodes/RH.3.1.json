@@ -1,0 +1,111 @@
+{
+  "id": "RH.3.1",
+  "parent": "RH.1.3",
+  "title": "Choosing the second cutoff after the data are known",
+  "title_ko": "데이터를 얻은 뒤 두 번째 절단점 선택하기",
+  "statement_md": "Fix compact parameters N₀,d with 18480 ∣ N₀, d prime, N₀ ∣ 2(d+1) and N₀ ∤ d+1. Fix 0<ε<1/100. The compact conclusion is an eventual one-sided bound R_{N₀}(x)≤x^(8ε−1/2) for every sufficiently large real x. Here R_M denotes the centered weighted prime error at modulus M. Its second cutoff is chosen separately for each x.",
+  "statement_md_ko": "압축판 매개변수 N₀,d가 18480 ∣ N₀, 소수 d, N₀ ∣ 2(d+1), N₀ ∤ d+1을 만족한다고 하고 0<ε<1/100을 고정한다. R_M을 법 M에서의 중심화한 가중 소수 오차라 쓰면, 모든 충분히 큰 실수 x에 대해 R_{N₀}(x)≤x^(8ε−1/2)라는 한쪽 상계가 나온다. 두 번째 절단점은 x마다 따로 택한다.",
+  "proof_md": "Start with the compact existence theorem for admissible data D at the first cutoff x. Set t=10⁶ log x and X=towerDeg(s)/|thick|, where thick is the chosen set of places and s the tower level. The scale and density bounds give 0≤X≤exp t. Both E(v)=R_{N₀}(exp v) and E′(v)=R₁(exp v) are polar. The window theorem gives u∈[t,t²] with E(u)−XE′(u)≤exp(−t). Replace only the second logarithmic scale in D by u and check the scale inequalities for the new D′. The remainder identity expresses the first error as the normalized remainder of D′ plus this one-sided correction. The project’s main inequality and scale bounds control the first summand, giving the stated eventual estimate.",
+  "proof_md_ko": "첫 절단점 x에서 압축판의 존재 정리로 데이터 D를 고른다. t=10⁶ log x, X=towerDeg(s)/|thick|로 놓는다. 여기서 s는 탑의 층이고 thick은 선택된 자리들의 집합이다. 크기와 밀도 조건으로 0≤X≤exp t이다. E(v)=R_{N₀}(exp v), E′(v)=R₁(exp v)는 둘 다 극 조건을 만족한다. 구간 정리로 E(u)−XE′(u)≤exp(−t)인 u∈[t,t²]를 얻는다. D의 두 번째 로그 크기를 u로 바꾸고 새 D′의 크기 조건을 확인한다. 나머지 항등식은 첫 오차를 D′의 정규화된 나머지와 이 한쪽 보정항의 합으로 나타낸다. 프로젝트의 주 부등식과 크기 상계로 첫 항을 제어하면 결론을 얻는다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "eventually_primeError_le_rpow",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 149,
+        "line_end": 150,
+        "end_column": 76,
+        "statement_sha256": "ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a",
+        "role": "Downstream rejoin: one-sided first-cutoff conclusion and the choice of the second scale in the proof."
+      },
+      {
+        "declaration": "IsPolar.exists_window_sub_mul_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 73,
+        "line_end": 75,
+        "end_column": 61,
+        "statement_sha256": "415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3",
+        "role": "Selects one logarithmic point for the given multiplier."
+      },
+      {
+        "declaration": "isPolar_primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 34,
+        "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91",
+        "role": "Supplies both polar functions at d≡7 mod 8."
+      },
+      {
+        "declaration": "star_inequality",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 121,
+        "line_end": 121,
+        "end_column": 84,
+        "statement_sha256": "672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c",
+        "role": "Main inequality applied to the modified admissible datum."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: G follows the pointwise PNT route at RH.1.3; identify an exact G declaration for this compact branch if one is found."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "Reading proposal for RH.1.3: compact is shorter for the cutoff correction because one signed combination at one chosen point suffices. G proves an absolute bound for every sufficiently large prescribed second cutoff, including separate bounds for both moduli. The routes rejoin at a one-sided bound for the first cutoff used by the zero-free criterion (compact New/Main.lean:149–167; G OneSidedBound.lean:200).",
+  "edition_notes_md_ko": "RH.1.3 읽기 제안. 두 번째 절단점의 보정만을 보려면 선택한 한 점에서 부호 있는 결합 하나를 제어하는 압축판이 짧다. 미리 지정한 모든 충분히 큰 두 번째 절단점과 두 법 각각에 대한 절댓값 상계를 확인하려면 G의 명제가 필요하다. 두 경로는 영점 배제 기준에 넣을 첫 절단점의 한쪽 상계에서 합류한다(압축판 New/Main.lean:149–167, G OneSidedBound.lean:200).",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "eventually_primeError_le_rpow (compact project argument)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -276,6 +276,9 @@ def indicator_rows(snapshot, language='en'):
          f"{len(a['judges'])} / {len(a['specialists'])}"),
         ('Lib 대조 / 추정' if ko else 'Matched / estimated Lib units', f"{lib['matched']} / {lib['estimated_total']}"),
         ('예상 완료 연도' if ko else 'Projected finish year', no_data if f['year'] == INSUFFICIENT else str(f['year']))]
+    if 'compact_comparison_nodes' in snapshot:
+        rows.append(('전체에 포함된 압축판 비교 노드' if ko else 'Compact-only comparison nodes within the total',
+                     str(snapshot['compact_comparison_nodes'])))
     for edition, data in snapshot['editions'].items():
         size = (f"{data['files']:,}파일 · 물리 {data['physical_lines']:,}줄" if ko else
                 f"{data['files']:,} files · {data['physical_lines']:,} physical lines")
@@ -376,6 +379,7 @@ def update_indicators(root, as_of, check):
     coverage = read_json(root / 'skeleton/evidence/reduction_coverage.json')
     require(coverage['target'] == snapshot['editions']['G']['commit'], 'Unexpected editorial coverage revision')
     snapshot['reduction_editorial_lines'] = dict(coverage['totals'])
+    snapshot['compact_comparison_nodes'] = sum(1 for n in nodes.values() if n['anchors']['G-compact'] and not n['anchors']['G'])
     weeks = update_series(previous, snapshot)
     files = {path: json_text({'schema_version': 1, 'weeks': weeks}),
              root / 'progress/GATES.md': gates_markdown(weeks)}

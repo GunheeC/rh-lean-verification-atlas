@@ -6,7 +6,9 @@
   "statement_md_ko": "해당 유한차원 가정에서 비틀린 체적은 올림 u가 정하는 u* u의 행렬식과 같다.",
   "proof_md": "The volume definition squares the norm determinant of the lift. For finite-dimensional source and target, the imported identity LinearMap.normDet_sq identifies that square with the determinant of the adjoint composite. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:359)",
   "children": [],
-  "alt_proofs": [],
+  "alt_proofs": [
+    "RH.3.23"
+  ],
   "anchors": {
     "O": null,
     "G": [
@@ -84,5 +86,6 @@
   },
   "lib_inputs": [
     "LinearMap.normDet_sq (Mathlib/Analysis/InnerProductSpace/NormDet.lean:294)"
-  ]
+  ],
+  "compact_route_relation": "variant"
 }

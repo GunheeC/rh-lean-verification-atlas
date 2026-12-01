@@ -1,0 +1,132 @@
+{
+  "id": "RH.3.10",
+  "title": "Paying for the rational scalar inside the short-form estimate",
+  "title_ko": "짧은 형식의 상계에서 유리수 스칼라를 처리하는 방법",
+  "statement_md": "For compact D let Pₛ=projectedPoincare(s) be the projected map at translate s. The compact Theorem A chooses a positive rational q and takes Bₛ=qPₛ. On a spanning set of integral ramified columns φ, every untwisted lift of Bₛφ has conjugate squared norm ≤exp(mainHeight−m·remainder+log b·budget), for every s and complex automorphism σ. The local algebra behind the scalar cost is ‖σ(q·ξ)‖²=|σ(q)|²‖σ(ξ)‖² for a Weyl coordinate vector ξ.",
+  "statement_md_ko": "압축판 자료 D에서 Pₛ=projectedPoincare(s)를 이동 s에 대한 사영 사상이라 하자. 압축판 정리 A는 양의 유리수 q를 택해 Bₛ=qPₛ로 둔다. 적분적인 분기 열 형식의 한 생성 집합에 속하는 φ에 대해 모든 s와 복소수체 자기동형 σ에서 Bₛφ의 자명한 꼬임 리프트의 켤레 제곱 노름은 exp(mainHeight−m·remainder+log b·budget) 이하이다. 스칼라에 따르는 비용의 국소 공식은 Weyl 좌표 벡터 ξ에 대한 ‖σ(q·ξ)‖²=|σ(q)|²‖σ(ξ)‖²이다.",
+  "proof_md": "The squared norm of a form is a class sum of squared Gram norms. Moving q through a linear map multiplies every pointwise squared norm by q², since σ fixes rational numbers. Thus an input squared bound exp(budget) becomes exp(2 log q+budget). In short_forms the seesaw identity supplies the good datum, the column estimate propagates this enlarged bound, and the translated projection gives the class-sum bound. The logarithm of the chosen q is the sum of its prescribed prime exponents times log p. Combining this sum with the row-height and allowed-loss bounds yields the displayed estimate. (ShortAndEnough.lean:138–153.)",
+  "proof_md_ko": "형식의 제곱 노름은 각 점의 그람 제곱 노름을 류별로 합친 값이다. q를 선형 사상 안으로 옮기면 σ가 유리수를 고정하므로 각 점의 제곱 노름이 q²배가 된다. 입력의 제곱 상계 exp(budget)는 exp(2 log q+budget)로 바뀐다. short_forms에서는 시소 항등식으로 적절한 자료를 고르고 열 형식 추정으로 이 커진 상계를 전달한 뒤, 이동·사영 부등식으로 류합을 제한한다. 선택된 q의 로그는 지정한 소수 지수와 log p의 곱을 더한 값이다. 이를 행의 높이와 허용 손실의 상계에 합치면 위 결론이 된다. (ShortAndEnough.lean:138–153.)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Chooses B=q·projectedPoincare and carries the 2 log q cost through the short-form proof at lines 143–153."
+      },
+      {
+        "declaration": "weylNormSq_comp_smul",
+        "path": "grh-compact/src/Lib/GLn/Branching/BranchingVector.lean",
+        "line_start": 31,
+        "line_end": 32,
+        "end_column": 74,
+        "statement_sha256": "983ebb195453a8c2fecdd508d27c74d1e15c27243afca2f0ae6e6b47cba94953",
+        "role": "Exact pointwise homogeneity after application of a field automorphism."
+      },
+      {
+        "declaration": "LevelPlaces.LevelForm.normSqAt",
+        "path": "grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean",
+        "line_start": 164,
+        "line_end": 164,
+        "end_column": 12,
+        "statement_sha256": "0a753844452c7ce622f610ec4e8a0572be6e2b33deff1bb57c6f64c51bfb6461",
+        "role": "Defines the conjugate squared norm by summing the pointwise squared norms."
+      },
+      {
+        "declaration": "Data.weylNormSq_Bmu_le",
+        "path": "grh-compact/src/New/Columns/LocalStatement.lean",
+        "line_start": 201,
+        "line_end": 203,
+        "end_column": 88,
+        "statement_sha256": "4663c0fe3d3b0529c1792c5a813c929ffd39a39c967e824af374e721f6bb172f",
+        "role": "Carries a squared column bound exp(B) through the good datum for the trivial twist."
+      },
+      {
+        "declaration": "Data.normSqAt_goodProjTranslate_le",
+        "path": "grh-compact/src/New/Rows/MonomialCoefficientVector.lean",
+        "line_start": 58,
+        "line_end": 60,
+        "end_column": 98,
+        "statement_sha256": "447973a9911e47fb204957bc0029a78e951d4b5db63af736fdbad8d24595f9f7",
+        "role": "Bounds the squared norm after projection and translation."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: trace the historical edition at this same comparison boundary.",
+    "G": "TODO: Identify a separate compact declaration about the squared norm of the normalized map on every ramified source form."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts",
+    "lattices/geometry of numbers"
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Data.short_forms (G-compact project proof)",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141"
+  },
+  "edition_notes_md": "Compact bypasses the separate normalized-map equality, using the same scalar-square law inside a downstream spanning estimate. For checking only the factor of two, G is shorter: New.Data.normSqAt_normalizedPoincare (ShortAndEnough.lean:231–238) isolates the identity for every ramified φ. Compact makes it easier to see where 2 log q enters the total shortness allowance, but its final inequality alone does not recover that equality.\n\nG-compact 72fead10 · Data.short_forms (grh-compact/src/New/Endgame/ShortAndEnough.lean:138) · weylNormSq_comp_smul (grh-compact/src/Lib/GLn/Branching/BranchingVector.lean:31) · LevelPlaces.LevelForm.normSqAt (grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean:164) · Data.weylNormSq_Bmu_le (grh-compact/src/New/Columns/LocalStatement.lean:201) · Data.normSqAt_goodProjTranslate_le (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:58).",
+  "edition_notes_md_ko": "압축판은 정규화된 사상에 대한 등식을 따로 세우지 않고 같은 제곱배 법칙을 뒤의 생성 집합 추정에 넣는다. 계수 2만 검토할 때는 G가 더 짧다. New.Data.normSqAt_normalizedPoincare(ShortAndEnough.lean:231–238)가 모든 분기 φ에 대한 등식을 분리해 주기 때문이다. 압축판에서는 2 log q가 전체 길이 상계에 들어가는 지점이 보인다. 마지막 부등식만으로 앞의 등식을 복원할 수는 없다.\n\nG-compact 72fead10 · Data.short_forms (grh-compact/src/New/Endgame/ShortAndEnough.lean:138) · weylNormSq_comp_smul (grh-compact/src/Lib/GLn/Branching/BranchingVector.lean:31) · LevelPlaces.LevelForm.normSqAt (grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean:164) · Data.weylNormSq_Bmu_le (grh-compact/src/New/Columns/LocalStatement.lean:201) · Data.normSqAt_goodProjTranslate_le (grh-compact/src/New/Rows/MonomialCoefficientVector.lean:58).",
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

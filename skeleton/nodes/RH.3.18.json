@@ -1,0 +1,98 @@
+{
+  "id": "RH.3.18",
+  "title": "Compact full-chain injectivity from its Petersson norm",
+  "title_ko": "압축판의 페테르손 노름을 통한 전체 사슬의 단사성",
+  "statement_md": "For a compact datum D and an m-fold twist ϑ, the principal-level map D.iotaAtLevel ϑ is injective. This concerns the composite of all m lifts before restricting to the row subspace. (Data.iotaAtLevel_injective, grh-compact/src/New/Exchange/ChainNorms.lean:53)",
+  "statement_md_ko": "압축판의 자료 D와 m중 꼬임 ϑ에 대해 주요 수준의 사상 D.iotaAtLevel ϑ는 단사이다. 이는 행 공간으로 제한하기 전, m개 올림을 모두 합성한 사상에 대한 명제이다. (Data.iotaAtLevel_injective, grh-compact/src/New/Exchange/ChainNorms.lean:53)",
+  "proof_md": "Take a vector y in the kernel. Apply the identity for the Petersson inner product of two lifted forms to (y,y). Its left side vanishes. On the right the level index and Weyl-index cardinality multiply the squared norm of the weighted triangle chain. After cancelling the nonzero factors, the chain has value zero. The triangle lemma for the segment starting at zero of length m forces y=0. See Data.inner_iotaAtLevel (New/Exchange/ChainNorms.lean:42–47) and the triangle input at New/Exchange/TriangleNorms.lean:47. (Data.iotaAtLevel_injective, grh-compact/src/New/Exchange/ChainNorms.lean:53)",
+  "proof_md_ko": "핵에 속한 y를 잡아 올림의 페테르손 내적 공식에 (y,y)를 넣으면 좌변이 0이다. 우변은 수준 지수와 바일 지표의 개수에 가중 삼각 사슬의 노름 제곱을 곱한 값이다. 0이 아닌 인자들을 제거하면 사슬의 값이 0이다. 시작점 0, 길이 m인 구간에 삼각 사슬 보조정리를 적용해 y=0을 얻는다. Data.inner_iotaAtLevel(New/Exchange/ChainNorms.lean:42–47)과 New/Exchange/TriangleNorms.lean:47 참조. (Data.iotaAtLevel_injective, grh-compact/src/New/Exchange/ChainNorms.lean:53)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": null,
+    "G-compact": [
+      {
+        "declaration": "Data.iotaAtLevel_injective",
+        "path": "grh-compact/src/New/Exchange/ChainNorms.lean",
+        "line_start": 53,
+        "line_end": 53,
+        "end_column": 75,
+        "statement_sha256": "ad9561a2d0c16db337eec57b8382faf6712df9f4dd8c42f356e9e7e973a196bb",
+        "role": "Full composite on principal-level forms; tests the zero kernel."
+      },
+      {
+        "declaration": "Data.inner_iotaAtLevel",
+        "path": "grh-compact/src/New/Exchange/ChainNorms.lean",
+        "line_start": 42,
+        "line_end": 42,
+        "end_column": 35,
+        "statement_sha256": "cf284fc5d87fef9b0022932ea43b228e2067cebc81d77c0218ac1c9ae5155dd8",
+        "role": "Identifies the inner product with the weighted-chain norm."
+      },
+      {
+        "declaration": "IsTriangle.eq_zero_of_weightedChain",
+        "path": "grh-compact/src/New/Exchange/TriangleNorms.lean",
+        "line_start": 47,
+        "line_end": 48,
+        "end_column": 47,
+        "statement_sha256": "cae243d437e3a52eaa30162d2c61509d01a62001a3a4fe6cdc41fdea75f651b8",
+        "role": "A zero weighted triangle chain forces its source to vanish."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G": "TODO: the readable baseline and its hypotheses are recorded on RH.2.C.4; this branch records the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "edition_notes_md": "Both editions establish injectivity of the full level map by this same argument. For a first audit I would read C.4 in G: lines 794–803 display the intermediate chain-equals-zero equation and the nonzero-index simplification. Compact lines 53–55 provide a short second reading. The located declaration concerns the entire chain; when comparing the two level conventions, follow the domain of iotaAtLevel before it is restricted to rows.",
+  "edition_notes_md_ko": "두 판 모두 전체 수준 사상의 단사성을 같은 논증으로 보인다. 처음에는 G의 C.4(794–803행)를 권한다. 사슬이 0이라는 중간 식과 지수의 영이 아님을 쓰는 자리가 드러난다. 두 번째로 압축판 53–55행을 대조하면 짧다. 이번에 찾은 선언은 전체 사슬을 다룬다. 두 판의 수준 표기를 대조할 때에는 행 공간으로 제한하기 전 iotaAtLevel의 정의역을 확인하면 된다.",
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Data.iotaAtLevel_injective",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean#L53"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}
