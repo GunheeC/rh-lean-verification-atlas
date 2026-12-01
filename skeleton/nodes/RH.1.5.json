@@ -1,0 +1,182 @@
+{
+  "id": "RH.1.5",
+  "title": "Half-plane nonvanishing and the five public statements",
+  "title_ko": "반평면 비소멸에서 공개 정리 다섯 개로",
+  "statement_md": "The half-plane statement concerns every complex Dirichlet character χ modulo any positive integer N: L(s,χ) ≠ 0 when Re(s) > 1/2 and either χ is nonprincipal or s ≠ 1. The strip statements concern zeros of every such character, or only primitive characters, and say 0 < Re(s) < 1 forces Re(s) = 1/2 at each zero. The two zeta exports assert that every zero s of the Riemann zeta function outside 1 and −2(n+1), n a nonnegative integer, has Re(s) = 1/2.",
+  "statement_md_ko": "임의 지표의 반평면, 임의·원시 지표의 열린 띠, 제타의 비자명 영점이라는 다섯 공개 형식을 연결한다.",
+  "proof_md": "RH.1.5.1 supplies the half-plane assertion. Applying RH.1.5.2 with it gives the strip assertion for arbitrary χ. Specializing that universal quantifier gives the primitive version directly. RH.1.5.3 separately uses the zeta functional equation and the half-plane assertion to obtain Mathlib’s RiemannHypothesis predicate with its precise exclusions. The second zeta theorem is an alias for the first.\n\nThus the public declarations in order are riemannHypothesis, riemannZeta_eq_zero_re, LFunction_ne_zero_of_half_lt_re, LFunction_eq_zero_re, and LFunction_eq_zero_re_of_isPrimitive. The proof flow uses one half-plane input and two reflection arguments.",
+  "children": [
+    "RH.1.5.1",
+    "RH.1.5.2",
+    "RH.1.5.3"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": [
+      {
+        "declaration": "riemannHypothesis",
+        "path": "src/Main.lean",
+        "line_start": 4,
+        "line_end": 4,
+        "end_column": 45,
+        "statement_sha256": "1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33"
+      },
+      {
+        "declaration": "riemannZeta_eq_zero_re",
+        "path": "src/Main.lean",
+        "line_start": 6,
+        "line_end": 6,
+        "end_column": 55,
+        "statement_sha256": "a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280"
+      },
+      {
+        "declaration": "LFunction_ne_zero_of_half_lt_re",
+        "path": "src/Main.lean",
+        "line_start": 8,
+        "line_end": 8,
+        "end_column": 75,
+        "statement_sha256": "2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re",
+        "path": "src/Main.lean",
+        "line_start": 10,
+        "line_end": 10,
+        "end_column": 52,
+        "statement_sha256": "e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+        "path": "src/Main.lean",
+        "line_start": 12,
+        "line_end": 12,
+        "end_column": 76,
+        "statement_sha256": "8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7"
+      }
+    ],
+    "G": [
+      {
+        "path": "grh/src/Main.lean",
+        "declaration": "riemannHypothesis",
+        "line_start": 5,
+        "line_end": 5,
+        "end_column": 45,
+        "statement_sha256": "1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33"
+      },
+      {
+        "path": "grh/src/Main.lean",
+        "declaration": "riemannZeta_eq_zero_re",
+        "line_start": 8,
+        "line_end": 8,
+        "end_column": 55,
+        "statement_sha256": "a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280"
+      },
+      {
+        "path": "grh/src/Main.lean",
+        "declaration": "LFunction_ne_zero_of_half_lt_re",
+        "line_start": 13,
+        "line_end": 13,
+        "end_column": 75,
+        "statement_sha256": "2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7"
+      },
+      {
+        "path": "grh/src/Main.lean",
+        "declaration": "LFunction_eq_zero_re",
+        "line_start": 17,
+        "line_end": 17,
+        "end_column": 52,
+        "statement_sha256": "e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c"
+      },
+      {
+        "path": "grh/src/Main.lean",
+        "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+        "line_start": 21,
+        "line_end": 21,
+        "end_column": 76,
+        "statement_sha256": "8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/Main.lean",
+        "declaration": "riemannHypothesis",
+        "line_start": 4,
+        "line_end": 4,
+        "end_column": 45,
+        "statement_sha256": "1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33"
+      },
+      {
+        "path": "grh-compact/src/Main.lean",
+        "declaration": "riemannZeta_eq_zero_re",
+        "line_start": 6,
+        "line_end": 6,
+        "end_column": 55,
+        "statement_sha256": "a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280"
+      },
+      {
+        "path": "grh-compact/src/Main.lean",
+        "declaration": "LFunction_ne_zero_of_half_lt_re",
+        "line_start": 8,
+        "line_end": 8,
+        "end_column": 75,
+        "statement_sha256": "2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7"
+      },
+      {
+        "path": "grh-compact/src/Main.lean",
+        "declaration": "LFunction_eq_zero_re",
+        "line_start": 10,
+        "line_end": 10,
+        "end_column": 52,
+        "statement_sha256": "e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c"
+      },
+      {
+        "path": "grh-compact/src/Main.lean",
+        "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+        "line_start": 12,
+        "line_end": 12,
+        "end_column": 76,
+        "statement_sha256": "8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7"
+      }
+    ]
+  },
+  "anchor_todos": {},
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "The two Main files use the same five names. In both, the primitive export accepts a primitivity hypothesis and the body applies the unrestricted strip theorem.",
+  "parent": "RH.1",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

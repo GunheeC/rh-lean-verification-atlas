@@ -1,0 +1,88 @@
+{
+  "id": "RH.1.3.1",
+  "title": "Finite differences before and after taking logarithms",
+  "title_ko": "두 절단점 사이의 차와 로그 변수의 변화량",
+  "parent": "RH.1.3",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Let d be any prime and q≥1 any modulus. For a prime d and positive modulus q, put λ(n)=Λ(n)(1−(n/d)) if n≡1 modulo q and zero otherwise, where Λ denotes the von Mangoldt function and (n/d) the Legendre symbol. For x≥1 put R(x)=$\\sum_{1\\le n\\le x} \\lambda(n)(1/n-1/x)$−log(x)/φ(q)−c, where φ is Euler’s totient and c=Re G(1). Write Eχ for the entire regularization of the Dirichlet L-function of χ: for the principal character remove the pole by multiplying by s−1 and taking the analytic value at 1; otherwise use L(s,χ). Let G(s) be the sum over characters χ modulo q of E′χ*/Eχ*−E′χ/Eχ, minus 1, all divided by φ(q); here χ*=χ(·/d). For 1≤y≤z, |R(z)−R(y)|≤13(z−y)/y. Consequently |R(exp v)−R(exp u)|≤26(v−u) for 0≤u≤v≤u+1. Neither bound requires that d be odd or coprime to q.",
+  "statement_md_ko": "1≤y≤z에서 차는 13(z−y)/y 이하이며, 로그 변수의 길이 1 이하 구간에서는 상수 26을 얻는다.",
+  "proof_md": "Write A(t)=$\\sum_{0\\le n\\le t}\\lambda(n)$−t/φ(q), where the n=0 term is zero. Since 0≤λ(n)≤2Λ(n), RH.1.3.1.1 gives Σλ(n)≤12t and |A(t)|≤13t. For y≥1, integrate A(t)/t² from 1 to y. The finite sum contributes λ(n)$\\int_n^y dt/t^2$=λ(n)(1/n−1/y) for 1≤n≤y. The continuous term integrates to −log y/φ(q). Thus the integral equals R(y)+c, including when y is an integer.\n\nSubtract the identity at y from that at z. The integrand on [y,z] has magnitude ≤13/t≤13/y, yielding the first estimate. Set y=exp u and z=exp v, so (z−y)/y=exp(v−u)−1. By convexity, exp h−1≤(e−1)h≤2h on 0≤h≤1. This proves the log-scale estimate.",
+  "edition_notes_md": "G uses the constants 6, 13 and 26. For the log-variable step G invokes Real.abs_exp_sub_one_le (PrimeNumberTheorem.lean:140–142); the prose uses convexity of the exponential on [0,1]. G: `New.abs_primeRemainder_sub_le` (grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:116–117), `New.abs_primeRemainder_exp_sub_le` (grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:137–138), `New.primeRemainder_eq_integral_countError_sub` (grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:80–81). TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73).",
+  "children": [
+    "RH.1.3.1.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.abs_primeRemainder_sub_le",
+        "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+        "line_start": 116,
+        "line_end": 117,
+        "end_column": 72,
+        "statement_sha256": "06655f093d922d486492077d37e8f7fc612326de3a4c9a80a369349efdc468b4"
+      },
+      {
+        "declaration": "New.abs_primeRemainder_exp_sub_le",
+        "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+        "line_start": 137,
+        "line_end": 138,
+        "end_column": 80,
+        "statement_sha256": "9ffa4a0995968f5c7a579fac312ab4e9298a1f17d1d623b7ec279ac8406ac87b"
+      },
+      {
+        "declaration": "New.primeRemainder_eq_integral_countError_sub",
+        "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+        "line_start": 80,
+        "line_end": 81,
+        "end_column": 94,
+        "statement_sha256": "f96e06a2741fc0cbf609abda69b10ef07d2be3b4979161729b50c16a08ca0bbc"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument.",
+    "G-compact": "TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": []
+}

@@ -1,0 +1,92 @@
+{
+  "id": "RH.1.2.2",
+  "title": "The Laplace transform in its initial half-plane",
+  "title_ko": "최초 수렴 반평면의 라플라스 변환",
+  "parent": "RH.1.2",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Fix an odd prime d coprime to q≥1. For a prime d and positive modulus q, put λ(n)=Λ(n)(1−(n/d)) if n≡1 modulo q and zero otherwise, where Λ denotes the von Mangoldt function and (n/d) the Legendre symbol. For x≥1 put R(x)=$\\sum_{1\\le n\\le x} \\lambda(n)(1/n-1/x)$−log(x)/φ(q)−c, where φ is Euler’s totient and c=Re G(1). Write Eχ for the entire regularization of the Dirichlet L-function of χ: for the principal character remove the pole by multiplying by s−1 and taking the analytic value at 1; otherwise use L(s,χ). Let G(s) be the sum over characters χ modulo q of E′χ*/Eχ*−E′χ/Eχ, minus 1, all divided by φ(q); here χ*=χ(·/d). For Re s>2, ∫₀^∞ R(exp v)exp((1−s)v)dv=(G(s)/s−c)/(s−1).",
+  "statement_md_ko": "두 부분합과 로그 및 상수의 변환을 계산하면 우반평면에서 명시적인 변환식을 얻는다.",
+  "proof_md": "For r=0,1 write S_r(y)=$y^{-r}\\sum_{1\\le n\\le y} \\lambda(n)n^{r-1}$. Under y=exp v the nth term starts at v=log n. Integrating n^(r−1)exp((1−s−r)v) from log n to infinity yields n^(−s)/(s+r−1). Exchanging sum and integral is valid since λ(n)≤2n and the series of n^(1−Re s) converges. Thus the transform of S_0−S_1 is D(s)/(s−1)−D(s)/s, with D the series in RH.1.2.1.\n\nThe transforms of v and 1 are 1/(s−1)² and 1/(s−1). Subtract these with coefficients 1/φ(q) and c. After substituting D(s)=s/[φ(q)(s−1)]+G(s), the double-pole terms cancel exactly, leaving the stated formula.",
+  "edition_notes_md": "The direct termwise integration above uses absolute convergence. G first invokes Dirichlet partial summation and then substitutes y=exp v (PrimeError.lean:230–256). G: `New.integral_primeRemainder` (grh/src/New/Reduction/Zeros/PrimeError.lean:293–295), `New.LSeries_lambdaKResidueClass` (grh/src/New/Reduction/Zeros/PrimeError.lean:230–233). G-compact: `isPolar_primeError` (grh-compact/src/New/Endgame/PrimeError.lean:69–71). The compact theorem includes the integral identity in the same polarity proof.",
+  "children": [
+    "RH.1.2.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.integral_primeRemainder",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 293,
+        "line_end": 295,
+        "end_column": 66,
+        "statement_sha256": "0f03bc1245279b372b1e64eef95832c229c8c8ee340ae6f5d567ba9a95d4c930"
+      },
+      {
+        "declaration": "New.LSeries_lambdaKResidueClass",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 230,
+        "line_end": 233,
+        "end_column": 87,
+        "statement_sha256": "73b3a13431bef0c268f4e440caafe9c3fa20195e4b93f28ee6fad7ffa2c44194"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "isPolar_primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 34,
+        "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91",
+        "role": "The compact theorem includes the integral identity in the same polarity proof."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.laplace_pow",
+    "New.integrableOn_laplace_of_abs_le"
+  ]
+}

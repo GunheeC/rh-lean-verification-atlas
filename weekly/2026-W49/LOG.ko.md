@@ -14,3 +14,7 @@
 
 - [https://leanprover-community.github.io/blog/posts/riemann-hypothesis/](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 - [https://hexagonmath.org/2611.01389v1](https://hexagonmath.org/2611.01389v1)
+
+## 12월 1일 · 14라운드
+
+**provenance: ai** · 이번 환원 초안은 고정된 허용 데이터에서 출발해 두 번째 절단점의 소수정리 추정과 반사 단계까지 잇는다. 2층 지도에는 각 가지의 검토에 필요한 분야를 표시했다. [논문 II](../../papers/II/paper_II.pdf) · [두 쪽 한국어 요약](../../papers/II/summary.ko.md) · [해설 1·2부 대조](../../skeleton/evidence/rubinstein_divergences.md) · [분야별 지도](../../skeleton/FIELDS.md) · [Lib 문헌 대조표](../../progress/lib_matching.md)

@@ -1,0 +1,49 @@
+{
+  "id": "RH.2.T.5",
+  "title": "Combining two index budgets",
+  "title_ko": "두 지표 예산의 결합",
+  "statement_md": "In a twisted lattice let y and y′ be families on finite index sets with index bounds δ and δ′. On the disjoint union of those index sets, the combined family has index bound δ+δ′.",
+  "statement_md_ko": "두 유한 형식족을 분리합으로 합치면 지표 예산은 합으로 제어된다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice.IndexLe.sumElim",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 207,
+        "line_end": 208,
+        "end_column": 67,
+        "statement_sha256": "28224c20a845f6e683b136678635d6318330ab02c5f8b1aa434324fb869473f6"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the combining two index budgets statement.",
+    "G-compact": "TODO: Locate the abstract disjoint-union law for the index of two families in compact."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "lattices/geometry of numbers"
+  ]
+}

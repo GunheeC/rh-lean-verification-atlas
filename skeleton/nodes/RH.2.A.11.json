@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.A.11",
+  "title": "Index of a family drawn from finitely many images",
+  "title_ko": "유한 개 상에서 고른 형식족의 지표",
+  "statement_md": "Let t be a finite set of chosen translates and y a finite family of target forms. If each yᵢ belongs to the image of an integral ramified form under normalizedPoincare(s) for some s in t, its target-lattice logarithmic index is at most 2·#t·dimℂ(ramifiedSourceForms)·errorUnit. Independence of y is unnecessary here.",
+  "statement_md_ko": "유한 이동들의 정수적 상에서 고른 유한 형식족은 선형독립 가정 없이 로그 지표 상계를 갖는다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.indexLe_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 373,
+        "line_end": 375,
+        "end_column": 90,
+        "statement_sha256": "32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "The index conjunct uses the compact column dimension and the budget of that edition."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the index of a family drawn from finitely many images statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "lattices/geometry of numbers",
+    "automorphic forms/theta lifts"
+  ]
+}

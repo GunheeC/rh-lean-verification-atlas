@@ -13,19 +13,26 @@ case "$#" in
   *) echo "Usage: $0 [--as-of YYYY-MM-DD]" >&2; exit 2 ;;
 esac
 [[ "$(git symbolic-ref --quiet --short HEAD)" == main ]] || { echo "Release from main." >&2; exit 1; }
-# The atlas alone can replay its statement excerpts; supplying both local roots also checks pinned file bytes.
-if [[ -n "${ATLAS_G_CHECKOUT:-}" || -n "${ATLAS_O_CHECKOUT:-}" ]]; then
-  : "${ATLAS_G_CHECKOUT:?Supply both local source roots}" "${ATLAS_O_CHECKOUT:?Supply both local source roots}"
+# Unprovided editions replay their committed excerpts. Each supplied root is checked directly.
+source_args=()
+if [[ -n "${ATLAS_G_CHECKOUT:-}" ]]; then
   ATLAS_G_CHECKOUT="$(cd "$ATLAS_G_CHECKOUT" && pwd -P)"
+  source_args+=(--g "$ATLAS_G_CHECKOUT")
+fi
+if [[ -n "${ATLAS_O_CHECKOUT:-}" ]]; then
   ATLAS_O_CHECKOUT="$(cd "$ATLAS_O_CHECKOUT" && pwd -P)"
+  source_args+=(--o "$ATLAS_O_CHECKOUT")
 fi
 verify() (
   cd "$1"
   echo "Checking skeleton, indicators, blueprint, weekly receipts and packet hashes"
+  "$py" scripts/skeleton_check.py ${source_args[@]+"${source_args[@]}"}
+  "$py" scripts/field_counts.py --check
+  "$py" scripts/paper_from_skeleton.py --check
   if [[ -n "${ATLAS_G_CHECKOUT:-}" ]]; then
-    "$py" scripts/skeleton_check.py --g "$ATLAS_G_CHECKOUT" --o "$ATLAS_O_CHECKOUT"
+    "$py" scripts/lib_matching.py --check --g "$ATLAS_G_CHECKOUT"
   else
-    "$py" scripts/skeleton_check.py
+    "$py" scripts/lib_matching.py --check
   fi
   "$py" scripts/kernel_week.py --check
   "$py" scripts/feasibility.py --check
@@ -46,6 +53,13 @@ fi
 "$py" scripts/kernel_week.py
 "$py" scripts/skeleton_check.py
 "$py" scripts/feasibility.py "${as_of[@]}"
+"$py" scripts/field_counts.py
+if [[ -n "${ATLAS_G_CHECKOUT:-}" ]]; then
+  "$py" scripts/lib_matching.py --g "$ATLAS_G_CHECKOUT"
+else
+  "$py" scripts/lib_matching.py --check
+fi
+"$py" scripts/paper_from_skeleton.py
 "$py" scripts/blueprint.py
 for meta in weekly/*/meta.json; do
   week="$(basename "$(dirname "$meta")")"

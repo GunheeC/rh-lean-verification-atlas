@@ -1,0 +1,80 @@
+{
+  "id": "RH.1.1.3.1",
+  "title": "Nonvanishing on the closed right half-plane",
+  "title_ko": "닫힌 우반평면의 비소멸",
+  "parent": "RH.1.1.3",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "For any Dirichlet character χ of positive modulus q and any complex s with Re s≥1, if χ is nonprincipal or s≠1, then L(s,χ)≠0. At the excluded pair, the principal character at s=1, removing the pole gives the finite product of 1−1/p over primes p dividing q, which is nonzero.",
+  "statement_md_ko": "Re s≥1에서 주지표의 s=1만 따로 다루면 되며, 그곳의 정칙화한 값은 양의 유한곱이다.",
+  "proof_md": "Apply the pinned Mathlib nonvanishing theorem to χ and s under the stated disjunction. Its boundary case treats Re s=1 and its open-half-plane case uses nonvanishing of the convergent Dirichlet series. For the extra regularized value at 1, Mathlib defines the principal value by the displayed finite product. Every contributing prime p≥2 gives a positive factor; for q=1 the empty product is 1. Off 1, multiplying by s−1 preserves nonvanishing. This is the closed-half-plane input used for the sign of the real residues.",
+  "edition_notes_md": "The primary boundary link pins ordinary nonvanishing. The special factor and its nonvanishing are DirichletCharacter.LFunctionTrivChar₁ and DirichletCharacter.LFunctionTrivChar₁_apply_one_ne_zero (Mathlib/NumberTheory/LSeries/DirichletContinuation.lean:337–344 at the same Mathlib pin). G: `New.entireL_ne_zero` (grh/src/Lib/Analytic/EntireLFunction.lean:131–131). G-compact: `entireL_ne_zero` (grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:55–55). The compact wrapper also covers the separately defined regularized principal value at 1.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.entireL_ne_zero",
+        "path": "grh/src/Lib/Analytic/EntireLFunction.lean",
+        "line_start": 131,
+        "line_end": 131,
+        "end_column": 60,
+        "statement_sha256": "241a19ea74b7661b5d5669094a7281fbfbe3f76555305c7f518d17bbfdfbe13b"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "entireL_ne_zero",
+        "path": "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean",
+        "line_start": 55,
+        "line_end": 55,
+        "end_column": 60,
+        "statement_sha256": "241a19ea74b7661b5d5669094a7281fbfbe3f76555305c7f518d17bbfdfbe13b",
+        "role": "The compact wrapper also covers the separately defined regularized principal value at 1."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.entireL_ne_zero"
+  ],
+  "leaf": {
+    "kind": "mathlib",
+    "reference": "DirichletCharacter.LFunction_ne_zero_of_one_le_re",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/Nonvanishing.lean#L397"
+  }
+}

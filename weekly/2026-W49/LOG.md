@@ -14,3 +14,7 @@ The ten-year question will be revisited at the March and December 2027 gates. Hu
 
 - [https://leanprover-community.github.io/blog/posts/riemann-hypothesis/](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 - [https://hexagonmath.org/2611.01389v1](https://hexagonmath.org/2611.01389v1)
+
+## 1 December · Round 14
+
+**provenance: ai** · The reduction draft now follows the argument from fixed admissible data through the second prime-number estimate and the reflection step. The second layer lists the expertise each branch requires. [Paper II](../../papers/II/paper_II.pdf) · [Parts I–II comparison](../../skeleton/evidence/rubinstein_divergences.md) · [Fields](../../skeleton/FIELDS.md) · [Lib source table](../../progress/lib_matching.md)

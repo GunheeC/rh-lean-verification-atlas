@@ -1,0 +1,90 @@
+{
+  "id": "RH.1.1.1",
+  "title": "A common prime for all the twists",
+  "title_ko": "모든 꼬임에 공통인 소수",
+  "parent": "RH.1.1",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Let q>0, let a be a unit modulo q, and suppose every prime d in class a satisfies d≡7 modulo 8 and gcd(d,q)=1. For each real H and β>1/2 there is a prime d in class a such that Eχ*(s)≠0 for every Dirichlet character χ modulo q and every s with Re s≥β and |Im s|≤H. Here χ*=χ(·/d), with (·/d) the Legendre symbol. Write Eχ for the entire regularization of the Dirichlet L-function of χ: for the principal character remove the pole by multiplying by s−1 and taking the analytic value at 1; otherwise use L(s,χ).",
+  "statement_md_ko": "높이와 반평면을 먼저 정하면 모든 지표의 이차 꼬임을 동시에 처리하는 소수 하나가 존재한다.",
+  "proof_md": "For β≥1 use the larger region starting at 3/4. Otherwise set δ=(β−1/2)/9>0. Call a prime bad if one of the finitely many characters has a twisted zero in the specified region. The project’s zero-density input bounds the count of such primes up to X by O(X^(1−δ/2)); its implied constant may depend on the fixed data. If every prime in the class were bad, summing log(p)/p over dyadic intervals would give a convergent series: the interval [2^j,2^(j+1)] contributes O((j+1)2^(−jδ/2)). This contradicts divergence of the prime sum in a unit class. Thus a single good d works, with the existential quantifier before the character quantifier.",
+  "edition_notes_md": "G uses absolute convergence of a Dirichlet series followed by the Mathlib divergence lemma, and checks the numerical choice 3/4. The displayed dyadic summation expresses its convergence argument directly. G: `New.exists_entireL_quadTwist_ne_zero` (grh/src/Lib/Analytic/QuadraticTwist.lean:796–800), `New.zero_density_quadTwist` (grh/src/Lib/Analytic/QuadraticTwist.lean:732–735). G-compact: `exists_entireL_quadTwist_ne_zero` (grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:193–196). The compact proof also selects a common prime from a unit class.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.exists_entireL_quadTwist_ne_zero",
+        "path": "grh/src/Lib/Analytic/QuadraticTwist.lean",
+        "line_start": 796,
+        "line_end": 800,
+        "end_column": 71,
+        "statement_sha256": "e62a80a154c0bab9b15a173eae9869de26e5ad244f5183dcfd3ae5a19384e383"
+      },
+      {
+        "declaration": "New.zero_density_quadTwist",
+        "path": "grh/src/Lib/Analytic/QuadraticTwist.lean",
+        "line_start": 732,
+        "line_end": 735,
+        "end_column": 46,
+        "statement_sha256": "d7a34a1047f615392fd8e33daf0382e2c3bd61939ec0bf2896f7458bf4dc9a97"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_entireL_quadTwist_ne_zero",
+        "path": "grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+        "line_start": 193,
+        "line_end": 196,
+        "end_column": 19,
+        "statement_sha256": "6a3e87df0420e3d606729ba8711297be52b7cfacf793f0ec36368a8d786cc1a5",
+        "role": "The compact proof also selects a common prime from a unit class."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.exists_entireL_quadTwist_ne_zero",
+    "New.zero_density_quadTwist",
+    "New.quadTwist_ne_one"
+  ],
+  "leaf": {
+    "kind": "literature-backed",
+    "reference": "New.exists_entireL_quadTwist_ne_zero, via New.zero_density_quadTwist. REFERENCES.md:62,159 associates the module with Heath-Brown and Jutila; exact literature correspondence unverified.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L62"
+  }
+}

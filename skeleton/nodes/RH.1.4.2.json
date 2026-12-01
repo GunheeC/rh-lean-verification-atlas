@@ -1,0 +1,148 @@
+{
+  "id": "RH.1.4.2",
+  "title": "Admissible data at every large integer",
+  "title_ko": "큰 정수마다 허용 자료의 존재",
+  "statement_md": "Let P consist of a positive multiple q₀ of 18480 and a prime d for which q₀ divides 2(d+1) but does not divide d+1. For each 0 < δ < 1/100 there is an integer X such that every integer x ≥ X admits a tuple D with first cutoff x, positive rank m ≥ √x, log b ≤ 2x^δ and second cutoff satisfying log x₁ ≥ x^(δ/12). The tuple may vary with x.",
+  "statement_md_ko": "각 δ를 고정하면 충분히 큰 모든 정수 x에서 필요한 순위와 절단점을 함께 만족하는 자료 D가 존재한다.",
+  "proof_md": "Put W = x^(δ/6). In the full existence theorem x₁ = ⌊exp W⌋; m is the least power of two ≥ √x, r the least power of three ≥ x⁵, and 2^s = m²². For the field modulus q₁ at that s, b is the least multiple of q₁x₁ greater than exp(x^δ). The construction obtains W−1 ≤ log x₁ and x^δ ≤ log b ≤ x^δ+1. Eventually z = x^(δ/12) ≥ 2, so W−1 = z²−1 ≥ z and x^δ+1 ≤ 2x^δ.\n\nThe field components of D impose additional conditions. First fix one natural n depending on P and δ for which the large-scale inequalities hold at every sufficiently large x. RH.1.4.2.1 now supplies primes with fixed M = q₀d and A = n+7; its threshold works for all the window positions and powers used subsequently. The construction chooses a sparse set T of infinite places and weights b on T, xb/x₁ elsewhere. Its Behrend argument encodes digit vectors of equal squared norm as exponents. A forbidden triple of places would force a weighted-mean relation between those vectors; strict convexity forces equality, and the order bound rules out the remaining case. In the quadratic field K, primes from h+1 disjoint windows split, where h is its class number. Write (pᵢ) = Iᵢ Jᵢ for each split prime. Two distinct indices have [Iᵢ] = [Iⱼ], hence [Iᵢ][Jⱼ] = 1. A generator α of IᵢJⱼ has αᾱ = pᵢpⱼ by taking ideal norms. A further window supplies the level prime N ≡ 1 modulo 4. Writing N as a sum of two squares and using the integral square root of −1 in the extension field gives ββ̄ = N. The admissibility and field lemmas assemble these choices into D.\n\nConstruction boundary for a hand audit: the numerical large-scale inequalities, the Behrend-type sparse-place construction, the splitting and norm arguments, and their compatibility with the packaged fields are substantial project inputs. Their source statements are anchored below. The prime-window leaf covers one input, and the present sketch leaves the proofs of those other construction results open.",
+  "children": [
+    "RH.1.4.2.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "declaration": "New.eventually_exists_data_scales",
+        "line_start": 74,
+        "line_end": 76,
+        "end_column": 79,
+        "statement_sha256": "5f3f55a215c79ec1d6e98e582fbd836d353adf29d287ec56ff5950fffddf1310"
+      },
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.eventually_exists_data",
+        "line_start": 898,
+        "line_end": 906,
+        "end_column": 62,
+        "statement_sha256": "875c8c3193573a628fd6b273408efdd893939086d72c96b93ca31ba758ed0991"
+      },
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.exists_eventually_isLargeScale",
+        "line_start": 647,
+        "line_end": 649,
+        "end_column": 89,
+        "statement_sha256": "69aa34ad27da5842fe44518823f5067578c2e03eeccf14f14b97d840f18479ec"
+      },
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.IsLargeScale.exists_isAdmissibleData",
+        "line_start": 820,
+        "line_end": 826,
+        "end_column": 48,
+        "statement_sha256": "d1d43971cfa5c39a96a144c5a4d6aad9d7b749eb860970dcd19018a0b2069cf8"
+      },
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.exists_isSparse_of_ranks",
+        "line_start": 488,
+        "line_end": 494,
+        "end_column": 44,
+        "statement_sha256": "fe18fa346b30de2a9830fbfae964c788f2a55f6a8de76218c5dbd45750470825"
+      },
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.exists_prime_pair_norm",
+        "line_start": 310,
+        "line_end": 318,
+        "end_column": 32,
+        "statement_sha256": "495dc06f89949253a260d9e5ffd067df877baa1b10c2232c7520c067f7cbaf44"
+      },
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.exists_prime_log_mem_Icc_mul_star_eq",
+        "line_start": 513,
+        "line_end": 521,
+        "end_column": 20,
+        "statement_sha256": "d610049457956eac7a5813f2ab60be8768838699f48e70721053d0053f04f1b8"
+      },
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.IsAdmissibleData.exists_hasFields",
+        "line_start": 734,
+        "line_end": 740,
+        "end_column": 44,
+        "statement_sha256": "f671c9e0ed8d104b8e6a480b33edbcd54818b8254f8baec6f3c69772fa38134f"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "declaration": "exists_data",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "Compact uses real cutoff parameters and allows a subsequent displacement of logX₁."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "The readable construction is in grh/src/New/Reduction/Data/Existence.lean:244–267,310–366,488–532,734–917; the exponent and scale projection occurs in OneSidedBound.lean:74–88. G-compact uses its own data fields and bounds.",
+  "parent": "RH.1.4",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.exists_prime_modEq_one_log_mem",
+    "New.FinPlace.exists_natCast_mem",
+    "New.QuadField.q_eq_iff_chiK_ne_neg_one",
+    "New.QuadField.prime_inert_or_eq_mul",
+    "New.QuadField.absNorm_span_eq_mul_star",
+    "New.HasPrimitiveRoot5040.exists_mul_self_eq_neg_one",
+    "New.two_pow_le_of_pow_eq_one"
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

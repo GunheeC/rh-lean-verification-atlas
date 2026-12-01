@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.B.6",
+  "title": "The remaining cut terms",
+  "title_ko": "절단 후 나머지 항",
+  "statement_md": "For admissible filling data over a CM field with a primitive 5040th root of unity, fix a subset Ω of the residue group and w≥0. If the link second moment of the nonzero-discriminant terms on Ω is bounded by w times unipotentCovolume², the second moment of the remaining cut amplitudes on Ω is at most w+identitySecondMoment/b^(k·number of infinite places).",
+  "statement_md_ko": "판별식이 0이 아닌 링크 모멘트를 제어하면 같은 Ω에서 절단 나머지의 모멘트는 w와 명시된 항등원 오차의 합 이하이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Filling.secondMoment_remainingTerms_le",
+        "path": "grh/src/New/Spanning/RemainingTerms/Sum.lean",
+        "line_start": 682,
+        "line_end": 687,
+        "end_column": 66,
+        "statement_sha256": "b7ffbf09b25b28b49d76d8baa1bb4867bb2894125a204ceedcb472650d92e152"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the the remaining cut terms statement.",
+    "G-compact": "TODO: Match the cut remaining-terms estimate including the additive identity contribution."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "harmonic analysis/representation theory",
+    "analytic NT"
+  ]
+}

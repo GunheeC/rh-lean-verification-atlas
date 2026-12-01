@@ -1,0 +1,95 @@
+{
+  "id": "RH.1.3",
+  "title": "A pointwise estimate at the second cutoff",
+  "title_ko": "두 번째 절단점에서의 점별 소수 정리",
+  "parent": "RH.1",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Fix an odd prime d and a positive modulus q coprime to d. For a prime d and positive modulus q, put λ(n)=Λ(n)(1−(n/d)) if n≡1 modulo q and zero otherwise, where Λ denotes the von Mangoldt function and (n/d) the Legendre symbol. For x≥1 put R(x)=$\\sum_{1\\le n\\le x} \\lambda(n)(1/n-1/x)$−log(x)/φ(q)−c, where φ is Euler’s totient and c=Re G(1). Write Eχ for the entire regularization of the Dirichlet L-function of χ: for the principal character remove the pole by multiplying by s−1 and taking the analytic value at 1; otherwise use L(s,χ). Let G(s) be the sum over characters χ modulo q of E′χ*/Eχ*−E′χ/Eχ, minus 1, all divided by φ(q); here χ*=χ(·/d). For every natural number B there exists Y=Y(d,q,B) such that every real y≥Y satisfies |R(y)|≤1/(log y)^B. In particular R(y) tends to zero as y tends to infinity.",
+  "statement_md_ko": "법과 홀수 소수를 고정하면 모든 충분히 큰 절단점에서 나머지가 임의의 고정 로그 거듭제곱보다 작아진다.",
+  "proof_md": "Apply RH.1.3.1 to E(v)=R(exp v), a measurable function. This supplies the unit-step Lipschitz bound required by RH.1.3.3. By RH.1.2.2 and RH.1.2.4 its Laplace transform is the divided difference at 1 of F(s)=G(s)/s. RH.1.3.2 gives bounds 2l²⁵ for each of the finitely many logarithmic derivatives occurring in G, on Re s≥1−l⁻²⁵, |s|≤exp l. Take the largest of their finitely many thresholds and then l≥8N+2, where N is the number of characters modulo q.\n\nOn the smaller region Re s≥1−l⁻²⁶ and the same height bound, |s|≥1/2 and all denominators are nonzero. The triangle inequality for the 2N logarithmic derivatives and the extra constant 1 gives |F(s)|≤(8N+2)l²⁵≤l²⁶; F is analytic there. RH.1.3.3 now applies with A=26. Substitute v=log y in its estimate for large v. Taking B=1 gives the final limit.",
+  "edition_notes_md": "The explicit absorption from exponents 25 to 26 and the threshold 8N+2 appear at PrimeNumberTheorem.lean:178–209. G uses the bound at every large point, including the chosen second cutoff. G: `New.eventually_abs_primeRemainder_le` (grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:217–218), `New.eventually_norm_logDerivMean_div_le` (grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:178–181), `New.tendsto_primeRemainder` (grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:233–234). TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73).",
+  "children": [
+    "RH.1.3.1",
+    "RH.1.3.2",
+    "RH.1.3.3",
+    "RH.1.2.2",
+    "RH.1.2.4"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.eventually_abs_primeRemainder_le",
+        "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+        "line_start": 217,
+        "line_end": 218,
+        "end_column": 69,
+        "statement_sha256": "9d655c1b33c7f80b2ec2736001f09d1b00973c21f7ff3098081555b0f8afc105"
+      },
+      {
+        "declaration": "New.eventually_norm_logDerivMean_div_le",
+        "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+        "line_start": 178,
+        "line_end": 181,
+        "end_column": 47,
+        "statement_sha256": "ed0826db2460de061467807181e8bd421728320241c5adbe1dafb8951e741a9c"
+      },
+      {
+        "declaration": "New.tendsto_primeRemainder",
+        "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+        "line_start": 233,
+        "line_end": 234,
+        "end_column": 47,
+        "statement_sha256": "13cd149691900ae09e9c9cf871e2efb7eb1dacefbed5b642f32d6205c7f72c60"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument.",
+    "G-compact": "TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.eventually_norm_logDeriv_entireL_le",
+    "New.eventually_abs_le_inv_pow_of_transform"
+  ]
+}

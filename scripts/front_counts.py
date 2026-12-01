@@ -194,8 +194,15 @@ def weekly_indicators(root, ko):
     if not (root / log).is_file():
         links = [(name, path) for name, path in links if path != log]
     links.insert(0, packet_link)
+    resources = ([("논문 II 초안", "papers/II/paper_II.pdf"), ("한국어 요약", "papers/II/summary.ko.md"),
+                  ("루빈스타인 해설과의 차이", "skeleton/evidence/rubinstein_divergences.md"),
+                  ("Lib 문헌 대조표", "progress/lib_matching.md")] if ko else
+                 [("Paper II draft", "papers/II/paper_II.pdf"), ("Korean summary", "papers/II/summary.ko.md"),
+                  ("Rubinstein comparison", "skeleton/evidence/rubinstein_divergences.md"),
+                  ("Lib matching table", "progress/lib_matching.md")])
     lines = ["<!-- weekly:indicators:start -->", "", f"## {heading} · {week}", "",
              " · ".join(f"[{label}]({path})" for label, path in links), "",
+             " · ".join(f"[{label}]({path})" for label, path in resources), "",
              "| 지표 | 측정값 |" if ko else "| Indicator | Evidence |", "|---|---|"]
     for label, value in indicator_rows(latest, language="ko" if ko else "en"):
         lines.append("| " + " | ".join(str(x).replace("|", r"\|") for x in (label, value)) + " |")

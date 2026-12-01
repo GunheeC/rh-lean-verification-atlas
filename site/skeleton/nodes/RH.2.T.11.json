@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.T.11",
+  "title": "Identifying the abstract and concrete volumes",
+  "title_ko": "추상 체적과 체인 행렬식의 동일시",
+  "statement_md": "For the concrete target lattice of D and every m-fold twist ϑ, targetLattice.volume(ϑ) equals D.chainDeterminant(ϑ). This is the substitution that puts the abstract volume into the target-form notation.",
+  "statement_md_ko": "모든 m중 비틀림에서 표적 격자의 추상 체적은 구체적인 체인 행렬식과 같다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.volume_targetLattice",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 108,
+        "line_end": 108,
+        "end_column": 98,
+        "statement_sha256": "d1b335910b09078b8c8fd87ea2a3f77c55231884a2108e4744e4b043f56838c3"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.volume_iota_eq_prod_liftVolume",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 37,
+        "line_end": 38,
+        "end_column": 76,
+        "statement_sha256": "ac4774638c5188d1772bb0855e0fad4bd61623d6067a910123c75e3e3f0e52fa",
+        "role": "Compact identifies and factors its concrete nonzero volume 𝔷 using individual lift volumes."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the identifying the abstract and concrete volumes statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "lattices/geometry of numbers"
+  ]
+}

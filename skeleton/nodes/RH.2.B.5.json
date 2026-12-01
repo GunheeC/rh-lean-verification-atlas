@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.B.5",
+  "title": "The open-element contribution",
+  "title_ko": "열린 원소의 기여",
+  "statement_md": "For admissible filling data S, choose a finite set J of chosen places and a frame vector at every chosen place. Restrict to nonzero term discriminant and to open residue elements fixing these frames on J. Their link second moment is bounded by the nonnegative-real image of (1+b⁻⁴)·b^(−6k·#J)·mainSecondMoment·unipotentCovolume².",
+  "statement_md_ko": "허용된 채움 자료에서 프레임을 고정하는 열린 원소의 링크 모멘트는 지정한 장소 수에 따라 감쇠한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Filling.linkSecondMoment_isOpenElement_le",
+        "path": "grh/src/New/Spanning/MainTerm/EnergyEstimate.lean",
+        "line_start": 631,
+        "line_end": 636,
+        "end_column": 32,
+        "statement_sha256": "f594994293fc5753d1c75a6b8b4d6a9149d26c79ce0333aa1af906aa17d244e5"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the the open-element contribution statement.",
+    "G-compact": "TODO: Match the open-element estimate including the b-dependent factor per fixed place."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "harmonic analysis/representation theory",
+    "analytic NT"
+  ]
+}

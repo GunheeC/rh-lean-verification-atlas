@@ -27,6 +27,10 @@ Assume 46 working weeks per year for 10 years. These are staffing scenarios. Eac
 
 The low scenario fits with the owner + 1. The central scenario barely fits with + 3 and needs + 5 for a 30% margin. The draft calls for + 11 in the high scenario: + 8 cover the bare 12,500 hours, while + 11 cover 16,250 hours with the 30% margin. Congruences and UpperBound also require an estimated 2–3 specialists across Galois representations, p-adic Hodge theory and Shimura varieties.
 
+<!-- BEGIN specialist counts -->
+**Specialists needed · provenance: ai.** The 44 second-layer nodes can each require several fields. Node counts by field are analytic NT 9, automorphic forms/theta lifts 20, Galois representations 5, p-adic Hodge 2, Shimura varieties 1, harmonic analysis/representation theory 13, lattices/geometry of numbers 18, algebra/linear algebra 13. [Field assignments](../../skeleton/FIELDS.md)
+<!-- END specialist counts -->
+
 ## 3. Historical comparisons
 
 - **Flyspeck:** Hales announced the formalization in January 2003. The project records completion on 10 August 2014, roughly 11 years later. [Project account, p. 1](https://arxiv.org/pdf/1501.02155) · [Project repository](https://github.com/flyspeck/flyspeck)

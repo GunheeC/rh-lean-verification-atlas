@@ -1,0 +1,84 @@
+{
+  "id": "RH.1.3.2",
+  "title": "One zero-free region for a fixed character",
+  "title_ko": "고정 지표의 영점 없는 영역",
+  "parent": "RH.1.3",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Let χ be a fixed Dirichlet character of positive modulus. Write Eχ for the entire regularization of the Dirichlet L-function of χ: for the principal character remove the pole by multiplying by s−1 and taking the analytic value at 1; otherwise use L(s,χ). There exists l₀ depending on χ and its modulus such that for each real l≥l₀ and every complex s with Re s≥1−1/l²⁵ and |s|≤exp l, both Eχ(s)≠0 and |E′χ(s)/Eχ(s)|≤2l²⁵.",
+  "statement_md_ko": "지표별 문턱 이후에 Re s≥1−l⁻²⁵, |s|≤exp l인 영역에서 비소멸과 로그 미분의 상계가 동시에 성립한다.",
+  "proof_md": "The local zero-free-region module uses a regularized function and compares its value at s with that at s+2η, where η=l⁻²⁵. In the indicated region the shifted lower bound is 12/l²²; the derivative bound on the intervening segment makes the change at most 4/l²². Nonvanishing and a logarithmic-derivative estimate follow. The proof handles a possible real-character difficulty near 1 by an initial neighborhood depending on χ. The regularization is then converted to Eχ and its logarithmic derivative. Choosing l at least 10¹⁰, large enough for that neighborhood and for the fixed modulus, yields the announced eventual assertion.",
+  "edition_notes_md": "G explicitly calculates the shifted bounds, estimates a regularizing factor, and requires l≥10¹⁰ (ZeroFreeRegion.lean:111–204). G: `New.eventually_norm_logDeriv_entireL_le` (grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean:196–198), `New.norm_logDeriv_entireL_le` (grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean:163–167). TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73).",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.eventually_norm_logDeriv_entireL_le",
+        "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean",
+        "line_start": 196,
+        "line_end": 198,
+        "end_column": 73,
+        "statement_sha256": "116d4f8588775b1a2adf62a5656b7e8a79b9d11ac93d357335ca9ff9bbcd9f58"
+      },
+      {
+        "declaration": "New.norm_logDeriv_entireL_le",
+        "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean",
+        "line_start": 163,
+        "line_end": 167,
+        "end_column": 71,
+        "statement_sha256": "93395776db04c9b4da617f2443b465530d587c9ac52f5378ab4d394ee2c1df2a"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument.",
+    "G-compact": "TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.eventually_norm_logDeriv_entireL_le",
+    "New.norm_logDeriv_entireL_le",
+    "New.eventually_le_norm_regularL",
+    "New.norm_logDeriv_regularL_le",
+    "New.div_pow_le_norm_regularL",
+    "New.norm_deriv_regularL_le"
+  ],
+  "leaf": {
+    "kind": "literature-backed",
+    "reference": "New.eventually_norm_logDeriv_entireL_le. REFERENCES.md:168 lists Montgomery–Vaughan for this module. The specific exponents and constants are G’s formulation; literature match unverified.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L168"
+  }
+}

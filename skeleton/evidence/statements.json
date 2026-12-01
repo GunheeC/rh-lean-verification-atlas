@@ -4,6 +4,112 @@
     "O": "40e56bab026552e089d7afcfeff08d2defb9c005"
   },
   "files": {
+    "grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean": {
+      "git_blob": "fffc85cdb75f20ad53d25ed6100b330e6b458896",
+      "sha256": "370aefe782b51ed2262685d7fde6432ee7c278f2f2525711fb0e260614e6f499",
+      "declarations": [
+        {
+          "line_start": 229,
+          "line_end": 229,
+          "end_column": 54,
+          "declaration": "LevelPlaces.LevelForm.covolumeSq_le",
+          "statement": "lemma covolumeSq_le : covolumeSq z σ ≤ exp (k * β)"
+        },
+        {
+          "line_start": 237,
+          "line_end": 238,
+          "end_column": 18,
+          "declaration": "LevelPlaces.LevelForm.covolumeSq_elim_le",
+          "statement": "lemma covolumeSq_elim_le (h : covolumeSq y σ ≤ exp V) : covolumeSq (y ⊕ᵥ z) σ ≤\n  exp (V + k * β)"
+        }
+      ]
+    },
+    "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean": {
+      "git_blob": "6b80c9062a74ecadcd9c51f9459cb3c71ac2ded9",
+      "sha256": "e35bde1b697d2574c802a39830eef54e6bddc34d44ecd644aebc0cc99d83107e",
+      "declarations": [
+        {
+          "line_start": 55,
+          "line_end": 55,
+          "end_column": 60,
+          "declaration": "entireL_ne_zero",
+          "statement": "lemma entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0"
+        },
+        {
+          "line_start": 58,
+          "line_end": 59,
+          "end_column": 96,
+          "declaration": "LSeriesHasSum_mul_vonMangoldt",
+          "statement": "lemma LSeriesHasSum_mul_vonMangoldt (hs : 1 < s.re) :\n  LSeriesHasSum (fun n ↦ χ n * Λ n) s (ite (χ = 1) 1 0 / (s - 1) - logDeriv (entireL χ) s)"
+        },
+        {
+          "line_start": 64,
+          "line_end": 66,
+          "end_column": 9,
+          "declaration": "tendsto_sub_mul_logDeriv_entireL",
+          "statement": "lemma tendsto_sub_mul_logDeriv_entireL : (analyticOrderNatAt (entireL χ) s = 0 ↔ entireL χ s ≠ 0) ∧\n  Tendsto (fun z ↦ (z - s) * logDeriv (entireL χ) z) (𝓝[≠] s) (𝓝 (analyticOrderNatAt (entireL χ)\n  s + 0))"
+        },
+        {
+          "line_start": 88,
+          "line_end": 89,
+          "end_column": 91,
+          "declaration": "IsPolar.landau",
+          "statement": "lemma IsPolar.landau {r} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β) (hr : ∀ x, β < x → 0 ≤ (r x).re)\n    (hw : ∀ᶠ v in atTop, E v ≤ ((β - 1) * v).exp) {ρ} (hρ : β < ρ.re) : r ρ = 0"
+        }
+      ]
+    },
+    "grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean": {
+      "git_blob": "37e94f73e3f575468ca888ac4ef4ee650a9e5444",
+      "sha256": "1fcab6011bad8451e0e196550619c173e7de1f68cdad481dd98aaec64467cb5a",
+      "declarations": [
+        {
+          "line_start": 69,
+          "line_end": 71,
+          "end_column": 110,
+          "declaration": "exists_prime_modEq_one_log_mem",
+          "statement": "lemma exists_prime_modEq_one_log_mem (M A : ℕ) [NeZero M] (hM : 4 ∣ M) : ∀ᶠ W : ℝ in atTop, ∀ k > 1,\n  M ^\n  k ≤ W ^ A → ∀ U ∈ Icc W (W ^ A), ∃ p, p.Prime ∧ p ≡ 1 [MOD M ^ k] ∧ .log p ∈ Icc U (U + W)"
+        }
+      ]
+    },
+    "grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean": {
+      "git_blob": "1d873bd3fef2c4ba301ce38e0469cc1817e6aa11",
+      "sha256": "6813c98ba4f2072b5fe66a0e6dc206f040cd091ea8932707aa9eed1ce2dff91b",
+      "declarations": [
+        {
+          "line_start": 193,
+          "line_end": 196,
+          "end_column": 19,
+          "declaration": "exists_entireL_quadTwist_ne_zero",
+          "statement": "lemma exists_entireL_quadTwist_ne_zero {β} y {a : ZMod N} (hβ : 1 / 2 < β) (ha : IsUnit a) (H :\n  ∀ d : Primes, d = a → d.1 % 8 = 7 ∧ N.Coprime d) : ∃ d : Primes, d = a ∧ ∀ ξ s,\n  β ≤ re s → |im s| ≤ y → entireL (@quadTwist\n  N ξ d _) s ≠ 0"
+        }
+      ]
+    },
+    "grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean": {
+      "git_blob": "e9af56959a6feb09323cdac87f61606568e4333f",
+      "sha256": "3bd54b6d4a6c40fb49cda365ab15d426928ad904519c28d4d82eea2fcde29d1f",
+      "declarations": [
+        {
+          "line_start": 225,
+          "line_end": 230,
+          "end_column": 98,
+          "declaration": "Model.exists_galois_rep",
+          "statement": "lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield _ E] {𝔑 ν R}\n    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ] [Algebra E Ω] M\n    (hM : ∀ w, IsSafe 𝔑 w → M ≤ w.1.primeCompl) [_root_.IsLocalization M R] [PadicIso ℓ] (θ :\n  SafePlace 𝔑 → _) J (hJ : ∀ u ∈ J, 0 ≤ u ∧ OccursInWeight a ν θ u.toNat) : ∃ ρ : PadicRep _ ℓ,\n  Continuous ρ.rep ∧ ∀ w, SphericalClause ρ.rep\n  OccursIn (if algebraMap E ℂ = · then J else 0) w.1.1 (heckePoly w.1.1.q a (ιℓ <| θ w ·))"
+        }
+      ]
+    },
+    "grh-compact/src/Lib/General/NumberTheory/ZeroSymmetry.lean": {
+      "git_blob": "d4e2973ef7840d3bad35c09f1f97bc9b01e9653a",
+      "sha256": "d7bacd5f82387d50694a9b34eba97b444cc89cf7c394acb8c2c92add3fb65fb7",
+      "declarations": [
+        {
+          "line_start": 27,
+          "line_end": 28,
+          "end_column": 86,
+          "declaration": "LFunction_one_sub_eq_zero",
+          "statement": "lemma LFunction_one_sub_eq_zero s (h0 : s.re ≠ 0) (h1 : s ≠ 1)\n    (hs : LFunction χ s = 0) : χ.gammaFactor s = 0 ∨ LFunction χ⁻¹ (1 - s) = 0"
+        }
+      ]
+    },
     "grh-compact/src/Main.lean": {
       "git_blob": "a5d8389131c985a0b54ce5b0e778ee5c8126a997",
       "sha256": "e831c518e29e2f1bc06965cda6fed7a8ea77740915c64fdbb96639126ff1c013",
@@ -42,6 +148,58 @@
           "end_column": 76,
           "declaration": "LFunction_eq_zero_re_of_isPrimitive",
           "statement": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine"
+        }
+      ]
+    },
+    "grh-compact/src/New/Columns/LocalStatement.lean": {
+      "git_blob": "9d5bd0d698b0db2850cbd306d8d400d7e99a3547",
+      "sha256": "b994e882a86b554fdf811d8e2aa213a6eef71a50bc1c8331b04fe396be825b2f",
+      "declarations": [
+        {
+          "line_start": 285,
+          "line_end": 288,
+          "end_column": 98,
+          "declaration": "Data.exists_indexDvd_Bmu_divisible",
+          "statement": "lemma Data.exists_indexDvd_Bmu_divisible {β : ℤ} (hc : β < ite (p ∈ D.nonsplitPrimes) (D.gain p) 0 -\n  D.allowedLoss p + 1) : ∃ l : ℕ, l ≤ D.allowedLoss p * finrank ℂ D.Column ∧ ∃ S,\n  IndexDvd integralColumns S (p ^ l) ∧ ∀ ϑ Ψ, IsGoodDatum ϑ Ψ → p.Coprime ϑ.levelNorm → ∀ φ\n  ∈ S, φ ∈ D.ramifiedColumns → (p : ℂ) ^ (-β) • Bμ ϑ Ψ φ ∈ integralFormsAt ⊤ 1"
+        }
+      ]
+    },
+    "grh-compact/src/New/Columns/SizeEstimates.lean": {
+      "git_blob": "0b666c5f3cead375b65b97c6af8a25675486b473",
+      "sha256": "5c3f09b7e0855541166610c05c070b28adb9ec43e707c28408dbdfce566d3350",
+      "declarations": [
+        {
+          "line_start": 88,
+          "line_end": 88,
+          "end_column": 87,
+          "declaration": "Data.sum_allowedLoss_mul_log_le",
+          "statement": "lemma sum_allowedLoss_mul_log_le U : ∑ p ∈ U, D.allowedLoss p * .log p ≤ D.budget"
+        }
+      ]
+    },
+    "grh-compact/src/New/Curve/JetDivisibility.lean": {
+      "git_blob": "5f6e6f63dc7bfc35aedc136ae8330510d3493f06",
+      "sha256": "77a18b7bc95fada879e0d87de34cb410abf934c6b76dd7e85653e8e0af20a07e",
+      "declarations": [
+        {
+          "line_start": 65,
+          "line_end": 71,
+          "end_column": 105,
+          "declaration": "norm_schurJet_le",
+          "statement": "lemma norm_schurJet_le {p : ℕ} [Fact p.Prime] {Φ n n'} [Fintype Φ] [Fintype n] [Fintype n']\n    {κ} (hκ : FitsRanks n n' κ) {pr S ρ ω ϖ θ Θ ev} (hϖ : ‖ϖ‖ = p ^ (-ρ))\n    (hπ : ‖(θ : valRingCp p).1‖ = p ^ ω) (g : Φ → ℕ → _ → ℕ) (hg : ∀ e ∈ S, ∀ σ h b,\n    σ ∈ ev ∨ h = 1 ∧ pr e σ ∈ ev → g σ 1 b ≠ 0 ∨ g (pr e σ) h b ≠ 0) {i'} {i : WeylIndex n κ} :\n  let N := card n'; let B := boxes κ N; let m := ∑ τ, ∑ h : Fin N, ∑ j, ∑ b, g τ h ((i' τ).1 h j b)\n      IsIntegralOnNullCone pr S ϖ θ B Θ → ‖schurJet κ Θ i' i‖ ≤ p ^ (m - ((1 / (p - 1) - ρ) * B + ω\n        * ∑ e ∈ S, ∑ σ, couplingCount p κ N ev σ (pr e σ) e - card Φ * N ^ 3 * (p.log B + 1)))"
+        }
+      ]
+    },
+    "grh-compact/src/New/Data/DataExist.lean": {
+      "git_blob": "634c6a1f88791a3bb770326785b70411e8289b41",
+      "sha256": "2bec9ae60fca331a0f6de1181a3d0f8bd2910cda0d8bad79a70dad3eaf02fc1f",
+      "declarations": [
+        {
+          "line_start": 49,
+          "line_end": 51,
+          "end_column": 70,
+          "declaration": "exists_data",
+          "statement": "lemma exists_data P {ε : ℝ} (e0 : 0 < ε / 6) (e1 : ε < 1 / 100) : ∀ᶠ x in atTop, ∃ D : Data P,\n    D.x = x ∧ log D.x₁ = x ^ (ε / 6) ∧ (1e6 * log x) ^ 2 ≤ log D.x₁ ∧\n    log (log D.b) = ε * log x ∧ towerDeg D.s / log D.b ≤ #D.thick"
         }
       ]
     },
@@ -110,6 +268,20 @@
       "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3",
       "declarations": [
         {
+          "line_start": 21,
+          "line_end": 23,
+          "end_column": 71,
+          "declaration": "exists_rat_log_eq_and_padic_norm_eq",
+          "statement": "lemma exists_rat_log_eq_and_padic_norm_eq T (g : ℕ → ℤ) (hT : ∀ l ∈ T, l.Prime) (h : ∀ l ∉ T,\n  g l = 0) : ∃ q : ℚ, 0 < q ∧ log q = ∑ l ∈ T, g l * log l ∧\n  ∀ l [Fact l.Prime], ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ g l"
+        },
+        {
+          "line_start": 86,
+          "line_end": 87,
+          "end_column": 97,
+          "declaration": "Data.remainder_eq",
+          "statement": "lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *\n  (primeError P.d P.N₀ D.x - primeError P.d P.N₀ D.x₁) + #D.tops * primeError P.d 1 D.x₁)"
+        },
+        {
           "line_start": 138,
           "line_end": 141,
           "end_column": 96,
@@ -122,6 +294,71 @@
           "end_column": 61,
           "declaration": "Data.enough_forms",
           "statement": "lemma Data.enough_forms : 0 < finrank ℂ D.Column ∧ 0 < D.rowDim ∧\n  ∃ t, #t * finrank ℂ D.Column ≤ 5 * D.rowDim * log (1 + D.b ^ 2) ∧ (1 - 4 / D.b ^ 2) * D.rowDim ≤\n  finrank ℂ ↥(⨆ s ∈ t, (D.projectedPoincare s).range)"
+        }
+      ]
+    },
+    "grh-compact/src/New/Exchange/CrudeRows.lean": {
+      "git_blob": "e84f4b0e67ed7dbfd727f8ec2dbf05a8d1e5440c",
+      "sha256": "5414216baabfea71ca9c8ae5c7dd1116671b5d1320e4becd83347fbed60a44a2",
+      "declarations": [
+        {
+          "line_start": 191,
+          "line_end": 194,
+          "end_column": 105,
+          "declaration": "Data.crude_rows",
+          "statement": "lemma Data.crude_rows : ∃ c : _ → ℂˣ, D.CostsSquares (2 * D.m * D.m) (c ·) ∧ span ℂ {y |\n    (∀ ϑ l [Fact l.Prime] ι, l.Coprime ϑ.levelNorm →\n  (c ϑ / c 1 : ℂ) • D.iotaAtLevel ϑ y ∈ LevelPlaces.LevelForm.integralForms (l := l) ι) ∧\n  ∀ (σ : ℂ ≃+* ℂ) g, weylNormSq (σ ∘ (D.ι .one y).1 g) ≤ exp (D.x₁ ^ 2 * D.b ^ 2)} = ⊤"
+        }
+      ]
+    },
+    "grh-compact/src/New/Exchange/OneSquare.lean": {
+      "git_blob": "48a06adb4b8796744abd2ba031ae593ded624ae7",
+      "sha256": "83a6dd3b39a20c35c171bc8adcc28de18f03fa2cdda7178650be0b2b525de9c0",
+      "declarations": [
+        {
+          "line_start": 59,
+          "line_end": 70,
+          "end_column": 95,
+          "declaration": "one_square",
+          "statement": "lemma one_square {k₁ k₂ d k Φ₁ Φ₂ k' Φ₁' Φ₂' I} {a b ν 𝔪 χ : ∀ _ : I, _} (h₂ : IsEdgeFamily b k₂ k d\n  Φ₂) (h₁ : IsEdgeFamily a k₁ k (!d) Φ₁) (h₃ : IsEdgeFamily a k' k₂ (!d) Φ₂') (h₄ : IsEdgeFamily b\n  k' k₁ d Φ₁') σ (hs : negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s) e (he : card n' =\n  card n + 2 * e) (hn : 2 * negCount (s₁ ⊕ᵥ s₂) + 2 ≤ card (n₁ ⊕ n₂)) {μ : _ → ℤ} (hμ : ∀ v, card\n  (n₁ ⊕ n₂) ≤ 2 * μ v + 2 * negCount (s₁ ⊕ᵥ s₂)) (ht : ∀ i, IsTameFor (𝔪 i) (ν i) μ (χ i)) (hE :\n  ∀ i {p q} [Fintype p] [Fintype q], card p + card q = card n₁ + card n₂ → a i p * b i q = rankTwist\n  (ν i)⁻¹ (n₁ ⊕ n₂)) : let u i x := modDescent _ A (b i) Φ₂ (Pi.single x.toCols₂ 1) _ _ ∘ₗ modLift\n                         U₁ A (a i) Φ₁ (Pi.single x.toCols₁ 1) _ (k !d)\n  let v i y := modLift A' U₂ (a i) Φ₂' (Pi.single y.toRows₂ 1) _ (k₂ !d) ∘ₗ\n    modDescent _ _ (b i) Φ₁' (Pi.single y.toRows₁ 1) (k₁ !d) (k' !d)\n  ∃ C κ, ∀ i, ∃ c ≠ 0, ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) e ∧\n    ∀ f (l : _ →ₗ[ℂ] ℂ), SquareLaw (χ i) σ (κ / c) (l <| u i · f) (l <| v i · f)"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/FillingTheorem.lean": {
+      "git_blob": "801448ae9b895babd0d69dc4f7967d86eb006e76",
+      "sha256": "03a0afc3fbedd7d4618cf8f4efbc5f0fb27028538ebc7cf2fecb7a91b4c49b5a",
+      "declarations": [
+        {
+          "line_start": 22,
+          "line_end": 23,
+          "end_column": 105,
+          "declaration": "Data.ramifiedColumns_fill_rows",
+          "statement": "lemma Data.ramifiedColumns_fill_rows :\n  IsSpread (D.goodProjTranslate · ∘ₗ D.poincare ∘ₗ (c.1 • D.ramifyingOp .univ)) (D.b ^ 2)⁻¹"
+        }
+      ]
+    },
+    "grh-compact/src/New/Filling/RowDimension.lean": {
+      "git_blob": "5f8292b806de0cc8a11c560b573efb6ec7fe7316",
+      "sha256": "b74c0f8c32d4959d12d4b8d74440fb8869b9db51f516d732ed483f9f107b0490",
+      "declarations": [
+        {
+          "line_start": 15,
+          "line_end": 16,
+          "end_column": 54,
+          "declaration": "Data.finrank_rows_le_mass",
+          "statement": "lemma Data.finrank_rows_le_mass : D.rowDim ≤\n  Nat.card D.G * D.filling.besselDegree * mass D.E D.r"
+        }
+      ]
+    },
+    "grh-compact/src/New/Heights/Heights.lean": {
+      "git_blob": "a18a99e1f76a6e963113cae8f906ddc99814f518",
+      "sha256": "b600aa412f7a1248c083439fe4d0b87428db71896809c4bda87b0b980cf88440",
+      "declarations": [
+        {
+          "line_start": 28,
+          "line_end": 29,
+          "end_column": 34,
+          "declaration": "log_product_formula",
+          "statement": "lemma log_product_formula {M} {q : ℚ} (h : q.num.natAbs ⊔ q.den < M) : log q + ∑ p ∈ range M with\n  p.Prime, log (padicNorm p q) = 0"
         }
       ]
     },
@@ -162,6 +399,85 @@
           "end_column": 49,
           "declaration": "New.grh",
           "statement": "lemma New.grh : DirichletLNonvanishingRightOfHalf"
+        },
+        {
+          "line_start": 194,
+          "line_end": 194,
+          "end_column": 87,
+          "declaration": "New.zeros_on_line",
+          "statement": "lemma New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine"
+        },
+        {
+          "line_start": 200,
+          "line_end": 201,
+          "end_column": 26,
+          "declaration": "New.zeta_zeros_on_line",
+          "statement": "lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) :\n    RiemannZetaZerosOnLine"
+        }
+      ]
+    },
+    "grh-compact/src/New/RealPlace/BesselCut.lean": {
+      "git_blob": "c9e66fa71ab3aff125e672b9fc93caac9f03fa5d",
+      "sha256": "3e8d5fdafe898ebdd26d987df87aeda01afc738d04239c87439f8c501d88ed72",
+      "declarations": [
+        {
+          "line_start": 72,
+          "line_end": 76,
+          "end_column": 95,
+          "declaration": "HasPeakAt.exists_cut_isCutPair",
+          "statement": "lemma HasPeakAt.exists_cut_isCutPair (hg : l.HasLargeGap A) {L : ℕ} (hL : ∀ a, |l a| ≤\n  L) f [NeZero f] {n Y b x}\n  (H : HasPeakAt (I := I) l rep Y x (b ^ n)) (hR : besselSize x ≤ b ^ (5 * 𝔰.n)) (b2 : 2000 ≤ b)\n  (hM : n + 99 * 𝔰.r ^ 2 ≤ 𝔰.r ^ 3) (hb : 𝔰.r + L + 1 ≤ b ^ 4) (hf : 3 * 𝔰.r ^ 3 * f ≤ A) : ∃ F V :\n  C(_, _), convolve F (l.formalDegree * l.psiInFrame ·) = F ∧ IsCutPair b f rep (·.rec F V)"
+        }
+      ]
+    },
+    "grh-compact/src/New/Rows/LiftVolumeHeight.lean": {
+      "git_blob": "87938141d4103b485fd5a7125721798f65f973f1",
+      "sha256": "650f05b34e098963f507f91ccb034bc0ed513e563695216d8c1f15bd35061a17",
+      "declarations": [
+        {
+          "line_start": 103,
+          "line_end": 105,
+          "end_column": 43,
+          "declaration": "Data.heightLe_liftVolume_ratio",
+          "statement": "lemma heightLe_liftVolume_ratio {θ} (O : D.IsFitFamily θ) (j : D.LiftIndex) :\n  HeightLe (D.rowDim * (D.k * (D.logB * D.B₀ - D.dirCost))) fun ι ↦\n  D.liftVolume 1 j / D.liftVolume (θ ι) j"
+        }
+      ]
+    },
+    "grh-compact/src/New/Rows/RowVolume.lean": {
+      "git_blob": "925de9c592b40763516e70ddeae48b4ad1a35b88",
+      "sha256": "430308a571735bfa3e62639ea23cee1ddb667f88bc80e50a606e73f7ec1deecd",
+      "declarations": [
+        {
+          "line_start": 37,
+          "line_end": 38,
+          "end_column": 76,
+          "declaration": "Data.volume_iota_eq_prod_liftVolume",
+          "statement": "lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c ∧ ∀ ϑ, D.𝔷 ϑ ≠ 0 ∧\n  D.𝔷 ϑ = ‖c ϑ‖ ^ D.rowDim * ∏ j ∈ Icc 1 D.m, D.liftVolume ϑ j"
+        }
+      ]
+    },
+    "grh-compact/src/New/Seesaw/SeesawTheorem.lean": {
+      "git_blob": "0e6f5541f15ddb75c30751d22163bfdbd4194d91",
+      "sha256": "5574c72f6384ca8bb542d21f0df79152d1b2320e9ac89693b224a97642b2d97b",
+      "declarations": [
+        {
+          "line_start": 135,
+          "line_end": 136,
+          "end_column": 76,
+          "declaration": "Data.seesaw",
+          "statement": "lemma seesaw : ∃ c : ℂˣ, ∀ ϑ, ∃ Ψ, IsGoodDatum ϑ Ψ ∧ ∀ φ,\n  ι ϑ (D.poincare ((c.1 • D.ramifiedColumns.subtype) φ)) = Bμ ϑ Ψ φ"
+        }
+      ]
+    },
+    "grh-compact/src/New/Selmer/DenominatorBound.lean": {
+      "git_blob": "5889d96fe1a6ad7926e0df09a7d183232f91c534",
+      "sha256": "263b44d5501b1da008d0597dbcbcbbbe9baecabcafa1b7ed67f14ef5e8265f10",
+      "declarations": [
+        {
+          "line_start": 47,
+          "line_end": 52,
+          "end_column": 101,
+          "declaration": "denominatorLe_rowBudget",
+          "statement": "theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : PadicIso ℓ) (ϑ :\n  D.Twist) (hq : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (crudeUnit ℓ D)) {r n} [Fintype r]\n  [Fintype n] {O : AuxPair _ r n} {E Z} (hw : Z ≤ span ℂ {y ∈ Z | (∃ c, y ∈ (tupleProj O c).range ∧\n  IsApt O c ϑ ∧ (tupleProj O c).range ≤ range (O.groupAlgAction E)) ∧ ∃ z, O.Lifts y z ∧ ∃ R, ∃ V :\n  AuxPair _ r n, HasRow V z R ∧ O.μ = V.μ * ϑ.toAutChar ∧ ∃ γ s, SelmerLengthLe ϑ.invAvatar R ϑ.Q\n  (⌊D.r * rowBudget D ℓ⌋₊ + 1) γ s}) : DenominatorLe ιℓ O E Z (rowBudget D ℓ * log ℓ)"
         }
       ]
     },
@@ -175,6 +491,219 @@
           "end_column": 68,
           "declaration": "exists_isFitFamily",
           "statement": "lemma exists_isFitFamily {P} (D : Data P) : ∃ θ, D.IsFitFamily θ"
+        }
+      ]
+    },
+    "grh-compact/src/New/Selmer/OnePlaceDefect.lean": {
+      "git_blob": "709e688740863f10dbbb284446ca20c0ba2a280a",
+      "sha256": "cdafa0781aea616d2f1945466a8638746806f6bbcf1b782862bb7c1015c3881f",
+      "declarations": [
+        {
+          "line_start": 15,
+          "line_end": 23,
+          "end_column": 67,
+          "declaration": "block_defect_le_at_place",
+          "statement": "lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [PadicIso ℓ] [Group Γ] [𝒥 :\n  OverGp Γ ℓ] [TopologicalSpace Γ] {e r t J} (hJ : IsRowType D r t J) (hj :\n  IsCompletionGroup e 𝒥.toGp) : ∀ᶠ O : CoeffRing ℓ in .atTop, ∀ {L : _ → GalLattice O Γ} {F K U},\n  (∃ n, ℓ = D.g n ∧ ∀ s, IsWeilPair (toGp s) 0 → Lift.IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨\n  F = ⊤ ∧ K = ⊥ → (∀ g, ∀ a ∈ U g, ∃ i, jump (L i).ρ g a ≠ 0) →\n  (∀ i g, HasJumps (L i).ρ (coeffEmb O g) (i.elim (J (complexEmbOf e g)) fun c : Fin t ↦ {↑c})) →\n  finrank O (L none) = r → ∀ c, let x := ite (c = none) 1 D.t; InClass F K U (L c) →\n    O.normLength (relLength (crysCocycles (L c).tateDual.ρ) (cupOrthogonal (InClass F K U) _)) ≤\n    𝒥.toGp.range.index * ↑(finrank O (L c) * (loss D ℓ / x))"
+        }
+      ]
+    },
+    "grh-compact/src/New/Selmer/RowsExist.lean": {
+      "git_blob": "3faeb868305f3619007179e2447907dc6109b852",
+      "sha256": "ac50329719f9291a6ddb265645390f78c42df025aaef8c97a032e97bc8cbd6b1",
+      "declarations": [
+        {
+          "line_start": 61,
+          "line_end": 62,
+          "end_column": 68,
+          "declaration": "exists_hasRow_auxPair",
+          "statement": "lemma exists_hasRow_auxPair {p} (H : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart _ p ≠ ⊥) (j :\n  D.LiftIndex) : ∃ T, HasRow (D.auxPair .one j) (p ⟨·, ·⟩) T"
+        }
+      ]
+    },
+    "grh-compact/src/New/Trace/GoodFormTransfer.lean": {
+      "git_blob": "464999652ab3053d94e62b0da003053ed5820d41",
+      "sha256": "461f22cd40b4e243bf067c3c9d0394cab62d8be2ef387cb2c0f6e8d240667930",
+      "declarations": [
+        {
+          "line_start": 116,
+          "line_end": 117,
+          "end_column": 42,
+          "declaration": "Data.finrank_rows_eq_finrank_goodForms",
+          "statement": "lemma finrank_rows_eq_finrank_goodForms (j : D.LiftIndex) : D.rowDim =\n    finrank ℂ (D.goodForms (D.spaceW j))"
+        }
+      ]
+    },
+    "grh/src/Lib/Analytic/EntireLFunction.lean": {
+      "git_blob": "1f4354050330c61245ab1c075c32f3ead9baa9ce",
+      "sha256": "b5b25bafdf1e21b3e6160788e3a082528b5e45966761a419e35f594d5759397d",
+      "declarations": [
+        {
+          "line_start": 131,
+          "line_end": 131,
+          "end_column": 60,
+          "declaration": "New.entireL_ne_zero",
+          "statement": "lemma entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0"
+        },
+        {
+          "line_start": 143,
+          "line_end": 145,
+          "end_column": 69,
+          "declaration": "New.LSeriesHasSum_mul_vonMangoldt",
+          "statement": "lemma LSeriesHasSum_mul_vonMangoldt (hs : 1 < s.re) :\n    LSeriesHasSum (fun n : ℕ ↦ χ n * Λ n) s\n      ((if χ = 1 then 1 else 0) / (s - 1) - logDeriv (entireL χ) s)"
+        },
+        {
+          "line_start": 172,
+          "line_end": 173,
+          "end_column": 64,
+          "declaration": "New.analyticOrderNatAt_entireL_eq_zero_iff",
+          "statement": "lemma analyticOrderNatAt_entireL_eq_zero_iff (s : ℂ) :\n    analyticOrderNatAt (entireL χ) s = 0 ↔ entireL χ s ≠ 0"
+        }
+      ]
+    },
+    "grh/src/Lib/Analytic/Landau.lean": {
+      "git_blob": "82f02212e0b4574396bc8198c3e84b6f36df9d9b",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6",
+      "declarations": [
+        {
+          "line_start": 47,
+          "line_end": 51,
+          "end_column": 32,
+          "declaration": "New.mem_integrableExpSet_of_summable_taylor",
+          "statement": "lemma mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → ℝ} (hX : Measurable X)\n    (hX_nonpos : ∀ y : ℝ, X y ≤ 0) {z σ : ℝ} (hz : z ∈ interior (integrableExpSet X μ)) {g : ℂ → ℂ}\n    (hg_eq : g =ᶠ[𝓝 (z : ℂ)] complexMGF X μ) (hσ_le : σ ≤ z)\n    (hg : Summable fun k : ℕ ↦ (k ! : ℂ)⁻¹ • (σ - z : ℂ) ^ k • iteratedDeriv k g z) :\n    σ ∈ integrableExpSet X μ"
+        },
+        {
+          "line_start": 160,
+          "line_end": 164,
+          "end_column": 58,
+          "declaration": "New.exists_Ioi_subset_integrableExpSet_of_analyticAt",
+          "statement": "lemma exists_Ioi_subset_integrableExpSet_of_analyticAt {μ : Measure ℝ} {X : ℝ → ℝ}\n    (hX : Measurable X) (hX_nonpos : ∀ y : ℝ, X y ≤ 0) {a : ℝ}\n    (ha : Ioi a ⊆ interior (integrableExpSet X μ)) {g : ℂ → ℂ} (hg : AnalyticAt ℂ g a)\n    (hg_eq : ∀ᶠ x : ℝ in 𝓝[>] a, g =ᶠ[𝓝 (x : ℂ)] complexMGF X μ) :\n    ∃ b : ℝ, b < a ∧ Ioi b ⊆ integrableExpSet X μ"
+        },
+        {
+          "line_start": 217,
+          "line_end": 220,
+          "end_column": 12,
+          "declaration": "New.IsPolar.landau",
+          "statement": "lemma IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β)\n    (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v))\n    {ρ : ℂ} (hρ : β < ρ.re) :\n    r ρ = 0"
+        }
+      ]
+    },
+    "grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean": {
+      "git_blob": "6548e074589ed4026af9465861d53ce2f28d6e82",
+      "sha256": "8d2a6c811003dcaff8ac5623347f63416a0daf8bda17bcd42dc9d73d14816b64",
+      "declarations": [
+        {
+          "line_start": 292,
+          "line_end": 296,
+          "end_column": 87,
+          "declaration": "New.norm_taylorCoeff_dslope_le_inv_pow",
+          "statement": "lemma norm_taylorCoeff_dslope_le_inv_pow {u l H : ℝ} {A B k : ℕ} (hu : 0 < u) (hl : 1 ≤ l)\n    (H_eq : H = (k + 1) / u) (hH : 1 < H) (hH_le : 4 * H ≤ u * u ^ (2 * B + 4))\n    (h_pow : l ^ (2 * A) ≤ u) (h_exp : u ^ (3 * B + 7) ≤ rexp (√u / 2))\n    (hF : ∀ s ∈ closedBall (1 + H : ℂ) (H + 1 / l ^ A), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) :\n    ‖(-H) ^ k * H / k ! * iteratedDeriv k (dslope F 1) (1 + H)‖ ≤ 1 / u ^ (B + 1)"
+        },
+        {
+          "line_start": 319,
+          "line_end": 325,
+          "end_column": 48,
+          "declaration": "New.eventually_abs_le_inv_pow_of_transform",
+          "statement": "theorem eventually_abs_le_inv_pow_of_transform (hR : Measurable R)\n    (h_lip : ∀ u v : ℝ, 0 ≤ u → u ≤ v → v ≤ u + 1 → |R v - R u| ≤ L * (v - u))\n    (h_transform : ∀ s : ℂ, 2 < s.re →\n      (F s - F 1) / (s - 1) = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v)) {A : ℕ}\n    (hF : ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ A ≤ s.re → ‖s‖ ≤ rexp l →\n      DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) (B : ℕ) :\n    ∀ᶠ u : ℝ in atTop, |R u| ≤ 1 / u ^ B"
+        }
+      ]
+    },
+    "grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean": {
+      "git_blob": "df5c18a5ea002ee3f4b66f312e82db452b5dd3aa",
+      "sha256": "b16af6455026ba9ba1adf39697f5d7781aca395b4a3e57d972c6ba4ec160b649",
+      "declarations": [
+        {
+          "line_start": 163,
+          "line_end": 167,
+          "end_column": 71,
+          "declaration": "New.norm_logDeriv_entireL_le",
+          "statement": "lemma norm_logDeriv_entireL_le (χ : DirichletCharacter ℂ N) {s : ℂ} {l : ℝ}\n    (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l)\n    (h_near : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖regularL χ z‖)\n    (h_re : 1 - 1 / l ^ 25 ≤ s.re) (h_norm : ‖s‖ ≤ rexp l) :\n    entireL χ s ≠ 0 ∧ ‖logDeriv (entireL χ) s‖ ≤ 2 * l ^ 25"
+        },
+        {
+          "line_start": 196,
+          "line_end": 198,
+          "end_column": 73,
+          "declaration": "New.eventually_norm_logDeriv_entireL_le",
+          "statement": "theorem eventually_norm_logDeriv_entireL_le (χ : DirichletCharacter ℂ N) :\n    ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ 25 ≤ s.re → ‖s‖ ≤ rexp l →\n      entireL χ s ≠ 0 ∧ ‖logDeriv (entireL χ) s‖ ≤ 2 * l ^ 25"
+        }
+      ]
+    },
+    "grh/src/Lib/Analytic/Primes.lean": {
+      "git_blob": "5e3ea4b28b99d6a12754827f7686bd592de3f0bf",
+      "sha256": "3b9a0d19a223f0048fd27d65810f0f42bed30149aa636c0df43d9e08fc34d58c",
+      "declarations": [
+        {
+          "line_start": 389,
+          "line_end": 391,
+          "end_column": 87,
+          "declaration": "New.exists_prime_modEq_one_log_mem",
+          "statement": "theorem New.exists_prime_modEq_one_log_mem (M A : ℕ) [NeZero M] (hM : 4 ∣ M) :\n    ∀ᶠ W : ℝ in atTop, ∀ k : ℕ, 1 < k → (M : ℝ) ^ k ≤ W ^ A → ∀ U : ℝ, U ∈ Set.Icc W (W ^ A) →\n      ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD M ^ k] ∧ Real.log p ∈ Set.Icc U (U + W)"
+        }
+      ]
+    },
+    "grh/src/Lib/Analytic/QuadraticTwist.lean": {
+      "git_blob": "6c26399571ac6b026c5bb144e65951bdaf20f796",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6",
+      "declarations": [
+        {
+          "line_start": 732,
+          "line_end": 735,
+          "end_column": 46,
+          "declaration": "New.zero_density_quadTwist",
+          "statement": "lemma zero_density_quadTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {a : ZMod N}\n    (h_class : ∀ d : ℕ, d.Prime → (d : ZMod N) = a → d % 8 = 7 ∧ N.Coprime d) :\n    (fun X : ℕ ↦ (#{d ∈ Ioc 0 X | IsBadPrime a (1 / 2 + 9 * δ) H d} : ℝ)) =O[atTop]\n      fun X : ℕ ↦ (X : ℝ) ^ (1 - δ / 2)"
+        },
+        {
+          "line_start": 796,
+          "line_end": 800,
+          "end_column": 71,
+          "declaration": "New.exists_entireL_quadTwist_ne_zero",
+          "statement": "lemma exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N}\n    (hβ : 1 / 2 < β) (ha : IsUnit a)\n    (h_class : ∀ d : Primes, ((d : ℕ) : ZMod N) = a → (d : ℕ) % 8 = 7 ∧ N.Coprime d) :\n    ∃ d : Primes, ((d : ℕ) : ZMod N) = a ∧ ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ),\n      β ≤ s.re → |s.im| ≤ H → entireL (quadTwist ξ d) s ≠ 0"
+        }
+      ]
+    },
+    "grh/src/Lib/Analytic/ZeroSymmetry.lean": {
+      "git_blob": "30cedd0a5db4a7b68b3bab22981457f7bea944d2",
+      "sha256": "da1b6829fc6b28be5455466626c7d49e8628dbe49f7b5bb4adb74446fcb6aad8",
+      "declarations": [
+        {
+          "line_start": 24,
+          "line_end": 25,
+          "end_column": 65,
+          "declaration": "New.prod_euler_factor_ne_zero",
+          "statement": "lemma New.prod_euler_factor_ne_zero {M : ℕ} {s : ℂ} (h_re : s.re ≠ 0) :\n    ∏ p ∈ M.primeFactors, (1 - χ p * (p : ℂ) ^ (-s)) ≠ 0"
+        },
+        {
+          "line_start": 42,
+          "line_end": 44,
+          "end_column": 60,
+          "declaration": "New.exists_isPrimitive_changeLevel_eq",
+          "statement": "lemma New.exists_isPrimitive_changeLevel_eq :\n    ∃ (M : ℕ) (hM : M ∣ N) (ψ : DirichletCharacter ℂ M),\n      NeZero M ∧ IsPrimitive ψ ∧ changeLevel hM ψ = χ"
+        },
+        {
+          "line_start": 49,
+          "line_end": 50,
+          "end_column": 56,
+          "declaration": "New.gammaFactor_changeLevel",
+          "statement": "lemma New.gammaFactor_changeLevel {M L : ℕ} (hM : M ∣ L) (ψ : DirichletCharacter ℂ M) (s : ℂ) :\n    (changeLevel hM ψ).gammaFactor s = ψ.gammaFactor s"
+        },
+        {
+          "line_start": 61,
+          "line_end": 63,
+          "end_column": 58,
+          "declaration": "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero",
+          "statement": "lemma New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero (s : ℂ) (h_re : s.re ≠ 0)\n    (h_ne_one : s ≠ 1) (hs : χ.LFunction s = 0) :\n    χ.gammaFactor s = 0 ∨ LFunction χ⁻¹ (1 - s) = 0"
+        }
+      ]
+    },
+    "grh/src/Lib/Shimura/Eigenspace.lean": {
+      "git_blob": "7c31cd3821af5de44f80f627c6c7d91147e32738",
+      "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+      "declarations": [
+        {
+          "line_start": 689,
+          "line_end": 701,
+          "end_column": 66,
+          "declaration": "New.Variety.Model.exists_galois_rep",
+          "statement": "lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}\n    [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}\n    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]\n    [Algebra E Ω] (M : Submonoid (𝓞 E))\n    (hM : ∀ w : FinPlace E, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [IsLocalization M R]\n    [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ) (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)\n    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight a ν θ h) :\n    ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ w : SafePlace 𝔑,\n        IsSphericalAbove ρ.rep OccursIn\n          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val\n          (heckePoly w.val.val.q a fun j : ℕ ↦ ιℓ (θ w j))"
         }
       ]
     },
@@ -219,16 +748,275 @@
         }
       ]
     },
+    "grh/src/New/Congruences/FirstOrder/DenominatorBound.lean": {
+      "git_blob": "18ef2367394d9b813ecac7cfd92e9bbcc84237ca",
+      "sha256": "7fc890a7d72698cd8601e5fcc9d2c24b95477a6c30997a12a9f2fd8d4e74025a",
+      "declarations": [
+        {
+          "line_start": 1321,
+          "line_end": 1327,
+          "end_column": 64,
+          "declaration": "New.Selmer.denominatorLe_clearingBound",
+          "statement": "theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]\n    (ι : PadicIso ℓ) (ϑ : D.Twist)\n    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))\n    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}\n    {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}\n    (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :\n    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ)"
+        }
+      ]
+    },
+    "grh/src/New/Congruences/FitTwistsExist.lean": {
+      "git_blob": "df85e3057b1c0826446bac94707f299c8b9044bd",
+      "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+      "declarations": [
+        {
+          "line_start": 517,
+          "line_end": 518,
+          "end_column": 65,
+          "declaration": "New.exists_isRegularFamily",
+          "statement": "lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :\n    ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ"
+        }
+      ]
+    },
+    "grh/src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean": {
+      "git_blob": "e827354ff267484148d5a60023fbb84f980e63f8",
+      "sha256": "9a9a8f407fc41887e04adb78f062a3e9ee60bc8f8c4f95340a75417344d72370",
+      "declarations": [
+        {
+          "line_start": 480,
+          "line_end": 485,
+          "end_column": 9,
+          "declaration": "New.Selmer.exists_isMainSummand_descentPair",
+          "statement": "theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicIso ℓ)\n    {p : FinPlace D.E × ℕ → ℂ}\n    (h_ne_bot : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) p ≠ ⊥) (j : D.LiftIndex) :\n    ∃ T : GalRep ℓ D.E D.RowIndex,\n      IsMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ p (w, i))\n        T"
+        }
+      ]
+    },
+    "grh/src/New/Congruences/LocalLoss/CrystallineDefect.lean": {
+      "git_blob": "c21212f774df81bff52003cbf8c6bf42ee2d7e95",
+      "sha256": "8c13fca0dc5b943d577d04bc574a728b3055497fe38789df6898be19aafd3e26",
+      "declarations": [
+        {
+          "line_start": 647,
+          "line_end": 664,
+          "end_column": 92,
+          "declaration": "New.Selmer.summand_defect_le_at_place",
+          "statement": "lemma New.Selmer.summand_defect_le_at_place {P : Parameters} {ℓ : ℕ} {Γ : Type} {D : Data P}\n    [hp : ThePrime ℓ] [PadicIso ℓ] [Group Γ] [𝒥 : OverGp Γ ℓ] [TopologicalSpace Γ]\n    {e : D.E →+* PadicAlgCl ℓ} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ}\n    (h_weights : IsMainSummandWeights D r t J) (h_group : IsCompletionGroup e 𝒥.toGp) :\n    ∀ᶠ O : CoeffRing ℓ in Filter.atTop,\n      ∀ {L : Option (Fin t) → GalLattice O Γ} {F : Filter Γ} {K : Γ → Polynomial O → Prop}\n        {U : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ}\n        (_h_tame_or_crystalline : (∃ n : Fin 2, ℓ = D.levelPrime n ∧\n            ∀ s : Γ, IsWeilPair (𝒥.toGp s) 0 → IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨\n          (F = ⊤ ∧ K = ⊥))\n        (_h_class_jump : ∀ γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ], ∀ u ∈ U γ,\n          ∃ i : Option (Fin t), jump (L i).ρ γ u ≠ 0)\n        (_h_jumps : ∀ (i : Option (Fin t)) (g : Gp ℓ), HasJumps (L i).ρ (coefficientEmbedding O g)\n          (i.elim (J (complexEmbeddingOf e g)) fun c : Fin t ↦ {↑c}))\n        (_h_rank : finrank O (L none) = r) (c : Option (Fin t)) (_h_mem : InClass F K U (L c)),\n        O.normLength (dualDefect (InClass F K U) (L c).tateDual) ≤\n          𝒥.toGp.range.index *\n            ↑(finrank O (L c) * (defectBound D ℓ / (if c = none then 1 else D.t : ℕ)))"
+        }
+      ]
+    },
+    "grh/src/New/Derivatives/Divisibility/Count.lean": {
+      "git_blob": "a4ec2b3f2a17720483e13581cefef86ba040671a",
+      "sha256": "71a7ed662fcbe56b7fa6a24e88221c3a62804ca7cddf5890326d2ad5ce28429c",
+      "declarations": [
+        {
+          "line_start": 707,
+          "line_end": 714,
+          "end_column": 84,
+          "declaration": "New.Parameters.norm_jet_minorProd_le_of_hasNormalForm",
+          "statement": "theorem norm_jet_minorProd_le_of_hasNormalForm [DecidableEq n'] (hp : chiK P.d p ≠ 1)\n    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p))\n    (hF : HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l F)\n    (i' : WeylIndex n' κ) (y : P.Φ s → n → ℕ → valRingCp p) :\n    let N : ℕ := card n'\n    ‖jet ℂ_[p] (minorProd i' fun (τ : P.Φ s) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ ≤\n      p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -\n        card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max (boxes κ N) 1 : ℕ))) : ℝ)"
+        }
+      ]
+    },
+    "grh/src/New/Derivatives/Sharpness/BoundAttained.lean": {
+      "git_blob": "95fc1fb8b13805ce9c96a3fe84f8c103d6d8f2f4",
+      "sha256": "fd5b21ed07040d9077846b2cb5486b13dc4f139e640fb8a6d2a96f02a344c8d1",
+      "declarations": [
+        {
+          "line_start": 381,
+          "line_end": 390,
+          "end_column": 70,
+          "declaration": "New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff",
+          "statement": "theorem exists_rpow_neg_localPrimeSumTotal_le_norm_coeff {P : Parameters} (D : Data P) (l : D.Φ → ℕ)\n    (hl : ∀ τ : D.Φ, (D.weight τ : ℝ) ≤ l τ ∧ l τ ≤ (D.weight τ : ℝ) + D.x ^ 42) :\n    ∃ t : ℂ, t ≠ 0 ∧\n      (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ exp (D.f * D.m / D.k * D.b)) ∧\n      ∀ 𝔪 : Modulus D.E, 𝔪.ideal = .span {D.piM} → ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p],\n        ∃ (γ : D.Φ × Fin 12 × Unit →₀ ℕ) (y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing),\n          (∀ τ : D.Φ, ∑ b : Fin 12, γ (τ, b, ()) = l τ) ∧\n          p ^ (-D.localPrimeSumTotal p) ≤ ‖ιₚ\n            (P.vacuumScale D.towerExp ^ 12 / t * (∏ τ : D.Φ, (l τ)!) *\n            coeff γ (D.twelveTaylor (D.indicatorDatum 𝔪 y₀)))‖"
+        }
+      ]
+    },
+    "grh/src/New/Determinant/Chain/ChainNorms.lean": {
+      "git_blob": "6074db4eb17ddf1755bb74f05441516dc1a18e98",
+      "sha256": "608b3353cf831aa26152c9795c6f55657907c676d143d27e69a3186315449f88",
+      "declarations": [
+        {
+          "line_start": 794,
+          "line_end": 795,
+          "end_column": 47,
+          "declaration": "New.Data.lowerChainAtLevel_injective",
+          "statement": "lemma lowerChainAtLevel_injective {P : Parameters} (D : Data P) (ϑ : D.MFoldTwist) :\n    Function.Injective (D.lowerChainAtLevel ϑ)"
+        }
+      ]
+    },
+    "grh/src/New/Determinant/Exchange/OneSquare.lean": {
+      "git_blob": "4d5b2a346f83d9db13a693fdec719f86cc14b76b",
+      "sha256": "922dd207cf426b0c6d9be82732fb1fcde774bc42ef9008cc929356dcda56fd4b",
+      "declarations": [
+        {
+          "line_start": 965,
+          "line_end": 996,
+          "end_column": 83,
+          "declaration": "New.Exchange.one_square_identity_of_isEdgeFamily",
+          "statement": "lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')\n    (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂) {I : Type*}\n    {k₁ : Bool → GInf E s₁ → ℂ} {k₂ : Bool → GInf E s₂ → ℂ} {d : Bool}\n    {k : Bool → GInf E s' → ℂ} {Φ₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}\n    {Φ₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ} {k' : Bool → GInf E s → ℂ}\n    {Φ₁' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ}\n    {Φ₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ}\n    {a b : I → ∀ (m : Type) [Fintype m], AutChar E} {ν : I → AutChar E} {𝔪 : I → Modulus E}\n    {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}\n    (h₂ : IsEdgeFamily b k₂ k d Φ₂) (h₁ : IsEdgeFamily a k₁ k (!d) Φ₁)\n    (h₂' : IsEdgeFamily a k' k₂ (!d) Φ₂') (h₁' : IsEdgeFamily b k' k₁ d Φ₁') (σ : n ⊕ n' ≃ n₁ ⊕ n₂)\n    (h_signs : negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s) (t : ℕ)\n    (h_rank : card n' = card n + 2 * t) (h_few_neg : 2 * negCount (s₁ ⊕ᵥ s₂) + 2 ≤ card (n₁ ⊕ n₂))\n    {μ : InfinitePlace E → ℤ}\n    (hμ : ∀ τ : InfinitePlace E, card (n₁ ⊕ n₂) ≤ 2 * μ τ + 2 * negCount (s₁ ⊕ᵥ s₂))\n    (h_tame : ∀ i : I, IsTameFor (𝔪 i) (ν i) μ (χ i))\n    (h_chars : ∀ (i : I) {p q : Type} [Fintype p] [Fintype q],\n      card p + card q = card n₁ + card n₂ → a i p * b i q = rankTwist (ν i)⁻¹ (n₁ ⊕ n₂)) :\n    let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) :\n        U₁.Form (k₁ !d) →ₗ[ℂ] U₂.Form (k₂ !d) :=\n      modTransposedLift U₂ A (b i) Φ₂ (Pi.single x.toCols₂ 1) (k !d) (k₂ !d) ∘ₗ\n        modLift U₁ A (a i) Φ₁ (Pi.single x.toCols₁ 1) (k₁ !d) (k !d)\n    let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) :\n        U₁.Form (k₁ !d) →ₗ[ℂ] U₂.Form (k₂ !d) :=\n      modLift A' U₂ (a i) Φ₂' (Pi.single y.toRows₂ 1) (k' !d) (k₂ !d) ∘ₗ\n        modTransposedLift A' U₁ (b i) Φ₁' (Pi.single y.toRows₁ 1) (k₁ !d) (k' !d)\n    ∃ (C : ℝ) (κ : ℂ), ∀ i : I, ∃ c : ℂ,\n      c ≠ 0 ∧\n      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ∧\n      ∀ (f : U₁.Form (k₁ !d)) (l : U₂.Form (k₂ !d) →ₗ[ℂ] ℂ),\n        SquareLaw (χ i) σ (κ / c) (fun x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing ↦ l (Θ i x f))\n          (fun y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing ↦ l (Θ' i y f))"
+        }
+      ]
+    },
     "grh/src/New/Determinant/Twist/LongForms.lean": {
       "git_blob": "bc473640e088d1977bf33b0aa377d60540f4e66c",
       "sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
       "declarations": [
+        {
+          "line_start": 59,
+          "line_end": 65,
+          "end_column": 65,
+          "declaration": "New.Data.exists_span_isAuxiliaryForm_eq_top",
+          "statement": "theorem exists_span_isAuxiliaryForm_eq_top :\n    ∃ (e : ℤ) (γ : D.MFoldTwist → ℂ),\n      (∀ ϑ : D.MFoldTwist, γ ϑ ≠ 0) ∧\n      γ 1 = 1 ∧\n      (∀ ϑ : D.MFoldTwist, ‖γ ϑ‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *\n        ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ) ∧\n      span ℂ {y : D.targetForms | D.IsAuxiliaryForm γ y} = ⊤"
+        },
+        {
+          "line_start": 139,
+          "line_end": 142,
+          "end_column": 86,
+          "declaration": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+          "statement": "theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :\n    ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,\n      HeightLe (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))\n        fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j"
+        },
+        {
+          "line_start": 162,
+          "line_end": 167,
+          "end_column": 77,
+          "declaration": "New.Data.exists_chainDeterminant_one_div_eq",
+          "statement": "lemma exists_chainDeterminant_one_div_eq :\n    ∃ e : ℤ, ∀ ϑ : D.MFoldTwist,\n      D.chainDeterminant 1 / D.chainDeterminant ϑ =\n        (((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *\n            ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ : ℝ) : ℂ)⁻¹ ^ D.targetDim *\n          ∏ j ∈ Icc 1 D.m, D.liftDeterminant 1 j / D.liftDeterminant ϑ j"
+        },
         {
           "line_start": 214,
           "line_end": 217,
           "end_column": 78,
           "declaration": "New.Data.integral_forms_long",
           "statement": "theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}\n    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)\n    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :\n    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ"
+        }
+      ]
+    },
+    "grh/src/New/Main.lean": {
+      "git_blob": "fc0ae69627d2e66c3d1d57815d42f0aac5823432",
+      "sha256": "0a0108d5beb6d534c71d710c2dcd7c6756705bdac2335492da2657be756428ca",
+      "declarations": [
+        {
+          "line_start": 28,
+          "line_end": 28,
+          "end_column": 47,
+          "declaration": "New.zeros_on_line",
+          "statement": "lemma New.zeros_on_line : DirichletLZerosOnLine"
+        },
+        {
+          "line_start": 47,
+          "line_end": 47,
+          "end_column": 53,
+          "declaration": "New.zeta_zeros_on_line",
+          "statement": "lemma New.zeta_zeros_on_line : RiemannZetaZerosOnLine"
+        }
+      ]
+    },
+    "grh/src/New/OneLift/LiftVolumeHeight.lean": {
+      "git_blob": "7773d1334443460b5c920472da37b9e4b77ddb99",
+      "sha256": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+      "declarations": [
+        {
+          "line_start": 729,
+          "line_end": 732,
+          "end_column": 84,
+          "declaration": "New.Data.heightLe_liftDeterminant_ratio",
+          "statement": "lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)\n    (j : D.LiftIndex) :\n    HeightLe (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount)))\n      fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/Data/Existence.lean": {
+      "git_blob": "04b419440e5a6dc097a63c51513dc2f2ed702c3b",
+      "sha256": "a142ae33ef8c44860225149573b2411227cee66bd3dcca33b3c61d61d7cde125",
+      "declarations": [
+        {
+          "line_start": 310,
+          "line_end": 318,
+          "end_column": 32,
+          "declaration": "New.Parameters.exists_prime_pair_norm",
+          "statement": "lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (hW : 0 < W)\n    (h_classNumber_le : (2 * classNumber P.K + 2) * W ≤ L)\n    (h_window : ∀ U ∈ Set.Icc (10 * L) (11 * L), ∃ p : ℕ,\n      p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W)) :\n    ∃ (p₀ p₁ : ℕ) (α : 𝓞 P.K),\n      p₀ ≠ p₁ ∧\n      P.IsPrincipalLevelPrime s L p₀ ∧\n      P.IsPrincipalLevelPrime s L p₁ ∧\n      α * star α = p₀ * p₁"
+        },
+        {
+          "line_start": 488,
+          "line_end": 494,
+          "end_column": 44,
+          "declaration": "New.Parameters.exists_isSparse_of_ranks",
+          "statement": "lemma Parameters.exists_isSparse_of_ranks (P : Parameters) {m r s n : ℕ} {y W : ℝ} (hy : 2 ≤ y)\n    (hn : 0 < n) (hm : exp (y / 2) ≤ m) (hr : r ≤ 3 * exp (5 * y)) (h_pow : 2 ^ s = m ^ 22)\n    (hs : s ≤ 32 * y) (hW : W ≤ exp (y / 2)) (h_upper : 2 ^ s ≤ W ^ n) (h_large : 1e6 * y ≤ W)\n    (h_room : (5184 * y) ^ n ≤ W) (h_count : 7776 * y * n * 2 ^ n ≤ W) :\n    ∃ T : Finset (P.Φ s), (∀ σ ∈ T, P.placeClass (P.q₀.dvd_mul_right (towerDeg s)) σ = -1) ∧\n      towerDeg s ≤ #T * W ^ 6 ∧\n      P.IsSparse s ((r + 1 - m) * (5 * r)) T"
+        },
+        {
+          "line_start": 513,
+          "line_end": 521,
+          "end_column": 20,
+          "declaration": "New.Parameters.exists_prime_log_mem_Icc_mul_star_eq",
+          "statement": "lemma Parameters.exists_prime_log_mem_Icc_mul_star_eq (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ}\n    {W L : ℝ} (hm_two : 2 ≤ m) (hL_seven : 7 ≤ L) (hW_sq : W ^ 2 ≤ L)\n    (hκ_mem : ∀ τ : P.Φ s, (κ τ : ℝ) ∈ Set.Icc 1 (exp L))\n    (hM_mem : (M : ℝ) ∈ Set.Icc (exp L ^ 20) (exp L ^ 22)) (h_cond : (P.q₁ s * P.d : ℕ) ≤ exp L)\n    (h_window : ∀ U ∈ Set.Icc (m * L) (24 * m * L), ∃ p : ℕ,\n      p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W)) :\n    ∃ (N : ℕ) (y : 𝓞 (P.E s)), N.Prime ∧ N ≡ 1 [MOD P.q₂ s ^ 2] ∧\n      log N ∈ Set.Icc (P.logLevelMin s m κ M L) (P.logLevelMin s m κ M L + √L) ∧\n      y * star y = N"
+        },
+        {
+          "line_start": 647,
+          "line_end": 649,
+          "end_column": 89,
+          "declaration": "New.Parameters.exists_eventually_isLargeScale",
+          "statement": "lemma Parameters.exists_eventually_isLargeScale (P : Parameters) {ε : ℝ} (hε : 0 < ε)\n    (hε_lt : ε < 1 / 100) :\n    ∃ n : ℕ, ∀ᶠ x : ℕ in atTop, P.IsLargeScale n (log x) ((x : ℝ) ^ (ε / 6))"
+        },
+        {
+          "line_start": 734,
+          "line_end": 740,
+          "end_column": 44,
+          "declaration": "New.Parameters.IsAdmissibleData.exists_hasFields",
+          "statement": "lemma Parameters.IsAdmissibleData.exists_hasFields {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}\n    {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}\n    (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) :\n    ∃ D : Data P,\n      D.HasFields x W m r s b T g α N β ∧\n      W - 1 ≤ D.logX₁ ∧\n      D.logB ∈ Set.Icc (W ^ 6) (W ^ 6 + 1)"
+        },
+        {
+          "line_start": 820,
+          "line_end": 826,
+          "end_column": 48,
+          "declaration": "New.Parameters.IsLargeScale.exists_isAdmissibleData",
+          "statement": "lemma Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : ℕ} {W : ℝ}\n    (h_scale : P.IsLargeScale n (log x) W)\n    (h_window : ∀ k : ℕ, 1 < k → ((P.q₀ * P.d : ℕ) : ℝ) ^ k ≤ W ^ (n + 7) →\n      ∀ U ∈ Set.Icc W (W ^ (n + 7)), ∃ p : ℕ,\n        p.Prime ∧ p ≡ 1 [MOD (P.q₀ * P.d) ^ k] ∧ log p ∈ Set.Icc U (U + W)) :\n    ∃ (m r s b : ℕ) (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)),\n      P.IsAdmissibleData x W m r s b T g α N β"
+        },
+        {
+          "line_start": 898,
+          "line_end": 906,
+          "end_column": 62,
+          "declaration": "New.eventually_exists_data",
+          "statement": "theorem eventually_exists_data (P : Parameters) {ε : ℝ} (hε : 0 < ε) (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop, ∃ D : Data P,\n      D.natX = x ∧\n      D.natX₁ = ⌊exp ((x : ℝ) ^ (ε / 6))⌋₊ ∧\n      IsLeast {b : ℕ | D.q₁ * D.natX₁ ∣ b ∧ exp ((x : ℝ) ^ ε) < b} D.natB ∧\n      IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ √x ≤ n} D.m ∧\n      IsLeast {n : ℕ | (∃ j : ℕ, n = 3 ^ j) ∧ (x : ℝ) ^ 5 ≤ n} D.r ∧\n      (x : ℝ) ^ (ε / 6) - 1 ≤ D.logX₁ ∧\n      D.logB ∈ Set.Icc ((x : ℝ) ^ ε) ((x : ℝ) ^ ε + 1)"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/IntegralTargetForms.lean": {
+      "git_blob": "c39121100e39940b6d17a1502622298e512aa4c6",
+      "sha256": "df4afd4913fe1cd807a0fdab8bee5c82c5de61298534fec129567cea3f87d8fb",
+      "declarations": [
+        {
+          "line_start": 108,
+          "line_end": 108,
+          "end_column": 98,
+          "declaration": "New.Data.volume_targetLattice",
+          "statement": "lemma volume_targetLattice (ϑ : D.MFoldTwist) : D.targetLattice.volume ϑ = D.chainDeterminant ϑ"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/Lattices/Colength.lean": {
+      "git_blob": "dd2e46daebe99bdfe585b0c6df1c86e6e0863dfa",
+      "sha256": "9bb19f6fd0e85ec0cdddaf0b8b5055b8a3664d6cc3a7080e6f75992b5b38baf4",
+      "declarations": [
+        {
+          "line_start": 131,
+          "line_end": 132,
+          "end_column": 72,
+          "declaration": "New.colengthDvd_inf_comap_span",
+          "statement": "lemma colengthDvd_inf_comap_span [IsDomain O] [ValuationRing O] (M : Submodule O V) (f : V →ₗ[O] O)\n    (a : O) : ColengthDvd M (M ⊓ Submodule.comap f (Ideal.span {a})) a"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/Lattices/Heights.lean": {
+      "git_blob": "d5fac063830b3b0136829bf94b89f91f77273ea7",
+      "sha256": "bccc3f12a417296fd145a4af78b77c92cbaca21c0faad64e7b8d684d0cc766b6",
+      "declarations": [
+        {
+          "line_start": 53,
+          "line_end": 54,
+          "end_column": 67,
+          "declaration": "New.log_product_formula",
+          "statement": "lemma log_product_formula {M : ℕ} {q : ℚ} (h_num_lt : q.num.natAbs < M) (h_den_lt : q.den < M) :\n    log q + ∑ p ∈ range M with p.Prime, log (padicNorm p q) = 0"
+        },
+        {
+          "line_start": 225,
+          "line_end": 226,
+          "end_column": 72,
+          "declaration": "New.HeightLe.neg_le_of_norm_map_le",
+          "statement": "lemma neg_le_of_norm_map_le {z : ℂ} (h_height : HeightLe c fun _ : PrimePadicIso ↦ z) (hz : z ≠ 0)\n    (h_conj : ∀ σ : ℂ ≃+* ℂ, ‖σ z‖ ≤ exp c') : -c ≤ c'"
         }
       ]
     },
@@ -242,6 +1030,55 @@
           "end_column": 77,
           "declaration": "New.TwistedLattice",
           "statement": "structure TwistedLattice (V T : Type) [AddCommGroup V] [Module ℂ V] [One T]"
+        },
+        {
+          "line_start": 188,
+          "line_end": 194,
+          "end_column": 18,
+          "declaration": "New.TwistedLattice.indexLe_of_colengthDvd",
+          "statement": "lemma indexLe_of_colengthDvd {n : ℕ} {y : Fin n → V} {δ : ℝ} {e : ℕ → ℝ}\n    (he_nonneg : ∀ l : ℕ, 0 ≤ e l)\n    (he_sum : ∀ U : Finset ℕ, (∀ l ∈ U, l.Prime) → ∑ l ∈ U, e l * log l ≤ δ)\n    (h_local : ∀ ι : PrimePadicIso, ∃ (j : ℕ) (M : Submodule ι.integers V),\n      j ≤ e ι.prime ∧ (∀ i : Fin n, y i ∈ M) ∧ ColengthDvd M (L.integralVectors ι)\n        ((ι.prime : ℕ) ^ j)) :\n    L.IndexLe y δ"
+        },
+        {
+          "line_start": 207,
+          "line_end": 208,
+          "end_column": 67,
+          "declaration": "New.TwistedLattice.IndexLe.sumElim",
+          "statement": "lemma IndexLe.sumElim {y : S → V} {y' : S' → V} {δ δ' : ℝ} (hy : L.IndexLe y δ)\n    (hy' : L.IndexLe y' δ') : L.IndexLe (Sum.elim y y') (δ + δ')"
+        },
+        {
+          "line_start": 317,
+          "line_end": 319,
+          "end_column": 26,
+          "declaration": "New.TwistedLattice.covolumeLe_of_normSqAt_le",
+          "statement": "lemma covolumeLe_of_normSqAt_le {n : ℕ} {z : Fin n → V} {h : ℝ}\n    (hz : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp h) :\n    L.CovolumeLe z (n * h)"
+        },
+        {
+          "line_start": 330,
+          "line_end": 332,
+          "end_column": 43,
+          "declaration": "New.TwistedLattice.CovolumeLe.sumElim",
+          "statement": "lemma CovolumeLe.sumElim {y : S → V} {n : ℕ} {z : Fin n → V} {c h : ℝ} (hy : L.CovolumeLe y c)\n    (hz : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp h) :\n    L.CovolumeLe (Sum.elim y z) (c + n * h)"
+        },
+        {
+          "line_start": 359,
+          "line_end": 360,
+          "end_column": 60,
+          "declaration": "New.TwistedLattice.volume_eq_det_adjoint_comp",
+          "statement": "lemma volume_eq_det_adjoint_comp (ξ : T) [Module.Finite ℂ (L.Space ξ)] :\n    L.volume ξ = ((L.lift ξ).adjoint ∘ₗ L.lift ξ).det"
+        },
+        {
+          "line_start": 363,
+          "line_end": 363,
+          "end_column": 90,
+          "declaration": "New.TwistedLattice.volume_ne_zero",
+          "statement": "lemma volume_ne_zero {ξ : T} (h_inj : Function.Injective (L.lift ξ)) : L.volume ξ ≠ 0"
+        },
+        {
+          "line_start": 450,
+          "line_end": 456,
+          "end_column": 87,
+          "declaration": "New.TwistedLattice.heightLe_pow_mul_det_gram",
+          "statement": "lemma heightLe_pow_mul_det_gram {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V} {δ : ℝ}\n    (hδ : L.IndexLe y δ) {θ : PrimePadicIso → T}\n    (hθ : ∀ ι : PrimePadicIso, L.IsAllowed ι.prime (θ ι)) {γ : PrimePadicIso → ℂ}\n    (hz : ∀ (ι : PrimePadicIso) (i : Fin n'), γ ι • L.lift (θ ι) (z i) ∈ L.lattice (θ ι) ι)\n    (hz' : ∀ (ι : PrimePadicIso) (i : Fin n'), γ ι • L.lift (θ ι) (z i) ∈ L.lattice (θ ι) ι.conj) :\n    HeightLe (2 * δ) fun ι : PrimePadicIso ↦\n      ((‖γ ι‖ : ℂ) ^ 2) ^ n' * (gram ℂ (L.lift (θ ι) ∘ Sum.elim y z)).det"
         },
         {
           "line_start": 477,
@@ -270,6 +1107,55 @@
       "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
       "declarations": [
         {
+          "line_start": 33,
+          "line_end": 35,
+          "end_column": 81,
+          "declaration": "New.Data.primeRemainder_le",
+          "statement": "lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :\n    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +\n      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁|"
+        },
+        {
+          "line_start": 74,
+          "line_end": 76,
+          "end_column": 79,
+          "declaration": "New.eventually_exists_data_scales",
+          "statement": "lemma eventually_exists_data_scales (P : Parameters) {ε : ℝ} (hε : 0 < ε) (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop, ∃ D : Data P, D.x = x ∧ D.logB ≤ 2 * (x : ℝ) ^ ε ∧\n      (x : ℝ) ^ (1 / 2 : ℝ) ≤ D.m ∧ (x : ℝ) ^ (ε / 12) ≤ D.logX₁"
+        },
+        {
+          "line_start": 95,
+          "line_end": 98,
+          "end_column": 63,
+          "declaration": "New.eventually_abs_primeRemainder_exp_le",
+          "statement": "lemma eventually_abs_primeRemainder_exp_le (P : Parameters) {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ x : ℕ in atTop, ∀ l : ℝ, (x : ℝ) ^ (ε / 12) ≤ l →\n      |primeRemainder P.d P.q₀ (exp l)| ≤ (x : ℝ) ^ (-2 : ℝ) ∧\n      |primeRemainder P.d 1 (exp l)| ≤ (x : ℝ) ^ (-2 : ℝ)"
+        },
+        {
+          "line_start": 125,
+          "line_end": 128,
+          "end_column": 95,
+          "declaration": "New.eventually_primeRemainder_natCast_le",
+          "statement": "lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)\n    (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop,\n      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε)"
+        },
+        {
+          "line_start": 159,
+          "line_end": 160,
+          "end_column": 84,
+          "declaration": "New.primeRemainder_sub_primeRemainder_floor_le",
+          "statement": "lemma primeRemainder_sub_primeRemainder_floor_le {d : ℕ} [Fact d.Prime] {q : ℕ} [NeZero q] {y : ℝ}\n    (hy : 2 ≤ y) : primeRemainder d q y - primeRemainder d q ⌊y⌋₊ ≤ 26 / y"
+        },
+        {
+          "line_start": 170,
+          "line_end": 171,
+          "end_column": 40,
+          "declaration": "New.natFloor_rpow_le_two_mul_rpow",
+          "statement": "lemma natFloor_rpow_le_two_mul_rpow {y t : ℝ} (hy : 2 ≤ y) (ht_ge : -1 ≤ t) (ht_le : t ≤ 0) :\n    (⌊y⌋₊ : ℝ) ^ t ≤ 2 * y ^ t"
+        },
+        {
+          "line_start": 185,
+          "line_end": 186,
+          "end_column": 84,
+          "declaration": "New.dvd_two_mul_succ_and_not_dvd_succ",
+          "statement": "lemma dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ} (hq₀_pos : 0 < q₀) (hq₀_even : 2 ∣ q₀)\n    (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1"
+        },
+        {
           "line_start": 200,
           "line_end": 202,
           "end_column": 74,
@@ -285,10 +1171,58 @@
         }
       ]
     },
+    "grh/src/New/Reduction/PrimeSums.lean": {
+      "git_blob": "3151f03f8b7e471d0b8ca347d4364a95cec6c89e",
+      "sha256": "b4c7635a7c0e9ab604312e85615d2a580b9dd6ed0cd98c1d7f18edf2522b5cfe",
+      "declarations": [
+        {
+          "line_start": 83,
+          "line_end": 83,
+          "end_column": 63,
+          "declaration": "New.Data.f_eq_card_aPlaces_mul",
+          "statement": "lemma f_eq_card_aPlaces_mul : D.f = #D.aPlaces * P.q₀.totient"
+        },
+        {
+          "line_start": 177,
+          "line_end": 180,
+          "end_column": 49,
+          "declaration": "New.Data.totalRemainder_eq",
+          "statement": "lemma totalRemainder_eq :\n    D.totalRemainder =\n      D.a * (#D.bPlaces * (primeRemainder P.d P.q₀ D.x - primeRemainder P.d P.q₀ D.x₁) +\n        #D.aPlaces * primeRemainder P.d 1 D.x₁)"
+        }
+      ]
+    },
     "grh/src/New/Reduction/ShortAndEnough.lean": {
       "git_blob": "5cdf6a9a61c20ad5f69e7bd8109d307027833383",
       "sha256": "d80420854c84f3916c4f580e1b374f53c5e898e2eb46b3f3fa27b714d606c59c",
       "declarations": [
+        {
+          "line_start": 56,
+          "line_end": 57,
+          "end_column": 62,
+          "declaration": "New.Data.sum_divisibilityError_mul_log_le",
+          "statement": "lemma sum_divisibilityError_mul_log_le (U : Finset ℕ) :\n    ∑ l ∈ U, D.divisibilityError l * log l ≤ D.errorUnit"
+        },
+        {
+          "line_start": 74,
+          "line_end": 80,
+          "end_column": 97,
+          "declaration": "New.Data.exists_colengthDvd_gaugeLe_divisibilityError",
+          "statement": "lemma exists_colengthDvd_gaugeLe_divisibilityError (l : ℕ) [Fact l.Prime] [PadicPlace l] :\n    ∃ (j : ℕ) (S : Submodule embValRing D.SourceForm),\n      j ≤ D.divisibilityError l * finrank ℂ D.SourceForm ∧\n      ColengthDvd (D.integralSourceForms ⊓ D.ramifiedSourceForms.restrictScalars embValRing) S\n        (l ^ j) ∧\n      ∀ (ϑ : D.Twist) (Ψ : D.Translations →₀ ℂ), IsChainDatum ϑ Ψ → l.Coprime ϑ.normQ →\n        ∀ φ ∈ S, GaugeLe 1 (l ^ (D.divisibilityError l - D.gain l)) (compositeLift ϑ Ψ φ)"
+        },
+        {
+          "line_start": 127,
+          "line_end": 128,
+          "end_column": 98,
+          "declaration": "New.Data.log_invGainFactor_le",
+          "statement": "lemma log_invGainFactor_le :\n    log D.invGainFactor ≤ -∑ l ∈ D.smallNonsplitPrimes, D.gain l * log l + D.errorUnit + D.b"
+        },
+        {
+          "line_start": 231,
+          "line_end": 233,
+          "end_column": 85,
+          "declaration": "New.Data.normSqAt_normalizedPoincare",
+          "statement": "lemma normSqAt_normalizedPoincare (s : D.chosenGL) (φ : D.ramifiedSourceForms) (σ : ℂ ≃+* ℂ) :\n    (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ =\n      exp (2 * log D.invGainFactor) * (D.Θ 1 (D.projectedPoincare s φ)).normSqAt σ"
+        },
         {
           "line_start": 254,
           "line_end": 257,
@@ -297,11 +1231,25 @@
           "statement": "theorem span_short_integralRamified_eq_top :\n    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),\n      (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤\n        exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)} = ⊤"
         },
         {
+          "line_start": 304,
+          "line_end": 309,
+          "end_column": 68,
+          "declaration": "New.Data.normalizedPoincare_mem_integralVectors",
+          "statement": "lemma normalizedPoincare_mem_integralVectors {ι : PrimePadicIso} (s : D.chosenGL)\n    {φ : D.ramifiedSourceForms}\n    (hφ : ∀ (ϑ : D.Twist) (Ψ : D.Translations →₀ ℂ), IsChainDatum ϑ Ψ →\n      Nat.Coprime ι.1 ϑ.normQ → letI := ι.place\n      GaugeLe 1 (((ι.1 : ℕ) : ℝ) ^ (D.divisibilityError ι.1 - D.gain ι.1)) (compositeLift ϑ Ψ φ)) :\n    D.normalizedPoincare s φ ∈ D.targetLattice.integralVectors ι"
+        },
+        {
           "line_start": 373,
           "line_end": 375,
           "end_column": 90,
           "declaration": "New.Data.indexLe_normalizedPoincare",
           "statement": "theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.targetForms}\n    (hy : ∀ i : Fin n, ∃ s ∈ t, y i ∈ D.normalizedPoincare s '' D.integralRamified) :\n    D.targetLattice.IndexLe y (#t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit))"
+        },
+        {
+          "line_start": 410,
+          "line_end": 413,
+          "end_column": 102,
+          "declaration": "New.Data.exists_le_finrank_iSup_range_normalizedPoincare",
+          "statement": "theorem exists_le_finrank_iSup_range_normalizedPoincare :\n    ∃ t : Finset D.chosenGL,\n      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧\n      (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range)"
         },
         {
           "line_start": 448,
@@ -330,6 +1278,76 @@
       "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a",
       "declarations": [
         {
+          "line_start": 45,
+          "line_end": 45,
+          "end_column": 39,
+          "declaration": "New.lambdaKResidueClass",
+          "statement": "def lambdaKResidueClass (n : ℕ) : ℝ"
+        },
+        {
+          "line_start": 56,
+          "line_end": 56,
+          "end_column": 43,
+          "declaration": "New.logDerivMean",
+          "statement": "def logDerivMean [NeZero q] (s : ℂ) : ℂ"
+        },
+        {
+          "line_start": 65,
+          "line_end": 65,
+          "end_column": 45,
+          "declaration": "New.primeRemainder",
+          "statement": "def primeRemainder [NeZero q] (x : ℝ) : ℝ"
+        },
+        {
+          "line_start": 172,
+          "line_end": 173,
+          "end_column": 39,
+          "declaration": "New.analyticAt_logDerivMean_of_one_le_re",
+          "statement": "lemma analyticAt_logDerivMean_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :\n    AnalyticAt ℂ (logDerivMean d q) s"
+        },
+        {
+          "line_start": 230,
+          "line_end": 233,
+          "end_column": 87,
+          "declaration": "New.LSeries_lambdaKResidueClass",
+          "statement": "lemma LSeries_lambdaKResidueClass {s : ℂ} (hs : 2 < s.re) (r : ℕ) :\n    LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s =\n      (s + r - 1) *\n        ∫ v : ℝ in Set.Ioi 0, lambdaKSum d q r (rexp v) * Complex.exp ((1 - s) * v)"
+        },
+        {
+          "line_start": 263,
+          "line_end": 266,
+          "end_column": 47,
+          "declaration": "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean",
+          "statement": "lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}\n    (hs : 1 < s.re) :\n    LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s =\n      s / (φ q * (s - 1)) + logDerivMean d q s"
+        },
+        {
+          "line_start": 293,
+          "line_end": 295,
+          "end_column": 66,
+          "declaration": "New.integral_primeRemainder",
+          "statement": "lemma integral_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs : 2 < s.re) :\n    ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (Real.exp v) * Complex.exp ((1 - s) * v) =\n      (logDerivMean d q s / s - re (logDerivMean d q 1)) / (s - 1)"
+        },
+        {
+          "line_start": 335,
+          "line_end": 336,
+          "end_column": 56,
+          "declaration": "New.ofReal_re_logDerivMean_one",
+          "statement": "lemma ofReal_re_logDerivMean_one (hd : d ≠ 2) (h_cop : q.Coprime d) :\n    ((logDerivMean d q 1).re : ℂ) = logDerivMean d q 1"
+        },
+        {
+          "line_start": 363,
+          "line_end": 366,
+          "end_column": 59,
+          "declaration": "New.tendsto_sub_mul_logDerivMean",
+          "statement": "lemma tendsto_sub_mul_logDerivMean (ρ : ℂ) :\n    Tendsto (fun z : ℂ ↦ (z - ρ) * logDerivMean d q z) (𝓝[≠] ρ)\n      (𝓝 ((∑ ψ : DirichletCharacter ℂ q, (analyticOrderNatAt (entireL (quadTwist ψ d)) ρ -\n        analyticOrderNatAt (entireL ψ) ρ : ℂ)) / φ q))"
+        },
+        {
+          "line_start": 387,
+          "line_end": 391,
+          "end_column": 32,
+          "declaration": "New.tendsto_logDerivMean_residue",
+          "statement": "lemma tendsto_logDerivMean_residue (κ : ℂ) {ρ : ℂ} (hρ₀ : ρ ≠ 0) (hρ₁ : ρ ≠ 1) :\n    Tendsto (fun z : ℂ ↦ (z - ρ) * ((logDerivMean d q z / z - κ) / (z - 1))) (𝓝[≠] ρ)\n      (𝓝 ((∑ ψ : DirichletCharacter ℂ q,\n        (analyticOrderNatAt (entireL ψ) ρ - analyticOrderNatAt (entireL (quadTwist ψ d)) ρ : ℂ)) /\n        φ q / (ρ * (1 - ρ))))"
+        },
+        {
           "line_start": 414,
           "line_end": 418,
           "end_column": 28,
@@ -343,11 +1361,185 @@
       "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703",
       "declarations": [
         {
+          "line_start": 39,
+          "line_end": 39,
+          "end_column": 106,
+          "declaration": "New.sum_Icc_vonMangoldt_le_six_mul",
+          "statement": "lemma sum_Icc_vonMangoldt_le_six_mul {z : ℝ} (hz : 0 ≤ z) : ∑ n ∈ Icc 0 ⌊z⌋₊, Λ n ≤ 6 * z"
+        },
+        {
+          "line_start": 80,
+          "line_end": 81,
+          "end_column": 94,
+          "declaration": "New.primeRemainder_eq_integral_countError_sub",
+          "statement": "lemma primeRemainder_eq_integral_countError_sub {y : ℝ} (hy : 1 ≤ y) :\n    primeRemainder d q y = (∫ t in 1..y, countError d q t / t ^ 2) - re (logDerivMean d q 1)"
+        },
+        {
+          "line_start": 116,
+          "line_end": 117,
+          "end_column": 72,
+          "declaration": "New.abs_primeRemainder_sub_le",
+          "statement": "lemma abs_primeRemainder_sub_le {y z : ℝ} (hy : 1 ≤ y) (hyz : y ≤ z) :\n    |primeRemainder d q z - primeRemainder d q y| ≤ 13 * ((z - y) / y)"
+        },
+        {
+          "line_start": 137,
+          "line_end": 138,
+          "end_column": 80,
+          "declaration": "New.abs_primeRemainder_exp_sub_le",
+          "statement": "lemma abs_primeRemainder_exp_sub_le {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) (hvu : v ≤ u + 1) :\n    |primeRemainder d q (rexp v) - primeRemainder d q (rexp u)| ≤ 26 * (v - u)"
+        },
+        {
+          "line_start": 178,
+          "line_end": 181,
+          "end_column": 47,
+          "declaration": "New.eventually_norm_logDerivMean_div_le",
+          "statement": "lemma eventually_norm_logDerivMean_div_le : ∀ᶠ l : ℝ in atTop, ∀ s : ℂ,\n    1 - 1 / l ^ 26 ≤ s.re → ‖s‖ ≤ rexp l →\n      DifferentiableAt ℂ (fun z : ℂ ↦ logDerivMean d q z / z) s ∧\n        ‖logDerivMean d q s / s‖ ≤ l ^ 26"
+        },
+        {
           "line_start": 217,
           "line_end": 218,
           "end_column": 69,
           "declaration": "New.eventually_abs_primeRemainder_le",
           "statement": "theorem eventually_abs_primeRemainder_le (hd : d ≠ 2) (h_cop : q.Coprime d) (B : ℕ) :\n    ∀ᶠ y : ℝ in atTop, |primeRemainder d q y| ≤ 1 / y.log ^ B"
+        },
+        {
+          "line_start": 233,
+          "line_end": 234,
+          "end_column": 47,
+          "declaration": "New.tendsto_primeRemainder",
+          "statement": "theorem tendsto_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) :\n    Tendsto (primeRemainder d q) atTop (𝓝 0)"
+        }
+      ]
+    },
+    "grh/src/New/Spanning/Bessel/CutTailBound.lean": {
+      "git_blob": "a06560c397138b3a42de7cc3186bd8f39029f770",
+      "sha256": "8e068e27213f643c3c4445977b8cc7350a16e43933e18a962148255460088098",
+      "declarations": [
+        {
+          "line_start": 411,
+          "line_end": 423,
+          "end_column": 60,
+          "declaration": "New.exists_isCutPair_besselAverage",
+          "statement": "lemma exists_isCutPair_besselAverage {m : ℕ} {b : ℝ} {x : 𝔰.G₁} {v : EuclideanSpace ℂ I}\n    (h_gap : l.HasLargeGap A) (hL : ∀ a : 𝔰.BesselIndex, |l a| ≤ L) (f : ℕ) [NeZero f]\n    (h_cont : Continuous rep) (hv : ‖v‖ = 1)\n    (h_volume : besselBallVolume (ε := ε) x ≤ ENNReal.ofReal (b ^ m) *\n      (ENNReal.ofReal l.formalDegree *\n        ∫⁻ y : 𝔰.G₁, ‖besselAverage l rep x v y‖ₑ ^ 2 ∂besselQuotMeasure))\n    (hx : besselLength x ≤ b ^ (5 * 𝔰.n)) (hb_large : 2000 ≤ b) (hr : 100 ≤ 𝔰.r)\n    (hm : m + 99 * 𝔰.r ^ 2 ≤ 400 * 𝔰.r ^ 2) (hL_le : 𝔰.r + L + 1 ≤ b ^ 4)\n    (hf : 3 * 𝔰.r ^ 3 * f ≤ A) :\n    ∃ (c : ℝ) (F : C(𝔰.G₁, EuclideanSpace ℂ I)),\n      (∀ y : 𝔰.G₁, F y = c • besselAverage l rep x v y) ∧\n      convolve F (fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g) = F ∧\n      IsCutPair b f rep (FullOrCut.select F (besselCut b F))"
+        }
+      ]
+    },
+    "grh/src/New/Spanning/MainTerm/EnergyEstimate.lean": {
+      "git_blob": "c9e05c93b7553cb815ed7195bdf0ad3e7f3335f6",
+      "sha256": "a8b7fb263764295b7411a3b59f14d3c55d9ae11a52802c2c6ccb9c16670f66d7",
+      "declarations": [
+        {
+          "line_start": 631,
+          "line_end": 636,
+          "end_column": 32,
+          "declaration": "New.Filling.linkSecondMoment_isOpenElement_le",
+          "statement": "theorem linkSecondMoment_isOpenElement_le [S.IsAdmissible] (Sg : Finset (S.chosenPlaces 0))\n    (D : ∀ w : S.chosenPlaces 0, S.FrameVector w) :\n    linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0}\n      {s : S.ResidueGL | s ∈ S.fixer Sg D ∧ S.IsOpenElement s} ≤\n      .ofReal ((1 + (S.b ^ 4)⁻¹) * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg * S.mainSecondMoment *\n        S.unipotentCovolume ^ 2)"
+        }
+      ]
+    },
+    "grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean": {
+      "git_blob": "2a7e15a4c3f59f71ed7cb1f8e7c08302c18736b5",
+      "sha256": "9b51ac53250c236c77d6e9f4c0cf2beeaa66dd4f707f320e3a9e55182879cf78",
+      "declarations": [
+        {
+          "line_start": 406,
+          "line_end": 407,
+          "end_column": 56,
+          "declaration": "New.Data.targetDim_eq_finrank_goodForms_spaceW",
+          "statement": "theorem targetDim_eq_finrank_goodForms_spaceW (j : D.LiftIndex) :\n    D.targetDim = finrank ℂ (D.goodForms (D.spaceW j))"
+        }
+      ]
+    },
+    "grh/src/New/Spanning/RemainingTerms/Sum.lean": {
+      "git_blob": "cc6bd2c9ce1805ac053b7e498465434273b6f1d5",
+      "sha256": "d19e8dfe3188c76ede21a0dd774f47e07857157c10acb9edede6c1dce6afe79f",
+      "declarations": [
+        {
+          "line_start": 682,
+          "line_end": 687,
+          "end_column": 66,
+          "declaration": "New.Filling.secondMoment_remainingTerms_le",
+          "statement": "theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}\n    [HasPrimitiveRoot5040 E] [S.IsAdmissible] {w : ℝ} {Ω : Set S.ResidueGL} (hw : 0 ≤ w)\n    (h_linkMoment : linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤\n      ENNReal.ofReal (w * S.unipotentCovolume ^ 2)) :\n    secondMoment (S.amplitudeSum .cut S.remainingTerms) Ω ≤\n      w + S.identitySecondMoment / S.b ^ (𝔰.k * numInfPlaces E)"
+        }
+      ]
+    },
+    "grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean": {
+      "git_blob": "4b47ff63873e2e0b0a349be79900a1e47e5b1933",
+      "sha256": "0ed60a6536e601adc8e3da222eba7a4c4fb1252a47430e2968db78ef931a3b70",
+      "declarations": [
+        {
+          "line_start": 93,
+          "line_end": 94,
+          "end_column": 79,
+          "declaration": "New.Data.targetDim_le_card_mul_besselDegree_mul_mass",
+          "statement": "theorem targetDim_le_card_mul_besselDegree_mul_mass :\n    D.targetDim ≤ Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r"
+        },
+        {
+          "line_start": 244,
+          "line_end": 248,
+          "end_column": 84,
+          "declaration": "New.Data.bad_types_rare",
+          "statement": "theorem bad_types_rare :\n    (∀ i : Fin 2, IsCentralProj (D.goodIdempotentAbove i)) ∧\n    D.levelRepresentation.asAlgebraHom (piTensorElem D.goodIdempotentAbove) =\n      (D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀ ∧\n    ∀ i : Fin 2, ((1 - D.goodIdempotentAbove i).coeff 1).re ≤ (D.b ^ 8)⁻¹ / 2"
+        },
+        {
+          "line_start": 257,
+          "line_end": 259,
+          "end_column": 26,
+          "declaration": "New.Data.isNearIsometry_e₀_comp_scaledPoincare",
+          "statement": "theorem isNearIsometry_e₀_comp_scaledPoincare :\n    IsNearIsometry ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀ ∘ₗ D.scaledPoincare)\n      (5 * (D.b ^ 4)⁻¹)"
+        },
+        {
+          "line_start": 270,
+          "line_end": 274,
+          "end_column": 52,
+          "declaration": "New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le",
+          "statement": "theorem sum_hilbertSchmidtNorm_scaledPoincare_sq_le [Fintype D.chosenGL] :\n    ∑ s : D.chosenGL,\n        hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ\n          D.scaledPoincare) ^ 2 ≤\n      (1 + 9 / D.b ^ 4) * D.filling.mainSecondMoment"
+        },
+        {
+          "line_start": 339,
+          "line_end": 339,
+          "end_column": 84,
+          "declaration": "New.Data.isSpread_goodPoincare",
+          "statement": "theorem isSpread_goodPoincare : IsSpread D.goodPoincare (3 / 2 * (8 * D.b ^ 2)⁻¹)"
+        }
+      ]
+    },
+    "grh/src/New/Spanning/Unfolding/Moments.lean": {
+      "git_blob": "05ebe97ed1068478917a25ae4afd41be63b839a4",
+      "sha256": "2deb8bd5b7ea9c18cd6cbc7510484c7a0bbaf428e73e5e28dabcac5952997b6f",
+      "declarations": [
+        {
+          "line_start": 137,
+          "line_end": 140,
+          "end_column": 51,
+          "declaration": "New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment",
+          "statement": "lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment (hP : S.HasAmplitudeBlocks ρ P)\n    (s : S.ResidueGL) :\n    hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P) ^ 2 =\n      secondMoment (S.amplitudeSum .full .univ) {s}"
+        }
+      ]
+    },
+    "grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean": {
+      "git_blob": "9296d384ee2da6136ed38c0a2dd2c84577692307",
+      "sha256": "c37048db7fbd3b31ffd2133294df4e2b0c88db9074d88ea5b79fc8f683af2423",
+      "declarations": [
+        {
+          "line_start": 939,
+          "line_end": 943,
+          "end_column": 55,
+          "declaration": "New.FrobeniusCycle.index_mul_finrank_defectConditions_le",
+          "statement": "lemma FrobeniusCycle.index_mul_finrank_defectConditions_le (T : FrobeniusCycle N W K) {a a' : Fin k}\n    [CharP K T.p] (ha : a.val + 1 = a') {n t : ℕ} {θ : ℝ} (hn : 0 < n) (ht : 2 * (k + 1) ≤ t)\n    (hθ : θ ≤ 1) (h_large : 8 * N * k * t * T.P ^ (2 * a'.val) ≤ θ * n) :\n    (parahoric W (twoBlock k a')).index * finrank K (T.defectConditions n a a' ⊥ (3 * t)) ≤\n      (1 + θ) * Fintype.card (Monomials (Fin k) n) ^ N"
+        }
+      ]
+    },
+    "grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean": {
+      "git_blob": "4d0a5499ce992297b859168c21408f9ed3b21aba",
+      "sha256": "bd82a71de68e561c33c993630fcf8889f3fe74cdec7e9f079246405b39daaf98",
+      "declarations": [
+        {
+          "line_start": 624,
+          "line_end": 628,
+          "end_column": 82,
+          "declaration": "New.Data.seesaw_identity",
+          "statement": "theorem seesaw_identity {P : Parameters} {D : Data P}\n    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :\n    ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧\n      ∀ φ : D.ramifiedSourceForms,\n        lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ"
         }
       ]
     },

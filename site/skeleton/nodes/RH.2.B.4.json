@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.B.4",
+  "title": "An operator norm as an amplitude moment",
+  "title_ko": "작용소 노름과 진폭의 이차 모멘트",
+  "statement_md": "Suppose P has amplitude blocks for the representation ρ of the filling data S. For each residue-group element s, the squared Hilbert–Schmidt norm of P*ρ(s)P equals the second moment of the full amplitude sum over all terms on the singleton {s}.",
+  "statement_md_ko": "진폭 블록 표현이 주어지면 P*ρ(s)P의 제곱 힐베르트–슈미트 노름은 한 원소에서의 전체 진폭 이차 모멘트이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment",
+        "path": "grh/src/New/Spanning/Unfolding/Moments.lean",
+        "line_start": 137,
+        "line_end": 140,
+        "end_column": 51,
+        "statement_sha256": "cee7cf34f3cdc7bf68c42383d030cdd43fae833567bc0e2fa738d977f742688d"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the an operator norm as an amplitude moment statement.",
+    "G-compact": "TODO: Locate the singleton Hilbert–Schmidt identity for compact amplitude blocks."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ]
+}

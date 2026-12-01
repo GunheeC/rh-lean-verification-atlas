@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.A.3",
+  "title": "A coefficient realizing the local scale",
+  "title_ko": "국소 크기를 달성하는 계수",
+  "statement_md": "Given D and integers lτ between weight(τ) and weight(τ)+x⁴², choose one nonzero t whose norm at every complex conjugate is at most exp(fmb/k). For every modulus with ideal (πM) and every prime p with a p-adic place, some residue matrix and multi-index of degrees lτ give a twelve-variable Taylor coefficient whose norm, after multiplying by vacuumScale(towerExp)^12 and the product of lτ! and dividing by t, is at least p^(−localPrimeSumTotal(p)).",
+  "statement_md_ko": "공통 분모 t를 먼저 택하면 허용된 각 법과 소수에서 정규화한 테일러 계수 하나가 지정된 하계를 달성한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff",
+        "path": "grh/src/New/Derivatives/Sharpness/BoundAttained.lean",
+        "line_start": 381,
+        "line_end": 390,
+        "end_column": 70,
+        "statement_sha256": "c6dd9c924c039fea0d4f29a73064c0dd2b6c10f172ea8f0effb8ddc5b3b8a333"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the a coefficient realizing the local scale statement.",
+    "G-compact": "TODO: Locate a separate compact lower bound attaining the twelve-variable coefficient scale."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "analytic NT",
+    "automorphic forms/theta lifts"
+  ]
+}

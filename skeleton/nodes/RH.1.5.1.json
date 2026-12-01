@@ -1,0 +1,78 @@
+{
+  "id": "RH.1.5.1",
+  "title": "Induction back to the original modulus",
+  "title_ko": "원래 법으로 되돌려 얻는 반평면 비소멸",
+  "statement_md": "For every integer q > 0, complex Dirichlet character χ modulo q, and complex ρ with Re(ρ) > 1/2, if χ is nonprincipal or ρ ≠ 1, then L(ρ,χ) ≠ 0.",
+  "statement_md_ko": "법을 18480배 한 뒤 한쪽 경계 기준을 적용하고 유도 지표의 오일러 곱으로 원래 지표의 비소멸을 얻는다.",
+  "proof_md": "At ρ = 1 the hypothesis forces χ to be nonprincipal and DirichletCharacter.LFunction_ne_zero_of_one_le_re applies (Mathlib/NumberTheory/LSeries/Nonvanishing.lean:397). At ρ ≠ 1 choose a real β strictly between 1/2 and Re(ρ). Set q₀ = 18480q and d₀ = 9240q−1. Since 8 divides 9240, d₀ is 7 modulo 8. Since q₀ = 2(d₀+1) and d₀ is odd, d₀ is coprime to q₀.\n\nFor every prime d congruent to d₀ modulo q₀ apply RH.1.4 with ε = β−1/2. The resulting exponent is β−1, and the threshold may vary with d. RH.1.1 now excludes a zero at ρ for the character induced by χ to modulus q₀. Its L-value equals the original L-value times the product of 1−χ(p)p^(−ρ) over primes p dividing q₀ (DirichletCharacter.LFunction_changeLevel, Mathlib/NumberTheory/LSeries/DirichletContinuation.lean:149–152). A nonzero product has a nonzero first factor; this direction requires no division by an Euler factor.",
+  "children": [
+    "RH.1.1",
+    "RH.1.4"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "declaration": "New.grh",
+        "line_start": 239,
+        "line_end": 239,
+        "end_column": 47,
+        "statement_sha256": "cd768eedcacfafcbf0cd0b5a3d21c04c6dd6a98935ac1dd05496e40aacb87aa5"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Main.lean",
+        "declaration": "New.grh",
+        "line_start": 174,
+        "line_end": 174,
+        "end_column": 49,
+        "statement_sha256": "5aa358ee1a2ca20624bb61e54a938e6f52ffae48defd33694bb064da85094690"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "G-compact assumes a zero and transfers it to the regularized induced function. It sets ε = (min(Re(ρ),1)−1/2)/51 so its exponent 8ε+1/2 stays below Re(ρ); G chooses an arbitrary intermediate β. G uses omega for the explicit congruences.",
+  "parent": "RH.1.5",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

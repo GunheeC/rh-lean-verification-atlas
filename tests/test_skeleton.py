@@ -51,7 +51,10 @@ class SkeletonTests(unittest.TestCase):
     def test_edition_prefix_and_stale_cached_hash(self):
         nodes = sk.load_nodes()
         a = nodes["RH.0"]["anchors"]["G"][0]
-        a["statement_sha256"] = "0" * 64
+        for node in nodes.values():
+            for same in node["anchors"]["G"] or []:
+                if (same["path"], same["line_start"]) == (a["path"], a["line_start"]):
+                    same["statement_sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "statement SHA-256"):
             sk.source_evidence(sk.ROOT, nodes)
         a["path"] = "grh-compact/src/Main.lean"
@@ -68,6 +71,31 @@ class SkeletonTests(unittest.TestCase):
             sk.extract(raw, {**a, "line_end": 8})
         with self.assertRaisesRegex(ValueError, "complete Lean"):
             sk.extract(raw, {**a, "end_column": 2})
+
+    def test_attributes_and_delimiter_on_next_line(self):
+        header = "@[simp] private lemma f : True"
+        source = (header + "\n    := by trivial\n").encode()
+        anchor = dict(declaration="f", line_start=1, line_end=1, end_column=len(header))
+        self.assertEqual(sk.extract(source, anchor)["statement"], header)
+
+    def test_edition_parent_and_terminal_boundary(self):
+        nodes = sk.load_nodes()
+        leaf = next(n for n in nodes.values() if n.get("leaf"))
+        parent = leaf["parent"]
+        leaf["parent"] = leaf["id"]
+        with self.assertRaisesRegex(ValueError, "parent has no edge"):
+            sk.check_nodes(sk.ROOT, nodes)
+        leaf["parent"] = parent
+        del leaf["leaf"]
+        with self.assertRaisesRegex(ValueError, "terminal input"):
+            sk.check_nodes(sk.ROOT, nodes)
+
+    def test_mathlib_boundary_cannot_move_to_an_unpinned_revision(self):
+        nodes = sk.load_nodes()
+        leaf = next(n["leaf"] for n in nodes.values() if n.get("leaf", {}).get("kind") == "mathlib")
+        leaf["url"] = "https://example.invalid/unpinned"
+        with self.assertRaisesRegex(ValueError, "pinned leaf source"):
+            sk.leaf_evidence(sk.ROOT, nodes)
 
     def test_range_cannot_extend_through_the_next_declaration(self):
         raw = b"lemma f : True := by trivial\nlemma g : True := by trivial\n"

@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.A.10",
+  "title": "From local gauges to an integral target vector",
+  "title_ko": "국소 게이지에서 표적 정수 벡터로",
+  "statement_md": "Fix a prime identification ι over ℓ and a ramified source φ. Assume the scale-one gauge of its composite lift is at most ℓ^(divisibilityError(ℓ)−gain(ℓ)) for every chain datum of every twist with modulus norm prime to ℓ. For each chosen translate s, normalizedPoincare(s,φ) then belongs to the integral vectors of the target lattice at ι.",
+  "statement_md_ko": "고정된 ℓ에서 모든 허용 비틀림에 대한 게이지 조건은 각 정규화된 상의 표적 정수성을 준다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.normalizedPoincare_mem_integralVectors",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 304,
+        "line_end": 309,
+        "end_column": 68,
+        "statement_sha256": "2f1adadbcc7d6f33367107e93a5ccde6e387996f060caaccc42f14c177d9cf1d"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the from local gauges to an integral target vector statement.",
+    "G-compact": "TODO: Identify the compact prime-identification integrality implication for individual normalized columns."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "lattices/geometry of numbers",
+    "automorphic forms/theta lifts"
+  ]
+}

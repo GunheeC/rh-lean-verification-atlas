@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.A.4",
+  "title": "Dimension lost to adjacent-block defect conditions",
+  "title_ko": "인접 블록 결손 조건의 차원",
+  "statement_md": "Consider a Frobenius cycle in characteristic p for adjacent indices a+1=a′. Suppose n>0, t≥2(k+1), θ≤1 and 8Nkt·P^(2a′)≤θn, using the cycle parameter P. The index of the two-block parahoric times the dimension of the defect space of degree n at threshold 3t is at most (1+θ) times the Nth power of the number of degree-n monomials on k variables.",
+  "statement_md_ko": "인접 블록·크기 조건 아래 포물형 부분군의 지표와 결손 공간 차원의 곱을 단항식 수로 제한한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.FrobeniusCycle.index_mul_finrank_defectConditions_le",
+        "path": "grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean",
+        "line_start": 939,
+        "line_end": 943,
+        "end_column": 55,
+        "statement_sha256": "3661c185c099dca3e6d9dfb4e0e9a73ff790034725c6bcb5d27d2463683c117e"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the dimension lost to adjacent-block defect conditions statement.",
+    "G-compact": "TODO: Match the precise adjacent-block parahoric index and defect-space count."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ]
+}

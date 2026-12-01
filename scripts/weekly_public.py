@@ -22,8 +22,8 @@ def evidence_notice(path, historical):
     if name in {"README.ko.md", "README.ko.html", "docs/ko/README.md", "docs/ko/index.html",
                 "docs/ko/STATUS.md", "docs/ko/STATUS.html", "docs/ko/OVERVIEW.md", "docs/ko/OVERVIEW.html"}:
         return PROGRAMME_NOTICE_KO
-    if (path.parts[0] in {"weekly", "targets", "blueprint", "skeleton"} or name.startswith(("questions/weekly",
-            "docs/plan/", "docs/feasibility/", "progress/GATES.", "progress/kernel/"))):
+    if (path.parts[0] in {"weekly", "targets", "blueprint", "skeleton", "papers"} or name.startswith(("questions/weekly",
+            "docs/plan/", "docs/feasibility/", "progress/GATES.", "progress/lib_matching.", "progress/kernel/"))):
         return None
     return historical
 

@@ -1,0 +1,77 @@
+{
+  "id": "RH.1.5.3",
+  "title": "Reflection of a nontrivial zeta zero",
+  "title_ko": "제타의 비자명 영점 반사",
+  "statement_md": "Assume H, the half-plane nonvanishing statement for every character with the principal pole excepted. For every complex s with ζ(s) = 0, s ≠ 1 and s ≠ −2(n+1) for every nonnegative integer n, one has Re(s) = 1/2. Here ζ is the Riemann zeta function.",
+  "statement_md_ko": "제타 영점에서 감마 인자의 예외를 먼저 제거한 뒤 완성 제타 함수의 반사를 사용한다.",
+  "proof_md": "Since ζ(0) = −1/2, the zero s is nonzero. The excluded negative even integers and zero account for all possible zeros of Mathlib’s totalized Γℝ(s) = π^(−s/2)Γ(s/2). Thus Γℝ(s) ≠ 0. At s ≠ 0, ζ(s) equals the completed value Λ(s) divided by Γℝ(s), so Λ(s) = 0. RH.1.5.3.1 gives Λ(1−s) = 0. As 1−s ≠ 0, the same quotient identity yields ζ(1−s) = 0, including the totalized-division convention at a gamma pole.\n\nUse H for the character of modulus one, whose L-function is ζ. At both s and 1−s its pole exception is excluded (respectively s ≠ 1 and s ≠ 0). Therefore Re(s) ≤ 1/2 and 1−Re(s) ≤ 1/2, so Re(s) = 1/2. No assumption that the original zero lies in the strip is required.",
+  "children": [
+    "RH.1.5.3.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Main.lean",
+        "declaration": "New.zeta_zeros_on_line",
+        "line_start": 47,
+        "line_end": 47,
+        "end_column": 53,
+        "statement_sha256": "addba83f31603eaed87e076e924931586e0b6b9bf424c57f972699cd196a8435"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Main.lean",
+        "declaration": "New.zeta_zeros_on_line",
+        "line_start": 200,
+        "line_end": 201,
+        "end_column": 26,
+        "statement_sha256": "b1e9bbfa4208bdf6b40cafcad1b3aee707e4fe39268a2f94d9644fc12d081d53"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "In G the half-plane hypothesis H is inherited from the surrounding section at grh/src/New/Main.lean:20–23. G separates s = 0 and the negative-even exclusions; compact combines these deductions by simplification and grind.",
+  "parent": "RH.1.5",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.T.2",
+  "title": "Height versus every complex conjugate",
+  "title_ko": "높이와 모든 복소 켤레의 비교",
+  "statement_md": "For a nonzero complex z, assume the constant family ι↦z has height bound c over all prime identifications and every complex conjugate σ(z) has norm at most exp(c′). Then −c≤c′.",
+  "statement_md_ko": "0이 아닌 z의 상수족 높이 상계와 모든 켤레 노름의 상계에서 −c≤c′를 얻는다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.HeightLe.neg_le_of_norm_map_le",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 225,
+        "line_end": 226,
+        "end_column": 72,
+        "statement_sha256": "45373622b241e1ba680fa3792686974278519bcd63f733f5712b0b7e30f663d0"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the height versus every complex conjugate statement.",
+    "G-compact": "TODO: Locate the compact bound for an arbitrary nonzero constant and all complex conjugates; the bound for the constant one is narrower."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "analytic NT",
+    "lattices/geometry of numbers"
+  ]
+}

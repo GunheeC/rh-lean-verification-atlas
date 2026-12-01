@@ -1,0 +1,58 @@
+{
+  "id": "RH.2.T.1",
+  "title": "The rational product formula with a finite cutoff",
+  "title_ko": "유한 절단점이 있는 유리수 곱 공식",
+  "statement_md": "Let q be rational and M a natural number larger than both the absolute numerator and denominator of q in reduced form. Then log(q) plus the sum of log(padicNorm(p,q)) over primes p<M is zero, with the real logarithm as defined in Lean, including its conventions at zero and negative arguments.",
+  "statement_md_ko": "기약분수의 분자 절댓값과 분모보다 큰 절단점 아래 소수의 로그 노름 합은 실수 로그를 상쇄한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.log_product_formula",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 53,
+        "line_end": 54,
+        "end_column": 67,
+        "statement_sha256": "0dd4582ae4d35448fbde16c476718dcfb2303e70081a91ca95939c2cec0ea67a"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "log_product_formula",
+        "path": "grh-compact/src/New/Heights/Heights.lean",
+        "line_start": 28,
+        "line_end": 29,
+        "end_column": 34,
+        "statement_sha256": "4c75a05f4c3768f8a67859f64a1552e6d856582e0d81d09874c1d8a4b697e884",
+        "role": "The compact cutoff hypothesis uses the maximum of numerator size and denominator."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the the rational product formula with a finite cutoff statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "analytic NT"
+  ]
+}

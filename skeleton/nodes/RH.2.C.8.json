@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.8",
+  "title": "First-order clearing of denominators",
+  "title_ko": "일차 합동에서의 분모 제거",
+  "statement_md": "Fix a prime ℓ, its p-adic identification, a twist satisfying the auxiliary condition for the bad places and twist error, a descent pair O, group-algebra element E and subspace Z of its forms. If Z lies in the span of the specified lift generators for (ϑ,O,E,Z), then DenominatorLe for this data holds with bound clearingBound(D,ℓ)·log ℓ.",
+  "statement_md_ko": "보조 비틀림과 올림 생성자의 생성 조건에서 분모 손실은 clearingBound(D,ℓ)·log ℓ 이하이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Selmer.denominatorLe_clearingBound",
+        "path": "grh/src/New/Congruences/FirstOrder/DenominatorBound.lean",
+        "line_start": 1321,
+        "line_end": 1327,
+        "end_column": 64,
+        "statement_sha256": "39552ae5569690c9e57939b26ab3cea1672aaf7d0a8ac1f227eb917b47bc9d99"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "denominatorLe_rowBudget",
+        "path": "grh-compact/src/New/Selmer/DenominatorBound.lean",
+        "line_start": 47,
+        "line_end": 52,
+        "end_column": 101,
+        "statement_sha256": "b0b425923aee0f5a051aae0808d6dd2a68a7456b9dc924f76d6422e3fafc20e9",
+        "role": "An auxiliary-pair denominator estimate using compact rowBudget."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the first-order clearing of denominators statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "Galois representations",
+    "automorphic forms/theta lifts"
+  ]
+}

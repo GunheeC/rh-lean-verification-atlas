@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.A.1",
+  "title": "Seesaw on ramified source forms",
+  "title_ko": "분기 원천 형식의 시소 항등식",
+  "statement_md": "For fixed data D, evaluation functional t and archimedean argument g, there is a single unit c in ℂ. For each twist ϑ one can choose a finitely supported chain datum Ψ such that, for every ramified source form φ, the lower chain applied to its Poincaré series at (g,t) equals c times the composite lift for (ϑ,Ψ) applied to φ. A unit c permits rescaling. The value of either side can still vanish (grh/GUIDE.md:57).",
+  "statement_md_ko": "평가 자료마다 모든 비틀림에 공통인 0이 아닌 스칼라를 얻으며, 각 비틀림에서 합성 올림 자체의 비소멸은 주장하지 않는다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.seesaw_identity",
+        "path": "grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean",
+        "line_start": 624,
+        "line_end": 628,
+        "end_column": 82,
+        "statement_sha256": "44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.seesaw",
+        "path": "grh-compact/src/New/Seesaw/SeesawTheorem.lean",
+        "line_start": 135,
+        "line_end": 136,
+        "end_column": 76,
+        "statement_sha256": "56ba04fd6eb29524bba2490cad40ecf0a865904a06bb2a8d43cd5b5aa89b01c3",
+        "role": "Analogous seesaw, with the common scalar applied to the ramified inclusion."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the seesaw on ramified source forms statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "harmonic analysis/representation theory"
+  ]
+}

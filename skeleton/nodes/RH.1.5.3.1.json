@@ -1,0 +1,74 @@
+{
+  "id": "RH.1.5.3.1",
+  "title": "Functional equation of the completed zeta function",
+  "title_ko": "완성 제타 함수의 함수방정식",
+  "statement_md": "For every complex s, Mathlib’s completed Riemann zeta function Λ satisfies Λ(1−s) = Λ(s). At the points considered in the parent, Λ is related to the Riemann zeta function through Γℝ(s) = π^(−s/2)Γ(s/2).",
+  "statement_md_ko": "완성 제타 함수가 s와 1−s에서 같으므로 한 점의 영점이 다른 점으로 옮겨진다.",
+  "proof_md": "The Mathlib input is the unconditional equality completedRiemannZeta_one_sub. If Λ(s) = 0, substitution yields Λ(1−s) = 0 directly. The transfer back to ζ and the checks of exceptional points are made in RH.1.5.3. The pinned Mathlib proof rewrites both sides using the completed even Hurwitz and cosine zeta identities at zero.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Main.lean",
+        "declaration": "New.zeta_zeros_on_line",
+        "line_start": 47,
+        "line_end": 47,
+        "end_column": 53,
+        "statement_sha256": "addba83f31603eaed87e076e924931586e0b6b9bf424c57f972699cd196a8435"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Main.lean",
+        "declaration": "New.zeta_zeros_on_line",
+        "line_start": 200,
+        "line_end": 201,
+        "end_column": 26,
+        "statement_sha256": "b1e9bbfa4208bdf6b40cafcad1b3aee707e4fe39268a2f94d9644fc12d081d53"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "Both editions invoke the same completed-zeta equality. Their G/G-compact anchors locate the application, while the pinned Mathlib link locates the input.",
+  "parent": "RH.1.5.3",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "leaf": {
+    "kind": "mathlib",
+    "reference": "completedRiemannZeta_one_sub, Mathlib/NumberTheory/LSeries/RiemannZeta.lean:106–107.",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L106-L107"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "RH.1.5.2",
+  "title": "Reflection for an arbitrary Dirichlet character",
+  "title_ko": "임의 디리클레 지표의 영점 반사",
+  "statement_md": "Assume H: for every complex character χ modulo any positive N, L(s,χ) ≠ 0 if Re(s) > 1/2 and either χ is nonprincipal or s ≠ 1. For every such χ, every zero of L(s,χ) with 0 < Re(s) < 1 then satisfies Re(s) = 1/2.",
+  "statement_md_ko": "열린 띠의 지표 영점을 역지표의 영점으로 반사하고 두 점에 반평면 비소멸을 적용한다.",
+  "proof_md": "Fix a strip zero s. Its gamma factor Γℝ(s) or Γℝ(s+1), according to parity, is nonzero because its argument has positive real part; Γℝ(z) = π^(−z/2)Γ(z/2). Take the primitive character ψ inducing χ. The finite factors relating their L-values cannot vanish at s: a vanishing factor at p would give ψ(p) = p^s, of absolute value p^Re(s) ≠ 1, whereas a nonzero character value has absolute value 1. Thus L(s,ψ) = 0. Induction preserves ψ(−1) and hence the gamma factor. This yields a zero of the completed primitive L-function.\n\nApply RH.1.5.2.1 to ψ⁻¹: the completed value for ψ⁻¹ at 1−s vanishes. Divide by the corresponding gamma factor and restore the finite Euler factors to get L(1−s,χ⁻¹) = 0. Both s and 1−s differ from 1 since both are in the open strip. Applying H to χ at s and to χ⁻¹ at 1−s bounds Re(s) and 1−Re(s) above by 1/2, giving equality.",
+  "children": [
+    "RH.1.5.2.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Main.lean",
+        "declaration": "New.zeros_on_line",
+        "line_start": 28,
+        "line_end": 28,
+        "end_column": 47,
+        "statement_sha256": "76058fb8cde84fe7719aa00a5330ac800b7875e15cd7c5806475d611688a4e91"
+      },
+      {
+        "path": "grh/src/Lib/Analytic/ZeroSymmetry.lean",
+        "declaration": "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero",
+        "line_start": 61,
+        "line_end": 63,
+        "end_column": 58,
+        "statement_sha256": "fc06eca22f990d81ba78084908bc46d0a1aca67a22bd090bc4c5055eff956873"
+      },
+      {
+        "path": "grh/src/Lib/Analytic/ZeroSymmetry.lean",
+        "declaration": "New.prod_euler_factor_ne_zero",
+        "line_start": 24,
+        "line_end": 25,
+        "end_column": 65,
+        "statement_sha256": "7340799a099a23aea624456984015ff383661bbbf676b79288e45c8631691dbe"
+      },
+      {
+        "path": "grh/src/Lib/Analytic/ZeroSymmetry.lean",
+        "declaration": "New.exists_isPrimitive_changeLevel_eq",
+        "line_start": 42,
+        "line_end": 44,
+        "end_column": 60,
+        "statement_sha256": "839b2fd275f2cd994470257e281700dbaea67e223033ed9ddcf4aaee034261c5"
+      },
+      {
+        "path": "grh/src/Lib/Analytic/ZeroSymmetry.lean",
+        "declaration": "New.gammaFactor_changeLevel",
+        "line_start": 49,
+        "line_end": 50,
+        "end_column": 56,
+        "statement_sha256": "8d0bcde433f501253c0d3db476211525abb2c05d0abf2129994024f05238f1f5"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Main.lean",
+        "declaration": "New.zeros_on_line",
+        "line_start": 194,
+        "line_end": 194,
+        "end_column": 87,
+        "statement_sha256": "ae840825eb56788408ea8b3f19cb48575536f3b12093a7ed58143e1b011d168c"
+      },
+      {
+        "path": "grh-compact/src/Lib/General/NumberTheory/ZeroSymmetry.lean",
+        "declaration": "LFunction_one_sub_eq_zero",
+        "line_start": 27,
+        "line_end": 28,
+        "end_column": 86,
+        "statement_sha256": "8b7cc4a797cfb641f47cb84a4700d8e78c57200f8290297ba462514f06d44f39",
+        "role": "Compact arbitrary-character reflection, used in the strip proof."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "In G, H is an ambient variable included at grh/src/New/Main.lean:20–23. The Lib reflection lemma operates under weaker hypotheses Re(s) ≠ 0 and s ≠ 1 and allows a vanishing totalized gamma factor. In the strip the gamma alternative is eliminated. G-compact supplies H explicitly.",
+  "parent": "RH.1.5",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero",
+    "New.prod_euler_factor_ne_zero",
+    "New.exists_isPrimitive_changeLevel_eq",
+    "New.gammaFactor_changeLevel"
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.9",
+  "title": "A Galois summand from a good eigensystem",
+  "title_ko": "좋은 고유계에서 얻는 갈루아 성분",
+  "statement_md": "Fix a prime ℓ and a p-adic identification. If the good forms on spaceW(m) intersect the p-eigenspace nontrivially, each lift index j admits a Galois representation on the row indices satisfying IsMainSummand for the trivially twisted descent pair and the same eigensystem p. The library comparison behind this language uses its own Attached predicate: Hecke matching for most Frobenii up to each η>0, annihilating local polynomials without a characteristic-polynomial assertion, and no constructed Weil–Deligne representation (grh/GUIDE.md:30).",
+  "statement_md_ko": "좋은 고유계에 대해 각 j의 갈루아 주성분을 얻으며, Attached가 주는 프로베니우스 및 국소 다항식 조건의 약화에 유의한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Selmer.exists_isMainSummand_descentPair",
+        "path": "grh/src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean",
+        "line_start": 480,
+        "line_end": 485,
+        "end_column": 9,
+        "statement_sha256": "8f71191032eabd1b9f978de81934210177b05e4d274d146fffc73c10f5abba3e"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_hasRow_auxPair",
+        "path": "grh-compact/src/New/Selmer/RowsExist.lean",
+        "line_start": 61,
+        "line_end": 62,
+        "end_column": 68,
+        "statement_sha256": "0c3eaae36a9d9689744fe8a806a0760b87b1513e6a3e9e8b39dfd7458289713c",
+        "role": "Related auxiliary-pair row construction; the predicates and input conditions differ."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the a galois summand from a good eigensystem statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "Galois representations",
+    "automorphic forms/theta lifts"
+  ]
+}

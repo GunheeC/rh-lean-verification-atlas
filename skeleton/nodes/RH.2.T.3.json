@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.T.3",
+  "title": "One divisibility condition costs one factor",
+  "title_ko": "하나의 가분 조건의 여길이",
+  "statement_md": "Over a valuation domain O, let M be a submodule, f an O-linear functional into O and a an element of O. Intersecting M with the inverse image of the ideal (a) under f gives a submodule whose colength in M divides a in the source predicate ColengthDvd.",
+  "statement_md_ko": "값매김 정역 위에서 선형 함수의 값이 (a)에 속하도록 제한한 부분가군의 여길이는 a에 의해 제어된다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.colengthDvd_inf_comap_span",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 131,
+        "line_end": 132,
+        "end_column": 72,
+        "statement_sha256": "c8c28749afcef5db78b1555c5c7b2756bfc438c11a93cf9f7df5cadf54428df2"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the one divisibility condition costs one factor statement.",
+    "G-compact": "TODO: Locate the exact preimage of a principal ideal colength statement, beyond the compact IndexDvd interface."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ]
+}

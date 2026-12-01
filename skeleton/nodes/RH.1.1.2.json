@@ -1,0 +1,87 @@
+{
+  "id": "RH.1.1.2",
+  "title": "Landau’s argument for the transform",
+  "title_ko": "변환의 유수를 없애는 란다우 논증",
+  "parent": "RH.1.1",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Let E be real and measurable, |E(v)|≤C exp v for v≥0. Suppose its transform Φ(s)=∫₀^∞ E(v)exp((1−s)v)dv for Re s>2 continues meromorphically to the plane and has at most simple poles in Re s>0, with residues r(s), zero at regular points. If β>0, E(v)≤exp((β−1)v) eventually and Re r(t)≥0 for all real t>β, then r(ρ)=0 whenever Re ρ>β.",
+  "statement_md_ko": "실수축에서의 유수 부호와 나머지의 한쪽 경계가 Re ρ>β 전체에서 유수를 없앤다.",
+  "proof_md": "Choose K≥1 so K exp(βv)≥E(v)exp v on v≥0. The eventual bound treats the tail; the growth bound supplies a finite K on the initial compact interval. The difference is the density of a positive measure. Its transform F(s), with kernel exp(−sv), agrees far to the right with Ψ(s)=K/(s−β)−Φ(s). Let a be the supremum of β and the real points where the positive transform fails to converge. The far-right convergence bounds a, and F is analytic on Re s>a by dominated differentiation. Uniqueness of meromorphic continuation gives agreement there, allowing removable point values.\n\nIf a>β, the limiting value of (t−a)F(t) as t decreases to a equals −r(a). It is real and nonnegative, while the hypothesis gives Re(−r(a))≤0. Hence Ψ has zero residue at a and its possible simple pole is removable. Apply RH.1.1.2.1 to an analytic extension near a. This extends integrability to a whole real interval to its left, contradicting the definition of a. Thus a=β and every possible pole right of β is removable.",
+  "edition_notes_md": "G constructs the measure on the real line supported in v>0 and takes the observable −|v|. The density formulation on the positive ray has the same integral. G: `New.IsPolar.landau` (grh/src/Lib/Analytic/Landau.lean:217–220). G-compact: `IsPolar.landau` (grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:88–89). Compact uses the same sign and eventual-growth criterion.",
+  "children": [
+    "RH.1.1.2.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.IsPolar.landau",
+        "path": "grh/src/Lib/Analytic/Landau.lean",
+        "line_start": 217,
+        "line_end": 220,
+        "end_column": 12,
+        "statement_sha256": "3ffd63507ba8dd3939658ae9cdc39fd7443bc4a2e72bbf5ac6d01a0adaa063c1"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "IsPolar.landau",
+        "path": "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean",
+        "line_start": 88,
+        "line_end": 89,
+        "end_column": 91,
+        "statement_sha256": "965d2c5e5f08c0f0514349ae9e048fd207b24d18fbac85b5184e1f25a8e751c0",
+        "role": "Compact uses the same sign and eventual-growth criterion."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.IsPolar.landau",
+    "New.exists_measure_laplace_eq",
+    "New.eventuallyEq_of_eq_far_right",
+    "New.exists_Ioi_subset_integrableExpSet",
+    "New.tendsto_sub_mul_of_continuousAt"
+  ]
+}

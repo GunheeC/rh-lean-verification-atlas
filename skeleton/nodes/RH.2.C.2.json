@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.2",
+  "title": "Factorization of the chain determinant ratio",
+  "title_ko": "체인 행렬식 비의 분해",
+  "statement_md": "There is one integer e valid for all m-fold twists ϑ. Write d for targetDim and Q for normQ(ϑ). The ratio chainDeterminant(1)/chainDeterminant(ϑ) equals the product of the individual untwisted-to-twisted lift determinant ratios for 1≤j≤m, times [Q^(e/2)·∏ quotientRatio(i,j,ϑ)]^(−d), with 1≤i<j≤m in the product.",
+  "statement_md_ko": "체인 행렬식의 비를 각 올림 행렬식 비의 곱과 도체 노름 및 삼각형 지표의 보정 인자로 분해한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.exists_chainDeterminant_one_div_eq",
+        "path": "grh/src/New/Determinant/Twist/LongForms.lean",
+        "line_start": 162,
+        "line_end": 167,
+        "end_column": 77,
+        "statement_sha256": "fb6ed08365aaac2420aab974ec99bd9d460ff129457449f76f03a8286867c487"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.volume_iota_eq_prod_liftVolume",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 37,
+        "line_end": 38,
+        "end_column": 76,
+        "statement_sha256": "ac4774638c5188d1772bb0855e0fad4bd61623d6067a910123c75e3e3f0e52fa",
+        "role": "Compact factors the volume into lift volumes and a CostsSquares scalar."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the factorization of the chain determinant ratio statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "algebra/linear algebra"
+  ]
+}

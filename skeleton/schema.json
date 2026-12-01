@@ -333,6 +333,67 @@
       "type": "string",
       "minLength": 1,
       "description": "Edition-specific source citations, terminology and differences. Excluded from the mathematical verdict subject."
+    },
+    "parent": {
+      "type": "string",
+      "pattern": "^RH\\.[0-9]+(?:\\.(?:[A-Z]+|[0-9]+))*$"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "analytic NT",
+          "automorphic forms/theta lifts",
+          "Galois representations",
+          "p-adic Hodge",
+          "Shimura varieties",
+          "harmonic analysis/representation theory",
+          "lattices/geometry of numbers",
+          "algebra/linear algebra"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "machine_computation": {
+      "type": "boolean",
+      "description": "Source inspection flag for explicit computation; no kernel cost measurement is implied."
+    },
+    "lib_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "leaf": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "mathlib",
+            "literature-backed",
+            "elementary"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "reference",
+        "url"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

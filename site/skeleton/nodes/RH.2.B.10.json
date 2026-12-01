@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.B.10",
+  "title": "A translate meeting a subspace sparsely",
+  "title_ko": "부분공간의 역상이 작은 이동",
+  "statement_md": "Let W and V be the target and source of the family goodPoincare. For each subspace F of W, put α=dim F/dim W. Some translate has preimage of F of dimension at most ((1+α)/2+3/(16b²))·dim V, the spread predicate (New.IsSpread, grh/src/New/Spanning/SecondMoment/FewTranslates.lean:41).",
+  "statement_md_ko": "각 표적 부분공간마다 그 역상의 차원 비율이 (1+α)/2+3/(16b²) 이하인 이동을 고를 수 있다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.isSpread_goodPoincare",
+        "path": "grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "line_start": 339,
+        "line_end": 339,
+        "end_column": 84,
+        "statement_sha256": "fe341e3a1aa1ffa3c5cbb4984b0344bb816fd2dc762514eb1878ecd7efbb600e"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.ramifiedColumns_fill_rows",
+        "path": "grh-compact/src/New/Filling/FillingTheorem.lean",
+        "line_start": 22,
+        "line_end": 23,
+        "end_column": 105,
+        "statement_sha256": "b50948183470428788b416df0324a9e4f2e5b250deb2d4b770136f4765cfb6b5",
+        "role": "Compact uses projected ramified columns and spread tolerance 1/b²."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the a translate meeting a subspace sparsely statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ]
+}

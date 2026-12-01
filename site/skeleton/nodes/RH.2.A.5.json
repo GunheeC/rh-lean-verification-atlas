@@ -1,0 +1,58 @@
+{
+  "id": "RH.2.A.5",
+  "title": "Weighted budget for local divisibility losses",
+  "title_ko": "국소 가분성 손실의 가중 예산",
+  "statement_md": "For any finite set U of natural numbers, including sets with composite elements, the sum over ℓ in U of divisibilityError(ℓ) log ℓ is at most D.errorUnit. Both the error function and its budget are attached to the same datum D.",
+  "statement_md_ko": "같은 D에 대해 모든 유한한 자연수 집합에서 가분성 손실의 로그 가중합이 하나의 예산 이하이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.sum_divisibilityError_mul_log_le",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 56,
+        "line_end": 57,
+        "end_column": 62,
+        "statement_sha256": "7b2e1e7c08e3f2dc6912aa80ec2007fd31943391f4577ea229885adf313e04d0"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.sum_allowedLoss_mul_log_le",
+        "path": "grh-compact/src/New/Columns/SizeEstimates.lean",
+        "line_start": 88,
+        "line_end": 88,
+        "end_column": 87,
+        "statement_sha256": "b5cae6c54da3bb845529bca4f02ba840e8079279146eb322372a3edcca139094",
+        "role": "Finite prime-loss budget using compact allowedLoss and budget."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the weighted budget for local divisibility losses statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "analytic NT"
+  ]
+}

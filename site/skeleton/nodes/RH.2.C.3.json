@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.3",
+  "title": "One twist choice controls every lift index",
+  "title_ko": "모든 올림 지표에 공통인 비틀림 선택",
+  "statement_md": "There is a function θ assigning an m-fold twist to each prime identification, satisfying D.HasSmallRatios. For every integer j with 1≤j≤m, the family liftDeterminant(1,j)/liftDeterminant(θ(ι),j) then has height at most targetDim·(fa·logB⁴/m−k·directionAmount). The order of the choices is part of the assertion.",
+  "statement_md_ko": "소수별 동형에서 비틀림을 고르는 한 함수가 모든 j의 올림 행렬식 비에 같은 높이 상계를 준다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+        "path": "grh/src/New/Determinant/Twist/LongForms.lean",
+        "line_start": 139,
+        "line_end": 142,
+        "end_column": 86,
+        "statement_sha256": "d9e22436ccbe80eab4814213e2975236e5b9e312f5997a3970240bc8bdcd3516"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.heightLe_liftVolume_ratio",
+        "path": "grh-compact/src/New/Rows/LiftVolumeHeight.lean",
+        "line_start": 103,
+        "line_end": 105,
+        "end_column": 43,
+        "statement_sha256": "74f6628ad2601930922ece071baff7ef9a115e23ad83cc57cd3512933da0cabb",
+        "role": "Compact controls the individual lift-volume ratios once a fit family is given, using its row-dimension budget."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the one twist choice controls every lift index statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "analytic NT"
+  ]
+}

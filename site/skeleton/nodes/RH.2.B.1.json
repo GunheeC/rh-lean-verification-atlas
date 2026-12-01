@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.B.1",
+  "title": "Good multiplicities on each lift space",
+  "title_ko": "각 올림 공간의 좋은 형식 차원",
+  "statement_md": "For every lift index j of D, the target dimension equals the complex dimension of the good forms on D.spaceW(j). The dimension comparison is independent of the chosen j.",
+  "statement_md_ko": "모든 올림 지표 j에서 spaceW(j)의 좋은 형식 공간은 같은 표적 차원을 갖는다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.targetDim_eq_finrank_goodForms_spaceW",
+        "path": "grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean",
+        "line_start": 406,
+        "line_end": 407,
+        "end_column": 56,
+        "statement_sha256": "5a8112038dfbb8c71e01a9ece4eb70fb61ba63daf32f8b8b90aff3a00d7de29d"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.finrank_rows_eq_finrank_goodForms",
+        "path": "grh-compact/src/New/Trace/GoodFormTransfer.lean",
+        "line_start": 116,
+        "line_end": 117,
+        "end_column": 42,
+        "statement_sha256": "294dccb8b9514bc385ec61cc11a14eb99fe543c991e859894a34bfb11ea1f9b9",
+        "role": "Compact row dimension is compared to good forms at each lift index."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the good multiplicities on each lift space statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "harmonic analysis/representation theory"
+  ]
+}

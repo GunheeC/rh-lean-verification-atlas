@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.5",
+  "title": "Exchange around a square up to a scalar",
+  "title_ko": "스칼라를 동반한 사각형 교환",
+  "statement_md": "Fix four compatible edge families, the rank identification and the rank, sign, weight, tameness and character conditions in the anchor. Some real C and complex κ work simultaneously for all family indices i. Each i admits cᵢ≠0 with squared norm C·lValueProd(i); for all input forms and output functionals the two matched composites obey the square law with factor κ/cᵢ. κ is independent of character, modulus and forms within this family. Its value and its nonvanishing are undetermined here (grh/GUIDE.md:61).",
+  "statement_md_ko": "네 변의 조건 아래 교환계수는 κ/cᵢ이며 cᵢ≠0이다. 공통 κ의 값과 비소멸은 여기서 정해지지 않는다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Exchange.one_square_identity_of_isEdgeFamily",
+        "path": "grh/src/New/Determinant/Exchange/OneSquare.lean",
+        "line_start": 965,
+        "line_end": 996,
+        "end_column": 83,
+        "statement_sha256": "52cd65c79bca93fd132c6a7d202cddd728510bcc22c4660a3f980b081f0a7aa9"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "one_square",
+        "path": "grh-compact/src/New/Exchange/OneSquare.lean",
+        "line_start": 59,
+        "line_end": 70,
+        "end_column": 95,
+        "statement_sha256": "6e11e384c8d40000f05254a26c38a2370b86b4e22ae49215674dc65fbae1c0ac",
+        "role": "Compact square law with its own character and modulus normalizations."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the exchange around a square up to a scalar statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "harmonic analysis/representation theory"
+  ]
+}

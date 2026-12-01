@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.T.10",
+  "title": "Height of a scaled Gram determinant",
+  "title_ko": "재척도한 그람 행렬식의 높이",
+  "statement_md": "Let y have index bound δ, choose an allowed twist θ(ι) at each prime identification ι, and add n′ vectors z. Suppose γ(ι) times each θ(ι)-lift of z belongs to the lattice at both ι and its conjugate. The local Gram determinant of the lifts of the combined family, multiplied by (‖γ(ι)‖²)^n′, has height at most 2δ.",
+  "statement_md_ko": "추가한 벡터의 재척도된 올림이 각 동형과 켤레 동형에서 정수적이면 가중 그람 행렬식의 높이는 2δ 이하이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice.heightLe_pow_mul_det_gram",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 450,
+        "line_end": 456,
+        "end_column": 87,
+        "statement_sha256": "2b80bc529404e0d8aacafda7a11f356d1f88cc677aaaf04624693be332c804d4"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the height of a scaled gram determinant statement.",
+    "G-compact": "TODO: Find an abstract compact height estimate for the weighted Gram determinant before the final one-determinant inequality."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ]
+}

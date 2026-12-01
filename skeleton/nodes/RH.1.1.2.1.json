@@ -1,0 +1,95 @@
+{
+  "id": "RH.1.1.2.1",
+  "title": "Positivity of the Taylor terms",
+  "title_ko": "테일러 항의 양성과 수렴 구간 연장",
+  "parent": "RH.1.1.2",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "For a positive measure μ and a real measurable X≤0, let F(z)=∫exp(zX)dμ. At a real interior convergence point z suppose an analytic germ g agrees with F. If the Taylor series of g around z converges at a real σ≤z, then ∫exp(σX)dμ is finite.",
+  "statement_md_ko": "음이 아닌 테일러 항을 적분하면 해석적 연장이 지수 적분의 실제 수렴을 함의한다.",
+  "proof_md": "Choose ε>0 with z−ε an interior convergence point. Every polynomial in |X| times exp(zX) is integrable, because t^kexp(−εt/2) is bounded on t≥0; the same bound in a smaller neighborhood justifies differentiation under the integral. Thus the kth Taylor term at σ is the integral of exp(zX)((σ−z)X)^k/k!. Each integrand is nonnegative. The monotone convergence theorem identifies the sum of the integrals with the integral of exp(σX). The assumed finite Taylor sum proves convergence.\n\nIf g is analytic in a ball about a and agrees with F on the right, choose z>a close enough that a ball of half that radius about z still lies inside. The same argument then reaches every real σ just to the left of a. This is the step used at the real convergence boundary.",
+  "edition_notes_md": "G: `New.mem_integrableExpSet_of_summable_taylor` (grh/src/Lib/Analytic/Landau.lean:47–51), `New.exists_Ioi_subset_integrableExpSet_of_analyticAt` (grh/src/Lib/Analytic/Landau.lean:160–164). G-compact: `IsPolar.landau` (grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:88–89). Compact carries out the positive-exponential-series argument inside this theorem, after obtaining a Taylor series for a removable singularity.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.mem_integrableExpSet_of_summable_taylor",
+        "path": "grh/src/Lib/Analytic/Landau.lean",
+        "line_start": 47,
+        "line_end": 51,
+        "end_column": 32,
+        "statement_sha256": "8aeb399f7c111dcae938db5824330e212c18c2e71beaea60141afd192158fc27"
+      },
+      {
+        "declaration": "New.exists_Ioi_subset_integrableExpSet_of_analyticAt",
+        "path": "grh/src/Lib/Analytic/Landau.lean",
+        "line_start": 160,
+        "line_end": 164,
+        "end_column": 58,
+        "statement_sha256": "c8e9182638c31c4940f5d68c472fcb1e1eb1d1cd5e35103e12829a39399ebfef"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "IsPolar.landau",
+        "path": "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean",
+        "line_start": 88,
+        "line_end": 89,
+        "end_column": 91,
+        "statement_sha256": "965d2c5e5f08c0f0514349ae9e048fd207b24d18fbac85b5184e1f25a8e751c0",
+        "role": "Compact carries out the positive-exponential-series argument inside this theorem, after obtaining a Taylor series for a removable singularity."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.mem_integrableExpSet_of_summable_taylor",
+    "New.exists_Ioi_subset_integrableExpSet_of_analyticAt"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Nonnegative exponential series, polynomial domination at an interior convergence point, and monotone convergence.",
+    "url": null
+  }
+}

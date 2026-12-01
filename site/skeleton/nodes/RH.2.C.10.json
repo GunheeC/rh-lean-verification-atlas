@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.10",
+  "title": "A local bound for the crystalline or tame defect",
+  "title_ko": "결정형 또는 순한 국소 결손 상계",
+  "statement_md": "Assume the main-summand weights and the specified completion group. For all sufficiently large coefficient rings O, take lattices with the prescribed jumps, rank, class membership and tame-at-level or crystalline alternatives in the anchor. For each member c the normalized length of its Tate dual defect is at most the image subgroup index times its O-rank times defectBound(D,ℓ), divided by 1 for the main member and by D.t for an auxiliary member.",
+  "statement_md_ko": "충분히 큰 계수환과 명시된 국소 가정에서 테이트 쌍대 결손 길이를 군 지표·계수환 위 계수·결손 예산으로 제어한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Selmer.summand_defect_le_at_place",
+        "path": "grh/src/New/Congruences/LocalLoss/CrystallineDefect.lean",
+        "line_start": 647,
+        "line_end": 664,
+        "end_column": 92,
+        "statement_sha256": "d34dccb27db7750b1151491d11a15c16bb5789deb875d187f3df8c27862d2f2b"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "block_defect_le_at_place",
+        "path": "grh-compact/src/New/Selmer/OnePlaceDefect.lean",
+        "line_start": 15,
+        "line_end": 23,
+        "end_column": 67,
+        "statement_sha256": "61f9800ceebc229ffad64ecfb5486052f05b6c0f3da6f640fcf99e4904e06d9c",
+        "role": "Compact gives a block-defect estimate under its row-type and local conditions."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the a local bound for the crystalline or tame defect statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "p-adic Hodge",
+    "Galois representations"
+  ]
+}

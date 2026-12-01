@@ -1,0 +1,76 @@
+{
+  "id": "RH.1.4.2.1",
+  "title": "A prime in each prescribed logarithmic window",
+  "title_ko": "지정된 로그 구간에서의 소수",
+  "statement_md": "Fix natural numbers M > 0 and A with 4 dividing M. For all sufficiently large real W, for every integer k > 1 such that M^k ≤ W^A, and every real U with W ≤ U ≤ W^A, there is a prime p congruent to 1 modulo M^k with U ≤ log p ≤ U+W. The threshold can depend on M and A and works for every indicated k and U.",
+  "statement_md_ko": "M, A를 고정하면 충분히 큰 W부터 허용되는 모든 k와 U에 대해 원하는 합동류의 소수가 로그 구간에 있다.",
+  "proof_md": "The required specialization is uniform in the window position U and in the power k. Fixing both first and then taking a threshold that depends on them would not justify the data construction. G uses a zero-free region near 1 for characters at these power moduli and a Newman contour estimate: absence of a prime in the window gives a boundary bound incompatible with the value at the center for large W. This node stops at the stated Lib theorem.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/Lib/Analytic/Primes.lean",
+        "declaration": "New.exists_prime_modEq_one_log_mem",
+        "line_start": 389,
+        "line_end": 391,
+        "end_column": 87,
+        "statement_sha256": "ddd2c08154712f3d0f65d8b4d7e865250d81a9b2269dc15eee77251b009bd410"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean",
+        "declaration": "exists_prime_modEq_one_log_mem",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 110,
+        "statement_sha256": "d7f5dcb8a8b09ad54e24d152fcb29ea90889a0d643ace9ebb2fbf32e58db267e"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "The file introduction attributes this consequence of Siegel–Walfisz to Montgomery and Vaughan, Corollary 11.19. The attribution and registry entry were read locally; equivalence to the printed result is unverified.",
+  "parent": "RH.1.4.2",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.exists_prime_modEq_one_log_mem"
+  ],
+  "leaf": {
+    "kind": "literature-backed",
+    "reference": "New.exists_prime_modEq_one_log_mem; grh/REFERENCES.md:168; upstream cites Montgomery–Vaughan, Cor. 11.19 (printed source unverified).",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L168"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

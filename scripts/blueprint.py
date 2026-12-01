@@ -23,15 +23,19 @@ def anchor_url(targets, edition, anchor):
 
 def source_links(root):
     targets = read(root / "targets/targets.json")["targets"]
-    return {anchor_url(targets, ed, a) for path in (root / "skeleton/nodes").glob("*.json")
-            for ed, anchors in read(path)["anchors"].items() for a in anchors or []}
+    nodes = [read(path) for path in (root / "skeleton/nodes").glob("*.json")]
+    anchors = {anchor_url(targets, ed, a) for node in nodes
+               for ed, entries in node["anchors"].items() for a in entries or []}
+    return anchors | {n["leaf"]["url"] for n in nodes if n.get("leaf") and n["leaf"]["url"]}
 
 
 def render(edition):
     from build_site import page_layout
     root = edition.root
     targets = read(root / "targets/targets.json")["targets"]
-    nodes = [read(path) for path in sorted((root / "skeleton/nodes").glob("*.json"), key=lambda p: p.stem)]
+    def node_order(path):
+        return [int(token) if token.isdigit() else token for token in re.split(r"(\d+)", path.stem)]
+    nodes = [read(path) for path in sorted((root / "skeleton/nodes").glob("*.json"), key=node_order)]
     if not nodes:
         raise ValueError("No skeleton nodes to render")
     output = {}
@@ -48,7 +52,16 @@ def render(edition):
                     f'<a href="../skeleton/legacy_map.json">{legacy}</a></p>')
         def link(uid):
             return f'<a href="#{escape(uid, quote=True)}">{escape(uid)}</a>'
-        body.append('<nav aria-label="Nodes">' + ' · '.join(link(n['id']) for n in nodes) + '</nav>')
+        groups = [("RH.1", "환원" if ko else "Reduction"),
+                  ("RH.2.A", "Theorem A"), ("RH.2.B", "Theorem B"),
+                  ("RH.2.C", "Theorem C"), ("RH.2.T", "꼬임" if ko else "Twist")]
+        body.append('<p><a href="../skeleton/FIELDS.html">' + ('검토에 필요한 분야' if ko else 'Specialist fields') + '</a></p>')
+        body.append('<nav aria-label="Nodes">' + ' · '.join(link(n['id']) for n in nodes if not n.get('parent')) + '</nav>')
+        for group, label in groups:
+            members = [n for n in nodes if n['id'].startswith(group + '.')]
+            if members:
+                items = ''.join('<li>' + link(n['id']) + ' · ' + escape(n['title_ko' if ko else 'title']) + '</li>' for n in members)
+                body.append(f'<details><summary>{label} ({len(members)})</summary><ul>{items}</ul></details>')
         for node in nodes:
             uid = node["id"]
             src = Path("skeleton/nodes", uid + ".json")
@@ -69,7 +82,19 @@ def render(edition):
                 authors = {p["paragraph"]: p for p in node["provenance"] if p["field"] == key}
                 for number, paragraph in enumerate(re.split(r"\n\s*\n", node[key].strip()), 1):
                     p = authors[number]
-                    body.append(f'<p>{edition.inline(src, paragraph)}</p><small>{number} · {escape(p["kind"])} · {escape(p["author"])}</small>')
+                    body.append(f'<p>{edition.inline(src, paragraph)}</p><small>{number} · provenance: {escape(p["kind"])} · {escape(p["author"])}</small>')
+            if node.get('parent'):
+                body.append('<p>' + ('상위 노드' if ko else 'Parent') + ' · ' + link(node['parent']) + '</p>')
+            if node.get('fields'):
+                body.append('<p>' + ('검토 분야' if ko else 'Specialist fields') + ' · ' + escape(', '.join(node['fields'])) + '</p>')
+            if node.get('machine_computation'):
+                body.append('<p><code>machine_computation: true</code> · ' + ('원문에서 식별한 계산. 커널 실측 대기.' if ko else 'Computation identified in source. Kernel measurement pending.') + '</p>')
+            if node.get('leaf'):
+                leaf = node['leaf']
+                ref = escape(leaf['reference'])
+                if leaf.get('url'):
+                    ref = f'<a href="{escape(leaf["url"], quote=True)}">{ref}</a>'
+                body.append(f'<p>{escape(leaf["kind"])} · {ref}</p>')
             for key, label in [('children', '하위 노드' if ko else 'Inputs'), ('alt_proofs', '다른 증명' if ko else 'Alternative proofs')]:
                 if node[key]:
                     body.append(f'<p>{label} · ' + ', '.join(link(i) for i in node[key]) + '</p>')

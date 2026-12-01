@@ -1,0 +1,58 @@
+{
+  "id": "RH.2.A.7",
+  "title": "Cost of simultaneous rational rescaling",
+  "title_ko": "유리수 정규화의 비용",
+  "statement_md": "The logarithm of D.invGainFactor is at most the negative sum of gain(ℓ) log ℓ over the small nonsplit primes, plus D.errorUnit+b. The sum involves only the indicated primes for these data.",
+  "statement_md_ko": "유리수 재척도 인자의 로그는 작은 비분해 소수들의 이득 합과 오차 예산 및 b로 제어된다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.log_invGainFactor_le",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 127,
+        "line_end": 128,
+        "end_column": 98,
+        "statement_sha256": "1e13179af7a659a70db414ab5dd14aacef46d28657cb7977d05044d12805d57e"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_rat_log_eq_and_padic_norm_eq",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 21,
+        "line_end": 23,
+        "end_column": 71,
+        "statement_sha256": "3002fb447bb77bb7d3dfc2622a1bc2210d190ea23ea24cffff68cd230f858613",
+        "role": "Rational rescaling identity used to choose q; this lemma alone does not give the readable numerical gain bound."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the cost of simultaneous rational rescaling statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "analytic NT"
+  ]
+}

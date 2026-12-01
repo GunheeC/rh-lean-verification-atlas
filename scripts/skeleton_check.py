@@ -12,12 +12,15 @@ from atlas_files import unit_files
 from signoff_records import require
 from signoff_yaml import pairs
 from weekly_provenance import authorized
-from weekly_sources import read_blob
+from weekly_sources import LINES, read_blob
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = Path("skeleton/evidence/statements.json")
 EDITION_PREFIX = {"G": "grh/src/", "G-compact": "grh-compact/src/", "O": "src/"}
-HEADER = re.compile(r"^\s*(?:theorem|lemma|structure|class|def|abbrev)\s+([^\s:({\[]+)")
+HEADER = re.compile(
+    r"^\s*(?:@\[[^\]\n]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|public|unsafe)\s+)*"
+    r"(?:theorem|lemma|structure|class|def|abbrev)\s+([^\s:({\[]+)"
+)
 MATH_FIELDS = ("statement_md", "statement_md_ko", "proof_md", "proof_md_ko")
 PARAGRAPH_FIELDS = (*MATH_FIELDS, "edition_notes_md", "edition_notes_md_ko")
 
@@ -104,6 +107,8 @@ def load_nodes(root=ROOT):
 def subject_hash(node, field, targets=None, edition=None):
     if field == "math_verdicts":
         subject = {k: node.get(k) for k in (*MATH_FIELDS, "children", "alt_proofs")}
+        if node.get("leaf"):
+            subject["leaf"] = {k: node["leaf"][k] for k in ("kind", "reference")}
     else:
         require(field == "anchor_verdicts" and node["anchors"].get(edition),
                 "Anchor verdict needs a mapped edition")
@@ -157,6 +162,16 @@ def check_nodes(root, nodes):
     visit("RH.0")
     require(reached == nodes.keys(), "Unreachable node in skeleton")
     for key, node in nodes.items():
+        parent = node.get("parent")
+        if parent is not None:
+            require(parent in nodes and key in nodes[parent]["children"], f"{key}: parent has no edge to this node")
+        if key.startswith("RH.1."):
+            require(parent and "machine_computation" in node and "lib_inputs" in node,
+                    f"{key}: missing reduction scope or computation flag")
+            require(node.get("proof_md") and node["anchors"]["G"], f"{key}: missing reduction proof or readable source")
+            require(bool(node["children"]) != bool(node.get("leaf")), f"{key}: identify the terminal input or its children")
+        if re.fullmatch(r"RH\.2\.[ABCT]\.\d+(?:\.\d+)*", key):
+            require(parent and node.get("fields") and node["anchors"]["G"], f"{key}: missing map parent, expertise or anchor")
         expected = []
         for field in PARAGRAPH_FIELDS:
             value = node.get(field)
@@ -237,7 +252,8 @@ def extract(raw, anchor):
     tail = lines[last - 1]
     require(0 < end <= len(tail.rstrip(b"\r\n")), "Source column outside the pinned line")
     statement = (b"".join(lines[first - 1:last - 1]) + tail[:end]).decode("utf-8")
-    require(statement == statement.rstrip() and re.match(rb"^\s*(?::=|where\b)", tail[end:]),
+    suffix = tail[end:] + b"".join(lines[last:last + 1])
+    require(statement == statement.rstrip() and re.match(rb"^\s*(?::=|where\b)", suffix),
             "Expected a complete Lean declaration header ending before := or where")
     match = HEADER.match(statement)
     require(match is not None, "Source span must start at a declaration")
@@ -260,14 +276,17 @@ def source_evidence(root, nodes, g=None, o=None, refresh=False):
     pins = read_json(root / "targets/targets.json")["targets"]
     registered = read_json(root / "targets/G/cited_files.json")["files"]
     evidence_path = root / EVIDENCE
-    cached = {} if refresh else read_json(evidence_path)
+    # Existing excerpts for a source root that was not supplied may be replayed.
+    # They cannot introduce new anchors or change their statement bytes.
+    require(not refresh or g or o, "Refreshing statement evidence needs a pinned source root")
+    cached = {} if refresh and g and o else read_json(evidence_path)
     sources = {}
     for ed, prefix in EDITION_PREFIX.items():
         key = "O" if ed == "O" else "G"
         target = pins[key]
         rev = target["commit"]
         directory = o if ed == "O" else g
-        if not refresh:
+        if not refresh or directory is None:
             require(cached["pins"][key] == rev, f"Evidence belongs to a different {ed} revision")
         used = {}
         for node in nodes.values():
@@ -285,7 +304,6 @@ def source_evidence(root, nodes, g=None, o=None, refresh=False):
                 records = [extract(raw, a) for _, a in sorted(anchors.items())]
                 entry = {"git_blob": blob, "sha256": sha(raw), "declarations": records}
             else:
-                require(not refresh, "Rebuilding the evidence needs both source roots")
                 entry = cached["files"][path]
             require(re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]) and
                     re.fullmatch(r"[a-f0-9]{40}", entry["git_blob"]), f"{path}: invalid whole-file digest")
@@ -316,11 +334,61 @@ def source_evidence(root, nodes, g=None, o=None, refresh=False):
         require(cached == expected, "Source evidence does not reproduce the committed catalog")
 
 
-def check(root=ROOT, g=None, o=None, refresh=False):
+def leaf_evidence(root, nodes, g=None, mathlib=None, refresh=False):
+    """Bind boundary links to line ranges of immutable G or Mathlib files."""
+    register = root / "skeleton/evidence/leaf_files.json"
+    pins = read_json(root / "targets/targets.json")
+    target = pins["targets"]["G"]
+    if g and mathlib is None:
+        package = g / "grh/.lake/packages/mathlib"
+        if (package / ".git").exists():
+            mathlib = package
+    saved = read_json(register) if register.exists() else {}
+    files = {}
+    for node in nodes.values():
+        leaf = node.get("leaf")
+        if not leaf:
+            continue
+        kind, url = leaf["kind"], leaf["url"]
+        if kind == "elementary" and url is None:
+            continue
+        repo, revision, directory = target["repository"], target["commit"], g
+        if kind == "mathlib":
+            repo, revision, directory = pins["mathlib_repository"], target["mathlib_commit"], mathlib
+        prefix = f"{repo}/blob/{revision}/"
+        require(isinstance(url, str) and url.startswith(prefix), f"{node['id']}: missing pinned leaf source")
+        file_url, _, fragment = url.partition("#")
+        path = file_url[len(prefix):]
+        if kind == "literature-backed":
+            require(path == "grh/REFERENCES.md", f"{node['id']}: expected the upstream reference entry")
+        else:
+            scope = "Mathlib/" if kind == "mathlib" else "grh/src/"
+            require(path.startswith(scope) and path.endswith(".lean") and ".." not in PurePosixPath(path).parts,
+                    f"{node['id']}: invalid leaf source path")
+        if file_url not in files:
+            if directory:
+                data = read_blob(directory, revision, path, {})
+                files[file_url] = {"lines": len(data.splitlines()), "sha256": sha(data)}
+            else:
+                require(file_url in saved, f"{node['id']}: leaf evidence requires local pinned bytes")
+                files[file_url] = saved[file_url]
+        entry = files[file_url]
+        lines = LINES.fullmatch(fragment)
+        require(re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]) and lines and
+                int(lines[1]) <= int(lines[2] or lines[1]) <= entry["lines"],
+                f"{node['id']}: leaf source line range outside its pinned file")
+    if refresh:
+        register.write_text(json.dumps(files, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    else:
+        require(saved == files, "Leaf source file register is stale")
+
+
+def check(root=ROOT, g=None, o=None, refresh=False, mathlib=None):
     nodes = load_nodes(root)
     check_nodes(root, nodes)
     check_legacy(root, nodes)
     source_evidence(root, nodes, g, o, refresh)
+    leaf_evidence(root, nodes, g, mathlib, refresh)
     return nodes
 
 
@@ -329,7 +397,8 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--g", type=Path, help="local Git checkout with the pinned readable and compact editions")
     parser.add_argument("--o", type=Path, help="local Git checkout or registered byte-exact O archive")
-    parser.add_argument("--refresh-evidence", action="store_true", help="re-extract from both pinned source roots")
+    parser.add_argument("--refresh-evidence", action="store_true", help="re-extract evidence from supplied pinned source roots")
+    parser.add_argument("--mathlib", type=Path, help="optional local Git checkout of the pinned G Mathlib revision")
     parser.add_argument("--subject", metavar="NODE_ID", help="print the receipt subject digest for one node")
     parser.add_argument("--scope", choices=("math", "anchor"), help="owner receipt scope")
     parser.add_argument("--edition", choices=tuple(EDITION_PREFIX), help="edition for an anchor receipt")
@@ -343,7 +412,7 @@ def main():
         targets = read_json(args.root / "targets/targets.json")["targets"]
         print(subject_hash(nodes[args.subject], args.scope + "_verdicts", targets, args.edition))
         return
-    nodes = check(args.root, args.g, args.o, args.refresh_evidence)
+    nodes = check(args.root, args.g, args.o, args.refresh_evidence, args.mathlib)
     n = sum(len(rows or []) for node in nodes.values() for rows in node["anchors"].values())
     mode = "pinned source bytes" if args.g and args.o else "cached evidence with any supplied source roots"
     print(f"{len(nodes)} nodes, {n} edition anchors verified against {mode}")

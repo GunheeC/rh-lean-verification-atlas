@@ -1,0 +1,60 @@
+{
+  "id": "RH.2.C.11",
+  "title": "Spherical data from a Shimura model",
+  "title_ko": "시무라 모형의 구면 자료",
+  "statement_md": "Fix the Shimura model over the specified localization of a CM field, positive rank, neat level, a prime ℓ and its identification, and eigenvalues θ at safe places. Assume the localization avoids every safe-place prime and each weight in J is nonnegative and occurs as required. A continuous p-adic representation then satisfies IsSphericalAbove with the displayed weight data, OccursIn relation and Hecke polynomial at every safe place. Read this library predicate with the weakened Galois comparison recorded in grh/GUIDE.md:30.",
+  "statement_md_ko": "모형·수준·가중치 가정에서 안전한 장소마다 지정된 구면 조건을 만족하는 연속 p진 표현을 얻는다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Variety.Model.exists_galois_rep",
+        "path": "grh/src/Lib/Shimura/Eigenspace.lean",
+        "line_start": 689,
+        "line_end": 701,
+        "end_column": 66,
+        "statement_sha256": "0a3dacc4b0755dddabb99c31bac2b90ac53cf857447445ebdd194177a31755f5"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Model.exists_galois_rep",
+        "path": "grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean",
+        "line_start": 225,
+        "line_end": 230,
+        "end_column": 98,
+        "statement_sha256": "194fd06a1248eb5fc319a2bdde3be1b56d6e441f5d663e38941d958692e47e78",
+        "role": "The compact Shimura model uses SphericalClause for the asserted local compatibility."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the spherical data from a shimura model statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "Shimura varieties",
+    "Galois representations",
+    "p-adic Hodge"
+  ]
+}

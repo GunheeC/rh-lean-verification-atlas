@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.6",
+  "title": "Height of one regular lift determinant ratio",
+  "title_ko": "한 올림 행렬식 비의 높이",
+  "statement_md": "For a regular twist family θ and each lift index j, the local family liftDeterminant(1,j)/liftDeterminant(θ(ι),j) has height at most targetDim·k·(logB·denominatorBudget−directionAmount). This is the estimate before the common choice and numerical simplification used in the all-index bound.",
+  "statement_md_ko": "정칙 비틀림족과 각 j에서 분모 예산과 방향 항으로 올림 행렬식 비의 높이를 제한한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.heightLe_liftDeterminant_ratio",
+        "path": "grh/src/New/OneLift/LiftVolumeHeight.lean",
+        "line_start": 729,
+        "line_end": 732,
+        "end_column": 84,
+        "statement_sha256": "f3a08bf3dff0b87360aae823930a083be93b25a79f0bee77b13483764d5f5314"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.heightLe_liftVolume_ratio",
+        "path": "grh-compact/src/New/Rows/LiftVolumeHeight.lean",
+        "line_start": 103,
+        "line_end": 105,
+        "end_column": 43,
+        "statement_sha256": "74f6628ad2601930922ece071baff7ef9a115e23ad83cc57cd3512933da0cabb",
+        "role": "A fit family gives a lift-volume ratio height with compact row dimension, B₀ and dirCost."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the height of one regular lift determinant ratio statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "lattices/geometry of numbers"
+  ]
+}

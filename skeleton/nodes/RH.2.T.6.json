@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.T.6",
+  "title": "Gram bound from individual conjugate norms",
+  "title_ko": "개별 켤레 노름에서 얻는 그람 상계",
+  "statement_md": "In a twisted lattice, let z consist of n vectors. Assume every twisted-lattice squared norm normSqAt(zᵢ,σ) is at most exp(h) for every field automorphism σ of ℂ and every i. The covolume bound L.CovolumeLe(z,n·h) follows.",
+  "statement_md_ko": "모든 켤레에서 n개 벡터 각각의 제곱 노름이 exp(h) 이하이면 여체적의 로그 상계는 nh이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice.covolumeLe_of_normSqAt_le",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 317,
+        "line_end": 319,
+        "end_column": 26,
+        "statement_sha256": "82ddfb12e7ff8d4e7d34adf5513739e39c919ff36c8a5a8cb1a9dcc747e8e069"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "LevelPlaces.LevelForm.covolumeSq_le",
+        "path": "grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean",
+        "line_start": 229,
+        "line_end": 229,
+        "end_column": 54,
+        "statement_sha256": "837d409dcbfff36b2074082ef139bd38dd2e38e2d46fe3e5b8b3de612a8ff543",
+        "role": "The compact version bounds squared covolume for level forms under conjugate column bounds."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the gram bound from individual conjugate norms statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ]
+}

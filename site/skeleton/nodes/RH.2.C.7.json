@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.7",
+  "title": "A regular family for all prime identifications",
+  "title_ko": "모든 소수별 동형에서 정칙인 비틀림족",
+  "statement_md": "For every D over P there exists θ assigning an m-fold twist to each prime identification, with D.IsRegularFamily(θ). This predicate requires small ratios and, for each lift index j, a function of primes giving a denominator bound for θ and j (New.Data.IsRegularFamily, grh/src/New/Determinant/Twist/FitTwists.lean:229–231).",
+  "statement_md_ko": "작은 비 조건과 각 올림 지표의 분모 상계를 함께 만족하는 비틀림족이 존재한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.exists_isRegularFamily",
+        "path": "grh/src/New/Congruences/FitTwistsExist.lean",
+        "line_start": 517,
+        "line_end": 518,
+        "end_column": 65,
+        "statement_sha256": "3ab7a9276a7bcb03f668fe0c041eba36ab10b17edfc99b909d71138223ccbd31"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_isFitFamily",
+        "path": "grh-compact/src/New/Selmer/FitTwistsExist.lean",
+        "line_start": 24,
+        "line_end": 24,
+        "end_column": 68,
+        "statement_sha256": "e8f50130b591b63a8b4d053e58ebb3929f0ba9798412a2ce310ce6e509d9d871",
+        "role": "The compact choice is an IsFitFamily; predicate definitions differ across editions."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the a regular family for all prime identifications statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "Galois representations",
+    "automorphic forms/theta lifts"
+  ]
+}

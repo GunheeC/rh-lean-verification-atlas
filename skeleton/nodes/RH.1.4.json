@@ -1,0 +1,96 @@
+{
+  "id": "RH.1.4",
+  "title": "A one-sided estimate on the real axis",
+  "title_ko": "실수 절단점에서의 한쪽 추정",
+  "statement_md": "Fix a positive multiple q₀ of 18480, a prime d congruent to q₀/2−1 modulo q₀, and ε > 0. There exists a real Y, depending on q₀, d and ε, such that R_{q₀}(y) ≤ y^(−1/2+ε) for every real y ≥ Y.\n\nFor a prime d and a positive integer q write R_q(y) for the sum of Λ(n)(1−(n/d))(1/n−1/y) over positive integers n ≤ y congruent to 1 modulo q, minus log(y)/φ(q) and the normalization constant c_q. Here Λ is the von Mangoldt function, (n/d) is the quadratic character and φ is Euler’s totient. For the odd d coprime to q used here, c_q is the unique constant making the remainder tend to zero (RH.1.2–RH.1.3).",
+  "statement_md_ko": "각 q₀, d, ε에 대해 충분히 큰 모든 실수 y에서 R_{q₀}(y) ≤ y^(−1/2+ε)이다.",
+  "proof_md": "Since q₀ is even, d+1 has residue q₀/2. Thus q₀ divides 2(d+1) but not d+1, giving the parameters for the data construction. Choose δ = min(1/200, ε/7), let t = −1/2+6δ and C = 64φ(q₀)+3. Then 0 < δ < 1/100 and −1 ≤ t ≤ 0. For each sufficiently large integer x the data, main inequality and two second-cutoff estimates (RH.1.4.1–RH.1.4.4) give R_{q₀}(x) ≤ C x^t.\n\nTake y large enough that n = ⌊y⌋ exceeds the integer threshold and y ≥ 2. RH.1.4.5 gives R_{q₀}(y) ≤ C n^t + 26/y ≤ (2C+26)y^t. Increasing Y gives y^δ ≥ 2C+26. Since t+δ ≤ −1/2+ε and y ≥ 1, this is the required bound.",
+  "children": [
+    "RH.1.4.1",
+    "RH.1.4.2",
+    "RH.1.4.3",
+    "RH.1.4.4",
+    "RH.1.4.5"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "declaration": "New.eventually_primeRemainder_le_rpow",
+        "line_start": 200,
+        "line_end": 202,
+        "end_column": 74,
+        "statement_sha256": "2765b636a74fe290d02ba6309854f0ae5629e1217b66b681c1297cc6fa0cef90"
+      },
+      {
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "declaration": "New.dvd_two_mul_succ_and_not_dvd_succ",
+        "line_start": 185,
+        "line_end": 186,
+        "end_column": 84,
+        "statement_sha256": "c9143a4beecf61fd1dfe3514dc6e92b69df608c20359e08419f679fc709c5b6d"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Main.lean",
+        "declaration": "eventually_primeError_le_rpow",
+        "line_start": 149,
+        "line_end": 150,
+        "end_column": 76,
+        "statement_sha256": "ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a",
+        "role": "Compact gives the bound at its own small parameter with exponent −1/2+8ε."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "G forms the natural parameter record by modular arithmetic and interpolates integer scales. G-compact first selects a real second cutoff in a window. Its bound with exponent −1/2+8ε yields an arbitrarily small loss by rescaling ε.",
+  "parent": "RH.1",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.C.1",
+  "title": "Completing a family with controlled auxiliary forms",
+  "title_ko": "제어된 보조 형식으로 생성하기",
+  "statement_md": "There are an integer e and nonzero scalars γ(ϑ) for all m-fold twists, with γ(1)=1. Their absolute values are normQ(ϑ)^(e/2) times the product of turnRatio(i,j,ϑ) over 0≤i,j<m. For this same γ the auxiliary forms span the target. Such a form y has γ(ϑ)Θϑy integral at each prime identification coprime to normQ(ϑ), and its untwisted lift has squared norm at most exp(2x₁²b²) at every complex conjugate (New.Data.IsAuxiliaryForm, grh/src/New/Determinant/Twist/LongForms.lean:43).",
+  "statement_md_ko": "규정된 크기의 공통 스칼라족 γ에 대해 국소 정수성과 모든 켤레의 크기 상계를 갖는 보조 형식들이 표적을 생성한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.exists_span_isAuxiliaryForm_eq_top",
+        "path": "grh/src/New/Determinant/Twist/LongForms.lean",
+        "line_start": 59,
+        "line_end": 65,
+        "end_column": 65,
+        "statement_sha256": "a50d0151099da657c4cb9735844af4ffaf3a12b3af0c1433b1e6d2b55957c105"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.crude_rows",
+        "path": "grh-compact/src/New/Exchange/CrudeRows.lean",
+        "line_start": 191,
+        "line_end": 194,
+        "end_column": 105,
+        "statement_sha256": "566143a42e939e20164632f70a3b80626397f08474f75d2ecaa733ab711a1f98",
+        "role": "Compact packages spanning auxiliary rows using CostsSquares and a family of units."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the completing a family with controlled auxiliary forms statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.C",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "lattices/geometry of numbers"
+  ]
+}

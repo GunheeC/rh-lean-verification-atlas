@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.B.2",
+  "title": "Mass bound for the number of target dimensions",
+  "title_ko": "질량에 의한 표적 차원 상계",
+  "statement_md": "The target dimension is at most the cardinality of the chosen finite general linear group times the Bessel degree of the filling data times mass(E,r). The group, degree, field and rank all belong to D.",
+  "statement_md_ko": "표적 차원은 선택된 군의 크기, 베셀 차수, 질량의 곱 이하이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.targetDim_le_card_mul_besselDegree_mul_mass",
+        "path": "grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "line_start": 93,
+        "line_end": 94,
+        "end_column": 79,
+        "statement_sha256": "34b11f96a06f9dce4be27234d1cb750843bb4c78a2b346b45722c8750d5e7c41"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.finrank_rows_le_mass",
+        "path": "grh-compact/src/New/Filling/RowDimension.lean",
+        "line_start": 15,
+        "line_end": 16,
+        "end_column": 54,
+        "statement_sha256": "cc3e66ee4aa31adb0367967f9019316e78c799e150bce145afad1c1c1638bd79",
+        "role": "Row dimension is bounded by group cardinality, Bessel degree and mass."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the mass bound for the number of target dimensions statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "harmonic analysis/representation theory"
+  ]
+}

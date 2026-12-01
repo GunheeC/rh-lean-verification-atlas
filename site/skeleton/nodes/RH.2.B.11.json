@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.B.11",
+  "title": "Many dimensions from few translates",
+  "title_ko": "적은 이동으로 얻는 큰 차원",
+  "statement_md": "Write d for targetDim and v for the dimension of the ramified source. There exists a finite translate set t with #t·v≤5d·log(1+2b²) such that the sum of the ranges of normalizedPoincare(s) over s in t has dimension at least (1−4/b²)d.",
+  "statement_md_ko": "같은 유한 이동 집합이 이동 수 비용의 상계와 생성 차원의 하계를 동시에 만족한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.exists_le_finrank_iSup_range_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 410,
+        "line_end": 413,
+        "end_column": 102,
+        "statement_sha256": "13a73b8d06770c1cdb8368000decd79796aa1b4ad948f74f85fd111db2f289f7"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.enough_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 173,
+        "line_end": 175,
+        "end_column": 61,
+        "statement_sha256": "5d41a9569f8658ebaa6c3fe57279d33eb3651635464a920b35df53721bd6a755",
+        "role": "The compact translates of projectedPoincare have cost 5·rowDim·log(1+b²)."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the many dimensions from few translates statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "algebra/linear algebra"
+  ]
+}

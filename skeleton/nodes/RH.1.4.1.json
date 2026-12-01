@@ -1,0 +1,111 @@
+{
+  "id": "RH.1.4.1",
+  "title": "The main inequality for supplied data",
+  "title_ko": "주어진 자료의 주부등식",
+  "statement_md": "Let P consist of a positive multiple q₀ of 18480 and a prime d for which q₀ divides 2(d+1) but does not divide d+1. Fix an admissible tuple D for P. Write x and x₁ for its cutoffs, L = log b for its positive logarithmic scale, m for its positive power-of-two rank and R_q for the weighted remainder defined at RH.1.4. Then R_{q₀}(x) ≤ φ(q₀)L⁶/m + |R_{q₀}(x₁)| + L|R₁(x₁)|.",
+  "statement_md_ko": "자료 D를 하나 고정하면 주부등식에서 첫 절단점과 두 번째 절단점의 나머지를 비교할 수 있다.",
+  "proof_md": "Let A and B be the numbers of places in the sets D.aPlaces and D.bPlaces respectively, and a the positive scaling factor in D. The data give A > 0, A ≤ BL and f = Aφ(q₀), where f is the total number of infinite places. Here a = xb. Hence B > 0 and A/B ≤ L. The prime-sum decomposition is T = a[B(R_{q₀}(x)−R_{q₀}(x₁)) + A R₁(x₁)], where T is the total remainder. Rearranging divides by the positive quantity aB.\n\nRH.2 gives mT ≤ faL⁵ for this D. Thus T/(aB) ≤ φ(q₀)(A/B)L⁵/m ≤ φ(q₀)L⁶/m. The remaining terms are R_{q₀}(x₁)−(A/B)R₁(x₁), bounded above by |R_{q₀}(x₁)|+L|R₁(x₁)|. Existence of an admissible tuple at the requested x is a separate input at RH.1.4.2.",
+  "children": [
+    "RH.2"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "declaration": "New.Data.primeRemainder_le",
+        "line_start": 33,
+        "line_end": 35,
+        "end_column": 81,
+        "statement_sha256": "2700e010e2ab60cee80fca607b98a1fddb0ab8a145a1abf77c9c9155de8c72da"
+      },
+      {
+        "path": "grh/src/New/Reduction/MainInequality.lean",
+        "declaration": "New.star_inequality",
+        "line_start": 87,
+        "line_end": 88,
+        "end_column": 53,
+        "statement_sha256": "4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362"
+      },
+      {
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "declaration": "New.Data.totalRemainder_eq",
+        "line_start": 177,
+        "line_end": 180,
+        "end_column": 49,
+        "statement_sha256": "2f122b320148467627c1218ae8bc67bbe5f7097445b84572880fddaa0757bf5d"
+      },
+      {
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "declaration": "New.Data.f_eq_card_aPlaces_mul",
+        "line_start": 83,
+        "line_end": 83,
+        "end_column": 63,
+        "statement_sha256": "418b15c3ee8eecf956ca5503843b4aaf7a10695f01c53d41d829f241cc877c50"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Main.lean",
+        "declaration": "star_inequality",
+        "line_start": 121,
+        "line_end": 121,
+        "end_column": 84,
+        "statement_sha256": "672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c",
+        "role": "Compact bounds m times its remainder by logB² times a budget."
+      },
+      {
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "declaration": "Data.remainder_eq",
+        "line_start": 86,
+        "line_end": 87,
+        "end_column": 97,
+        "statement_sha256": "a350614f7ecdc00c25ec78b508895f3f04afa2b9ffa9f1315c4db956d67961cb",
+        "role": "Compact uses tops and thick places in its prime-sum identity."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "The readable proof uses positivity of a, m, L and B before dividing. In compact, Main.lean:159–167 divides by the corresponding rank, scale and thick-place count after selecting a second cutoff.",
+  "parent": "RH.1.4",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

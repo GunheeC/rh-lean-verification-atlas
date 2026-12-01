@@ -249,9 +249,10 @@ class Edition:
         local = target.relative_to(self.root)
         if local.parts and local.parts[0] in {".git", "site"}:
             if local.as_posix() in {"site/index.html", "site/blueprint/index.html", "site/blueprint/index.ko.html"}:
-                return relative(local.relative_to("site"), self.pages[src])
-            raise ValueError(f"Unexpected target in {src}: {url}")
-        if target.is_dir():
+                dest = local.relative_to("site")
+            else:
+                raise ValueError(f"Unexpected target in {src}: {url}")
+        elif target.is_dir():
             index = local / "README.md"
             dest = self.pages.get(index)
             if not dest:
@@ -416,7 +417,7 @@ class Edition:
             raise ValueError(f"Generate the {len(missing)} missing unit pages with scripts/unit_pages.py first.")
         selected=set()
         for pattern in ('*.md','units/*.md','tracks/*/*.md','dashboard/*.md','questions/*.md','notes/README.md',
-                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','skeleton/evidence/README.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','docs/plan/*.md','docs/feasibility/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
+                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','skeleton/evidence/*.md','skeleton/FIELDS.md','papers/II/*.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','docs/plan/*.md','docs/feasibility/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
             selected.update(p.relative_to(self.root) for p in self.root.glob(pattern))
         for folder in ("weekly", "targets", "questions/weekly"):
             selected.update(p.relative_to(self.root) for p in (self.root/folder).rglob("*.md")

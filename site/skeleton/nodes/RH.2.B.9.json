@@ -1,0 +1,49 @@
+{
+  "id": "RH.2.B.9",
+  "title": "Summing translated operator moments",
+  "title_ko": "이동된 작용소 모멘트의 합",
+  "statement_md": "Give the chosen group its finite enumeration and write P for scaledPoincare and ρ for the principal action on spaceY(0). Summing the squared Hilbert–Schmidt norms of P*ρ(s)P over all group elements s gives at most (1+9/b⁴)·mainSecondMoment.",
+  "statement_md_ko": "모든 군 원소에 대해 P*ρ(s)P의 제곱 노름을 합하면 주 모멘트의 (1+9/b⁴)배 이하이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le",
+        "path": "grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "line_start": 270,
+        "line_end": 274,
+        "end_column": 52,
+        "statement_sha256": "26d39a4a0c07fc5d60ee0615133a0673f5e34571abba9a4a219da1100dd91097"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the summing translated operator moments statement.",
+    "G-compact": "TODO: Find the translated Hilbert–Schmidt sum with these constants in compact."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "harmonic analysis/representation theory"
+  ]
+}

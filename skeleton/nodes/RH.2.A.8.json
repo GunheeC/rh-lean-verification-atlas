@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.A.8",
+  "title": "Conjugate norm under normalization",
+  "title_ko": "정규화 전후의 켤레 노름",
+  "statement_md": "For each chosen translate s, ramified source form φ and automorphism σ of ℂ, the σ-squared norm of the untwisted lift of normalizedPoincare(s,φ) is exp(2 log(invGainFactor)) times the corresponding squared norm obtained with projectedPoincare.",
+  "statement_md_ko": "평행이동·원천 형식·켤레를 고정하면 정규화 전후 제곱 노름의 비례 인자는 exp(2 log(invGainFactor))이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.normSqAt_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 231,
+        "line_end": 233,
+        "end_column": 85,
+        "statement_sha256": "5f40a9686433bb1e2f31cdbfd74479f4da15a88070abdee024b730391f300bf5"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the conjugate norm under normalization statement.",
+    "G-compact": "TODO: Locate the isolated conjugate squared-norm identity with rational rescaling in the compact presentation."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "automorphic forms/theta lifts",
+    "lattices/geometry of numbers"
+  ]
+}

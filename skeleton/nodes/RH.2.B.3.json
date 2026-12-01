@@ -1,0 +1,58 @@
+{
+  "id": "RH.2.B.3",
+  "title": "Truncating a normalized Bessel average",
+  "title_ko": "정규화된 베셀 평균의 절단",
+  "statement_md": "Assume the large-gap, weight and ball-volume hypotheses in the anchor for a continuous representation and a unit vector. The numerical conditions include b≥2000, r≥100, length(x)≤b^(5n), m+99r²≤400r², r+L+1≤b⁴ and 3r³f≤A with f nonzero. Some real multiple F of the Bessel average is fixed by convolution with the formal-degree kernel, and F together with its cutoff satisfies the full/cut pair conditions.",
+  "statement_md_ko": "간격·부피·크기 가정 아래 베셀 평균의 한 실수배는 재생 합성곱 항등식과 절단쌍 조건을 만족한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.exists_isCutPair_besselAverage",
+        "path": "grh/src/New/Spanning/Bessel/CutTailBound.lean",
+        "line_start": 411,
+        "line_end": 423,
+        "end_column": 60,
+        "statement_sha256": "24d61159916143b9c433a3ccb0ca1a79446912268563742ac4c9f803fdc8f690"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "HasPeakAt.exists_cut_isCutPair",
+        "path": "grh-compact/src/New/RealPlace/BesselCut.lean",
+        "line_start": 72,
+        "line_end": 76,
+        "end_column": 95,
+        "statement_sha256": "f493b88d775e6a6915de6d3d3d754608b8972bf33795ab76d43e62cbf67f31b5",
+        "role": "Uses a peak assumption and compact rank inequalities for the full/cut pair."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the truncating a normalized bessel average statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "harmonic analysis/representation theory"
+  ]
+}

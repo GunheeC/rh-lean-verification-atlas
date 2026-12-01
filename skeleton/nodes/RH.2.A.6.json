@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.A.6",
+  "title": "A local lattice with simultaneous gauge bounds",
+  "title_ko": "게이지를 동시에 제어하는 국소 격자",
+  "statement_md": "For a prime ℓ with a chosen p-adic place, there exist an exponent j≤divisibilityError(ℓ)·dim SourceForm and a submodule S of colength dividing ℓʲ in the integral ramified sources. For every chain datum of every twist whose modulus norm is coprime to ℓ, its composite lift of every φ in S has gauge at most ℓ^(divisibilityError(ℓ)−gain(ℓ)) at scale one.",
+  "statement_md_ko": "소수별 부분격자 하나가 모든 서로소 비틀림과 체인 자료에 대해 동시에 가분성 게이지를 제어한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.exists_colengthDvd_gaugeLe_divisibilityError",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 74,
+        "line_end": 80,
+        "end_column": 97,
+        "statement_sha256": "5b064d47978e568fa1f213215105774f3986b863fc4c764a9ce6f05399357872"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.exists_indexDvd_Bmu_divisible",
+        "path": "grh-compact/src/New/Columns/LocalStatement.lean",
+        "line_start": 285,
+        "line_end": 288,
+        "end_column": 98,
+        "statement_sha256": "641e42a819a1739148a7f9c55c8ac263a254390e384f76ffb021e661d22cc537",
+        "role": "Compact local divisibility uses IndexDvd, the compact column module and Bμ."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the a local lattice with simultaneous gauge bounds statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "lattices/geometry of numbers",
+    "automorphic forms/theta lifts"
+  ]
+}

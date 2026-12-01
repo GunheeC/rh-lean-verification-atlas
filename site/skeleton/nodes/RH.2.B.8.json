@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.B.8",
+  "title": "Near isometry after projection",
+  "title_ko": "사영 뒤의 준등거리 하계",
+  "statement_md": "Project the scaled Poincaré map onto the good part using e₀ and call the composite A. For every subspace U of its source S, the squared Hilbert–Schmidt norm of A composed with orthogonal projection onto U is at least dim U−(5/b⁴)·dim S. This is the source predicate IsNearIsometry (New.IsNearIsometry, grh/src/New/Spanning/SecondMoment/FewTranslates.lean:151).",
+  "statement_md_ko": "좋은 부분에 사영한 사상의 제한은 모든 부분공간에서 제곱 힐베르트–슈미트 노름 하계를 갖는다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.isNearIsometry_e₀_comp_scaledPoincare",
+        "path": "grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "line_start": 257,
+        "line_end": 259,
+        "end_column": 26,
+        "statement_sha256": "f1f75bcc8aee0ab6e6adee7418b6dc5f809480c52aae8118fae1c77542073db5"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the near isometry after projection statement.",
+    "G-compact": "TODO: Find an isolated ε=5/b⁴ lower estimate on every restricted subspace in compact."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.B",
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ]
+}

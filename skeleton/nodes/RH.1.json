@@ -4,9 +4,14 @@
   "title_ko": "소수합의 한쪽 경계에서 반평면 비소멸로",
   "statement_md": "Fix β > 1/2, a positive modulus q divisible by 8, and a residue class d₀ coprime to q with d₀ ≡ 7 modulo 8. Suppose that for each prime d in that class the weighted prime remainder satisfies R(d,q,x) ≤ x^(β−1) for all sufficiently large x, with the threshold allowed to depend on d. Then L(ρ,ψ) ≠ 0 for every character ψ modulo q and every ρ ≠ 1 with Re(ρ) > β.\n\nFor q a positive multiple of 18480 and prime d ≡ q/2−1 modulo q, the one-sided estimate needed here is R(d,q,y) ≤ y^(−1/2+ε) eventually for each ε > 0. For any original modulus N, applying the criterion at q = 18480N with 1/2 < β < Re(ρ) gives nonvanishing away from 1 after change of level. At ρ = 1 nonprincipal characters require a separate nonvanishing input.",
   "statement_md_ko": "β > 1/2, 8의 양의 배수 q, q와 서로소이고 8로 나눈 나머지가 7인 잉여류 d₀를 고정한다. 이 잉여류의 각 소수 d마다 충분히 큰 x에서 가중 소수합 나머지가 R(d,q,x) ≤ x^(β−1)을 만족한다고 하자. 시작점은 d에 따라 달라도 된다. 그러면 법 q의 모든 지표 ψ와 Re(ρ) > β인 모든 ρ ≠ 1에 대해 L(ρ,ψ) ≠ 0이다.\n\nq가 18480의 양의 배수이고 소수 d가 q/2−1과 법 q에서 합동이면, 여기서 필요한 한쪽 경계는 모든 ε > 0에 대해 결국 R(d,q,y) ≤ y^(−1/2+ε)이라는 것이다. 원래 법을 N이라 할 때 q = 18480N과 1/2 < β < Re(ρ)에 기준을 적용하고 법을 되돌리면 1 이외의 점에서 비소멸을 얻는다. ρ = 1에서는 비주지표에 대한 별도의 비소멸 정리를 사용한다.",
-  "proof_md": null,
+  "proof_md": "Fix the modulus and residue class before varying the twisting prime. RH.1.2 computes the poles of the transform of the weighted remainder. RH.1.1 turns the assumed one-sided estimate for every prime in the class into a zero-free half-plane by the polar criterion and the quadratic-twist order comparison. The threshold in the estimate can depend on the prime.\n\nTo supply this estimate, RH.2 bounds the total remainder for an admissible tuple. RH.1.4.2 separately constructs such a tuple at each sufficiently large integer. RH.1.3 bounds the errors for the two fixed moduli at its second cutoff. RH.1.4 combines these estimates and passes to real cutoffs. The construction of the tuple still has the hand-audit boundary stated in RH.1.4.2.\n\nRH.1.5.1 applies the criterion at an enlarged modulus and descends to the original character, treating the point 1 separately. RH.1.5 reflects character and zeta zeros to derive the five public formulations, including both explicit exclusions in the zeta predicate.",
   "children": [
-    "RH.2"
+    "RH.2",
+    "RH.1.1",
+    "RH.1.2",
+    "RH.1.3",
+    "RH.1.4",
+    "RH.1.5"
   ],
   "alt_proofs": [],
   "anchors": {
@@ -129,6 +134,24 @@
       "author": "OpenAI Codex"
     },
     {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
       "field": "edition_notes_md",
       "paragraph": 1,
       "kind": "ai",
@@ -165,7 +188,10 @@
       "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "edition_notes_md": "In G the criterion is `New.LFunction_ne_zero_of_primeRemainder_le` (grh/src/New/Reduction/Zeros/Criterion.lean:37–42). For Re(s) > 0 away from 1 the residues of the remainder transform are the orders of the regularized L-functions minus those of their quadratic twists, summed over characters and divided by φ(q)s(1−s). The transform is regular at 1 (`New.isPolar_primeRemainder`, grh/src/New/Reduction/Zeros/PrimeError.lean:408–418).\n\nG uses the main inequality and a prime number theorem at the second cutoff. For odd prime d coprime to positive q, |R(d,q,y)| ≤ 1/(log y)^B eventually for every natural B (`New.eventually_abs_primeRemainder_le`, grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:36,217–218). The one-sided bound, nonprincipal case at 1 and change of level are in `New.eventually_primeRemainder_le_rpow` and `New.grh` (grh/src/New/Reduction/OneSidedBound.lean:200–202,239–267).\n\nG-compact instead selects a second cutoff in a long window. Its criterion concerns the regularized entire L-function (`IsPolar.exists_window_sub_mul_le` and `entireL_ne_zero_of_primeError_le`, grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30,73–75).",
-  "edition_notes_md_ko": "G의 기준은 `New.LFunction_ne_zero_of_primeRemainder_le`(grh/src/New/Reduction/Zeros/Criterion.lean:37–42)이다. Re(s) > 0, s ≠ 1에서 나머지의 변환은 정칙화한 L 함수와 이차 꼬임의 차수 차를 지표들에 대해 더하고 φ(q)s(1−s)로 나눈 유수를 갖는다. s = 1에서는 정칙이다(`New.isPolar_primeRemainder`, grh/src/New/Reduction/Zeros/PrimeError.lean:408–418).\n\nG는 주부등식과 두 번째 절단점에서의 소수 정리를 사용한다. 홀수 소수 d와 서로소인 양의 q에 대해 각 자연수 B마다 결국 |R(d,q,y)| ≤ 1/(log y)^B이다(`New.eventually_abs_primeRemainder_le`, grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:36,217–218). 한쪽 경계, 1에서의 비주지표 처리 및 법 변경은 `New.eventually_primeRemainder_le_rpow`, `New.grh`(grh/src/New/Reduction/OneSidedBound.lean:200–202,239–267)에 있다.\n\nG-compact는 두 번째 절단점을 긴 구간에서 택하며, 그 기준은 정칙화된 전해석 L 함수에 관한 것이다(`IsPolar.exists_window_sub_mul_le`, `entireL_ne_zero_of_primeError_le`, grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30,73–75)."
+  "edition_notes_md_ko": "G의 기준은 `New.LFunction_ne_zero_of_primeRemainder_le`(grh/src/New/Reduction/Zeros/Criterion.lean:37–42)이다. Re(s) > 0, s ≠ 1에서 나머지의 변환은 정칙화한 L 함수와 이차 꼬임의 차수 차를 지표들에 대해 더하고 φ(q)s(1−s)로 나눈 유수를 갖는다. s = 1에서는 정칙이다(`New.isPolar_primeRemainder`, grh/src/New/Reduction/Zeros/PrimeError.lean:408–418).\n\nG는 주부등식과 두 번째 절단점에서의 소수 정리를 사용한다. 홀수 소수 d와 서로소인 양의 q에 대해 각 자연수 B마다 결국 |R(d,q,y)| ≤ 1/(log y)^B이다(`New.eventually_abs_primeRemainder_le`, grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:36,217–218). 한쪽 경계, 1에서의 비주지표 처리 및 법 변경은 `New.eventually_primeRemainder_le_rpow`, `New.grh`(grh/src/New/Reduction/OneSidedBound.lean:200–202,239–267)에 있다.\n\nG-compact는 두 번째 절단점을 긴 구간에서 택하며, 그 기준은 정칙화된 전해석 L 함수에 관한 것이다(`IsPolar.exists_window_sub_mul_le`, `entireL_ne_zero_of_primeError_le`, grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30,73–75).",
+  "parent": "RH.0",
+  "machine_computation": true,
+  "lib_inputs": []
 }

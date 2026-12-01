@@ -1,0 +1,50 @@
+{
+  "id": "RH.2.T.4",
+  "title": "From local colengths to global logarithmic index",
+  "title_ko": "국소 여길이에서 전역 로그 지표로",
+  "statement_md": "For a twisted lattice L and finite vector family y, assume nonnegative e(ℓ) with every finite prime sum Σe(ℓ)log ℓ≤δ. At each prime identification over ℓ suppose there is a module M containing all yᵢ whose colength condition relative to L.integralVectors is ColengthDvd(M,L.integralVectors,ℓʲ), with j≤e(ℓ). Then L.IndexLe(y,δ).",
+  "statement_md_ko": "모든 소수에서 주어진 국소 여길이 지수들의 로그 가중합으로 전체 벡터족의 로그 지표를 제한한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice.indexLe_of_colengthDvd",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 188,
+        "line_end": 194,
+        "end_column": 18,
+        "statement_sha256": "c969e735b4343f5c2d868bee9aa7e695c92d311c6901b9901c42fe3f1eb2a17c"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the from local colengths to global logarithmic index statement.",
+    "G-compact": "TODO: Find a standalone compact local-colength-to-log-index implication for twisted lattices."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "lattices/geometry of numbers",
+    "analytic NT"
+  ]
+}

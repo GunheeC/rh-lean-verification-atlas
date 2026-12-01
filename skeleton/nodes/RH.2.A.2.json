@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.A.2",
+  "title": "Divisibility of a jet of a minor product",
+  "title_ko": "소행렬식 곱의 제트 가분성",
+  "statement_md": "At a prime p with χ_d(p) ≠ 1, fix a uniformizer of the specified norm and a series F in the prescribed partner normal form. For every Weyl index of shape κ and integral inputs y, the p-adic norm of the jet of the associated minor product is at most p to the power −(v−e). Here v is the predicted divisibility at κ and N, N is the size of the index set n′, and e = #Φₛ N³(1+log to base p of max(boxes(κ,N),1)).",
+  "statement_md_ko": "지정된 표준형과 정수적 입력에서 소행렬식 곱 제트의 노름을 예측 가분성과 명시적 오차로 제어한다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.norm_jet_minorProd_le_of_hasNormalForm",
+        "path": "grh/src/New/Derivatives/Divisibility/Count.lean",
+        "line_start": 707,
+        "line_end": 714,
+        "end_column": 84,
+        "statement_sha256": "bbdb100fcd24f9ffbbb942d1d41c491286a568a3f46fa4d86f21e63941478060"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "norm_schurJet_le",
+        "path": "grh-compact/src/New/Curve/JetDivisibility.lean",
+        "line_start": 65,
+        "line_end": 71,
+        "end_column": 105,
+        "statement_sha256": "b7af3948eb3a0168556388109630fdbfe84e0c03a0632bbeff597758d5b78ff1",
+        "role": "Related divisibility estimate for a Schur jet; compact bounds the Schur expression rather than a single minor product."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the divisibility of a jet of a minor product statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.A",
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ]
+}

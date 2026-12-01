@@ -1,0 +1,59 @@
+{
+  "id": "RH.2.T.7",
+  "title": "Extending a family with bounded columns",
+  "title_ko": "유계 열벡터로 유한족 확장",
+  "statement_md": "Suppose a finite family y has covolume bound c in a twisted lattice L. Adjoin n vectors, each with squared norm at most exp(h) at every complex conjugate. The combined family has covolume bound c+nh, allowing the cost to depend only on the extra columns.",
+  "statement_md_ko": "기존 여체적 예산 c에 켤레 노름이 제어된 열 n개를 덧붙이면 예산은 c+nh이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice.CovolumeLe.sumElim",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 330,
+        "line_end": 332,
+        "end_column": 43,
+        "statement_sha256": "598d84a4b082f155c3845bad48198b88feeb43f3ff0cb31d824c17cefdb8cd74"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "LevelPlaces.LevelForm.covolumeSq_elim_le",
+        "path": "grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean",
+        "line_start": 237,
+        "line_end": 238,
+        "end_column": 18,
+        "statement_sha256": "251ddb0b5d4525b7de116056c79fa248b775cac4ca522e34c036d26c6b0fd60f",
+        "role": "Compact extends a level-form family with columns of bounded conjugate norms."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate an original-edition declaration for the extending a family with bounded columns statement."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "parent": "RH.2.T",
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ]
+}

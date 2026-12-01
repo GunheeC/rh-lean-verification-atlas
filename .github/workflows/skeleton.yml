@@ -29,4 +29,13 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: /src/Main.lean
           persist-credentials: false
-      - run: python scripts/skeleton_check.py --g pinned/g --o pinned/o
+      - name: Check out the cited Mathlib sources
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 56a005855ea17e0b0958f73ec801ae140b0a1679
+          path: pinned/mathlib
+          sparse-checkout: Mathlib/NumberTheory
+          persist-credentials: false
+      - run: python scripts/skeleton_check.py --g pinned/g --o pinned/o --mathlib pinned/mathlib
+      - run: python scripts/lib_matching.py --g pinned/g --check
