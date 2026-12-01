@@ -1,0 +1,118 @@
+{
+  "id": "RH.2.D.2",
+  "parent": "RH.2.D",
+  "title": "What admissible data supply to the reduction",
+  "title_ko": "환원에 쓰는 허용 데이터의 구성",
+  "statement_md": "Fix parameters P. A datum D over P packages integer scales, two ranks, a cyclotomic level, weighted places and three primes with congruence and norm conditions. Statements for D assume this whole record. The construction of such records for large inputs is a separate result.",
+  "statement_md_ko": "매개변수 P를 고정한다. P 위의 데이터 D는 정수 크기들, 두 랭크, 원분체의 층, 가중치를 붙인 자리들, 합동식과 노름 조건을 만족하는 세 소수를 한데 묶는다. D에 관한 명제는 이 기록을 통째로 가정한다. 충분히 큰 입력에 대해 이 데이터를 만드는 일은 별도의 존재 정리이다.",
+  "proof_md": "Read the record in dependency order: scales and ranks specify the field, a sparse set specifies the two weights, and these weights and the first two primes determine the window for the third prime. The subsequent definitions turn this fixed input into ranks, prime sums and derivative sizes. The final window bound uses inequalities available before a third prime has been chosen.",
+  "proof_md_ko": "필드의 순서는 의존관계를 따른다. 크기와 랭크로 체가 정해지고 희소 집합으로 두 가중치가 정해진다. 이 가중치와 첫 두 소수에서 세 번째 소수의 구간을 결정한다. 이어지는 정의는 이 입력을 랭크, 소수합, 미분 크기로 옮긴다. 마지막 구간 추정에는 세 번째 소수를 선택하기 전부터 쓸 수 있는 부등식만 들어간다.",
+  "children": [
+    "RH.2.D.2.1",
+    "RH.2.D.2.2",
+    "RH.2.D.2.3",
+    "RH.2.D.2.4",
+    "RH.2.D.2.5",
+    "RH.2.D.2.6",
+    "RH.2.D.2.7",
+    "RH.2.D.2.8"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 77,
+        "line_end": 77,
+        "end_column": 35,
+        "statement_sha256": "baa3d6567121dfaedbefa65dc1a0576a7acf4e03c033cc20d772207eae5e74d7",
+        "role": "record whose fields must be supplied"
+      },
+      {
+        "declaration": "New.Parameters.logLevelMin",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 67,
+        "line_end": 67,
+        "end_column": 110,
+        "statement_sha256": "5c0010cb3ca30e1d72c4270b14d6dc2cf45aeab5f529441fea92f71f87b1d9d8",
+        "role": "lower endpoint used in the record"
+      },
+      {
+        "declaration": "New.Parameters.logLevelMin_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 338,
+        "line_end": 342,
+        "end_column": 57,
+        "statement_sha256": "c7f4533986ae711c2c65a0cc1512272c4e466e2a18051b9fe63ea1ba6cbaaf1d",
+        "role": "bound computable before choosing the third prime"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 22,
+        "line_end": 22,
+        "end_column": 31,
+        "statement_sha256": "38cb8266cd7b069526f5af9944d6b9a77ecd373c0bd4f3f9cbb2d46d569a8cde",
+        "role": "comparison record storing a prime-window existence hypothesis"
+      },
+      {
+        "declaration": "Data.N",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 145,
+        "line_end": 145,
+        "end_column": 5,
+        "statement_sha256": "702ea063fcfd88d9ccb8a2b7acc27e8ede8fb4d7ae1675e86d1308efe8f189af",
+        "role": "chooses an actual level downstream"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 1,
+      "line_end": 46
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

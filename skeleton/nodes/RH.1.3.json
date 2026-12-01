@@ -27,7 +27,8 @@
         "line_start": 217,
         "line_end": 218,
         "end_column": 69,
-        "statement_sha256": "9d655c1b33c7f80b2ec2736001f09d1b00973c21f7ff3098081555b0f8afc105"
+        "statement_sha256": "9d655c1b33c7f80b2ec2736001f09d1b00973c21f7ff3098081555b0f8afc105",
+        "role": "Principal statement for this reading step — eventually_abs_primeRemainder_le."
       },
       {
         "declaration": "New.eventually_norm_logDerivMean_div_le",
@@ -35,7 +36,8 @@
         "line_start": 178,
         "line_end": 181,
         "end_column": 47,
-        "statement_sha256": "ed0826db2460de061467807181e8bd421728320241c5adbe1dafb8951e741a9c"
+        "statement_sha256": "ed0826db2460de061467807181e8bd421728320241c5adbe1dafb8951e741a9c",
+        "role": "Supporting definition or intermediate estimate used in the argument — eventually_norm_logDerivMean_div_le."
       },
       {
         "declaration": "New.tendsto_primeRemainder",
@@ -43,7 +45,8 @@
         "line_start": 233,
         "line_end": 234,
         "end_column": 47,
-        "statement_sha256": "13cd149691900ae09e9c9cf871e2efb7eb1dacefbed5b642f32d6205c7f72c60"
+        "statement_sha256": "13cd149691900ae09e9c9cf871e2efb7eb1dacefbed5b642f32d6205c7f72c60",
+        "role": "Supporting definition or intermediate estimate used in the argument — tendsto_primeRemainder."
       }
     ],
     "G-compact": null
@@ -91,5 +94,12 @@
   "lib_inputs": [
     "New.eventually_norm_logDeriv_entireL_le",
     "New.eventually_abs_le_inv_pow_of_transform"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+      "line_start": 148,
+      "line_end": 237
+    }
   ]
 }

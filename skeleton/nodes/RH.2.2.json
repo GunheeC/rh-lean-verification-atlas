@@ -1,0 +1,89 @@
+{
+  "id": "RH.2.2",
+  "parent": "RH.2",
+  "title": "Compare one family and cancel the main term",
+  "title_ko": "같은 벡터족의 상·하계에서 주항 소거하기",
+  "statement_md": "For fixed D put H = mainAmount, R = totalRemainder, m = number of lifts, E = fa(log b)⁴ and I = 10 log(1+2b²)·fa(log b)³. Here f counts infinite places and a is the long order. If y is the selected family of n vectors and d is the target dimension, its log squared covolume is bounded by n(H−mR+E) and its index by dI. These bounds give mR ≤ fa(log b)⁵. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:114–156`)",
+  "statement_md_ko": "자료 D를 고정하고 H를 주량, R을 총나머지, m을 올림 횟수라 하자. 무한 자리 수 f와 긴 차수 a에 대해 E=fa(log b)⁴, I=10 log(1+2b²)·fa(log b)³이다. 고른 n개 벡터의 로그 제곱 공변부피 상계는 n(H−mR+E), 지수 상계는 dI이다(d는 표적 차원). 이로부터 mR ≤ fa(log b)⁵를 얻는다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:114–156`)",
+  "proof_md": "Hadamard applied at each conjugate gives the covolume bound. For the index use A(b) and the count in B. C now gives d(H−3E) ≤ n(H−mR+E)+2dI. Since H+E ≥ 0 and n ≤ d, subtraction yields n·mR ≤ d(4E+2I). The scale bound 4/b² ≤ 1/2 gives 0 < d ≤ 2n. Replace the error by its absolute value and use |2(4E+2I)| ≤ fa(log b)⁵ before cancelling n. No sign is needed for R. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:114–156`)",
+  "proof_md_ko": "각 켤레에서 아다마르 부등식을 쓰면 공변부피 상계가 나온다. 지수에는 A(b)와 B의 개수 상계를 쓴다. C를 적용하면 d(H−3E) ≤ n(H−mR+E)+2dI이다. H+E ≥ 0과 n ≤ d로부터 n·mR ≤ d(4E+2I)가 따른다. 척도 조건 4/b² ≤ 1/2로 0 < d ≤ 2n이다. 오차의 절댓값을 취한 뒤 |2(4E+2I)| ≤ fa(log b)⁵를 대입하고 n으로 나눈다. R의 부호는 가정하지 않는다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:114–156`)",
+  "children": [
+    "RH.2.1",
+    "RH.2.8",
+    "RH.2.11",
+    "RH.2.A",
+    "RH.2.C",
+    "RH.2.T"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.star_inequality",
+        "path": "grh/src/New/Reduction/MainInequality.lean",
+        "line_start": 87,
+        "line_end": 88,
+        "end_column": 53,
+        "statement_sha256": "4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362",
+        "role": "Parent theorem; lines 114–156 compare bounds on the same family."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "star_inequality",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 121,
+        "line_end": 121,
+        "end_column": 84,
+        "statement_sha256": "672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c",
+        "role": "Same final budget; compact bounds the loss in the unfilled dimensions using a separate crude estimate."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra",
+    "lattices/geometry of numbers"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/MainInequality.lean",
+      "line_start": 114,
+      "line_end": 156
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

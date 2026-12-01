@@ -1,0 +1,120 @@
+{
+  "id": "RH.2.D.3.4",
+  "parent": "RH.2.D.3",
+  "title": "Tame characters and the support of a twist",
+  "title_ko": "순분기 지표와 꼬임의 지지집합",
+  "statement_md": "For admissible D over the CM field E, a tame character is an automorphic character of U(1) with archimedean weight zero and residue-field characters ψ_w trivial off a finite set Q. Conjugation takes Q away from Q, and the product of the residue cardinalities at Q is coprime to MN. A twist also requires ψ_w≠1 at every w in Q.",
+  "statement_md_ko": "CM 체 E 위 허용 자료에서 순분기 지표는 무한소 무게가 0인 U(1)의 보형 지표와 유한집합 Q 밖에서 자명한 잉여체 지표 ψ_w들로 이루어진다. Q와 그 켤레는 서로소인 집합이며 Q의 잉여체 크기의 곱은 MN과 서로소이다. 꼬임에는 Q의 모든 w에서 ψ_w≠1을 추가한다.",
+  "proof_md": "These are defining fields. Forgetting nontriviality sends a twist to a tame character. The identity has Q empty and all local components trivial; the norm product is then 1 and the disjointness and nontriviality requirements hold vacuously.",
+  "proof_md_ko": "비자명성 조건을 잊으면 꼬임에서 순분기 지표를 얻는다. 항등 지표에서는 Q가 공집합이고 각 국소 성분이 자명하다. 따라서 노름 곱은 1이고 켤레에 대한 조건과 Q 위의 비자명성 조건은 공허하게 성립한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.TameChar",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 260,
+        "line_end": 260,
+        "end_column": 18,
+        "statement_sha256": "3e7b4d8aa66df66f1d36eb8f304f9d175d79621a79d42c02959f71811be005da",
+        "role": "Stores zero weight, residue characters and support restrictions."
+      },
+      {
+        "declaration": "New.Data.TameChar.normQ",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 277,
+        "line_end": 277,
+        "end_column": 58,
+        "statement_sha256": "08ce07fc88ea1a0e99d4ec8b7ce0c4c164f951d8f88d777b318c17265c2d0d43",
+        "role": "Defines the product of place norms."
+      },
+      {
+        "declaration": "New.Data.Twist",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 281,
+        "line_end": 281,
+        "end_column": 34,
+        "statement_sha256": "6298851460cd79e4822d2033fc24551159616ed916df7f87321d5c5d43749b76",
+        "role": "Requires nontrivial tame parts on the chosen set."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.TameChar",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 186,
+        "line_end": 186,
+        "end_column": 18,
+        "statement_sha256": "3e7b4d8aa66df66f1d36eb8f304f9d175d79621a79d42c02959f71811be005da",
+        "role": "Compact packages the same support, conjugation and coprimality data."
+      },
+      {
+        "declaration": "Data.Twist",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 199,
+        "line_end": 199,
+        "end_column": 34,
+        "statement_sha256": "6298851460cd79e4822d2033fc24551159616ed916df7f87321d5c5d43749b76",
+        "role": "Adds the nontriviality axiom on the support."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts"
+  ],
+  "edition_notes_md": "G source: New.Data.TameChar (grh/src/New/Reduction/Data/LevelAndTwists.lean:260), New.Data.TameChar.normQ (grh/src/New/Reduction/Data/LevelAndTwists.lean:277), New.Data.Twist (grh/src/New/Reduction/Data/LevelAndTwists.lean:281). The associated local derivations and instances are in grh/src/New/Reduction/Data/LevelAndTwists.lean:255–302.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+      "line_start": 255,
+      "line_end": 302
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.TameChar and the local argument, grh/src/New/Reduction/Data/LevelAndTwists.lean:255–302",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L260"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

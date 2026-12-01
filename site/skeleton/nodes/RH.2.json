@@ -1,0 +1,128 @@
+{
+  "id": "RH.2",
+  "title": "The main inequality",
+  "title_ko": "주부등식",
+  "statement_md": "Fix parameters P and an admissible datum D : Data P. Write m for its number of lifts, f for the number of infinite places, a for the long order, b for the weight scale and R for its signed total remainder. Then mR ≤ fa(log b)⁵. This is a bound for the supplied datum. Constructing D at the required cutoffs is a separate existence step. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:82–88`; `New.Data.totalRemainder`, `grh/src/New/Reduction/PrimeSums.lean:71–73`.)",
+  "statement_md_ko": "매개변수 P와 허용 자료 D : Data P를 고정한다. m은 올림 수, f는 무한 자리 수, a는 긴 차수, b는 가중치 척도, R은 이 자료의 부호 있는 총나머지다. 그러면 mR ≤ fa(log b)⁵이다. 필요한 절단점에서 이러한 D를 구성하는 것은 별도의 존재 단계다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:82–88`; `New.Data.totalRemainder`, `grh/src/New/Reduction/PrimeSums.lean:71–73`.)",
+  "proof_md": "Use B to choose few translates whose images fill at least (1−4/b²) of the target dimension d. A(a) supplies a spanning set of short integral source forms. Select a basis of size n from their translated images. Let H be the main amount, E=fa(log b)⁴ and I=10 log(1+2b²) fa(log b)³. Hadamard and A(b) give bounds n(H−mR+E) on the log squared covolume and dI on the index. C bounds their combination below by d(H−3E), with coefficient two on the index. Since n≤d and H+E≥0, this comparison gives n·mR≤d(4E+2I). The scale bounds give d/2≤n, d>0 and |2(4E+2I)|≤fa(log b)⁵. Division by n finishes. A, B and C are statement inputs here. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–156`.)",
+  "children": [
+    "RH.2.A",
+    "RH.2.B",
+    "RH.2.C",
+    "RH.2.D",
+    "RH.2.T",
+    "RH.2.1",
+    "RH.2.2",
+    "RH.2.3",
+    "RH.2.4",
+    "RH.2.5",
+    "RH.2.6",
+    "RH.2.7",
+    "RH.2.8",
+    "RH.2.9",
+    "RH.2.10",
+    "RH.2.11",
+    "RH.2.12",
+    "RH.2.13",
+    "RH.2.14",
+    "RH.2.15",
+    "RH.2.16",
+    "RH.2.17",
+    "RH.2.18"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.star_inequality",
+        "path": "grh/src/New/Reduction/MainInequality.lean",
+        "line_start": 87,
+        "line_end": 88,
+        "end_column": 53,
+        "statement_sha256": "4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362",
+        "role": "G main inequality for a supplied admissible datum D. Its existence is a separate branch."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "star_inequality",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 121,
+        "line_end": 121,
+        "end_column": 84,
+        "statement_sha256": "672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c",
+        "role": "Compact final inequality in budget units; controls the missing dimensions by a separate absolute estimate."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: no O declaration identified with this admissible-data remainder and error term."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "edition_notes_md": "The parameters are described with `New.Data.span_short_integralRamified_eq_top` (grh/src/New/Reduction/ShortAndEnough.lean:241–254). G calls the remainder `New.Data.totalRemainder` (grh/src/New/Reduction/PrimeSums.lean:73). Its `New.star_inequality` combines the short forms, their spanning dimension and the lower bound for long forms (grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). In G-compact, `star_inequality` reads m·remainder ≤ (log b)²·budget, with budget = f·a·(log b)³ (grh-compact/src/New/Main.lean:117–121).",
+  "edition_notes_md_ko": "매개변수의 뜻은 `New.Data.span_short_integralRamified_eq_top`(grh/src/New/Reduction/ShortAndEnough.lean:241–254)에 설명되어 있다. G에서 나머지는 `New.Data.totalRemainder`(grh/src/New/Reduction/PrimeSums.lean:73)이다. G의 `New.star_inequality`는 짧은 형식, 이들이 생성하는 공간의 차원, 긴 형식의 하계를 결합한다(grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). G-compact의 `star_inequality`는 m·remainder ≤ (log b)²·budget이며 budget = f·a·(log b)³이다(grh-compact/src/New/Main.lean:117–121).",
+  "fields": [
+    "lattices/geometry of numbers",
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "proof_md_ko": "B에서 표적 차원 d의 (1−4/b²) 이상을 생성하는 소수의 평행이동을 고른다. A(a)가 주는 짧은 정수 원형식의 생성족을 평행이동한 상에서 n개 기저 벡터를 고른다. H를 주량, E=fa(log b)⁴, I=10 log(1+2b²) fa(log b)³이라 두자. 아다마르 부등식과 A(b)는 로그 제곱 공변부피의 상계 n(H−mR+E)와 지수의 상계 dI를 준다. C는 공변부피 항에 지수의 두 배를 더한 값이 d(H−3E) 이상임을 준다. n≤d, H+E≥0이므로 n·mR≤d(4E+2I)가 된다. 척도 조건으로 d/2≤n, d>0, |2(4E+2I)|≤fa(log b)⁵를 얻고 n으로 나눈다. A·B·C는 이 단계에서 진술을 입력으로 받는다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–156`.)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/MainInequality.lean",
+      "line_start": 5,
+      "line_end": 39
+    },
+    {
+      "path": "grh/src/New/Reduction/MainInequality.lean",
+      "line_start": 56,
+      "line_end": 67
+    },
+    {
+      "path": "grh/src/New/Reduction/MainInequality.lean",
+      "line_start": 82,
+      "line_end": 156
+    }
+  ]
+}

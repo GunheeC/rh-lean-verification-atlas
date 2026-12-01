@@ -1,0 +1,133 @@
+{
+  "id": "RH.1.4.2.5.2.1",
+  "parent": "RH.1.4.2.5.2",
+  "title": "Quadratic prime factorization and norm of a generator",
+  "title_ko": "이차체 소아이디얼 분해와 생성원의 노름",
+  "statement_md": "In K=ℚ(√−d) with the project parameters, if p is prime and p≡1 modulo q₁d, the ideal (p) factors as IJ with both factors of absolute norm p. If IᵢJⱼ=(α), its absolute norm equals α times its conjugate in 𝓞K.",
+  "statement_md_ko": "지정한 합동류의 소수 p에서 (p)는 노름 p인 두 아이디얼의 곱이 된다. 생성원의 켤레곱으로 주 아이디얼의 절대 노름을 읽는다.",
+  "proof_md": "Reduce the congruence modulo d. The quadratic character χK(p) is 1. Choose a finite place over p by New.FinPlace.exists_natCast_mem (grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:286–290). Its norm is p by the quadratic character criterion. In the quadratic factorization theorem the inert alternative would give norm p², impossible for p>1; the other alternative supplies IJ and both norms. The norm of an integral ideal is multiplicative. For a principal ideal in an imaginary quadratic field it is the absolute value of the rational field norm; α times its complex conjugate is already nonnegative. These quadratic-field facts are the named project inputs below.\n\nNew.QuadField.prime_inert_or_eq_mul (grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:574) · New.QuadField.q_eq_iff_chiK_ne_neg_one (grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:499) · New.Parameters.chiK_eq_one_of_modEq_one (grh/src/New/Derivatives/Field/PrimeDecomposition.lean:852) · New.QuadField.absNorm_span_eq_mul_star (grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:194).",
+  "proof_md_ko": "p≡1 mod d이므로 이차 지표값이 1이다. p 위의 자리 노름은 p이고 관성인 경우의 노름 p²와 다르므로 분해 정리의 두 번째 가지를 얻는다. 아이디얼 노름의 곱셈성과 허이차체에서 αᾱ≥0을 사용한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.QuadField.prime_inert_or_eq_mul",
+        "path": "grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+        "line_start": 574,
+        "line_end": 578,
+        "end_column": 88,
+        "statement_sha256": "e66babf100da9c9ed25789b59a5a242a30e321ec582ba0b529a6e2d66b2c8e78",
+        "role": "Prime decomposition in the imaginary quadratic field; its norm-p branch is used."
+      },
+      {
+        "declaration": "New.QuadField.q_eq_iff_chiK_ne_neg_one",
+        "path": "grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+        "line_start": 499,
+        "line_end": 500,
+        "end_column": 31,
+        "statement_sha256": "ce928f4aa0174ae9b29b75f80a632dd23d9353e14ed346230befa6eb2314997c",
+        "role": "Character criterion for residue norm p."
+      },
+      {
+        "declaration": "New.Parameters.chiK_eq_one_of_modEq_one",
+        "path": "grh/src/New/Derivatives/Field/PrimeDecomposition.lean",
+        "line_start": 852,
+        "line_end": 852,
+        "end_column": 89,
+        "statement_sha256": "54e178233d5a650f40551bca21bc48be0b552969c1f683e9c03f8e89a1ed1cf2",
+        "role": "Character of the residue class one."
+      },
+      {
+        "declaration": "New.QuadField.absNorm_span_eq_mul_star",
+        "path": "grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+        "line_start": 194,
+        "line_end": 195,
+        "end_column": 58,
+        "statement_sha256": "75452c184e3229cd09fc22b940cde6cce4eba7e35d24b136048ba3e1d9c5e695",
+        "role": "Norm of a principal ideal as a conjugate product."
+      },
+      {
+        "declaration": "New.FinPlace.exists_natCast_mem",
+        "path": "grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+        "line_start": 286,
+        "line_end": 286,
+        "end_column": 73,
+        "statement_sha256": "ba626b909b80ad78b69f3568bf4c9850b00aeadd515b9dd6964c9c91cdb688c2",
+        "role": "Every rational prime lies below some finite place of K; supplies the initial place in the factorization."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_data",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "The finite-place factorization, comparison of norms, and cross-class step occur in exists_data:78–83,99."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.QuadField.prime_inert_or_eq_mul",
+    "New.QuadField.q_eq_iff_chiK_ne_neg_one",
+    "New.QuadField.absNorm_span_eq_mul_star",
+    "New.FinPlace.exists_natCast_mem"
+  ],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project lemma used at the stated interface: New.QuadField.prime_inert_or_eq_mul",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean#L574-L578"
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 337,
+      "line_end": 352
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

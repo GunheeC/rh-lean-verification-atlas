@@ -23,7 +23,8 @@
         "line_start": 363,
         "line_end": 366,
         "end_column": 59,
-        "statement_sha256": "189e9ce7f004cb14cd9f85ae5329dbd6ad58edcf0241d4f8ddbf69dbe1f8ff12"
+        "statement_sha256": "189e9ce7f004cb14cd9f85ae5329dbd6ad58edcf0241d4f8ddbf69dbe1f8ff12",
+        "role": "Principal statement for this reading step — tendsto_sub_mul_logDerivMean."
       },
       {
         "declaration": "New.tendsto_logDerivMean_residue",
@@ -31,7 +32,8 @@
         "line_start": 387,
         "line_end": 391,
         "end_column": 32,
-        "statement_sha256": "57439cc6133434a0c9b9ee0649eee22e162851d950696bc4eef082a3cf339800"
+        "statement_sha256": "57439cc6133434a0c9b9ee0649eee22e162851d950696bc4eef082a3cf339800",
+        "role": "Supporting definition or intermediate estimate used in the argument — tendsto_logDerivMean_residue."
       }
     ],
     "G-compact": [
@@ -81,5 +83,12 @@
   "machine_computation": false,
   "lib_inputs": [
     "New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 358,
+      "line_end": 403
+    }
   ]
 }

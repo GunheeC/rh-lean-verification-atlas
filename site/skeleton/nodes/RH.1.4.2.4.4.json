@@ -1,0 +1,92 @@
+{
+  "id": "RH.1.4.2.4.4",
+  "parent": "RH.1.4.2.4",
+  "title": "The specified tuple and its dependent fields",
+  "title_ko": "주어진 튜플과 지수에 의존하는 성분",
+  "statement_md": "IsAdmissibleData is the conjunction of least-rank, tower exponent, least-multiple, class, size and sparsity conditions, prime size and residue conditions, injectivity of the two-prime list, and two norm identities, including the log interval for N with the prescribed weights. HasFields asserts eleven identifications of the resulting Data fields with the supplied values.",
+  "statement_md_ko": "허용 튜플 조건과 구조 성분의 일치는 서로 다른 명제이다. 뒤 조건은 열한 성분을 지정하고, 두 성분의 형은 탑 지수에 의존한다.",
+  "proof_md": "To use these predicates, verify each field independently. The five natural-number scales and ranks x,x₁,b,m,r and the tower exponent s use ordinary equality; the two-prime function g, its norm generator α and N use ordinary equality as well. T and β live respectively in a finite-set type on the places of E(s) and in the integers of E(s); after identifying the exponent these are same-type equalities. In the record they are stated as heterogeneous equality. The weight entering N is b on T and the natural-number quotient xb/⌊exp W⌋ off T.\n\nNew.Parameters.IsAdmissibleData (grh/src/New/Reduction/Data/Existence.lean:552) · New.Data.HasFields (grh/src/New/Reduction/Data/Existence.lean:593).",
+  "proof_md_ko": "T와 β를 비교하려면 먼저 탑 지수 s를 같게 해야 한다. 나머지 아홉 성분에는 보통 등식을 쓴다. N의 로그 범위는 T 안팎에서 정해지는 동일한 정수 가중치를 사용한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.IsAdmissibleData",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 552,
+        "line_end": 553,
+        "end_column": 98,
+        "statement_sha256": "8fe89323db0e9f7238ab65125fd4c88da86788a66b5393094f34ff6aae71600c",
+        "role": "Admissible tuple, including weights in the last interval."
+      },
+      {
+        "declaration": "New.Data.HasFields",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 593,
+        "line_end": 594,
+        "end_column": 98,
+        "statement_sha256": "68f2e6c2bea3f3f8db78105556bb784b53631b211a57f8aac278afe1700ba8fa",
+        "role": "Component matching; two heterogeneous equalities."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: no separate declaration with this interface identified in DataExist.lean; the real-scale construction is embedded in exists_data (lines 49–108)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.Parameters.IsAdmissibleData",
+    "url": null
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 545,
+      "line_end": 617
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

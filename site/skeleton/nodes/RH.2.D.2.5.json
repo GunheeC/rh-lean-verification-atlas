@@ -1,0 +1,140 @@
+{
+  "id": "RH.2.D.2.5",
+  "parent": "RH.2.D.2",
+  "title": "The prime sum and the cost of a direction",
+  "title_ko": "소수합과 한 방향의 비용",
+  "statement_md": "Let a=xb and let κ denote the weights. For real y and a place σ put S(y,σ)=Σ_{1≤ν≤a} Λ(ν)(1−χ_K(ν))·max(y/ν−κ(placeOfInt(−ν)·σ),0). Set J(j)=log(j!)+j log(M/Ω). The direction amount is Σσ[J(κ(σ))−S(κ(σ),σ)].",
+  "statement_md_ko": "a=xb, κ는 가중치라 하자. 실수 y와 자리 σ에 대하여 S(y,σ)=Σ_{1≤ν≤a} Λ(ν)(1−χ_K(ν))·max(y/ν−κ(placeOfInt(−ν)·σ),0)라 놓는다. J(j)=log(j!)+j log(M/Ω)라 쓰면 한 방향의 양은 Σσ[J(κ(σ))−S(κ(σ),σ)]이다.",
+  "proof_md": "The summation is over natural numbers in a closed interval; the von Mangoldt coefficient selects prime powers. Apply the minus sign to the integer ν before taking its place. A nonunit gives the identity, so in this case the subtracted weight is κ(σ). Only a positive difference contributes. At each place use its own κ(σ) as both the derivative order and the argument y. Keep the accompanying error unit f a (log b)³ as a separate quantity.",
+  "proof_md_ko": "합은 닫힌 구간의 자연수를 돌며 폰 망골트 계수가 소수 거듭제곱을 골라낸다. ν에 음의 부호를 붙인 후에 그 자리를 취한다. 비단원이면 항등 자리가 되어 빼는 가중치는 κ(σ)이다. 차이가 양수일 때만 항이 기여한다. 각 자리에서 그 자체의 κ(σ)를 미분 차수와 y의 값 양쪽에 쓴다. 이와 별도로 오차 단위 f a (log b)³을 정의한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.directionAmount",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 264,
+        "line_end": 264,
+        "end_column": 25,
+        "statement_sha256": "7f7ffdd601d33e428c25f89549e1cc3c953aea89bd8ae9f9c8bbd42426ec1c94",
+        "role": "aggregate derivative size less prime sum"
+      },
+      {
+        "declaration": "New.Data.primeSum",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 251,
+        "line_end": 251,
+        "end_column": 40,
+        "statement_sha256": "67a4cf4c3f2f9628157243b741178654f790e06014b526f083ceb4a4933b738a",
+        "role": "prime sum with positive part and negative integer label"
+      },
+      {
+        "declaration": "New.Data.errorUnit",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 255,
+        "line_end": 255,
+        "end_column": 22,
+        "statement_sha256": "e3fe58fb8a6e7906a6613d3f45d065e88d8a4b49b5940c19685999a51dc70906",
+        "role": "error unit"
+      },
+      {
+        "declaration": "New.Data.jetSize",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 259,
+        "line_end": 259,
+        "end_column": 27,
+        "statement_sha256": "a5329fac38f3d4cc74780d1ab79c430852c67da6a55bfadc8be27b70403b5c12",
+        "role": "archimedean jet expression"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.primeSum",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 138,
+        "line_end": 138,
+        "end_column": 15,
+        "statement_sha256": "61a5a9ca178f3d8b6d1b9d17e716748d16a695ada546608ae89fb595d286eca6",
+        "role": "uses nominal weights"
+      },
+      {
+        "declaration": "Data.budget",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 143,
+        "line_end": 143,
+        "end_column": 13,
+        "statement_sha256": "1c85f98c449a72e16115a2ef9c5e5866d68a6351240ca75b75959988ab3eddfe",
+        "role": "budget"
+      },
+      {
+        "declaration": "Data.jetSize",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 147,
+        "line_end": 147,
+        "end_column": 11,
+        "statement_sha256": "19e379c9d5914b593007fe0b192a94fe962fe6e2b70d2b8d197c24c16cb787f0",
+        "role": "jet size with reciprocal normalization"
+      },
+      {
+        "declaration": "Data.dirCost",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 151,
+        "line_end": 151,
+        "end_column": 11,
+        "statement_sha256": "20f534cf14fb88872d1b9afeb36e9f446e90217eba8219bea24e96ca6634efba",
+        "role": "compact cost evaluates jet at shifted w₀ and prime sum at nominal weight"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 248,
+      "line_end": 270
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Data.directionAmount; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L264"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

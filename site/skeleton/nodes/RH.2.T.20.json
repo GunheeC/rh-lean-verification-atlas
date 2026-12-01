@@ -1,0 +1,104 @@
+{
+  "id": "RH.2.T.20",
+  "parent": "RH.2.T",
+  "title": "Two integrality tests for one local determinant",
+  "title_ko": "두 국소 정수성 검사로 한 행렬식 억제",
+  "statement_md": "Fix ι over ℓ, its conjugate, and a twist allowed at ℓ. Assume y has a carrying matrix of loss a at each identification and γ times each added lifted vector is integral at both. If there are n′ added vectors, the local norm of (|γ|²)ⁿ′ times the combined lifted Gram determinant is at most exp(2a log ℓ).",
+  "statement_md_ko": "ℓ 위의 동형 ι와 그 켤레, 그리고 ℓ에서 허용되는 꼬임을 고정한다. y에는 양쪽에서 각각 손실 a의 행렬이 있고 γ를 곱한 보조 올림은 양쪽 격자에 속한다고 하자. 보조 벡터가 n′개이면 결합된 올림의 그람 행렬식에 (|γ|²)ⁿ′를 곱한 국소 노름은 exp(2a log ℓ) 이하이다.",
+  "proof_md": "At each identification adjoin the block γI to its carrying matrix u, obtaining v with det v=det(u)γⁿ′. For v at ι and v′ at its conjugate, inner products of the transformed rows are integral by the allowed-twist pairing axiom. The imported determinant-of-pairings lemma gives |ῑ(det v′)|·|ι(Gram)|·|ι(det v)|≤1. Each of the two u determinants has norm ≥exp(−a log ℓ). Expanding the block determinants and using conj(γ)γ=|γ|² gives exactly two losses of a log ℓ. (New.TwistedLattice.norm_det_mul_det_gram_le_one, grh/src/New/Reduction/Lattices/TwistedLattice.lean:375)",
+  "proof_md_ko": "각 동형에서 행렬 u에 γI 블록을 붙여 det v=det(u)γⁿ′인 v를 만든다. ι 쪽 v와 켤레 쪽 v′로 변환된 행들 사이의 내적은 허용 꼬임의 쌍 조건으로 정수적이다. 가져온 행렬식 보조정리로 |ῑ(det v′)|·|ι(Gram)|·|ι(det v)|≤1이다. 두 u 행렬식의 노름은 각각 exp(−a log ℓ) 이상이다. 블록 행렬식을 전개하고 conj(γ)γ=|γ|²를 쓰면 a log ℓ의 손실이 정확히 두 번 생긴다. (New.TwistedLattice.norm_det_mul_det_gram_le_one, grh/src/New/Reduction/Lattices/TwistedLattice.lean:375)",
+  "children": [
+    "RH.2.T.18"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice.norm_det_mul_det_gram_le_one",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 375,
+        "line_end": 379,
+        "end_column": 103,
+        "statement_sha256": "15c9763ecce3599b22a1408137fe1d1d86a7e53a18d70735fbdbb44704badcde",
+        "role": "Takes a determinant after integral pairings."
+      },
+      {
+        "declaration": "New.TwistedLattice.exists_matrix_elim_mem_lattice",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 388,
+        "line_end": 395,
+        "end_column": 90,
+        "statement_sha256": "31c4b54e646182836cacbc9835b96233e7ad4d2fe8765f5d775c81df2daefa28",
+        "role": "Appends the scalar block to obtain integral rows."
+      },
+      {
+        "declaration": "New.TwistedLattice.norm_pow_mul_det_gram_le",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 412,
+        "line_end": 420,
+        "end_column": 34,
+        "statement_sha256": "f3256f492dfd79a3e879314589e29f26b1b1fd3a8545a507e0530157c5e8d9e4",
+        "role": "Uses both determinant lower bounds."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "one_determinant",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 129,
+        "line_end": 136,
+        "end_column": 105,
+        "statement_sha256": "eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7",
+        "role": "Compact derives a related two-identification pairing estimate inside its volume-ratio theorem."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.norm_det_mul_det_gram_mul_det_le_one (grh/src/Lib/General/LinearAlgebra/GramDeterminant.lean:77)"
+  ],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 368,
+      "line_end": 443
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

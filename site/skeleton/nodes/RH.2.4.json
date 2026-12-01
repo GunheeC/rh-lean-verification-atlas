@@ -1,0 +1,119 @@
+{
+  "id": "RH.2.4",
+  "parent": "RH.2",
+  "title": "Define the main amount and signed remainder",
+  "title_ko": "주량과 부호 있는 나머지 정의",
+  "statement_md": "For fixed D let κ(τ) be the weight at the infinite place τ, f the number of such places, a the long order, m the number of lifts and k the source rank. Define H=mk·directionAmount and s₀=a(log a−Στ log κ(τ)/f+c₁), where c₁=Re(logDerivMean d 1 1). The signed remainder is R=Στ∈Φa(primeSum(a,τ)−s₀), where Φa is the selected set of a-places. (`New.Data.mainAmount`, `grh/src/New/Reduction/PrimeSums.lean:53–73`)",
+  "statement_md_ko": "고정한 D에서 κ(τ)는 무한 자리 τ의 가중치, f는 그 자리 수, a는 긴 차수, m은 올림 수, k는 원공간의 랭크다. H=mk·directionAmount, s₀=a(log a−Στ log κ(τ)/f+c₁)로 두고 c₁=Re(logDerivMean d 1 1)라 한다. 지정된 a-자리 집합 Φa에서 부호 있는 총나머지는 R=Στ∈Φa(primeSum(a,τ)−s₀)이다. (`New.Data.mainAmount`, `grh/src/New/Reduction/PrimeSums.lean:53–73`)",
+  "proof_md": "Read the three definitions in order. The logarithmic average uses every infinite place, whereas the final subtraction uses only Φa. The summands of R carry their signs. (`New.Data.mainAmount`, `grh/src/New/Reduction/PrimeSums.lean:53–73`)",
+  "proof_md_ko": "세 정의를 순서대로 전개한다. 로그 평균에는 모든 무한 자리가 들어가지만 마지막 뺄셈은 Φa에 대해서만 합산한다. R의 각 항에는 부호가 남는다. (`New.Data.mainAmount`, `grh/src/New/Reduction/PrimeSums.lean:53–73`)",
+  "children": [
+    "RH.2.D"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.mainAmount",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 62,
+        "line_end": 62,
+        "end_column": 20,
+        "statement_sha256": "2b3c03820ecb43e02eb1f64c552ffc83865551703eade1a8cbfe8f20738e08e6",
+        "role": "Main height amount."
+      },
+      {
+        "declaration": "New.Data.mainPrimeSum",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 68,
+        "line_end": 68,
+        "end_column": 22,
+        "statement_sha256": "5422c54d11e304c72a52ef5a64627df803cbd2eb7115bae1ab29f7e555c4e4d4",
+        "role": "Centering term for one place."
+      },
+      {
+        "declaration": "New.Data.totalRemainder",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 73,
+        "line_end": 73,
+        "end_column": 24,
+        "statement_sha256": "a7de13e2525cbda9fc9777d6049c366ad248477c466c5f1efea7c13c6930ead8",
+        "role": "Signed remainder summed over a-places."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.mainHeight",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 32,
+        "line_end": 32,
+        "end_column": 33,
+        "statement_sha256": "ab38e7278edbac7749a64d02122727fcc7dbd92819e50d3d1ac523ef746016fc",
+        "role": "Compact main height."
+      },
+      {
+        "declaration": "Data.mainAsk",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 36,
+        "line_end": 36,
+        "end_column": 30,
+        "statement_sha256": "654a2569d7c90e55421a70acd46934bd2064f5b2a1b27869bfd741f1d90bcc3a",
+        "role": "Compact centering uses a different period constant."
+      },
+      {
+        "declaration": "Data.remainder",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 42,
+        "line_end": 42,
+        "end_column": 32,
+        "statement_sha256": "737eb14037630ec27285df31c7c24ff29bbd451b719b492f2ccb2f7922c8c02b",
+        "role": "Compact signed sum over the tops."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/PrimeSums.lean",
+      "line_start": 53,
+      "line_end": 73
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

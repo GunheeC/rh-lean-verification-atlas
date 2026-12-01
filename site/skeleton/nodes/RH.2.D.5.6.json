@@ -1,0 +1,121 @@
+{
+  "id": "RH.2.D.5.6",
+  "parent": "RH.2.D.5",
+  "title": "Bounding the tower degree, prime product and half-gap",
+  "title_ko": "탑 차수·소수 곱·반간격의 크기",
+  "statement_md": "For admissible D let s be the tower exponent, C the fixed constant, f the number of infinite places, and n(j)=k+j(t+1). The tower degree is between x¹¹ and x¹¹(log b)^(1/5); f has the same lower bound with an extra factor exp(C) allowed upstairs. Moreover x^(11/2)≤n(m)≤exp(12)x^(11/2), b²⁰≤M≤b²², and x⁴⁰≤Δ/2≤exp(25)x⁴⁰.",
+  "statement_md_ko": "허용 자료의 탑 지수를 s, 고정 상수를 C, 무한소점 수를 f라 하고 n(j)=k+j(t+1)라 두자. 탑 차수는 x¹¹ 이상, x¹¹(log b)^(1/5) 이하이다. f의 하계는 같고 상계에는 exp(C)가 더 곱해진다. 또 x^(11/2)≤n(m)≤exp(12)x^(11/2), b²⁰≤M≤b²², x⁴⁰≤Δ/2≤exp(25)x⁴⁰이다.",
+  "proof_md": "Write the tower degree as 3^(⌊log₃ s⌋+5)2ˢ: the power of two equals m²² and 3^⌊log₃ s⌋≤s+1. Multiply by φ(q₀)≤C for f, which also bounds any subset of its places. Substitute the rank estimates in n(m). Multiply b¹⁰≤pᵢ≤b¹¹ twice for M. Since Δ/2=r⁸, raising the rank bounds to power eight gives the half-gap bounds and Δ≤exp(27)x⁴⁰. Finally a=xb, the distinguished weight b and the other weight a/x₁ have exact exponents log b+log x, log b and log b+log x−log x₁ respectively.",
+  "proof_md_ko": "탑 차수를 3^(⌊log₃ s⌋+5)2ˢ로 쓴다. 2ˢ=m²²이며 3^⌊log₃ s⌋≤s+1이다. φ(q₀)≤C를 곱해 f의 상계를 얻고 부분집합의 원소 수도 제한한다. n(m)에는 차원 상계를 넣고, M에는 b¹⁰≤pᵢ≤b¹¹을 두 번 곱한다. Δ/2=r⁸이므로 r 경계를 8제곱하면 반간격의 범위와 Δ≤exp(27)x⁴⁰을 얻는다. a=xb, 지정 무게 b, 다른 무게 a/x₁의 정확한 지수는 각각 log b+log x, log b, log b+log x−log x₁이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.M_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 508,
+        "line_end": 508,
+        "end_column": 63,
+        "statement_sha256": "e4d2ec370bcf051e0f09338827f3f8acc4d5ef947c8decb6759d4127cff17841",
+        "role": "Multiplies the two auxiliary-prime windows."
+      },
+      {
+        "declaration": "New.Data.scale_inequalities",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 77,
+        "line_end": 82,
+        "end_column": 36,
+        "statement_sha256": "84cce5f92c4a253f3ab24b2eae8fbaf23d6cae0b82cc31af48f471b6006412e1",
+        "role": "Supplies the separation that absorbs constants in the tower and degree estimates."
+      },
+      {
+        "declaration": "New.Data.cast_offWeight",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 96,
+        "line_end": 96,
+        "end_column": 57,
+        "statement_sha256": "51f78bc530539c4723c3b210cc946275128f357aea7bf5409078391c2fefaab5",
+        "role": "Makes the smaller base weight an exact quotient."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.card_infinitePlace_E",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 168,
+        "line_end": 169,
+        "end_column": 29,
+        "statement_sha256": "daf53342971e41ea32fa4155ab907eb3edce73d2f0d2c4a9848d8a29c2830e52",
+        "role": "Gives the compact degree formula for the infinite places."
+      },
+      {
+        "declaration": "Data.roundUp_mem_Icc",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 169,
+        "line_end": 169,
+        "end_column": 83,
+        "statement_sha256": "c65e70b2534dbf4dca30385037a5daf5bec5cee08e1fb9f24d42e87850a99a98",
+        "role": "Compact rounds the cutoffs and weights; G uses exact values for a and the off-place weight."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.M_mem_Icc (grh/src/New/Reduction/Data/Magnitudes.lean:508), New.Data.scale_inequalities (grh/src/New/Reduction/Data/Magnitudes.lean:77), New.Data.cast_offWeight (grh/src/New/Reduction/Data/Magnitudes.lean:96). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:462–545.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 462,
+      "line_end": 545
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.M_mem_Icc and the local argument, grh/src/New/Reduction/Data/Magnitudes.lean:462–545",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L508"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

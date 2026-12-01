@@ -1,0 +1,104 @@
+{
+  "id": "RH.2.D.1.4",
+  "parent": "RH.2.D.1",
+  "title": "Irreducibility over the quadratic subfield",
+  "title_ko": "이차 부분체 위에서의 기약성",
+  "statement_md": "The q₁-th cyclotomic polynomial is irreducible over K. There is a chosen ℚ-embedding of E in ℚ(ζ_{q₁d}); E/ℚ and E/K are abelian Galois and E is totally complex.",
+  "statement_md_ko": "q₁차 원분다항식은 K 위에서 기약이다. E에서 ℚ(ζ_{q₁d})로 가는 ℚ-매장을 택할 수 있다. E/ℚ와 E/K는 아벨 갈루아 확장이고 E는 완전 허체이다.",
+  "proof_md": "Embed K into M=ℚ(ζ_d) using the project’s quadratic Gauss-sum embedding. L=M(ζ_{q₁}) contains primitive roots of coprime orders d and q₁, giving [L:ℚ] ≥ φ(d)φ(q₁). Cancel [M:ℚ]=φ(d). The minimal polynomial of ζ_{q₁} over M has degree [L:M] and divides the monic cyclotomic polynomial of degree φ(q₁), so they agree. Irreducibility descends to K. In the ambient cyclotomic field, raise its generator to q₁ and to d to obtain the two required roots. The splitting-field lift embeds E there; abelianness descends from the ambient field and total complexity follows from K.",
+  "proof_md_ko": "프로젝트의 이차 가우스 합 매장으로 K를 M=ℚ(ζ_d)에 넣는다. L=M(ζ_{q₁})에는 서로소인 위수 d와 q₁의 원시근이 있으므로 [L:ℚ] ≥ φ(d)φ(q₁)이다. [M:ℚ]=φ(d)를 소거한다. ζ_{q₁}의 M 위 최소다항식은 차수가 [L:M]이고 차수 φ(q₁)의 일계수 원분다항식을 나누므로 둘은 같다. 기약성은 K로 내려간다. 상위 원분체의 생성근을 각각 q₁승, d승하면 필요한 두 근을 얻는다. 분해체의 매장으로 E를 넣으면 아벨성이 내려오고, K를 포함하므로 E에는 실매장이 없다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.irreducible_cyclotomic",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 211,
+        "line_end": 211,
+        "end_column": 70,
+        "statement_sha256": "257880a5ee04ca35d1670ace2c26c3bce85b8cd01c44252f19908928c7734428",
+        "role": "minimal-polynomial argument over the larger base"
+      },
+      {
+        "declaration": "New.Parameters.toCycloField",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 236,
+        "line_end": 236,
+        "end_column": 91,
+        "statement_sha256": "96abc736c7c008432e910b6294aaa56514bcdf8edb8d9505b26a98493bf72e1c",
+        "role": "explicit ambient embedding and following field instances"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.irreducible_cyclotomic",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 92,
+        "line_end": 92,
+        "end_column": 70,
+        "statement_sha256": "204dfac858266ac0738f4a199e0b74906915578f1b9ef64ff23fe1c3bd4ce203",
+        "role": "irreducibility by the same degree bound"
+      },
+      {
+        "declaration": "Parameters.toCycloField",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 104,
+        "line_end": 104,
+        "end_column": 70,
+        "statement_sha256": "f205cba7995a7543b14b7afae73e991014d716efe80d80efdfca7a46909b24b5",
+        "role": "ambient embedding"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 209,
+      "line_end": 249
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.irreducible_cyclotomic; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L211"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "RH.2.D.4.1",
+  "parent": "RH.2.D.4",
+  "title": "Four scale separations and the tower exponent",
+  "title_ko": "네 척도 부등식과 탑 지수",
+  "statement_md": "For admissible D write s for the tower exponent and ℓ₀ for the least power of three strictly above 27s. Then x¹⁰⁰⁰⁰⁰⁰≤x₁, x₁¹⁰⁰⁰⁰⁰⁰≤b, (log x₁)⁶≤log b, (log b)¹⁰⁰≤x, x≤m²≤4x, and x₁^(3ℓ₀²)≤√b.",
+  "statement_md_ko": "허용 자료에서 탑 지수를 s, 27s보다 큰 최소의 3 거듭제곱을 ℓ₀라 하자. x¹⁰⁰⁰⁰⁰⁰≤x₁, x₁¹⁰⁰⁰⁰⁰⁰≤b, (log x₁)⁶≤log b, (log b)¹⁰⁰≤x, x≤m²≤4x이고 x₁^(3ℓ₀²)≤√b이다.",
+  "proof_md": "Exponentiate the log-scale inequalities and square √x≤m≤2√x. The identity s=22(e+1) gives s>0, so ℓ₀≤81s. Taking logs in the last claim reduces it to 3ℓ₀² log x₁≤(log b)/2. Bound s by 32 log x and absorb the resulting cubic expression in log x₁ using its sixth-power bound and the scale separation.",
+  "proof_md_ko": "로그 척도 부등식을 지수화하고 √x≤m≤2√x를 제곱한다. s=22(e+1)>0이므로 ℓ₀≤81s이다. 마지막 식에 로그를 취하면 3ℓ₀² log x₁≤(log b)/2가 된다. s≤32 log x를 넣고 log x₁의 6제곱 상계와 척도 간격을 써서 3차식을 흡수한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.x_pow_le_x₁",
+        "path": "grh/src/New/Reduction/Data/Sizes.lean",
+        "line_start": 46,
+        "line_end": 46,
+        "end_column": 46,
+        "statement_sha256": "74aa05de7d19bd0ae47949607ae60000f1a258a223f664fd1d01e831fd555df0",
+        "role": "Converts the x-to-x₁ log separation into a power bound."
+      },
+      {
+        "declaration": "New.Data.logX₁_pow_le_logB",
+        "path": "grh/src/New/Reduction/Data/Sizes.lean",
+        "line_start": 58,
+        "line_end": 58,
+        "end_column": 52,
+        "statement_sha256": "d2eab8b603c56a2e19b197ed679a22973c7a92da3e26903410d3a250ff796950",
+        "role": "Controls the sixth power of log x₁."
+      },
+      {
+        "declaration": "New.Data.m_sq_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Sizes.lean",
+        "line_start": 69,
+        "line_end": 69,
+        "end_column": 58,
+        "statement_sha256": "6209c8d37f47e668463e016643ca268d4eaf2e53bf822b7132818eaacdd60119",
+        "role": "Squares the two endpoints for m."
+      },
+      {
+        "declaration": "New.Data.x₁_pow_le_sqrt_b",
+        "path": "grh/src/New/Reduction/Data/Sizes.lean",
+        "line_start": 87,
+        "line_end": 87,
+        "end_column": 72,
+        "statement_sha256": "5b9e38dd4ab72eb305a28342e1727b3d0243d4dd85fb787e4e0d92fd25a5aa36",
+        "role": "Absorbs the tower-dependent exponent in √b."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 22,
+        "line_end": 22,
+        "end_column": 31,
+        "statement_sha256": "38cb8266cd7b069526f5af9944d6b9a77ecd373c0bd4f3f9cbb2d46d569a8cde",
+        "role": "Provides compact scale, m-window and tower-exponent assumptions for these comparisons."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "G source: New.Data.x_pow_le_x₁ (grh/src/New/Reduction/Data/Sizes.lean:46), New.Data.logX₁_pow_le_logB (grh/src/New/Reduction/Data/Sizes.lean:58), New.Data.m_sq_mem_Icc (grh/src/New/Reduction/Data/Sizes.lean:69), New.Data.x₁_pow_le_sqrt_b (grh/src/New/Reduction/Data/Sizes.lean:87). The associated local derivations and instances are in grh/src/New/Reduction/Data/Sizes.lean:44–98.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Sizes.lean",
+      "line_start": 44,
+      "line_end": 98
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.x₁_pow_le_sqrt_b and the local argument, grh/src/New/Reduction/Data/Sizes.lean:44–98",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L87"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

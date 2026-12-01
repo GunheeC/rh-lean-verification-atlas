@@ -1,0 +1,113 @@
+{
+  "id": "RH.2.15",
+  "parent": "RH.2",
+  "title": "Read the short-spanning input with its loss",
+  "title_ko": "손실을 포함한 짧은 생성족 입력 읽기",
+  "statement_md": "For fixed D, the ramified source is spanned by forms integral at every p-adic identification whose normalized target images satisfy ‖Θ₁Bsφ‖²σ ≤ exp(H−mR+E) for every translate s and every automorphism σ. Here H is the main amount, m the number of lifts, R the signed remainder and E=fa(log b)⁴. (`New.Data.span_short_integralRamified_eq_top`, `grh/src/New/Reduction/ShortAndEnough.lean:240–286`)",
+  "statement_md_ko": "D에서 모든 p진 식별에서 정수적이며 모든 평행이동 s와 모든 자기동형 σ에 대해 ‖Θ₁Bsφ‖²σ ≤ exp(H−mR+E)인 형식들이 분기 원공간을 생성한다. H는 주량, m은 올림 수, R은 부호 있는 나머지, E=fa(log b)⁴이다. (`New.Data.span_short_integralRamified_eq_top`, `grh/src/New/Reduction/ShortAndEnough.lean:240–286`)",
+  "proof_md": "At the interface A(a) is a statement input. Its local budget can be read without unfolding the imported short-source and chain estimates. With U=fa(log b)³ and G the sum of gainℓ log ℓ over small nonsplit primes, put β=H−mR+2G+U. The chain estimate costs U+β and projection adds x⁹⁹. Normalization adds 2 log c ≤ −2G+2U+2b. Thus x⁹⁹+4U+2b ≤ E covers the remaining loss. The same spanning set must work for all s and σ. (`New.Data.span_short_integralRamified_eq_top`, `grh/src/New/Reduction/ShortAndEnough.lean:240–286`)",
+  "proof_md_ko": "여기서 A(a)는 진술을 입력으로 받는다. 원공간의 짧은 형식 정리와 사슬 추정의 내부 증명을 쓰지 않고도 레벨 내 오차를 합산할 수 있다. U=fa(log b)³, G=작은 비분해 소수에 대한 gainℓ log ℓ의 합, β=H−mR+2G+U라 하자. 사슬 추정의 지수는 U+β이고 사영에서 x⁹⁹을 더한다. 정규화로 2 log c ≤ −2G+2U+2b를 더하므로 남는 손실은 x⁹⁹+4U+2b ≤ E이다. 같은 생성족이 모든 s, σ에서 작동해야 한다. (`New.Data.span_short_integralRamified_eq_top`, `grh/src/New/Reduction/ShortAndEnough.lean:240–286`)",
+  "children": [
+    "RH.2.4",
+    "RH.2.13",
+    "RH.2.14"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.span_short_integralRamified_eq_top",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 254,
+        "line_end": 257,
+        "end_column": 83,
+        "statement_sha256": "af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e",
+        "role": "A(a) at the Reduction interface. Source of the norm budget and universal quantifiers."
+      },
+      {
+        "declaration": "New.Data.span_isShort_ramifiedSourceForms_eq_top",
+        "path": "grh/src/New/UpperBound/Size/ShortColumns.lean",
+        "line_start": 1002,
+        "line_end": 1003,
+        "end_column": 97,
+        "statement_sha256": "b00e428c37adf861d13308cadfadd2aa32924ac765b82b2a85a1f011221c7844",
+        "role": "Statement input: the original short forms span."
+      },
+      {
+        "declaration": "New.Data.weylNormSq_compositeLift_le",
+        "path": "grh/src/New/UpperBound/Size/ArchimedeanSize.lean",
+        "line_start": 436,
+        "line_end": 442,
+        "end_column": 77,
+        "statement_sha256": "a52801832dd87c2afac629561a784fcf434e83c89cab5b828034f26118a2726e",
+        "role": "Statement input: size of the composite lift."
+      },
+      {
+        "declaration": "New.Data.normSqAt_goodProjTranslate_le",
+        "path": "grh/src/New/UpperBound/Size/ArchimedeanSize.lean",
+        "line_start": 526,
+        "line_end": 530,
+        "end_column": 24,
+        "statement_sha256": "b0c49a1cc13653a003d4ec445d17cf1dd1af3745643347d7411dc483fcbdc081",
+        "role": "Statement input: cost of good projection and translation."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Compact A gives one positive rational and a spanning set satisfying the analogous size bound."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts",
+    "lattices/geometry of numbers"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+      "line_start": 240,
+      "line_end": 286
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

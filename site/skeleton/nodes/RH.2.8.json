@@ -1,0 +1,121 @@
+{
+  "id": "RH.2.8",
+  "parent": "RH.2",
+  "title": "Quantify the positive main amount",
+  "title_ko": "주량의 양의 하계 계산",
+  "statement_md": "Fix D. For integral y ≤ a the jet size J(y) lies between 20y log b and 25y log b. For y=κ(τ), J(y)−S(y,τ) lies between y log b and 25y log b. The sum over τ, directionAmount, belongs to [b|Φa|,25fb log b]. With m lifts and source rank k, the main amount H=mk·directionAmount satisfies H ≥ x⁴fa ≥ 0. (`New.Data.jetSize_mem_Icc`, `grh/src/New/Reduction/PrimeSums.lean:231–295`)",
+  "statement_md_ko": "D를 고정하면 자연수 y ≤ a에 대한 제트 크기 J(y)는 20y log b와 25y log b 사이에 있다. y=κ(τ)이면 J(y)−S(y,τ)는 y log b와 25y log b 사이에 있다. 이를 모든 τ에서 더한 directionAmount는 [b|Φa|,25fb log b]에 속한다. 올림 수 m과 원공간 랭크 k에 대해 주량 H=mk·directionAmount는 H ≥ x⁴fa ≥ 0이다. (`New.Data.jetSize_mem_Icc`, `grh/src/New/Reduction/PrimeSums.lean:231–295`)",
+  "proof_md": "In J(y)=log(y!)+y log(M/Ω), bound log(y!) by 2y log b using y ≤ a ≤ b². The period estimate puts log(M/Ω) between 20 and 23 times log b. Subtract the preceding prime bound. For the lower sum keep only the b-places and use |Φa| ≤ |Φb| log b; for the upper sum use κ ≤ b everywhere. Multiply by mk and apply the scale comparison x⁴fa ≤ mkb·towerDeg(towerExp). (`New.Data.jetSize_mem_Icc`, `grh/src/New/Reduction/PrimeSums.lean:231–295`)",
+  "proof_md_ko": "J(y)=log(y!)+y log(M/Ω)에서 y ≤ a ≤ b²로 log(y!) ≤ 2y log b를 얻는다. 주기 추정은 log(M/Ω)를 log b의 20배와 23배 사이에 둔다. 앞의 소수합 상계를 뺀다. 합의 하계에는 b-자리만 남기고 |Φa| ≤ |Φb| log b를 쓰며 상계에는 모든 자리에서 κ ≤ b를 쓴다. mk를 곱하고 x⁴fa ≤ mkb·towerDeg(towerExp)를 대입한다. (`New.Data.jetSize_mem_Icc`, `grh/src/New/Reduction/PrimeSums.lean:231–295`)",
+  "children": [
+    "RH.2.4",
+    "RH.2.7",
+    "RH.2.D"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.jetSize_mem_Icc",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 235,
+        "line_end": 236,
+        "end_column": 63,
+        "statement_sha256": "376c2a5cb53076e597493c50db23ee677b9fa1b6d91106f69fc04e2b7b934bc4",
+        "role": "Factorial and period bound on the jet."
+      },
+      {
+        "declaration": "New.Data.jetSize_sub_primeSum_mem_Icc",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 253,
+        "line_end": 255,
+        "end_column": 64,
+        "statement_sha256": "d366ef33d2d40557eefd1dea890d610f428cbed2b794f5dae4d8ef3a1b97fdcb",
+        "role": "Subtract finite divisibility from the jet."
+      },
+      {
+        "declaration": "New.Data.directionAmount_mem_Icc",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 267,
+        "line_end": 268,
+        "end_column": 78,
+        "statement_sha256": "27ced78e43e3353e33a3bf3e1efe527224c36873dd8976283403f6b325c632af",
+        "role": "Sum the direction costs over all places."
+      },
+      {
+        "declaration": "New.Data.le_mainAmount",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 289,
+        "line_end": 289,
+        "end_column": 58,
+        "statement_sha256": "89b0c0198292355f0afb28c7cbb37a6da3b24823b9ee85cb1dbaacaf3c60b78b",
+        "role": "Lower bound with scale x⁴fa."
+      },
+      {
+        "declaration": "New.Data.mainAmount_nonneg",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 295,
+        "line_end": 295,
+        "end_column": 44,
+        "statement_sha256": "060eb7d2b823fa64c7cc2d889f7dcf921c193a628ab9c4f31f22ad1a20329c53",
+        "role": "Sign used in the final comparison."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.abs_mainHeight_add_remainder_le",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 74,
+        "line_end": 75,
+        "end_column": 20,
+        "statement_sha256": "f68ca27fdda53be25a05836d110402fd22a52e33c1bf554f781c30888fdafe86",
+        "role": "Compact substitutes a crude absolute bound on main height plus the absolute remainder."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/PrimeSums.lean",
+      "line_start": 231,
+      "line_end": 295
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

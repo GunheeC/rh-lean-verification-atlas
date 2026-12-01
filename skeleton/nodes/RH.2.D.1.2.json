@@ -1,0 +1,131 @@
+{
+  "id": "RH.2.D.1.2",
+  "parent": "RH.2.D.1",
+  "title": "Which primes split in the quadratic field",
+  "title_ko": "이차체에서 분해하는 소수",
+  "statement_md": "If p is prime and divides q₁, then 4p ∣ d+1 and χ_K(p) = (p/d) = 1. Consequently χ_K(p) ≠ 1 for a prime p implies p ≥ 13. The parameter d exceeds 64.",
+  "statement_md_ko": "소수 p가 q₁의 약수이면 4p ∣ d+1이고 χ_K(p) = (p/d) = 1이다. 따라서 χ_K(p) ≠ 1인 소수는 13 이상이다. 매개변수 d는 64보다 크다.",
+  "proof_md": "The preceding factorization gives p ∣ q₀ ∣ 2(d+1) = 8·((d+1)/4). For p odd cancel 8; for p=2 use 8 ∣ d+1. In the Jacobi symbol with numerator p reduce the odd denominator d modulo 4p to 4p−1. Multiplying its numerator by the invertible square 4 gives 4p ≡ 1 modulo 4p−1. The primes 2,3,5,7,11 all divide 18480. Finally 18480 ≤ 2(d+1) by divisibility and positivity.",
+  "proof_md_ko": "앞의 인수분해에 의해 p ∣ q₀ ∣ 2(d+1) = 8·((d+1)/4)이다. 홀수 p에는 8을 소거하고, p=2에는 8 ∣ d+1을 쓴다. 분자가 p인 야코비 기호에서 홀수 분모 d를 4p로 줄이면 4p−1이다. 분자에 가역인 제곱수 4를 곱하면 4p ≡ 1 (mod 4p−1)이다. 13 미만의 소수 2,3,5,7,11은 모두 18480을 나눈다. 끝으로 양수 2(d+1)이 18480의 배수이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.dvd_d_add_one_div_four_of_dvd_q₁",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 119,
+        "line_end": 120,
+        "end_column": 23,
+        "statement_sha256": "18c68d68d746bcdf50a204f7b9d026bee7a3a46a0e81889bd9ff483b8cececd9",
+        "role": "divisibility including p=2"
+      },
+      {
+        "declaration": "New.Parameters.sixty_four_lt_d",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 136,
+        "line_end": 136,
+        "end_column": 32,
+        "statement_sha256": "f7f31c4ac2aecd553fdd1379fb68ddbae1e4b732c5c0501b294ccd33621ab653",
+        "role": "size of d"
+      },
+      {
+        "declaration": "New.Parameters.chiK_eq_one_of_dvd",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 144,
+        "line_end": 144,
+        "end_column": 94,
+        "statement_sha256": "da5d714ec38cb5fe7c95c799de5cdeafc8fa77795ba03afdefdcc823c2048828",
+        "role": "Jacobi symbol calculation"
+      },
+      {
+        "declaration": "New.Parameters.thirteen_le_of_chiK_ne_one",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 162,
+        "line_end": 162,
+        "end_column": 94,
+        "statement_sha256": "7a053956d69370893d60eb9d119551e2f55ed537d22a130890f90ab789962bf1",
+        "role": "finite small-prime check"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.dvd_norm_c₀",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 47,
+        "line_end": 47,
+        "end_column": 81,
+        "statement_sha256": "e1c779a63dee863d8dee1c65eea9aea5a2729023559b2ff82e73cda7b8e39a83",
+        "role": "norm-divisor version"
+      },
+      {
+        "declaration": "Parameters.chiK_eq_one_of_dvd",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 55,
+        "line_end": 55,
+        "end_column": 81,
+        "statement_sha256": "8d4a1b7c8494976fcdfd89d9d135dca7ad2bdaca542712954dcc5d5b5d2840f8",
+        "role": "quadratic character calculation"
+      },
+      {
+        "declaration": "Parameters.thirteen_le_of_chiK_ne_one",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 60,
+        "line_end": 60,
+        "end_column": 79,
+        "statement_sha256": "7239c855349e302140751efdec85590b0b99797b805f425a24dd75cb28a127a2",
+        "role": "small-prime corollary"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 116,
+      "line_end": 167
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.dvd_d_add_one_div_four_of_dvd_q₁; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L119-L120"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

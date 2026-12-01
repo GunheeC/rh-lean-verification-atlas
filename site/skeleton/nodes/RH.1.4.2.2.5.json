@@ -1,0 +1,83 @@
+{
+  "id": "RH.1.4.2.2.5",
+  "parent": "RH.1.4.2.2",
+  "title": "The rank product below the cyclic order",
+  "title_ko": "순위 곱과 순환군 위수의 비교",
+  "statement_md": "Put k=r+1−m (natural subtraction). If y>0, 10⁶y≤exp y, exp(y/2)≤m, r≤3exp(5y), 2ˢ=m²² and l₀≤2592y, then 2l₀(k·5r+1)<2ˢ.",
+  "statement_md_ko": "주어진 지수·순위 상계에서 희소 조건에 들어가는 2l₀(k·5r+1)의 엄격한 상한을 얻는다.",
+  "proof_md": "Since m≥1, k≤r. Thus 5kr+1≤45exp(10y)+1≤46exp(10y). Multiplying by 2l₀ contributes at most 2·2592y; 2·2592·46<10⁶. Therefore the product is strictly smaller than exp(y)exp(10y)=exp(y/2)²²≤m²².\n\nNew.mul_rank_lt_two_pow (grh/src/New/Reduction/Data/Existence.lean:405).",
+  "proof_md_ko": "m≥1에서 k≤r이다. 5kr+1을 46exp(10y)로 누르고 계수 2·2592·46<10⁶을 쓰면 exp(11y)≤m²²와 비교된다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.mul_rank_lt_two_pow",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 405,
+        "line_end": 407,
+        "end_column": 81,
+        "statement_sha256": "86e9d05919999d48ca058d1e25b629ab6fc0a3eaae2d91b700f26b10c3bda56d",
+        "role": "Numerical margin for the rank bound."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: no separate declaration with this interface identified in DataExist.lean; the real-scale construction is embedded in exists_data (lines 49–108)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.mul_rank_lt_two_pow",
+    "url": null
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 401,
+      "line_end": 421
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

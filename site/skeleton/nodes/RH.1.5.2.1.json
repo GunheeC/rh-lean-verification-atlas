@@ -1,0 +1,78 @@
+{
+  "id": "RH.1.5.2.1",
+  "title": "Primitive completed functional equation",
+  "title_ko": "원시 지표 완성 L 함수의 함수방정식",
+  "statement_md": "For any positive modulus N, primitive complex Dirichlet character ψ modulo N, and complex s, Λ(1−s,ψ) = N^(s−1/2) W(ψ) Λ(s,ψ⁻¹). Here Λ denotes Mathlib’s completed L-function and W(ψ) its root number, defined using the Gauss sum of ψ, its parity and √N. The argument uses this identity for the inverse of the primitive character inducing the given one.",
+  "statement_md_ko": "원시 역지표에 완성 함수방정식을 적용하면 반사된 완성 L 값이 0이 된다.",
+  "proof_md": "The inverse of a primitive character is primitive since inversion preserves its conductor. Substitute ψ⁻¹ in the functional equation. Its right side is a scalar times Λ(s,ψ), so a zero of that value gives a zero of Λ(1−s,ψ⁻¹), regardless of the scalar. The local Mathlib source gives the coefficient in this orientation at DirichletContinuation.lean:283–284.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/Lib/Analytic/ZeroSymmetry.lean",
+        "declaration": "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero",
+        "line_start": 61,
+        "line_end": 63,
+        "end_column": 58,
+        "statement_sha256": "fc06eca22f990d81ba78084908bc46d0a1aca67a22bd090bc4c5055eff956873",
+        "role": "application-site"
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/Lib/General/NumberTheory/ZeroSymmetry.lean",
+        "declaration": "LFunction_one_sub_eq_zero",
+        "line_start": 27,
+        "line_end": 28,
+        "end_column": 86,
+        "statement_sha256": "8b7cc4a797cfb641f47cb84a4700d8e78c57200f8290297ba462514f06d44f39",
+        "role": "application-site"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "The two edition anchors are application sites for the Mathlib input. The leaf reference identifies its own statement at the fixed G Mathlib revision.",
+  "parent": "RH.1.5.2",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero"
+  ],
+  "leaf": {
+    "kind": "mathlib",
+    "reference": "DirichletCharacter.IsPrimitive.completedLFunction_one_sub, Mathlib/NumberTheory/LSeries/DirichletContinuation.lean:283–284.",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L283-L284"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

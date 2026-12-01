@@ -4,7 +4,7 @@
   "title_ko": "유한 절단점이 있는 유리수 곱 공식",
   "statement_md": "Let q be rational and M a natural number larger than both the absolute numerator and denominator of q in reduced form. Then log(q) plus the sum of log(padicNorm(p,q)) over primes p<M is zero, with the real logarithm as defined in Lean, including its conventions at zero and negative arguments.",
   "statement_md_ko": "기약분수의 분자 절댓값과 분모보다 큰 절단점 아래 소수의 로그 노름 합은 실수 로그를 상쇄한다.",
-  "proof_md": null,
+  "proof_md": "For nonzero q, write its absolute numerator and denominator as products of prime powers. Every prime factor lies below M. Taking logs makes each valuation difference appear once from log |q| and with opposite sign from its local norm. For q=0 the real logarithm convention gives zero in every term. (New.log_product_formula, grh/src/New/Reduction/Lattices/Heights.lean:53)",
   "children": [],
   "alt_proofs": [],
   "anchors": {
@@ -16,7 +16,8 @@
         "line_start": 53,
         "line_end": 54,
         "end_column": 67,
-        "statement_sha256": "0dd4582ae4d35448fbde16c476718dcfb2303e70081a91ca95939c2cec0ea67a"
+        "statement_sha256": "0dd4582ae4d35448fbde16c476718dcfb2303e70081a91ca95939c2cec0ea67a",
+        "role": "Proves cancellation of the rational local logarithms."
       }
     ],
     "G-compact": [
@@ -48,11 +49,36 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "analytic NT"
-  ]
+  ],
+  "proof_md_ko": "q≠0이면 분자의 절댓값과 분모를 소수의 거듭제곱으로 분해한다. 소인수는 모두 M보다 작다. 로그를 취하면 분자와 분모의 소수별 지수 차가 log |q|에 나타나고 국소 노름의 로그에서는 부호가 바뀌어 상쇄된다. q=0이면 Lean의 실수 로그 정의에 따라 각 항이 0이다. (New.log_product_formula, grh/src/New/Reduction/Lattices/Heights.lean:53)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+      "line_start": 50,
+      "line_end": 68
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.log_product_formula",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Heights.lean#L53-L54"
+  }
 }

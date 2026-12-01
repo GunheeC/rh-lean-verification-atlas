@@ -1,0 +1,88 @@
+{
+  "id": "RH.1.4.4",
+  "title": "The three errors at an integer cutoff",
+  "title_ko": "정수 절단점에서의 세 오차항",
+  "statement_md": "Let P consist of a positive multiple q₀ of 18480 and a prime d for which q₀ divides 2(d+1) but does not divide d+1. For 0 < δ < 1/100 put t = −1/2+6δ. For every sufficiently large positive integer x, the weighted prime remainder of RH.1.4 satisfies R_{q₀}(x) ≤ (64φ(q₀)+3)x^t.",
+  "statement_md_ko": "충분히 큰 정수 x마다 주항과 두 나머지항을 합쳐 (64φ(q₀)+3)x^(−1/2+6δ)를 얻는다.",
+  "proof_md": "Intersect the eventual thresholds for RH.1.4.2 and RH.1.4.3 and require x ≥ 1. Choose D at that x, so L = log b ≤ 2x^δ and m ≥ √x. Since log x₁ ≥ x^(δ/12), both absolute remainders at x₁ are ≤ x⁻². All three estimates apply to the same D.\n\nIn RH.1.4.1 the first term is at most φ(q₀)(2x^δ)⁶/√x = 64φ(q₀)x^t. The other two terms contribute at most x⁻²+2x^(δ−2) ≤ 3x^t because −2 ≤ t and δ−2 ≤ t. Adding proves the claim.",
+  "children": [
+    "RH.1.4.1",
+    "RH.1.4.2",
+    "RH.1.4.3"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "declaration": "New.eventually_primeRemainder_natCast_le",
+        "line_start": 125,
+        "line_end": 128,
+        "end_column": 95,
+        "statement_sha256": "008a629aa63c3d7a2f3d2097d11096245178eb3258a431287f788bee38f0a080",
+        "role": "Principal statement for this reading step — eventually_primeRemainder_natCast_le."
+      }
+    ],
+    "G-compact": [
+      {
+        "path": "grh-compact/src/New/Main.lean",
+        "declaration": "eventually_primeError_le_rpow",
+        "line_start": 149,
+        "line_end": 150,
+        "end_column": 76,
+        "statement_sha256": "ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a",
+        "role": "Related real-cutoff estimate using an adjustable window and loss 8ε."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an original-edition declaration with these hypotheses and conclusion."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "edition_notes_md": "G computes the factor 64 from the sixth power and bounds two absolute errors individually. G-compact bounds a signed combination of those errors at a selected point.",
+  "parent": "RH.1.4",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/OneSidedBound.lean",
+      "line_start": 119,
+      "line_end": 155
+    }
+  ]
+}

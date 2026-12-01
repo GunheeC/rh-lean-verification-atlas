@@ -1,0 +1,95 @@
+{
+  "id": "RH.2.D.2.7",
+  "parent": "RH.2.D.2",
+  "title": "Two logarithmic bounds for the level",
+  "title_ko": "수준에 필요한 두 로그 부등식",
+  "statement_md": "For a nonempty finite family κᵢ ∈ [1,eᴸ], its mean log κᵢ lies in [0,L]. For L≥7, M ∈ [e^(20L),e^(22L)] and R ∈ [1,eᴸ], the quantity log(MR/(2π)) lies in [19L,23L].",
+  "statement_md_ko": "비어 있지 않은 유한 가족 κᵢ ∈ [1,eᴸ]에 대해 log κᵢ의 평균은 [0,L]에 있다. L≥7, M ∈ [e^(20L),e^(22L)], R ∈ [1,eᴸ]이면 log(MR/(2π)) ∈ [19L,23L]이다.",
+  "proof_md": "Take logarithms of the individual positive terms, add the bounds and divide by the positive cardinality. For the other estimate, 2π≤8≤1+L≤eᴸ and 2π≥1. Thus MR/(2π) ≥ e^(20L)/eᴸ and MR/(2π) ≤ e^(22L)eᴸ. Positivity permits taking logarithms in both inequalities.",
+  "proof_md_ko": "각 양의 항에 로그를 취해 상하계를 더한 다음 양의 항 수로 나눈다. 두 번째 식에서는 2π≤8≤1+L≤eᴸ이고 2π≥1이다. 따라서 MR/(2π) ≥ e^(20L)/eᴸ이고 MR/(2π) ≤ e^(22L)eᴸ이다. 양수이므로 두 부등식에 로그를 취할 수 있다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.sum_log_div_card_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 300,
+        "line_end": 302,
+        "end_column": 58,
+        "statement_sha256": "d07dac801e7a803e9c2dce7966aad2970f48547f8a8d5a2c5ec5a1db0584ff83",
+        "role": "mean log over a nonempty finite type"
+      },
+      {
+        "declaration": "New.log_mul_div_two_pi_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 313,
+        "line_end": 314,
+        "end_column": 81,
+        "statement_sha256": "09a9adb4b1ab44b1305dc5b8ae96df2ccbd3bc9738f659821020e2072d81fb0f",
+        "role": "exponent window for MR/(2π)"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.logLevelTarget_mem_Icc",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 137,
+        "line_end": 137,
+        "end_column": 94,
+        "statement_sha256": "d524e8676d8bacbe15d866d8284c9185b502c12a8c617c5726e3dc86ea0b32cb",
+        "role": "related application only: compact uses weaker logarithmic bounds and 29 in the final interval"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 298,
+      "line_end": 330
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.sum_log_div_card_mem_Icc; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L300-L302"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

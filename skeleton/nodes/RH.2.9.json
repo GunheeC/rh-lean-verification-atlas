@@ -1,0 +1,102 @@
+{
+  "id": "RH.2.9",
+  "parent": "RH.2",
+  "title": "Remove the stabilizer denominators",
+  "title_ko": "안정자 차수인 분모 제거하기",
+  "statement_md": "For a tame character ϑ of D, let K be the level on Yₘ cut out by lastResidueLevel. For each finite adelic point g, the class stabilizer Γ ∩ gKg⁻¹ is trivial, with Γ the standard rational points. (`New.Data.levelOf_lastResidueLevel_le_chosenLevel`, `grh/src/New/Reduction/IntegralTargetForms.lean:32–53`)",
+  "statement_md_ko": "D의 순한 지표 ϑ에 대해 K를 Yₘ에서 lastResidueLevel이 정하는 레벨, Γ를 표준 유리점 군이라 하자. 모든 유한 아델점 g에서 류 안정자 Γ ∩ gKg⁻¹은 자명하다. (`New.Data.levelOf_lastResidueLevel_le_chosenLevel`, `grh/src/New/Reduction/IntegralTargetForms.lean:32–53`)",
+  "proof_md": "Elements of K are integral everywhere and reduce to 1 at each chosen place. The block upper triangular conditions at the additional modulus places preserve containment in the chosen level. The size bound |Yₘ| ≤ 2n(m) allows the chosen-level stabilizer criterion to be applied at g. (`New.Data.levelOf_lastResidueLevel_le_chosenLevel`, `grh/src/New/Reduction/IntegralTargetForms.lean:32–53`)",
+  "proof_md_ko": "K의 원소는 모든 곳에서 정수적이고 선택한 자리에서 1로 환원된다. 법을 이루는 추가 자리의 블록 상삼각 조건을 부과해도 K는 선택 레벨의 부분군이다. |Yₘ| ≤ 2n(m)이므로 g에서 선택 레벨의 안정자 정리를 적용한다. (`New.Data.levelOf_lastResidueLevel_le_chosenLevel`, `grh/src/New/Reduction/IntegralTargetForms.lean:32–53`)",
+  "children": [
+    "RH.2.D"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.levelOf_lastResidueLevel_le_chosenLevel",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 38,
+        "line_end": 39,
+        "end_column": 78,
+        "statement_sha256": "87db6f806572d32d484870f5b8f29ffb0984a6137635a81f093704a05303c8ce",
+        "role": "Restriction on reduction at the chosen places."
+      },
+      {
+        "declaration": "New.Data.classAut_lastResidueLevel_eq_bot",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 50,
+        "line_end": 51,
+        "end_column": 92,
+        "statement_sha256": "6d7accb90e13896da4433da8e95ea9d21e36d9335b56148f2281d861aa0931be",
+        "role": "Triviality of every final-level stabilizer."
+      },
+      {
+        "declaration": "New.Data.classAut_eq_bot_of_le_chosenLevel",
+        "path": "grh/src/New/UpperBound/Objects/LiftChains.lean",
+        "line_start": 535,
+        "line_end": 536,
+        "end_column": 93,
+        "statement_sha256": "a9460049f07c619bcf2e454b50c0f8757c1be6d62e8634a67c9540a0ebdab3bd",
+        "role": "Project input: stabilizer criterion for a sufficiently small chosen level."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.classAut_eq_bot_of_le_chosenLevel",
+        "path": "grh-compact/src/New/Data/ChosenPlaceLevels.lean",
+        "line_start": 67,
+        "line_end": 68,
+        "end_column": 40,
+        "statement_sha256": "2b6ce31b8b6277066ad62b16f8a528d457b5e38f891d8ceacb3898114fac29a3",
+        "role": "General compact criterion for a subgroup of the chosen level to have trivial class stabilizers."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+      "line_start": 32,
+      "line_end": 53
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

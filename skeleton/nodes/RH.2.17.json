@@ -1,0 +1,105 @@
+{
+  "id": "RH.2.17",
+  "parent": "RH.2",
+  "title": "Count the index loss once per translate",
+  "title_ko": "평행이동마다 한 번씩 지수 손실 세기",
+  "statement_md": "For D let rX be the ramified source dimension and U=fa(log b)³. A finite family of images under one fixed normalized map Bs of everywhere-integral ramified source forms has logarithmic index ≤ 2rX U. If each member comes from some s in a finite set t, A(b) gives the budget |t|·2rX U. Repetitions among the images are allowed. (`New.Data.indexLe_of_mem_image_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:338–379`)",
+  "statement_md_ko": "D에서 rX를 분기 원공간의 차원, U=fa(log b)³이라 하자. 모든 자리에서 정수인 분기 형식들을 한 사상 Bs로 보낸 유한족의 로그 지수는 2rX U 이하이다. 각 원소가 유한 집합 t의 어느 s에서 왔으면 A(b)의 상계는 |t|·2rX U이다. 상에 중복이 있어도 된다. (`New.Data.indexLe_of_mem_image_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:338–379`)",
+  "proof_md": "At each identification above ℓ take the witness module with clearing exponent j ≤ dX eℓ, where dX is the full dimension. Pull it back to the ramified source, then map it to the target: the local integrality test puts the cleared family in the target lattice. Sum the local charges using Σeℓ log ℓ ≤ U and dX ≤ 2rX. Partition a general family by admissible translates and add their index bounds. This accounts for the statement-level input A(b). (`New.Data.indexLe_of_mem_image_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:338–379`)",
+  "proof_md_ko": "ℓ 위 식별마다 전체 차원 dX에 대해 행렬식 지수 j ≤ dX eℓ인 증인 가군을 택한다. 분기 원공간으로 당긴 뒤 표적으로 보내면 국소 정수성 검사로 정리한 족이 표적 격자에 들어간다. Σeℓ log ℓ ≤ U, dX ≤ 2rX를 이용해 국소 비용을 합산한다. 일반 족을 해당 평행이동별로 나누고 지수 상계를 더한다. 이것이 입력 A(b)의 손실이다. (`New.Data.indexLe_of_mem_image_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:338–379`)",
+  "children": [
+    "RH.2.12",
+    "RH.2.16",
+    "RH.2.T.4",
+    "RH.2.T.21"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.indexLe_of_mem_image_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 342,
+        "line_end": 344,
+        "end_column": 85,
+        "statement_sha256": "11d830ea5d093e93105f9041917841c579d562b3aa5d45bde909e6cb3c7ad4f4",
+        "role": "Index charge for one translate."
+      },
+      {
+        "declaration": "New.Data.indexLe_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 373,
+        "line_end": 375,
+        "end_column": 90,
+        "statement_sha256": "32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c",
+        "role": "A(b) charges once per element of a finite translate set."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.IndexLe",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 130,
+        "line_end": 130,
+        "end_column": 46,
+        "statement_sha256": "bec2303907f621ab67e8147a8e7f991edc7f92f909d8a7f879ba9536f6d986cb",
+        "role": "Compact definition of the local clearing-matrix index."
+      },
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Compact A supplies its own union-of-translates index budget."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+      "line_start": 338,
+      "line_end": 379
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

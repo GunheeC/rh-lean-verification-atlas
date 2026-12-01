@@ -1,0 +1,140 @@
+{
+  "id": "RH.1.4.2.4.3",
+  "parent": "RH.1.4.2.4",
+  "title": "Bounding the progression modulus before rounding",
+  "title_ko": "정수화 전에 등차수열의 법 제어",
+  "statement_md": "With the large-scale conditions and s≤32y, q₂²≤Wⁿ, q₁d≤Wⁿ and 2ˢ≤Wⁿ. Also q₁d≤exp L if W⁶≤L. Taking q=q₁ in the rounding lemma returns a positive b.",
+  "statement_md_ko": "큰 척도 조건은 q₂², q₁d, 2ˢ에 공통 상계를 주며 b를 고르는 보폭도 제어한다.",
+  "proof_md": "Let Q=q₀d. From y≥2 and s≤32y, 2(s+6)≤64y+12≤99y. Thus log(q₂²)=2(s+6)log Q≤99Qy≤n log W. Exponentiate. The positive divisors 2ˢ∣q₁d∣q₂² are no larger than their multiples. Since Wⁿ≤Wⁿexp W≤exp(W⁶), this also bounds q₁d by exp L. Finally q₁≤q₁d as d≥1. Apply the rounded-multiple lemma; b>exp(W⁶)>0 implies exp(log b)=b.\n\nNew.Parameters.q₂_sq_le (grh/src/New/Reduction/Data/Existence.lean:425) · New.Parameters.IsLargeScale.q₂_sq_le (grh/src/New/Reduction/Data/Existence.lean:689) · New.Parameters.IsLargeScale.q₁_mul_d_le (grh/src/New/Reduction/Data/Existence.lean:694) · New.Parameters.IsLargeScale.two_pow_le (grh/src/New/Reduction/Data/Existence.lean:699) · New.Parameters.IsLargeScale.q₁_mul_d_le_exp (grh/src/New/Reduction/Data/Existence.lean:705) · New.Parameters.IsLargeScale.exists_isLeast_dvd_log_log_mem_Icc (grh/src/New/Reduction/Data/Existence.lean:715).",
+  "proof_md_ko": "q₂²의 로그를 2(s+6)log(q₀d)로 써서 99q₀dy≤n log W로 누른다. 양의 약수들의 순서를 쓰고 Wⁿ≤exp(W⁶)을 합친다. q=q₁을 앞선 최소 배수 정리에 대입한다.",
+  "children": [
+    "RH.1.4.2.3.1",
+    "RH.1.4.2.4.2"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.q₂_sq_le",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 425,
+        "line_end": 426,
+        "end_column": 99,
+        "statement_sha256": "d55683ef9408c8d10e5c0e1853fd3ebfccf0ce75d9d449c127d3410405e72904",
+        "role": "Base modulus estimate."
+      },
+      {
+        "declaration": "New.Parameters.IsLargeScale.q₂_sq_le",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 689,
+        "line_end": 689,
+        "end_column": 102,
+        "statement_sha256": "04bd32186d9a72ceb8b55b4e148dcba8e009c681e18a9c9785057ddc189550c7",
+        "role": "Specialize to a large scale."
+      },
+      {
+        "declaration": "New.Parameters.IsLargeScale.q₁_mul_d_le",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 694,
+        "line_end": 695,
+        "end_column": 36,
+        "statement_sha256": "14c3574a31d3e53b9cfa62c2113cfc5169a8a95790082e817b2b9d419428af05",
+        "role": "First divisor."
+      },
+      {
+        "declaration": "New.Parameters.IsLargeScale.two_pow_le",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 699,
+        "line_end": 699,
+        "end_column": 87,
+        "statement_sha256": "4388f7ac798fce2d4e1960290e1dd1fa7ea645a5ffcd405fdb505a5ae8bc7f8a",
+        "role": "Second divisor."
+      },
+      {
+        "declaration": "New.Parameters.IsLargeScale.q₁_mul_d_le_exp",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 705,
+        "line_end": 706,
+        "end_column": 36,
+        "statement_sha256": "bc900f7901122aed6227827f8aeefca7af856da197d2cb637614b79c2a2c8315",
+        "role": "Exponential bound."
+      },
+      {
+        "declaration": "New.Parameters.IsLargeScale.exists_isLeast_dvd_log_log_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 715,
+        "line_end": 719,
+        "end_column": 57,
+        "statement_sha256": "d11286a8d35f7550ac995a90c726ac8ae7ba8b2f850712c3198a9915647c9d91",
+        "role": "Least multiple and positivity."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_data",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "In exists_data:70–73 compact bounds the squared modulus and 2^s before applying the prime-window input."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 423,
+      "line_end": 432
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 688,
+      "line_end": 728
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

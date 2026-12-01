@@ -1,0 +1,95 @@
+{
+  "id": "RH.2.D.2.6",
+  "parent": "RH.2.D.2",
+  "title": "The different bounds the root discriminant",
+  "title_ko": "차분 아이디얼이 주는 근판별식 상계",
+  "statement_md": "For any number field F the root discriminant rd(F) is at least 1. If the image of a positive integer c in the integers of F belongs to the absolute different, then rd(F) ≤ c.",
+  "statement_md_ko": "수체 F의 근판별식 rd(F)는 1 이상이다. 양의 정수 c의 상이 F의 정수환의 절대 차분 아이디얼에 속하면 rd(F) ≤ c이다.",
+  "proof_md": "Write n=[F:ℚ]. The discriminant is a nonzero integer, so taking its absolute value and then the n-th root gives the lower bound. If c is in the different 𝔇, the principal ideal (c) is contained in 𝔇. Therefore N(𝔇)=|disc F| divides N((c))=cⁿ. Positivity converts divisibility to an inequality; take the n-th root again.",
+  "proof_md_ko": "n=[F:ℚ]라 하자. 판별식은 0이 아닌 정수이므로 절댓값에 n제곱근을 취하면 하계를 얻는다. c가 차분 아이디얼 𝔇에 속하면 주 아이디얼 (c)가 𝔇에 포함된다. 따라서 N(𝔇)=|disc F|가 N((c))=cⁿ을 나눈다. 양수 사이의 나눗셈 조건은 크기 부등식을 주므로 다시 n제곱근을 취한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.rootDiscr_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 284,
+        "line_end": 285,
+        "end_column": 92,
+        "statement_sha256": "a6bee52b0a1c0166cf6478260b1cb39defb01f005ddb9fe9908c84c62184715d",
+        "role": "conditional upper bound via principal ideal containment"
+      },
+      {
+        "declaration": "New.one_le_rootDiscr",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 277,
+        "line_end": 277,
+        "end_column": 80,
+        "statement_sha256": "439cfb87047aea86b1f139c03e19cc74e47e77594c57aeb0533acac84fa80e5b",
+        "role": "unconditional lower bound"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.cycloConductor_mem_different",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 330,
+        "line_end": 330,
+        "end_column": 94,
+        "statement_sha256": "78681e8a9f357148649c6cedb96f7f60e5fb08298279b6c229b5ffafa8941c6a",
+        "role": "application-specific conductor membership; compact comparison supplies this premise only"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 271,
+      "line_end": 297
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.rootDiscr_mem_Icc; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L284-L285"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

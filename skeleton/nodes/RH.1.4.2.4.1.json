@@ -1,0 +1,115 @@
+{
+  "id": "RH.1.4.2.4.1",
+  "parent": "RH.1.4.2.4",
+  "title": "Least powers fixing both ranks",
+  "title_ko": "두 순위를 정하는 최소 거듭제곱",
+  "statement_md": "For y≥2 take the least powers of 2 and 3 above or equal to exp(y/2) and exp(5y), respectively. They obey m≤2exp(y/2), r≤3exp(5y); writing m=2^(a+1) and s=22(a+1) gives s≤32y and 2ˢ=m²².",
+  "statement_md_ko": "y≥2에서 두 순위는 각 문턱 이상의 최소 거듭제곱이며 s와 지수 상계가 결정된다.",
+  "proof_md": "For q>1 and z>1 choose the smallest natural j with qʲ≥z by unboundedness; j>0 and q^(j−1)<z. Multiplication by q gives the upper bound in each case. For m the predecessor exponent a satisfies a log 2<y/2. Thus s<22+11y/log 2≤32y using log 2>0.69 and y≥2. For x>0, exp(5log x)=x⁵ and exp(log x/2)=√x, so the minima used at y=log x are the integer-rank minima.\n\nNew.exists_isLeast_pow (grh/src/New/Reduction/Data/Existence.lean:368) · New.exists_isLeast_two_pow_three_pow (grh/src/New/Reduction/Data/Existence.lean:381) · New.exp_five_mul_log (grh/src/New/Reduction/Data/Existence.lean:539).",
+  "proof_md_ko": "qʲ≥z를 처음 만족하는 j는 양수이며 직전 값은 z 미만이다. q=2,3을 적용한다. a log 2<y/2, y≥2에서 s=22(a+1)≤32y가 따른다. y=log x일 때의 기준은 √x와 x⁵이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.exists_isLeast_pow",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 368,
+        "line_end": 369,
+        "end_column": 109,
+        "statement_sha256": "38cef0f624da88bb4797d5f247e344fc4909f7b40fd547136d5a1bb15ce0c6b4",
+        "role": "Least power above a positive threshold."
+      },
+      {
+        "declaration": "New.exists_isLeast_two_pow_three_pow",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 381,
+        "line_end": 389,
+        "end_column": 18,
+        "statement_sha256": "71d40dcfbcf4ad0eeadb35a4ce17158ff794d8db6c4431eb759ca8130581878a",
+        "role": "Rank and exponent bounds."
+      },
+      {
+        "declaration": "New.exp_five_mul_log",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 539,
+        "line_end": 539,
+        "end_column": 71,
+        "statement_sha256": "8c1eba4c6f82d34e7805db119764d37f0333ac8e03257cc435cdadb08640ff07",
+        "role": "Fifth-power change of variables."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_data",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "In exists_data:61–64 compact bounds nearby powers and the tower exponent; its theorem does not require the same least powers."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.exists_isLeast_pow",
+    "url": null
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 366,
+      "line_end": 399
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 539,
+      "line_end": 540
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

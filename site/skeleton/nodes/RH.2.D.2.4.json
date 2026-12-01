@@ -1,0 +1,221 @@
+{
+  "id": "RH.2.D.2.4",
+  "parent": "RH.2.D.2",
+  "title": "Ranks, gaps and shifted weights of a datum",
+  "title_ko": "데이터에서 정해지는 랭크·간격·이동 가중치",
+  "statement_md": "For a datum at tower level s write E=P.E(s), Φ for its places, f=|Φ|, q₁=P.q₁(s), conductor parameter q₁d, and R=rd(E). The source rank is k=r+1−m, t=5r, and the j-th rank is nⱼ=k+j(t+1). Put h₂=r⁸ and Δ=2h₂.",
+  "statement_md_ko": "층 s의 데이터에서 E=P.E(s), Φ는 그 자리 집합, f=|Φ|, q₁=P.q₁(s), 도체 매개변수는 q₁d, R=rd(E)라 쓴다. 출발 랭크는 k=r+1−m, t=5r, j번째 랭크는 nⱼ=k+j(t+1)이다. h₂=r⁸, Δ=2h₂라 놓는다.",
+  "proof_md": "Exponentiate the three stored logarithms to recover the real scales. The long order a is the integer xb. The reduced half gap is h₂−⌊(t+1)/2⌋ and the positive rank at a stage is k+j−1, with natural subtraction in both formulas. Label integers by placeOfInt; the a-places are the whole kernel of reduction modulo q₀. Set shiftedWeight(i,σ)=κ(σ)+(i+1)h₂. Taking i=2j gives the lift weight κ(σ)+(2j+1)h₂, spaced by Δ as j increases.",
+  "proof_md_ko": "기록된 세 로그에 지수를 취하면 실수로 본 크기들이 나온다. 긴 차수 a는 정수 xb이다. 줄인 반간격은 h₂−⌊(t+1)/2⌋이며 각 단계의 양의 랭크는 k+j−1이다. 두 식의 뺄셈은 자연수 뺄셈이다. 정수에는 placeOfInt로 표지를 붙이고 법 q₀에 대한 축소의 핵 전체를 a-자리로 잡는다. shiftedWeight(i,σ)=κ(σ)+(i+1)h₂에서 i=2j를 택하면 올림의 가중치 κ(σ)+(2j+1)h₂를 얻으며 j가 하나 늘 때 Δ만큼 증가한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.n",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 225,
+        "line_end": 225,
+        "end_column": 21,
+        "statement_sha256": "ba6d6255121663480469b8afcd7e298db2419f23ff7d81ca021fc4c257df90ce",
+        "role": "rank at stage j"
+      },
+      {
+        "declaration": "New.Data.x",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 172,
+        "line_end": 172,
+        "end_column": 14,
+        "statement_sha256": "86f190b64ab2372080b52c35896c7897f541f5006072e7b4a592b167f3ee8c7c",
+        "role": "real scale from stored logarithm"
+      },
+      {
+        "declaration": "New.Data.E",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 181,
+        "line_end": 181,
+        "end_column": 25,
+        "statement_sha256": "93f3a5729193806a53f7087804e0bfa415c1929eb5b1842422a40dda96ac2a4c",
+        "role": "specialization of the number field"
+      },
+      {
+        "declaration": "New.Data.cyclotomicConductor",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 194,
+        "line_end": 194,
+        "end_column": 42,
+        "statement_sha256": "876162e75a77602b5f667c25bc2f563d9e39df007ebc5e315ab3801e87562004",
+        "role": "conductor parameter"
+      },
+      {
+        "declaration": "New.Data.k",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 200,
+        "line_end": 200,
+        "end_column": 11,
+        "statement_sha256": "e657303a7c5ec6d6fbf222fc505841b3d253ae7cd4aa5bf743e7c3347d0a4cd5",
+        "role": "source rank"
+      },
+      {
+        "declaration": "New.Data.halfGap",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 206,
+        "line_end": 206,
+        "end_column": 17,
+        "statement_sha256": "c2a7dda461f3731559830b40746a557a9cd9cc6cf854b98d64a21f6c880b968f",
+        "role": "half gap"
+      },
+      {
+        "declaration": "New.Data.reducedHalfGap",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 212,
+        "line_end": 212,
+        "end_column": 24,
+        "statement_sha256": "d7d32db4a059b8d105b73f1eba22c80e00e1e28bdf1269d0bf1843332a6db843",
+        "role": "reduced half gap"
+      },
+      {
+        "declaration": "New.Data.a",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 215,
+        "line_end": 215,
+        "end_column": 11,
+        "statement_sha256": "b509ba68090911f24425e9241567aca803bb5bf356a60dcbc3cd22b93c211df0",
+        "role": "exact integer long order"
+      },
+      {
+        "declaration": "New.Data.offWeight",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 218,
+        "line_end": 218,
+        "end_column": 19,
+        "statement_sha256": "1c0a7b992229a51f267522eb52a2547cde0a33d597b6b0b0c03356cf704e3454",
+        "role": "off-set weight"
+      },
+      {
+        "declaration": "New.Data.posRank",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 230,
+        "line_end": 230,
+        "end_column": 30,
+        "statement_sha256": "5527db47329680873d6fc023fc42b6a08db1eee99b42a53a96ad066f1fa95cf6",
+        "role": "number of positive signs"
+      },
+      {
+        "declaration": "New.Data.aPlaces",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 238,
+        "line_end": 238,
+        "end_column": 25,
+        "statement_sha256": "ce2f303a005e4dfeb144e23d058e1015817ce87662532cb3386f9efbe5a6dc53",
+        "role": "class-one places"
+      },
+      {
+        "declaration": "New.Data.shiftedWeight",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 243,
+        "line_end": 243,
+        "end_column": 45,
+        "statement_sha256": "937df57aeb47b6947c818d97f88916d04013407c00614a742fb9ddc5bea655c9",
+        "role": "general shift"
+      },
+      {
+        "declaration": "New.Data.liftWeight",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 246,
+        "line_end": 246,
+        "end_column": 42,
+        "statement_sha256": "fad25df7e36e70f9f21df71dc5924a1cde882ef0208bdc7276a53192ce7acb43",
+        "role": "specialization to even index"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.n",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 116,
+        "line_end": 116,
+        "end_column": 5,
+        "statement_sha256": "5bfc6e31bd6cd9c07d6a996c679bf3dc45c02e518ce3db684b6e7adefaf68707",
+        "role": "matching rank formula"
+      },
+      {
+        "declaration": "Data.roundUp",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 88,
+        "line_end": 88,
+        "end_column": 11,
+        "statement_sha256": "0e60e556804ec92c7548f51e97e890f18be801167386f41d72d286dd060edc5d",
+        "role": "rounding convention absent from G"
+      },
+      {
+        "declaration": "Data.a",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 101,
+        "line_end": 101,
+        "end_column": 5,
+        "statement_sha256": "a8dc2174ec9080146bb80a611f6ccc4baf39a650580b95ff4933ddc9fca37ce1",
+        "role": "rounded long order"
+      },
+      {
+        "declaration": "Data.w",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 131,
+        "line_end": 131,
+        "end_column": 17,
+        "statement_sha256": "e9a47dfb7319eabe8e0ec3cb43541df0a88157c9109cc2d58649eb061c966587",
+        "role": "shift using the rounded base weight"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 167,
+      "line_end": 247
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Data.n; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L225"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

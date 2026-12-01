@@ -1,0 +1,113 @@
+{
+  "id": "RH.2.D.1.8",
+  "parent": "RH.2.D.1",
+  "title": "Torsion in E and the relative norm",
+  "title_ko": "E의 단위근과 상대 노름",
+  "statement_md": "Every finite-order element y of E is ζ^k for some 0 ≤ k < q₁. The relative norm of ζ is 1, and for any y in E its norm to K, embedded in ℂ, is the product of the Φᵥ(y).",
+  "statement_md_ko": "E의 모든 유한 위수 원소 y는 0 ≤ k < q₁인 어떤 k에 대해 ζ^k이다. ζ의 상대 노름은 1이며 임의의 y ∈ E에 대해 K로의 노름을 ℂ에서 본 값은 Φᵥ(y)들의 곱이다.",
+  "proof_md": "The ambient field of even conductor q₁d has torsion order q₁d. Hence (y^q₁)^d=1. If y^q₁≠1, its order is d because d is prime; with ζ this forces [E:ℚ] ≥ (d−1)φ(q₁). Total complexity and the count of places give [E:ℚ]=2φ(q₁), contradicting d>64. The primitive-root property now gives k. For ζ use the cyclotomic norm formula, irreducibility and q₁≥18480. For arbitrary y write its norm as the product of its Galois conjugates, reindex by the places and apply the embedding Φ₁ fixing K.",
+  "proof_md_ko": "매장한 상위 원분체의 차수 매개변수 q₁d는 짝수이므로 그 단위근군의 위수는 q₁d이다. 따라서 (y^q₁)^d=1이다. y^q₁≠1이면 d가 소수이므로 그 위수는 d이다. ζ도 있으므로 [E:ℚ] ≥ (d−1)φ(q₁)이다. 한편 E는 완전 허체이고 자리 수로부터 [E:ℚ]=2φ(q₁)이므로 d>64와 모순이다. 이제 원시근 성질에서 k를 얻는다. ζ의 노름에는 원분 노름 공식, 기약성, q₁≥18480을 쓴다. 임의의 y에는 갈루아 켤레들의 곱을 자리로 다시 지표화하고 K를 고정하는 Φ₁을 적용한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.exists_zeta_pow_eq",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 482,
+        "line_end": 482,
+        "end_column": 93,
+        "statement_sha256": "a6c321019644c35bcf3ffeb7786ecbe8315be86dbe130c85e718d6ad1fb7983d",
+        "role": "order and degree contradiction"
+      },
+      {
+        "declaration": "New.Parameters.norm_zeta_eq_one",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 507,
+        "line_end": 507,
+        "end_column": 54,
+        "statement_sha256": "e3f7614518e6078f441eca037d0f1ede9b30a78e56a6e69498653bb86c118198",
+        "role": "norm of the generator"
+      },
+      {
+        "declaration": "New.Parameters.prod_phi_eq_norm",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 514,
+        "line_end": 515,
+        "end_column": 74,
+        "statement_sha256": "f047964d5159a35fe085433b86bdb5781697133a4e7a02643b6ae6082270bba6",
+        "role": "norm of every field element"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.exists_zeta_pow_eq",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 239,
+        "line_end": 239,
+        "end_column": 91,
+        "statement_sha256": "6013a25af81d1893c44f215ecb3ae8d21e0525df7733a78b2cc7935f9c927650",
+        "role": "same order/degree argument"
+      },
+      {
+        "declaration": "Parameters.prod_phi_eq_norm",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 249,
+        "line_end": 249,
+        "end_column": 70,
+        "statement_sha256": "a318adf067858d83536c133870c31aabd7f5d6dc9dd6c8034abecc6e752aef11",
+        "role": "product over the chosen embeddings"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 472,
+      "line_end": 526
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.exists_zeta_pow_eq; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L482"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

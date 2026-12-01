@@ -8,7 +8,7 @@
   ],
   "statement_md": "Fix a prime d≡7 modulo 8 and a positive integer q coprime to d. Write φ(q) for Euler’s totient, Λ for the von Mangoldt function and (·/d) for the Legendre symbol. Let λ(n)=Λ(n)(1−(n/d)) on n≡1 modulo q, and λ(n)=0 otherwise. For a Dirichlet character χ let Eχ be its entire L-function, obtained for a principal character by extending (s−1)L(s,χ) across 1 and otherwise equal to L(s,χ). For each χ modulo q let χ*=χ(·/d). Put $G(s)=(\\sum_{\\chi} (E'_{\\chi^*}/E_{\\chi^*}-E'_{\\chi}/E_{\\chi})(s)-1)/\\varphi(q)$ and set c=Re G(1). For x>0 define $R(x)=\\sum_{1\\le n\\le x}\\lambda(n)(1/n-1/x)-\\log(x)/\\varphi(q)-c$. The real function v↦R(exp v) is measurable, and for v≥0 its absolute value is at most (|c|+5)exp v. Its Laplace transform with kernel exp((1−s)v) over v>0 continues meromorphically from Re s>2 to the plane. In Re ρ>0 it has at most simple poles. At ρ≠1 the residue is Σχ(ordρ Eχ−ordρ Eχ*)/[φ(q)ρ(1−ρ)], where ord is zero multiplicity. At s=1 the singularity is removable, and Lean’s convention that division by zero equals zero also assigns the residue formula the value 0 there.",
   "statement_md_ko": "소수합 나머지의 변환 유수는 정칙화한 L 함수와 이차 꼬임의 영점 차수 차로 주어진다. s=1에서는 특이점이 제거 가능하며 Lean의 0으로 나누기 관례에서도 유수 공식의 값은 0이다.",
-  "proof_md": "The sums defining the remainder are finite on bounded intervals. For y=exp v each of the two sums S_r(y)=$y^{-r}\\sum_{1\\le n\\le y} \\lambda(n)n^{r-1}$, r=0,1, has at most y terms of absolute value at most 2, since 0≤λ(n)≤2n. Both are measurable by their floor cutoffs. For v≥0 the logarithm contributes v/φ(q)≤exp v, and the constant is bounded by |c|exp v. This gives the stated growth estimate.\n\nBy RH.1.2.1 and RH.1.2.2 the continued transform is (G(s)/s−c)/(s−1); finite sums of meromorphic logarithmic derivatives give a meromorphic expression. Away from 0 and 1, RH.1.2.3 gives the residue including its sign. Near 1, G is analytic and RH.1.2.4 gives G(1)=c. The numerator vanishes there, so division by s−1 has a removable singularity. Only the positive half-plane is claimed for the simple-pole conclusion.",
+  "proof_md": "The sums defining the remainder are finite on bounded intervals. For y=exp v each of the two sums S_r(y)=$y^{-r}\\sum_{1\\le n\\le y} \\lambda(n)n^{r-1}$, r=0,1, has at most y terms of absolute value at most 2, since 0≤λ(n)≤2n. Both are measurable by their floor cutoffs. For v≥0 the logarithm contributes v/φ(q)≤exp v, and the constant is bounded by |c|exp v. This gives the stated growth estimate.\n\nBy RH.1.2.1 and RH.1.2.2 the continued transform is (G(s)/s−c)/(s−1); finite sums of meromorphic logarithmic derivatives give a meromorphic expression. Away from 0 and 1, RH.1.2.3 gives the residue including its sign. Near 1, G is analytic and RH.1.2.4 gives G(1)=c. The numerator vanishes there, so division by s−1 has a removable singularity. Only the positive half-plane is claimed for the simple-pole conclusion.\n\nTwo finite-sum identities are useful when passing to the later inequality. For an integer A≥⌊z⌋ and z>0, replace the cutoff by 1≤n≤A and take the positive part of 1/n−1/z. It agrees with the old term for n≤z and vanishes above z. If A≥z, multiply inside by A and divide the sum by A. At modulus one the character sum contains a single term. The regularized zeta logarithmic derivative at 1 is Euler’s constant, so the definition of the Chowla–Selberg constant gives Re G₁(1)=−1−chowlaSelbergConst(d).\n\nFor the separate size estimate, let N be a natural number. The case N=0 is immediate. For 1≤n≤N, N/n≤2⌊N/n⌋ because the floor is at least one. Multiply by Λ(n)≥0 and sum. The divisor convolution of Λ with the constant arithmetic function sends k to log k, so the sum of Λ(n)⌊N/n⌋ is the sum of log k for 1≤k≤N. Bound each term by log N and divide by N. This gives ∑Λ(n)/n≤2 log N.",
   "edition_notes_md": "The source arithmetic here is the explicit growth constant |c|+5 and the implication d≡7 modulo 8 ⇒ d≠2; the value 0 of its totalized quotient at 1 agrees with the independently proved zero residue. G: `New.isPolar_primeRemainder` (grh/src/New/Reduction/Zeros/PrimeError.lean:414–418), `New.lambdaKResidueClass` (grh/src/New/Reduction/Zeros/PrimeError.lean:45–45), `New.primeRemainder` (grh/src/New/Reduction/Zeros/PrimeError.lean:65–65). G-compact: `isPolar_primeError` (grh-compact/src/New/Endgame/PrimeError.lean:69–71). The compact declaration proves polarity with the same residue and folds several intermediate arguments into its proof.",
   "children": [
     "RH.1.2.1",
@@ -26,7 +26,8 @@
         "line_start": 414,
         "line_end": 418,
         "end_column": 28,
-        "statement_sha256": "eb00367e4c34c6c471cc88ca5995cf2c03ae13548a6882721f82990cf9c9aedd"
+        "statement_sha256": "eb00367e4c34c6c471cc88ca5995cf2c03ae13548a6882721f82990cf9c9aedd",
+        "role": "Principal statement for this reading step — isPolar_primeRemainder."
       },
       {
         "declaration": "New.lambdaKResidueClass",
@@ -34,7 +35,8 @@
         "line_start": 45,
         "line_end": 45,
         "end_column": 39,
-        "statement_sha256": "5fc17bb25e9ec54f97f1d9564f5afc4d0e01e78075ffb342d380dc69a1832026"
+        "statement_sha256": "5fc17bb25e9ec54f97f1d9564f5afc4d0e01e78075ffb342d380dc69a1832026",
+        "role": "Supporting definition or intermediate estimate used in the argument — lambdaKResidueClass."
       },
       {
         "declaration": "New.primeRemainder",
@@ -42,7 +44,53 @@
         "line_start": 65,
         "line_end": 65,
         "end_column": 45,
-        "statement_sha256": "a0e3ab1c61d2cc9b67d5e6b7ce8a6c6c3500151fc778de1b35bae61bf7a49556"
+        "statement_sha256": "a0e3ab1c61d2cc9b67d5e6b7ce8a6c6c3500151fc778de1b35bae61bf7a49556",
+        "role": "Supporting definition or intermediate estimate used in the argument — primeRemainder."
+      },
+      {
+        "declaration": "New.sum_vonMangoldt_div_le",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 96,
+        "line_end": 96,
+        "end_column": 96,
+        "statement_sha256": "59953c943f0ba7c0190ed93b8fa758925b538e27084b09f3c05aec36cc93eb3a",
+        "role": "Elementary weighted von Mangoldt bound used in the later prime-sum comparison."
+      },
+      {
+        "declaration": "New.re_logDerivMean_one_eq_add_re_logDeriv",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 151,
+        "line_end": 152,
+        "end_column": 85,
+        "statement_sha256": "72e122ec5a5221f3405569574b9209dbc97996db5c82120de823608550694825",
+        "role": "Evaluates the modulus-one regularized character sum at one."
+      },
+      {
+        "declaration": "New.re_logDerivMean_one",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 166,
+        "line_end": 166,
+        "end_column": 79,
+        "statement_sha256": "342bb3e3e49f5d034bc9c6e3fee6feaab1b8508dd90a0c31ec2f98b39c53ebb8",
+        "role": "Identifies its real part with the project-defined Chowla–Selberg constant."
+      },
+      {
+        "declaration": "New.primeRemainder_eq_sum_posPart",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 198,
+        "line_end": 201,
+        "end_column": 29,
+        "statement_sha256": "408edd7a718052bb89f3b5da73e2489eed9b5a75e00cfa0beaa5e85825f9dfe7",
+        "role": "Extends the finite cutoff using positive parts."
+      },
+      {
+        "declaration": "New.primeRemainder_eq_sum",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 215,
+        "line_end": 218,
+        "end_column": 29,
+        "statement_sha256": "5df055c4583cf735ea65081dfead2008fe89f10bcc4f1cf12b1fa59540ef164c",
+        "role": "Rescales the positive part at a common integer upper bound."
       }
     ],
     "G-compact": [
@@ -54,6 +102,24 @@
         "end_column": 34,
         "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91",
         "role": "The compact declaration proves polarity with the same residue and folds several intermediate arguments into its proof."
+      },
+      {
+        "declaration": "re_logDerivMean_one",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 52,
+        "line_end": 52,
+        "end_column": 79,
+        "statement_sha256": "342bb3e3e49f5d034bc9c6e3fee6feaab1b8508dd90a0c31ec2f98b39c53ebb8",
+        "role": "Compact modulus-one constant evaluation."
+      },
+      {
+        "declaration": "primeError_eq_sum",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 60,
+        "line_end": 61,
+        "end_column": 87,
+        "statement_sha256": "eb737dc055b2aa767e7320c65f1eeda53500592c57c758cb045be50476b24d59",
+        "role": "Compact form of the same positive-part cutoff for z at most A."
       }
     ]
   },
@@ -88,6 +154,36 @@
       "author": "OpenAI Codex"
     },
     {
+      "field": "proof_md",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 4,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
       "field": "edition_notes_md",
       "paragraph": 1,
       "kind": "ai",
@@ -96,5 +192,28 @@
   ],
   "status": "drafted",
   "machine_computation": true,
-  "lib_inputs": []
+  "lib_inputs": [],
+  "proof_md_ko": "유한합의 각 항을 지시함수로 써서 가측성을 얻고, λ(n)≤2n과 바닥 첨자를 이용해 성장 상수를 얻는다. 두 변환 공식을 대입하면 (G(s)/s−c)/(s−1)이 남는다. 0과 1 밖에서는 로그 도함수의 유수 계산을 적용한다. 1에서는 G가 해석적이고 G(1)=c이므로 특이점이 제거된다.\n\nz>0, A≥⌊z⌋이면 1/n−1/z의 양의 부분은 n≤z에서 원래 가중치이고 n>z에서는 0이다. A≥z이면 A를 괄호 안에 곱하고 합을 A로 나눌 수 있다. 법이 1이면 지표가 하나여서 정칙화한 제타 함수의 1에서의 로그 도함수와 꼬인 항을 직접 대입한다. 이로부터 Re G₁(1)=−1−chowlaSelbergConst(d)를 얻는다.\n\n별도의 크기 추정에서는 N=0을 먼저 처리한다. 1≤n≤N이면 N/n≤2⌊N/n⌋이다. 양변에 Λ(n)≥0을 곱하여 더한다. 약수 합성곱 공식으로 ∑Λ(n)⌊N/n⌋=∑log k이고, 오른쪽은 N log N 이하이다. N>0으로 나누면 ∑Λ(n)/n≤2 log N이 된다.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 43,
+      "line_end": 51
+    },
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 60,
+      "line_end": 169
+    },
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 176,
+      "line_end": 224
+    },
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 405,
+      "line_end": 441
+    }
+  ]
 }

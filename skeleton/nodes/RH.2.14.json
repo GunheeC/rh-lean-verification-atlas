@@ -1,0 +1,175 @@
+{
+  "id": "RH.2.14",
+  "parent": "RH.2",
+  "title": "Fix both scalars in the translated map",
+  "title_ko": "평행이동 사상의 두 스칼라 고정",
+  "statement_md": "Fix D, the seesaw unit u and the positive rational c from the gain calculation. For s in the chosen finite group, first include the ramified source after scaling by u⁻¹, then apply goodPoincare(s). Call this map Qs and put Bs=cQs. In principal forms, Bsφ is s applied to B₁φ. For every σ∈Aut(ℂ), the squared norm of Θ₁Bsφ is exp(2 log c) times that of Θ₁Qsφ. (`New.Data.seesawConst`, `grh/src/New/Reduction/ShortAndEnough.lean:167–238`)",
+  "statement_md_ko": "D에서 시소 항등식의 단위 u와 이득 계산의 양의 유리수 c를 고정한다. 선택한 유한군 원소 s에 대해 분기 원공간의 포함에 u⁻¹을 곱하고 goodPoincare(s)를 적용한 사상을 Qs라 쓰고 Bs=cQs라 하자. 주레벨 형식 공간에서 Bsφ는 B₁φ의 s-평행이동이다. 모든 σ∈Aut(ℂ)에서 Θ₁Bsφ의 제곱 노름은 Θ₁Qsφ의 것에 exp(2 log c)를 곱한 값이다. (`New.Data.seesawConst`, `grh/src/New/Reduction/ShortAndEnough.lean:167–238`)",
+  "proof_md": "Centrality of the good projector commutes it with the group action. Applying the seesaw to the scaled inclusion cancels u: each twist has one chain datum giving the lower-chain identity for all ramified forms. A source form belongs to integralRamified when it is integral at every p-adic identification. Finally σ fixes the rational scalar c and its squared absolute value is exp(2 log c). (`New.Data.seesawConst`, `grh/src/New/Reduction/ShortAndEnough.lean:167–238`)",
+  "proof_md_ko": "좋은 부분으로의 사영이 중심적이어서 군 작용과 교환한다. 크기를 바꾼 포함 사상에 시소 항등식을 쓰면 u가 상쇄된다. 각 꼬임마다 하나의 사슬 자료로 모든 분기 형식에 대한 아래 사슬 항등식이 성립한다. 모든 p진 식별에서 정수적인 분기 원형식이 integralRamified에 속한다. σ는 유리수 c를 고정하고 그 제곱 절댓값은 exp(2 log c)이다. (`New.Data.seesawConst`, `grh/src/New/Reduction/ShortAndEnough.lean:167–238`)",
+  "children": [
+    "RH.2.13",
+    "RH.2.A.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.seesawConst",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 170,
+        "line_end": 170,
+        "end_column": 23,
+        "statement_sha256": "11d6f50272da8f79ab9c210b1f24792e15413857df9fdf81ce8e7ef1461c0bff",
+        "role": "Choose a seesaw unit."
+      },
+      {
+        "declaration": "New.Data.scaledInclusion",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 174,
+        "line_end": 174,
+        "end_column": 68,
+        "statement_sha256": "88edfb0744acabbd3d727f9f736c01cde40caee66f551ea41db15d28ec7d6ecc",
+        "role": "Scale the inclusion by its inverse."
+      },
+      {
+        "declaration": "New.Data.projectedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 180,
+        "line_end": 180,
+        "end_column": 91,
+        "statement_sha256": "aea6ffcc85c9a798f13a29a283cff574a3a66f4663dd21500d78fdf7784725cb",
+        "role": "Project the translated Poincaré map."
+      },
+      {
+        "declaration": "New.Data.normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 185,
+        "line_end": 185,
+        "end_column": 89,
+        "statement_sha256": "a6378410384a1568ce8e017a6911d36028146f3ff465db49d3463b58f56a08bc",
+        "role": "Multiply by the rational normalization."
+      },
+      {
+        "declaration": "New.Data.coe_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 191,
+        "line_end": 193,
+        "end_column": 63,
+        "statement_sha256": "a78d7a80ec9f5c7ad3bbb10e082141bdf59675633bd84bd9741f75075460e326",
+        "role": "Relation with the group translate at identity."
+      },
+      {
+        "declaration": "New.Data.integralRamified",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 208,
+        "line_end": 208,
+        "end_column": 48,
+        "statement_sha256": "d0e2b6806865da283f5333342e091f9ded3b5997cb4bc5110c502e97eb895eb9",
+        "role": "All-place integral ramified vectors."
+      },
+      {
+        "declaration": "New.Data.exists_lowerChain_poincare_eq",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 217,
+        "line_end": 220,
+        "end_column": 41,
+        "statement_sha256": "dd32ea0c070f899512fded8de822e366acbae298bc22c56a314330987a500d95",
+        "role": "Seesaw on the scaled input."
+      },
+      {
+        "declaration": "New.Data.normSqAt_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 231,
+        "line_end": 233,
+        "end_column": 85,
+        "statement_sha256": "5f40a9686433bb1e2f31cdbfd74479f4da15a88070abdee024b730391f300bf5",
+        "role": "Exact scaling of conjugate squared norms."
+      },
+      {
+        "declaration": "New.Data.seesaw_identity",
+        "path": "grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean",
+        "line_start": 624,
+        "line_end": 628,
+        "end_column": 82,
+        "statement_sha256": "44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc",
+        "role": "Statement input: the common seesaw unit before rescaling."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.scaledInclusion",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 116,
+        "line_end": 116,
+        "end_column": 38,
+        "statement_sha256": "f1ec582d9311ae17a3cf8e698bb41b533a8cd738b19ab8f8bed82cea1de20025",
+        "role": "Compact scales the ramified inclusion using the unit supplied by its own seesaw convention."
+      },
+      {
+        "declaration": "Data.projectedPoincare",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 120,
+        "line_end": 120,
+        "end_column": 92,
+        "statement_sha256": "8e4955602233eedd67a2fe089b1aaf075c5d325c79a09d070a8f9d2db10c97c5",
+        "role": "Compact translated Poincaré map."
+      },
+      {
+        "declaration": "Data.integralRamified",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 125,
+        "line_end": 125,
+        "end_column": 28,
+        "statement_sha256": "ffb1151c75ca0964aa92424a59804489bbc13577f9d448ae3164f9fe43b7a856",
+        "role": "Integral ramified compact source."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts",
+    "harmonic analysis/representation theory"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+      "line_start": 167,
+      "line_end": 238
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

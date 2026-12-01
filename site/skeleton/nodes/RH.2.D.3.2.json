@@ -1,0 +1,103 @@
+{
+  "id": "RH.2.D.3.2",
+  "parent": "RH.2.D.3",
+  "title": "The breakpoint of the integer row",
+  "title_ko": "정수 매개변수 행의 경계",
+  "statement_md": "For admissible D, fix an infinite place v and let k=r+1−m be the even source rank. At a natural index i with i+1<k the row entry is k/2−1−i in the integers. At i+1≥k put j=i+2−k; the entry is Δ/2−κⱼ(v), where κⱼ(v)=κ(v)+(j+1/2)Δ.",
+  "statement_md_ko": "허용 자료의 무한소점 v에서 짝수 출발 차원을 k=r+1−m이라 하자. 자연수 첨자 i가 i+1<k를 만족하면 정수 행의 성분은 k/2−1−i이다. i+1≥k이면 j=i+2−k로 놓았을 때 성분은 Δ/2−κⱼ(v)이며 κⱼ(v)=κ(v)+(j+1/2)Δ이다.",
+  "proof_md": "The first branch is the definition. In the second branch i+1≥k ensures the natural-number identity i+2−k=(i+1−k)+1. Substitute this equality in the odd shifted index 2(i+1−k)+1 and expand the two weight formulas. The half-gap difference gives the stated negative entry.",
+  "proof_md_ko": "첫 구간은 정의 그대로다. 둘째 구간에서 i+1≥k이므로 자연수 뺄셈으로 i+2−k=(i+1−k)+1이다. 홀수 이동 첨자 2(i+1−k)+1에 대입하고 두 무게 공식을 전개하면 반간격을 뺀 값에 음의 부호가 붙는다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.targetParameter",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 160,
+        "line_end": 160,
+        "end_column": 46,
+        "statement_sha256": "fcad72b35e28d367fa0b8cc3e09c24b9f04cd0992bb329a591f7e14f01156251",
+        "role": "Defines the integer row on natural indices."
+      },
+      {
+        "declaration": "New.Data.targetParameter_eq",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 170,
+        "line_end": 172,
+        "end_column": 95,
+        "statement_sha256": "3bc5b2456134914f71c5bd51f558a7b2e94b2c8f11e24f72a624425eb2b7abe0",
+        "role": "Reindexes its tail using the lift weights."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.rowParameter",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 126,
+        "line_end": 126,
+        "end_column": 20,
+        "statement_sha256": "10174dfea6dd5becb4dc56bff4dcb8a968c11c7252abb7b6fb14b695c1406f3f",
+        "role": "Uses the reindexed tail as the definition of the compact row."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.targetParameter (grh/src/New/Reduction/Data/LevelAndTwists.lean:160), New.Data.targetParameter_eq (grh/src/New/Reduction/Data/LevelAndTwists.lean:170). The associated local derivations and instances are in grh/src/New/Reduction/Data/LevelAndTwists.lean:136–178.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+      "line_start": 136,
+      "line_end": 178
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.targetParameter_eq and the local argument, grh/src/New/Reduction/Data/LevelAndTwists.lean:136–178",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L170-L172"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

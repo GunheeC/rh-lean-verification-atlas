@@ -1,0 +1,119 @@
+{
+  "id": "RH.2.D.2.3",
+  "parent": "RH.2.D.2",
+  "title": "Level primes and their norm witnesses",
+  "title_ko": "수준 소수와 노름 방정식의 증인",
+  "statement_md": "Put M=p₀p₁ for distinct primes pᵢ ∈ [b¹⁰,b¹¹] congruent to 1 modulo q₂². There is a specified α in the integers of K with α·α*=M. The data also specify a prime N≡1 modulo q₂² and β integral in E with β·β*=N.",
+  "statement_md_ko": "서로 다른 두 소수 p₀,p₁이 [b¹⁰,b¹¹]에 있고 법 q₂²에서 1이라 하며 M=p₀p₁라 놓는다. 데이터에는 K의 정수환에 속하고 α·α*=M을 만족하는 α가 주어진다. 또한 법 q₂²에서 1인 소수 N과 β·β*=N을 만족하는 E의 정수 β가 주어진다.",
+  "proof_md": "Let L=log b, μ be the arithmetic mean of log κ over the infinite places and R the root discriminant of E. Define λ=mμ+(m−1)log(MR/(2π))−(15/2)L. The record requires log N in [λ,λ+√L]. The first norm witness is called piMBar, so its conjugate is the quantity denoted π_M in the working notation. These products and the membership of log N are hypotheses carried with the primes.",
+  "proof_md_ko": "L=log b, μ는 무한소 자리에서 log κ의 산술평균, R은 E의 근판별식이라 하자. λ=mμ+(m−1)log(MR/(2π))−(15/2)L이라 정의하면 log N ∈ [λ,λ+√L]도 기록의 조건이다. 첫 노름 방정식의 증인은 piMBar이고 그 켤레가 작업 표기 π_M이다. 두 곱의 등식과 log N의 구간 조건은 소수와 함께 주어진다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 77,
+        "line_end": 77,
+        "end_column": 35,
+        "statement_sha256": "baa3d6567121dfaedbefa65dc1a0576a7acf4e03c033cc20d772207eae5e74d7",
+        "role": "prime, interval and star-product fields at lines 139–165"
+      },
+      {
+        "declaration": "New.Parameters.logLevelMin",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 67,
+        "line_end": 67,
+        "end_column": 110,
+        "statement_sha256": "5c0010cb3ca30e1d72c4270b14d6dc2cf45aeab5f529441fea92f71f87b1d9d8",
+        "role": "λ definition"
+      },
+      {
+        "declaration": "New.Data.M",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 235,
+        "line_end": 235,
+        "end_column": 11,
+        "statement_sha256": "7b825c03686ee8ea9c97e9c6b630bd4e7443c26d7a23242f4db371d9419c670b",
+        "role": "product of the two level primes"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 22,
+        "line_end": 22,
+        "end_column": 31,
+        "statement_sha256": "38cb8266cd7b069526f5af9944d6b9a77ecd373c0bd4f3f9cbb2d46d569a8cde",
+        "role": "g₀,g₁, their product witness and existence of a prime in every admissible window"
+      },
+      {
+        "declaration": "Data.N",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 145,
+        "line_end": 145,
+        "end_column": 5,
+        "statement_sha256": "702ea063fcfd88d9ccb8a2b7acc27e8ede8fb4d7ae1675e86d1308efe8f189af",
+        "role": "later choice of N from compact window"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 64,
+      "line_end": 69
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 139,
+      "line_end": 166
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Data; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L77"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

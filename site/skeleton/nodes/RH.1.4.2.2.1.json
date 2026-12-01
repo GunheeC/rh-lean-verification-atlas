@@ -1,0 +1,113 @@
+{
+  "id": "RH.1.4.2.2.1",
+  "parent": "RH.1.4.2.2",
+  "title": "Digit vectors on one sphere",
+  "title_ko": "한 구면 위의 자릿수 벡터",
+  "statement_md": "Given natural numbers n,H,L,o with L>0 and (LH)ⁿ≤o, there are at least Hⁿ/(nH²) exponents in [0,o) avoiding every nonconstant weighted three-term congruence of total weight at most L. Weights are positive integers; the size bound is a real quotient.",
+  "statement_md_ko": "양의 정수 가중치의 합이 L 이하일 때 모든 비상수 세 항 합동식을 피하는 지수 집합을 만든다.",
+  "proof_md": "When nH²=0 the real quotient in the statement is zero and the empty set suffices. Otherwise partition the Hⁿ vectors with digits 0,…,H−1 by their squared length. There are at most n(H−1)²+1≤nH² possible values. Encode one largest layer in base LH. When LH=1, H=L=1, the sole zero vector gives the singleton {0} and two positive weights cannot have sum ≤1. Otherwise uniqueness of base expansion makes the encoding injective. Weighted digit sums have every digit <LH; both encoded sums lie below (LH)ⁿ≤o. A congruence is therefore equality coordinate by coordinate. For weights a,b>0 and (a+b)v=au+bw, expand (a+b)(a‖u‖²+b‖w‖²)−(a+b)²‖v‖²=ab‖u−w‖². Equal lengths give u=w=v.\n\nNew.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80) · New.eq_of_add_mul_eq_of_sum_sq_eq (grh/src/New/Reduction/Data/Existence.lean:59).",
+  "proof_md_ko": "nH²가 0이면 공집합이 충분하다. 아니면 자릿수 벡터를 제곱 길이별로 나눈 뒤 가장 큰 층을 택한다. 양변 각 자리의 가중합이 밑 LH보다 작아 올림이 없고 정수 합동식은 성분별 등식이 된다. 평균 벡터 v가 u,w와 같은 제곱 길이를 가지면 위 항등식에서 u=w=v이다. LH=1일 때는 {0}을 쓴다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.exists_three_term_free",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 80,
+        "line_end": 85,
+        "end_column": 92,
+        "statement_sha256": "392d29e4a2be7068388d3cf7ee50fd0dbfcd8838ea50ba84c2e1266e2493642d",
+        "role": "Set of exponents and cardinality."
+      },
+      {
+        "declaration": "New.eq_of_add_mul_eq_of_sum_sq_eq",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 59,
+        "line_end": 62,
+        "end_column": 74,
+        "statement_sha256": "8a4d6f9dbceb0bcf024d177000c8d1e5f967a540fe526497d9abebde1f886f63",
+        "role": "Equality case of the quadratic identity."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_three_term_free",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 20,
+        "line_end": 23,
+        "end_column": 57,
+        "statement_sha256": "3132cbfcffe59373f4f28f4994676bf990145937d3a04b0dfcf9c14a90ab5dbb",
+        "role": "Compact embeds digit vectors directly into a commutative group and concludes that the projected first ratio is one."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.exists_three_term_free",
+    "url": null
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 31,
+      "line_end": 39
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 56,
+      "line_end": 113
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "edition_notes_md": "The introduction of grh/src/New/Reduction/Data/Existence.lean:31–38 attributes the construction to Behrend-type work. The printed sources and the match of their hypotheses are unverified. The finite argument here is anchored to New.exists_three_term_free in that file at line 80."
+}

@@ -1,0 +1,110 @@
+{
+  "id": "RH.2.D.2.2",
+  "parent": "RH.2.D.2",
+  "title": "Sparse places and their two weights",
+  "title_ko": "희소 자리 집합과 두 가중치",
+  "statement_md": "Let T be the selected b-places, s the level and Lₚ=(r+1−m)·5r in natural arithmetic. Their class is −1 modulo q₀, towerDeg(s) ≤ |T| log b, and T is sparse at primes up to Lₚ. The weight κ is b on T and xb/x₁ off T.",
+  "statement_md_ko": "T를 선택된 b-자리 집합, s를 층, Lₚ=(r+1−m)·5r를 자연수 연산으로 얻은 수라 하자. T의 모든 자리는 법 q₀에서 −1이고 towerDeg(s) ≤ |T| log b이며, T는 Lₚ 이하의 소수에 대해 희소하다. 가중치 κ는 T에서 b, 그 밖에서 xb/x₁이다.",
+  "proof_md": "For a prime ℓ≤Lₚ, project each place to the units modulo the largest divisor of q₁ prime to ℓ. For each 0<i<j<l₀(s), exclude all σ,τ,ρ in T for which τ/σ and ρ/σ project to ±ℓ^i and ±ℓ^j. The signs are independent and the three places may repeat. Thus a check allowing only distinct triples or only equal signs would miss required cases. The quotient in the off-set weight is integral by x₁ ∣ b.",
+  "proof_md_ko": "소수 ℓ≤Lₚ마다 q₁의 약수 중 ℓ과 서로소인 최대 약수를 법으로 하여 자리들을 단위원군에 보낸다. 0<i<j<l₀(s)인 각 쌍에 대해 T 안의 σ,τ,ρ 중 τ/σ와 ρ/σ가 각각 ±ℓ^i, ±ℓ^j로 가는 경우를 모두 제외한다. 부호 둘은 독립이며 자리는 중복될 수 있다. 서로 다른 세 자리만 보거나 같은 부호만 보면 조건 일부를 빠뜨린다. T 밖의 가중치에서 나눗셈이 정확한 것은 x₁ ∣ b이기 때문이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.IsSparse",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 58,
+        "line_end": 58,
+        "end_column": 85,
+        "statement_sha256": "858dacb7882888e17df52d88a630add49d0ddb978705645ca43635c61a49023d",
+        "role": "quantification, unit signs and prime-to-ℓ modulus"
+      },
+      {
+        "declaration": "New.Data",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 77,
+        "line_end": 77,
+        "end_column": 35,
+        "statement_sha256": "baa3d6567121dfaedbefa65dc1a0576a7acf4e03c033cc20d772207eae5e74d7",
+        "role": "bPlaces, size, sparsity and weight fields at lines 125–138"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 22,
+        "line_end": 22,
+        "end_column": 31,
+        "statement_sha256": "38cb8266cd7b069526f5af9944d6b9a77ecd373c0bd4f3f9cbb2d46d569a8cde",
+        "role": "comparison only: thick places and a different three_term condition on a 2-primary quotient"
+      },
+      {
+        "declaration": "Data.nominalWeight",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 134,
+        "line_end": 134,
+        "end_column": 29,
+        "statement_sha256": "dd097fb3ff78bf736cc8373150408958fb899e79ec8b914d2f77030c4feab5ad",
+        "role": "nominal weight, using rounded a in compact"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 54,
+      "line_end": 63
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 125,
+      "line_end": 138
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.IsSparse; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L58"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

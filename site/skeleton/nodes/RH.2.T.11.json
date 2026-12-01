@@ -4,7 +4,7 @@
   "title_ko": "추상 체적과 체인 행렬식의 동일시",
   "statement_md": "For the concrete target lattice of D and every m-fold twist ϑ, targetLattice.volume(ϑ) equals D.chainDeterminant(ϑ). This is the substitution that puts the abstract volume into the target-form notation.",
   "statement_md_ko": "모든 m중 비틀림에서 표적 격자의 추상 체적은 구체적인 체인 행렬식과 같다.",
-  "proof_md": null,
+  "proof_md": "Unfold targetLattice and chainDeterminant. Both expressions are the squared norm determinant of the same lift Θϑ; the identity is definitional (rfl). This step needs no comparison between different twists. (New.Data.volume_targetLattice, grh/src/New/Reduction/IntegralTargetForms.lean:108)",
   "children": [],
   "alt_proofs": [],
   "anchors": {
@@ -16,7 +16,8 @@
         "line_start": 108,
         "line_end": 108,
         "end_column": 98,
-        "statement_sha256": "d1b335910b09078b8c8fd87ea2a3f77c55231884a2108e4744e4b043f56838c3"
+        "statement_sha256": "d1b335910b09078b8c8fd87ea2a3f77c55231884a2108e4744e4b043f56838c3",
+        "role": "Identifies the concrete volume with the target chain determinant by definition."
       }
     ],
     "G-compact": [
@@ -48,12 +49,40 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "automorphic forms/theta lifts",
     "lattices/geometry of numbers"
+  ],
+  "proof_md_ko": "targetLattice와 chainDeterminant의 정의를 펴면 양변 모두 같은 올림 Θϑ의 노름 행렬식의 제곱이다. Lean에서 양변은 정의상 같아 rfl로 끝난다. (New.Data.volume_targetLattice, grh/src/New/Reduction/IntegralTargetForms.lean:108)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+      "line_start": 106,
+      "line_end": 109
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.volume_targetLattice",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean#L108"
+  },
+  "lib_inputs": [
+    "New.Data.chainDeterminant (grh/src/New/Determinant/Chain/NormOfChain.lean:103)"
   ]
 }

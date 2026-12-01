@@ -4,7 +4,7 @@
   "title_ko": "단사성과 체적의 비소멸",
   "statement_md": "In the finite-dimensional complex inner-product source of the twisted lattice, injectivity of the lift at ξ implies the volume at ξ is nonzero. This supplies the nonvanishing needed when dividing volumes.",
   "statement_md_ko": "비틀림 ξ에서 올림의 단사성이 그 체적의 비소멸을 준다.",
-  "proof_md": null,
+  "proof_md": "The kernel of an injective lift is zero. By the imported LinearMap.normDet_eq_zero_iff_ker_ne_bot its norm determinant cannot vanish. Squaring preserves nonvanishing. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:363)",
   "children": [],
   "alt_proofs": [],
   "anchors": {
@@ -16,7 +16,8 @@
         "line_start": 363,
         "line_end": 363,
         "end_column": 90,
-        "statement_sha256": "195246576b7e67f8a396eb05e5728712ca191bea00db42814f191236553f08ee"
+        "statement_sha256": "195246576b7e67f8a396eb05e5728712ca191bea00db42814f191236553f08ee",
+        "role": "Uses the zero-kernel criterion for a nonzero norm determinant."
       }
     ],
     "G-compact": null
@@ -39,12 +40,40 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "algebra/linear algebra",
     "lattices/geometry of numbers"
+  ],
+  "proof_md_ko": "단사 올림의 핵은 영공간이다. 가져온 LinearMap.normDet_eq_zero_iff_ker_ne_bot에 의해 노름 행렬식은 0이 아니며 그 제곱 역시 0이 아니다. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:363)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 363,
+      "line_end": 364
+    }
+  ],
+  "leaf": {
+    "kind": "mathlib",
+    "reference": "LinearMap.normDet_eq_zero_iff_ker_ne_bot",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L111-L113"
+  },
+  "lib_inputs": [
+    "LinearMap.normDet_eq_zero_iff_ker_ne_bot (Mathlib/Analysis/InnerProductSpace/NormDet.lean:111)"
   ]
 }

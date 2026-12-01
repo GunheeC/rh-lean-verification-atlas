@@ -20,6 +20,7 @@ jobs:
       - run: python scripts/packet_pdf.py --check
       - run: python scripts/kernel_week.py --check
       - run: python scripts/skeleton_check.py
+      - run: python scripts/reduction_coverage.py --check
       - run: python scripts/feasibility.py --check
       - run: python scripts/blueprint.py --check
       - run: python scripts/field_counts.py --check

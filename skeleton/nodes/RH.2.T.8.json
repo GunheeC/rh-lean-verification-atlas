@@ -4,7 +4,7 @@
   "title_ko": "양의 작용소 행렬식으로 나타낸 체적",
   "statement_md": "For a twisted lattice with finite-dimensional complex inner-product source and a twist ξ with finite-dimensional lift space, its volume at ξ equals det(u* u), where u is the ξ-lift and u* is its adjoint.",
   "statement_md_ko": "해당 유한차원 가정에서 비틀린 체적은 올림 u가 정하는 u* u의 행렬식과 같다.",
-  "proof_md": null,
+  "proof_md": "The volume definition squares the norm determinant of the lift. For finite-dimensional source and target, the imported identity LinearMap.normDet_sq identifies that square with the determinant of the adjoint composite. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:359)",
   "children": [],
   "alt_proofs": [],
   "anchors": {
@@ -16,7 +16,17 @@
         "line_start": 359,
         "line_end": 360,
         "end_column": 60,
-        "statement_sha256": "fe3fd5b72fadfd1eb5197d23ad2977fe1021aeed1c24a7e806c52812afffda00"
+        "statement_sha256": "fe3fd5b72fadfd1eb5197d23ad2977fe1021aeed1c24a7e806c52812afffda00",
+        "role": "Identifies the norm determinant square with the adjoint determinant."
+      },
+      {
+        "declaration": "New.TwistedLattice.volume",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 353,
+        "line_end": 353,
+        "end_column": 25,
+        "statement_sha256": "5d85010ab6013ecc8b51aa55d4b677ca4595b2df82201e3e9dd0f0ca993bd4eb",
+        "role": "Defines the volume used throughout the twisted determinant argument."
       }
     ],
     "G-compact": null
@@ -39,12 +49,40 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "algebra/linear algebra",
     "lattices/geometry of numbers"
+  ],
+  "proof_md_ko": "체적의 정의는 올림의 노름 행렬식을 제곱한다. 정의역과 공역이 유한 차원이므로 가져온 항등식 LinearMap.normDet_sq에 의해 이는 수반사상과 원래 사상을 합성한 행렬식이다. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:359)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 346,
+      "line_end": 361
+    }
+  ],
+  "leaf": {
+    "kind": "mathlib",
+    "reference": "LinearMap.normDet_sq",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L294-L295"
+  },
+  "lib_inputs": [
+    "LinearMap.normDet_sq (Mathlib/Analysis/InnerProductSpace/NormDet.lean:294)"
   ]
 }

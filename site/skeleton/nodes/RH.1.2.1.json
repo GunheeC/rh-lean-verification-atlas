@@ -1,0 +1,108 @@
+{
+  "id": "RH.1.2.1",
+  "title": "The Dirichlet series of the residue-class weights",
+  "title_ko": "잉여류 가중치의 디리클레 급수",
+  "parent": "RH.1.2",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Take an odd prime d coprime to the positive integer q. Define λ(n)=Λ(n)(1−(n/d)) on n≡1 modulo q, and zero elsewhere, with Λ the von Mangoldt function and (·/d) the Legendre symbol. Write Eχ for the entire regularization of the Dirichlet L-function of χ: for the principal character remove the pole by multiplying by s−1 and taking the analytic value at 1; otherwise use L(s,χ). Let G(s) be the sum over characters χ modulo q of E′χ*/Eχ*−E′χ/Eχ, minus 1, all divided by φ(q); here χ*=χ(·/d). Then for Re s>1 the Dirichlet series D(s), obtained by summing λ(n)n^(−s) over integers n≥1, equals s/[φ(q)(s−1)]+G(s).",
+  "statement_md_ko": "지표 직교성과 로그 미분을 결합하면 가중 급수가 주극 항과 유한 지표 평균으로 분해된다.",
+  "proof_md": "Average χ(n)−χ*(n) over all characters modulo q. On units, character orthogonality gives the indicator of n≡1 modulo q multiplied by 1−(n/d); on nonunits all characters vanish. Multiplying by Λ(n) recovers λ(n). Each corresponding Dirichlet series converges absolutely in Re s>1. RH.1.2.1.1 gives the negative logarithmic derivative before pole removal. For principal χ, passing to Eχ adds 1/(s−1) to the logarithmic derivative, so its twisted-Mangoldt series is 1/(s−1)−E′χ/Eχ. A nonprincipal χ has no correction.\n\nNo χ* is principal: by coprimality, choose an integer congruent to 1 modulo q and to a quadratic nonresidue modulo d, using the Chinese remainder theorem. At this unit χ* is −1. Thus only the untwisted principal character contributes the correction. Dividing the finite sum by φ(q), and using 1/(s−1)=s/(s−1)−1, yields the formula including the −1 built into G.",
+  "edition_notes_md": "G: `New.LSeries_lambdaKResidueClass_eq_add_logDerivMean` (grh/src/New/Reduction/Zeros/PrimeError.lean:263–266), `New.logDerivMean` (grh/src/New/Reduction/Zeros/PrimeError.lean:56–56). G-compact: `isPolar_primeError` (grh-compact/src/New/Endgame/PrimeError.lean:69–71). The compact polarity proof computes this character average inside the transform argument.",
+  "children": [
+    "RH.1.2.1.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 263,
+        "line_end": 266,
+        "end_column": 47,
+        "statement_sha256": "615ad627da36d2f3eba0ed7fee3181a8d524f89193e6e788757178daa88cf1fd",
+        "role": "Principal statement for this reading step — LSeries_lambdaKResidueClass_eq_add_logDerivMean."
+      },
+      {
+        "declaration": "New.logDerivMean",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 56,
+        "line_end": 56,
+        "end_column": 43,
+        "statement_sha256": "ef0560a7e6e69bb670de945633edece3b836e6647338c115c764a49c35b89052",
+        "role": "Supporting definition or intermediate estimate used in the argument — logDerivMean."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "isPolar_primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 34,
+        "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91",
+        "role": "The compact polarity proof computes this character average inside the transform argument."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.quadTwist_apply",
+    "New.chiK_eq_legendreSym",
+    "New.LSeriesHasSum_mul_vonMangoldt",
+    "New.quadTwist_ne_one"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 52,
+      "line_end": 59
+    },
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 260,
+      "line_end": 289
+    }
+  ]
+}

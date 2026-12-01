@@ -1,0 +1,114 @@
+{
+  "id": "RH.2.D.3",
+  "parent": "RH.2.D",
+  "title": "Weights, levels and characters of a lift chain",
+  "title_ko": "리프트 열의 무게·레벨·지표",
+  "statement_md": "Fix admissible data D over parameters P, with CM field E, m lifts, gap Δ and prime level N. Each infinite place v has a base weight κ(v) and a sequence of lift weights κⱼ(v). These determine an integer row and a short window for log N. For a tame weight-zero character θ, the character at step j is μⱼ⁰ θʲ.",
+  "statement_md_ko": "매개변수 P에 대한 허용 자료 D의 CM 체를 E, 리프트 수를 m, 간격을 Δ, 소수 레벨을 N이라 하자. 무한소점 v의 기본 무게 κ(v)와 리프트 무게 κⱼ(v)로 정수 매개변수 행과 log N의 짧은 구간을 기술한다. 무게가 0인 순분기 지표 θ를 택하면 j단계의 지표는 μⱼ⁰ θʲ이다.",
+  "proof_md": "The shift of κ is linear in the index. Bounding it controls the row entries and the logarithmic increase of the positive weights. The chosen level is already part of D. To form the chain, multiply the base character by a fixed character raised to j, then insert the j-th power of θ. Nontriviality at its designated places is an extra hypothesis on θ.",
+  "proof_md_ko": "무게의 이동량이 첨자에 선형이므로 행의 성분과 무게 로그의 변화를 함께 제한할 수 있다. 레벨 선택은 D의 가정이다. 기본 지표에 고정 지표의 j제곱을 곱한 뒤 θ의 j제곱을 곱한다. 지정된 소점에서 거듭제곱의 순분기 성분이 비자명하다는 조건은 θ에 따로 요구한다.",
+  "children": [
+    "RH.2.D.3.1",
+    "RH.2.D.3.2",
+    "RH.2.D.3.3",
+    "RH.2.D.3.4",
+    "RH.2.D.3.5",
+    "RH.2.D.3.6"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.chainChar",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 378,
+        "line_end": 378,
+        "end_column": 58,
+        "statement_sha256": "54ac482369cc098df3bec8bfc6a37b713df350ab2f14d7b4085362b75421e115",
+        "role": "Assembles the characters in a chain."
+      },
+      {
+        "declaration": "New.Data.targetParameter_eq",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 170,
+        "line_end": 172,
+        "end_column": 95,
+        "statement_sha256": "3bc5b2456134914f71c5bd51f558a7b2e94b2c8f11e24f72a624425eb2b7abe0",
+        "role": "Describes the integer row attached to a place."
+      },
+      {
+        "declaration": "New.Data.log_N_mem_Icc_logLevelTarget",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 228,
+        "line_end": 229,
+        "end_column": 72,
+        "statement_sha256": "abbe3eedcce06e3d2444762f548b7fb876ba26c6fdc03701ac25ae2e2aecc971",
+        "role": "Locates the prime level relative to the weight-dependent target."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.chainChar",
+        "path": "grh-compact/src/New/Exchange/LValueRatio.lean",
+        "line_start": 32,
+        "line_end": 32,
+        "end_column": 53,
+        "statement_sha256": "6a5a069d4d0a2451589235aee173734c1847ce4bdb9ef74fbe06280e7e579152",
+        "role": "Compact edition packages the same powers into its chain character."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "automorphic forms/theta lifts"
+  ],
+  "edition_notes_md": "G source: New.Data.chainChar (grh/src/New/Reduction/Data/LevelAndTwists.lean:378), New.Data.targetParameter_eq (grh/src/New/Reduction/Data/LevelAndTwists.lean:170), New.Data.log_N_mem_Icc_logLevelTarget (grh/src/New/Reduction/Data/LevelAndTwists.lean:228). The associated local derivations and instances are in grh/src/New/Reduction/Data/LevelAndTwists.lean:1–54.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+      "line_start": 1,
+      "line_end": 54
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

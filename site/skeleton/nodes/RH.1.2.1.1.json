@@ -1,0 +1,80 @@
+{
+  "id": "RH.1.2.1.1",
+  "title": "The von Mangoldt series as a logarithmic derivative",
+  "title_ko": "폰 망골트 급수와 로그 미분",
+  "parent": "RH.1.2.1",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Fix a Dirichlet character χ of positive modulus N and a complex s with Re s>1. Write Λ for the von Mangoldt function and Eχ for L(s,χ) with the principal pole removed: for principal χ extend (s−1)L(s,χ) across s=1, and for other χ use L(s,χ). Write δχ=1 for principal χ and δχ=0 otherwise. The absolutely convergent series satisfies $\\sum_{n\\ge1}\\chi(n)\\Lambda(n)n^{-s}=\\delta_\\chi/(s-1)-E'_\\chi(s)/E_\\chi(s)$.",
+  "statement_md_ko": "Re s>1에서 지표를 곱한 폰 망골트 급수는 정칙화한 Eχ의 음의 로그 미분에, 주지표인 경우에만 1/(s−1)을 더한 값이다.",
+  "proof_md": "Mathlib identifies the series with −L′(s,χ)/L(s,χ) in its region of absolute convergence. There L(s,χ) is nonzero. For nonprincipal χ, Eχ=L(·,χ) and δχ=0. For principal χ, logarithmic differentiation of Eχ(s)=(s−1)L(s,χ) gives $E'_\\chi(s)/E_\\chi(s)=1/(s-1)+L'(s,\\chi)/L(s,\\chi)$. Rearranging yields the asserted principal correction.",
+  "edition_notes_md": "The edition anchors are the wrappers calling Mathlib. The leaf link pins the unregularized identity itself. G: `New.LSeriesHasSum_mul_vonMangoldt` (grh/src/Lib/Analytic/EntireLFunction.lean:143–145). G-compact: `LSeriesHasSum_mul_vonMangoldt` (grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:58–59). Both editions state the absolutely convergent series in the pole-removed convention.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.LSeriesHasSum_mul_vonMangoldt",
+        "path": "grh/src/Lib/Analytic/EntireLFunction.lean",
+        "line_start": 143,
+        "line_end": 145,
+        "end_column": 69,
+        "statement_sha256": "0f642d52feb0d32bd797d07017f556119e30430fca0021f0065d62fb7ac51705"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "LSeriesHasSum_mul_vonMangoldt",
+        "path": "grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean",
+        "line_start": 58,
+        "line_end": 59,
+        "end_column": 96,
+        "statement_sha256": "37666894560f405c164546fd31ddfe0a4a429da13c6f92236dd451e9b227d7a8",
+        "role": "Both editions state the absolutely convergent series in the pole-removed convention."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.LSeriesHasSum_mul_vonMangoldt"
+  ],
+  "leaf": {
+    "kind": "mathlib",
+    "reference": "DirichletCharacter.LSeries_twist_vonMangoldt_eq",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/Dirichlet.lean#L408"
+  }
+}

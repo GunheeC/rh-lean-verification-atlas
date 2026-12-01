@@ -1,0 +1,204 @@
+{
+  "id": "RH.2.D.1.7",
+  "parent": "RH.2.D.1",
+  "title": "Read integer labels on roots of unity",
+  "title_ko": "정수 자리 표지를 단위근의 작용으로 읽기",
+  "statement_md": "For ν coprime to q₀, its place has residue ν modulo every divisor of q₁ and sends ζ to ζ^ν. Conjugation sends ζ to ζ⁻¹. For every integer ν its place has class −1 modulo q₀ exactly when ν ≡ −1 there. No nonnegative power of d is −1 modulo q₀.",
+  "statement_md_ko": "q₀와 서로소인 정수 ν의 자리는 q₁의 모든 약수에 대해 잉여류 ν를 주며 ζ를 ζ^ν로 보낸다. 켤레는 ζ를 ζ⁻¹로 보낸다. 임의의 정수 ν에 대해 그 자리의 법 q₀ 표지가 −1일 필요충분조건은 ν ≡ −1인 것이다. d의 음이 아닌 거듭제곱은 법 q₀에서 −1이 되지 않는다.",
+  "proof_md": "The primitive root has absolute value one under any embedding, giving the conjugation formula. Composition of automorphisms yields Φᵥᵥ′=Φᵥ∘gᵥ′; their unit labels are their exponents on ζ. An integer prime to q₀ stays prime to q₁; use ζ^q₁=1 to replace its least residue by the signed exponent. Also 2^(s+1) ∣ q₁ and integer-to-place commutes with natural powers, including exponent zero and the nonunit convention. Since d is odd, 2(d+1) ≡ 0 gives d² ≡ 1. Neither 1 nor d is −1 modulo q₀. A nonunit maps to 1, whereas a number congruent to −1 modulo q₀ is a unit modulo q₁.",
+  "proof_md_ko": "어떤 매장에서도 원시근의 절댓값이 1이므로 켤레는 역원이다. 자기동형을 합성하면 Φᵥᵥ′=Φᵥ∘gᵥ′이고 각 단원 표지는 ζ에 작용하는 지수이다. q₀와 서로소인 정수는 q₁과도 서로소이다. ζ^q₁=1을 쓰면 최소 잉여를 부호 있는 지수로 바꿀 수 있다. 또 2^(s+1) ∣ q₁이고, 정수에서 자리로 가는 함수는 지수 0과 비단원의 경우를 포함하여 자연수 거듭제곱과 교환한다. d는 홀수이고 2(d+1) ≡ 0이므로 d² ≡ 1이다. 1과 d 모두 법 q₀에서 −1과 다르다. 비단원은 1로 보내고, 법 q₀에서 −1인 수는 법 q₁에서도 단원이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.galOfPlace_placeOfInt_zeta",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 424,
+        "line_end": 425,
+        "end_column": 61,
+        "statement_sha256": "1c1e2561cbad92ad4d171a6184ad8a0ee035e4a7d3b5f08840886a5bbea25840",
+        "role": "action for signed integer labels"
+      },
+      {
+        "declaration": "New.Parameters.isPrimitiveRoot_zeta",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 371,
+        "line_end": 371,
+        "end_column": 64,
+        "statement_sha256": "b29d978d5a1df74e113fdd36fc1c3b46ce76234e8c3ada1a3c24ba646c79a9ce",
+        "role": "primitive-root input"
+      },
+      {
+        "declaration": "New.Parameters.phi_mul",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 377,
+        "line_end": 377,
+        "end_column": 86,
+        "statement_sha256": "a1dccf73d6856d90556974b323a7a3e1f5e0023c3ebc8b8e77e0110e43010bfd",
+        "role": "composition of embeddings"
+      },
+      {
+        "declaration": "New.Parameters.star_zeta",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 381,
+        "line_end": 381,
+        "end_column": 47,
+        "statement_sha256": "a3dd16965a2638ab6786e0d85b2bf3b0bb8b18206c2624289ec24754eea8932f",
+        "role": "involution"
+      },
+      {
+        "declaration": "New.Parameters.galOfPlace_zeta",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 389,
+        "line_end": 390,
+        "end_column": 84,
+        "statement_sha256": "e2e8be8e6445a45cf2b2ede74b908639ee83e5664509c95adf6882d4fc4a94fb",
+        "role": "exponent of a general place"
+      },
+      {
+        "declaration": "New.Parameters.two_pow_dvd_q₁",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 393,
+        "line_end": 393,
+        "end_column": 49,
+        "statement_sha256": "c58b0fecf625b874de7843b5268fc97f36a75e2f5a08ab8035c993e06a71d48b",
+        "role": "2-primary divisor"
+      },
+      {
+        "declaration": "New.Parameters.placeOfInt_pow",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 398,
+        "line_end": 398,
+        "end_column": 91,
+        "statement_sha256": "2eb84cfaf26f69ec004ec01902af63cca8ecb3e4ba377ad3feea258a36afbf6b",
+        "role": "powers including nonunits"
+      },
+      {
+        "declaration": "New.Parameters.placeMulEquiv_placeOfInt",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 406,
+        "line_end": 407,
+        "end_column": 66,
+        "statement_sha256": "61e1b446ea07079ae827f27e11dd911331ec54ed79f330bcfe5753d8c932b288",
+        "role": "coprimality with q₀ suffices"
+      },
+      {
+        "declaration": "New.Parameters.placeClass_placeOfInt",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 418,
+        "line_end": 419,
+        "end_column": 58,
+        "statement_sha256": "3d1357c843ffc8e22ec3babd83b36a053c46fb5955ddcbf46103323c3e0764a1",
+        "role": "reduction to each divisor"
+      },
+      {
+        "declaration": "New.Parameters.d_pow_ne_neg_one",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 436,
+        "line_end": 436,
+        "end_column": 65,
+        "statement_sha256": "6c122445758cf8943fcd68794c22b95167e5a3b283aee24f7bffec26871d11da",
+        "role": "two-periodic powers of d"
+      },
+      {
+        "declaration": "New.Parameters.placeClass_placeOfInt_eq_neg_one_iff",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 458,
+        "line_end": 459,
+        "end_column": 75,
+        "statement_sha256": "2e1f7f71ab25996c4929c9ce5ec10445da96f3a2b977beb7825bf369103ff71e",
+        "role": "test including nonunits"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.star_ζ",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 185,
+        "line_end": 185,
+        "end_column": 64,
+        "statement_sha256": "cdfa77584715f21cdeba0415e1bc08fd64fb097ebae4420736d3512a18ecec3a",
+        "role": "complex conjugation"
+      },
+      {
+        "declaration": "Parameters.galOfPlace_placeOfInt_zeta",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 206,
+        "line_end": 207,
+        "end_column": 59,
+        "statement_sha256": "725a0bb0430d7292aacf6b43064b2cf54652faad9729a292de46fd4750b90883",
+        "role": "signed power action"
+      },
+      {
+        "declaration": "Parameters.pow_d_ne_neg_one",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 212,
+        "line_end": 212,
+        "end_column": 68,
+        "statement_sha256": "f617ae4ebdf6b5af781d452eed5608f3b2b684c09375ccb371bc7c6a76244245",
+        "role": "powers of d"
+      },
+      {
+        "declaration": "Parameters.placeClass_placeOfInt_eq_neg_one",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 217,
+        "line_end": 218,
+        "end_column": 79,
+        "statement_sha256": "c18c3b2a0c539e14af1bf16aef52bee474ee88014dcc8eb41596e55999394d37",
+        "role": "negative class test"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra",
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 370,
+      "line_end": 471
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.galOfPlace_placeOfInt_zeta; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L424-L425"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

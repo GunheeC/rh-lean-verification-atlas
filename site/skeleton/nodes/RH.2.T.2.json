@@ -4,8 +4,11 @@
   "title_ko": "높이와 모든 복소 켤레의 비교",
   "statement_md": "For a nonzero complex z, assume the constant family ι↦z has height bound c over all prime identifications and every complex conjugate σ(z) has norm at most exp(c′). Then −c≤c′.",
   "statement_md_ko": "0이 아닌 z의 상수족 높이 상계와 모든 켤레 노름의 상계에서 −c≤c′를 얻는다.",
-  "proof_md": null,
-  "children": [],
+  "proof_md": "Use z as common multiplier for the constant z⁻¹. Its conjugates satisfy the archimedean bound and every local product z·z⁻¹ equals 1. This gives height ≤ c′ for z⁻¹. Multiply its height witness by the one of cost c for z, then use nonnegativity of every height bound for 1. Thus 0 ≤ c′+c. (New.HeightLe.neg_le_of_norm_map_le, grh/src/New/Reduction/Lattices/Heights.lean:225)",
+  "children": [
+    "RH.2.T.16",
+    "RH.2.T.17"
+  ],
   "alt_proofs": [],
   "anchors": {
     "O": null,
@@ -16,7 +19,8 @@
         "line_start": 225,
         "line_end": 226,
         "end_column": 72,
-        "statement_sha256": "45373622b241e1ba680fa3792686974278519bcd63f733f5712b0b7e30f663d0"
+        "statement_sha256": "45373622b241e1ba680fa3792686974278519bcd63f733f5712b0b7e30f663d0",
+        "role": "Converts constant height and conjugate estimates to a real inequality."
       }
     ],
     "G-compact": null
@@ -39,12 +43,32 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "analytic NT",
     "lattices/geometry of numbers"
+  ],
+  "proof_md_ko": "상수 z⁻¹의 공통 승수로 z를 쓴다. z의 켤레에는 가정한 경계가 있고 국소 곱 zz⁻¹은 1이므로 z⁻¹의 높이 경계는 c′이다. z의 높이 증거와 곱하면 1의 높이 경계가 c′+c이다. 1의 높이 경계는 음수가 될 수 없으므로 결론을 얻는다. (New.HeightLe.neg_le_of_norm_map_le, grh/src/New/Reduction/Lattices/Heights.lean:225)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+      "line_start": 223,
+      "line_end": 231
+    }
   ]
 }

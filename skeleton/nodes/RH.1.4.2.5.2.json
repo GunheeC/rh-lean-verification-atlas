@@ -1,0 +1,108 @@
+{
+  "id": "RH.1.4.2.5.2",
+  "parent": "RH.1.4.2.5",
+  "title": "Two different level primes with a principal product",
+  "title_ko": "주 아이디얼 곱을 주는 서로 다른 두 레벨 소수",
+  "statement_md": "If W>0, (2h+2)W≤L, h is the class number of K, and each log window starting in [10L,11L] of width W contains a prime congruent to 1 mod q₂², then two distinct such primes p₀,p₁ in [exp(10L),exp(11L)] satisfy αᾱ=p₀p₁. Their product belongs to [exp(20L),exp(22L)].",
+  "statement_md_ko": "유수로 결정된 개수의 로그 구간에서 서로 다른 두 소수를 골라 곱이 αᾱ가 되게 한다.",
+  "proof_md": "Use starts Uᵢ=10L+2iW for 0≤i≤h. The last end lies below 11L since (2h+1)W≤L; consecutive intervals are separated by W>0. Choose pᵢ from each; they are pairwise distinct. Since q₁d divides q₂², the quadratic-field input gives (pᵢ)=IᵢJᵢ with each norm pᵢ. Apply the class-group argument to find a crossed principal product IᵢJⱼ=(α). Computing norms gives exactly pᵢpⱼ; positivity of the exponential bounds lets us multiply the two individual prime intervals.\n\nNew.Parameters.exists_prime_pair_norm (grh/src/New/Reduction/Data/Existence.lean:310) · New.Parameters.IsPrincipalLevelPrime (grh/src/New/Reduction/Data/Existence.lean:290) · New.Parameters.IsPrincipalLevelPrime.mul_mem_Icc (grh/src/New/Reduction/Data/Existence.lean:300).",
+  "proof_md_ko": "시작점을 10L+2iW로 놓으면 마지막 구간도 11L 안에 들고 이웃 구간 간격은 양수다. 각 소수의 분해 (pᵢ)=IᵢJᵢ에서 교차곱 IᵢJⱼ의 생성원을 골라 노름을 계산한다.",
+  "children": [
+    "RH.1.4.2.5.1",
+    "RH.1.4.2.5.2.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.exists_prime_pair_norm",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 310,
+        "line_end": 318,
+        "end_column": 32,
+        "statement_sha256": "495dc06f89949253a260d9e5ffd067df877baa1b10c2232c7520c067f7cbaf44",
+        "role": "Prime-pair lemma."
+      },
+      {
+        "declaration": "New.Parameters.IsPrincipalLevelPrime",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 290,
+        "line_end": 290,
+        "end_column": 96,
+        "statement_sha256": "d67d1bfa7c6573fca724c0a9a22292d5d0ba06362e3ae9722e68ab4bfbb7756f",
+        "role": "Required conditions on each prime."
+      },
+      {
+        "declaration": "New.Parameters.IsPrincipalLevelPrime.mul_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 300,
+        "line_end": 302,
+        "end_column": 69,
+        "statement_sha256": "4632102db78424855915d2e8dc92c88e98e58e9151f1987530e0dce898c47cc1",
+        "role": "Product of the two allowed prime intervals."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_data",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "The proof at lines 75–83,95–99 uses separated windows and the crossed principal product; its real-scale conclusion differs."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 287,
+      "line_end": 352
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

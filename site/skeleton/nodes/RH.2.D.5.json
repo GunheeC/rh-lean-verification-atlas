@@ -1,0 +1,125 @@
+{
+  "id": "RH.2.D.5",
+  "parent": "RH.2.D",
+  "title": "Comparing quantities by their logarithmic bounds",
+  "title_ko": "로그 상계와 하계로 수량 비교하기",
+  "statement_md": "Fix admissible data D. For a real quantity F an upper exponent l means |F|≤exp(l), while a lower exponent l means exp(l)≤F. If F has upper exponent u, G has lower exponent v and u<v, then F<G. The scale assumptions on D allow this argument to be used for field degrees, ranks, gaps and prime levels.",
+  "statement_md_ko": "허용 자료 D를 고정한다. 실수 F의 상계 지수 l은 |F|≤exp(l), 하계 지수 l은 exp(l)≤F라는 뜻이다. F의 상계 지수가 u, G의 하계 지수가 v이고 u<v이면 F<G이다. D의 척도 가정 아래 이 논법을 체의 차수, 차원, 무게 간격과 레벨에 적용할 수 있다.",
+  "proof_md": "Use F≤|F|≤exp(u)<exp(v)≤G. The rest of the file proves the upper and lower exponents recursively from the expression being bounded. Products add exponents, while addition uses a maximum with a slack term in the upper bound. The numerical comparisons must still follow from the stated scale inequalities.",
+  "proof_md_ko": "F≤|F|≤exp(u)<exp(v)≤G를 잇는다. 나머지 보조정리들은 식의 연산을 따라 상·하계 지수를 정한다. 곱의 지수는 더하고, 합의 상계에서는 지수의 최댓값에 여유 항을 붙인다. 마지막 지수 비교에는 자료에 명시된 척도 부등식이 필요하다.",
+  "children": [
+    "RH.2.D.5.1",
+    "RH.2.D.5.2",
+    "RH.2.D.5.3",
+    "RH.2.D.5.4",
+    "RH.2.D.5.5",
+    "RH.2.D.5.6",
+    "RH.2.D.5.7",
+    "RH.2.D.5.8"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.HasLogBound",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 49,
+        "line_end": 49,
+        "end_column": 70,
+        "statement_sha256": "609167141a68e07579e198774977e3b7bd0d3eb5c157001ca63eced99e1f93b5",
+        "role": "Defines a Boolean choice of upper or lower exponent."
+      },
+      {
+        "declaration": "New.Data.scale_inequalities",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 77,
+        "line_end": 82,
+        "end_column": 36,
+        "statement_sha256": "84cce5f92c4a253f3ab24b2eae8fbaf23d6cae0b82cc31af48f471b6006412e1",
+        "role": "Collects the hypotheses used to compare the exponents."
+      },
+      {
+        "declaration": "New.Data.lt_of_hasLogBound",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 398,
+        "line_end": 398,
+        "end_column": 41,
+        "statement_sha256": "b3c208f94c4e0cf37358c2bfa860f1a115bd774993477e833cdd4fb772178273",
+        "role": "Compares actual magnitudes once exponents are strictly ordered."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.HasLogBound",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 18,
+        "line_end": 19,
+        "end_column": 15,
+        "statement_sha256": "4cb944aae1ad4f5084b8d8ec6fc589361eeec395982388d22ffde1bca6b1b8b1",
+        "role": "Defines the compact Boolean bounds."
+      },
+      {
+        "declaration": "Data.lt_of_hasLogBound",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 117,
+        "line_end": 117,
+        "end_column": 41,
+        "statement_sha256": "b3c208f94c4e0cf37358c2bfa860f1a115bd774993477e833cdd4fb772178273",
+        "role": "Recovers an inequality from the exponents in the same way."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.HasLogBound (grh/src/New/Reduction/Data/Magnitudes.lean:49), New.Data.scale_inequalities (grh/src/New/Reduction/Data/Magnitudes.lean:77), New.Data.lt_of_hasLogBound (grh/src/New/Reduction/Data/Magnitudes.lean:398). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:1–54.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 1,
+      "line_end": 54
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

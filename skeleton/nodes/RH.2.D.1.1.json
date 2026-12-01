@@ -1,0 +1,131 @@
+{
+  "id": "RH.2.D.1.1",
+  "parent": "RH.2.D.1",
+  "title": "How fast the cyclotomic order grows",
+  "title_ko": "원분 차수의 증가율",
+  "statement_md": "For s ≥ 0 put l₀ = 3^(⌊log₃s⌋+4), using the integer base-three logarithm with Nat.log 3 0 = 0, and T = 3l₀·2^s. Then 27s < l₀, and l₀ ≤ 81s when s > 0. The new conductor parameter is q₁ = q₀T.",
+  "statement_md_ko": "자연수 s에 대해 l₀ = 3^(⌊log₃s⌋+4), T = 3l₀·2^s라 놓는다. 정수 로그에서 Nat.log 3 0 = 0이다. 27s < l₀이고 s > 0이면 l₀ ≤ 81s이다. 새 매개변수는 q₁ = q₀T이다.",
+  "proof_md": "For s positive, enclose s between consecutive powers of three and multiply the strict upper inequality by 27 and the weak lower one by 81. For s = 0 the strict inequality reads 0 < 81. Since 16 divides q₀ and q₀ divides 2(d+1), we have d ≡ 7 mod 8. Also 2 and 3 divide 18480, so adjoining the factors of T introduces no new prime divisors.",
+  "proof_md_ko": "s가 양수이면 s를 이웃한 3의 거듭제곱 사이에 놓는다. 위쪽 부등식에 27을 곱하고 아래쪽 부등식에 81을 곱한다. s = 0이면 필요한 것은 0 < 81이다. 16 ∣ q₀ ∣ 2(d+1)이므로 d ≡ 7 (mod 8)이다. 2와 3은 모두 18480의 약수이므로 T를 곱해도 새 소인수는 생기지 않는다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.l₀",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 90,
+        "line_end": 90,
+        "end_column": 35,
+        "statement_sha256": "ab52b04ab0f0cc984335857121d58c5d325e7559388823f64bdb927bbc39013f",
+        "role": "definition including s=0"
+      },
+      {
+        "declaration": "New.mul_lt_l₀",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 92,
+        "line_end": 92,
+        "end_column": 56,
+        "statement_sha256": "eb70ef07975544346fd97905c1f79b87c7e7ef9568c3881027103b08b993f06b",
+        "role": "strict inequality"
+      },
+      {
+        "declaration": "New.l₀_le_mul",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 97,
+        "line_end": 97,
+        "end_column": 73,
+        "statement_sha256": "6795fb08e645000c7ed6a4b878d56a92b6a3ac52e6cadd1ea24bec5a3094b50c",
+        "role": "upper bound requiring s≠0"
+      },
+      {
+        "declaration": "New.towerDeg",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 103,
+        "line_end": 103,
+        "end_column": 29,
+        "statement_sha256": "1d495262b45dc66124ac3cb8c1b30b48dff0bd6dc0b61357c4462cd6779676dd",
+        "role": "tower ratio"
+      },
+      {
+        "declaration": "New.Parameters.q₁",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 110,
+        "line_end": 110,
+        "end_column": 17,
+        "statement_sha256": "a2d52619d122f005c98f0909d68e6fc405855ae71135866bce82908eeb3a47fe",
+        "role": "new modulus"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "towerDeg",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 41,
+        "line_end": 41,
+        "end_column": 19,
+        "statement_sha256": "3e5030c1cf86ffe6045c79452174cfcbdac3b65e93154ada414d744438f3998a",
+        "role": "same tower factor, written without l₀"
+      },
+      {
+        "declaration": "Parameters.N₁",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 44,
+        "line_end": 44,
+        "end_column": 11,
+        "statement_sha256": "953c71a6305a322d1e6362816137e08a433200eb8cf75de5899288e50df90376",
+        "role": "N₁ is the product"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 79,
+      "line_end": 115
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.l₀; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L90"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "RH.2.D.5.8",
+  "parent": "RH.2.D.5",
+  "title": "Parity and the separation from the half-gap",
+  "title_ko": "차원의 홀짝과 반간격까지의 여유",
+  "statement_md": "For admissible D, k=r+1−m is positive and even, 100m≤k, t=5r is odd with r+6≤t, j↦n(j)=k+j(t+1) is monotone, and k+t+1≤Δ/2 where Δ/2=r⁸.",
+  "statement_md_ko": "허용 자료에서 k=r+1−m은 양의 짝수이고 100m≤k이다. t=5r는 홀수이고 r+6≤t이며, n(j)=k+j(t+1)는 단조증가(비감소)한다. Δ/2=r⁸에 대해 k+t+1≤Δ/2이다.",
+  "proof_md": "Compare the upper exponent of 100m with the lower exponent of k. Odd r and even m in r+1=k+m yield even k; oddness of t follows from t=5r. Monotonicity of n follows by multiplication by t+1 and addition of k. Since r is a positive power of three it is at least three, whence r+6≤5r. Finally the scale bound on r⁸ dominates k+t+1.",
+  "proof_md_ko": "100m의 상계 지수와 k의 하계 지수를 비교한다. 홀수 r와 짝수 m을 r+1=k+m에 넣으면 k는 짝수이고 5r는 홀수이다. t+1을 곱하고 k를 더하는 연산은 순서를 보존한다. r는 3의 양의 거듭제곱이므로 r≥3이며 r+6≤5r이다. 마지막으로 r⁸의 하계와 k+t+1의 상계 지수를 비교한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.hundred_mul_m_le_k",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 572,
+        "line_end": 572,
+        "end_column": 44,
+        "statement_sha256": "bb3c9b520a66c67c0d9cfe0a921cd74f57c22cf5f9a4210c1cec3541cdc1dafc",
+        "role": "Bounds the number of lifts relative to the source rank."
+      },
+      {
+        "declaration": "New.Data.n_mono",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 581,
+        "line_end": 581,
+        "end_column": 27,
+        "statement_sha256": "f467bd7fca8241404c0b50ca808fe4a29951bfb599defe54379a1033a3a73eaf",
+        "role": "Shows rank monotonicity in the lift index."
+      },
+      {
+        "declaration": "New.Data.k_even",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 586,
+        "line_end": 586,
+        "end_column": 23,
+        "statement_sha256": "6038c20bb735b520a97834ceccb7b58a9e9ecc9c59abb5bb46031dafd0c5f85c",
+        "role": "Identifies the source rank parity."
+      },
+      {
+        "declaration": "New.Data.r_add_six_le_t",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 596,
+        "line_end": 596,
+        "end_column": 38,
+        "statement_sha256": "38648c20813aa9ba0c3ff620c0bdab757fc5415396ea9e70c120a7749cbceab5",
+        "role": "Separates the two target ranks additively."
+      },
+      {
+        "declaration": "New.Data.k_add_t_add_one_le_halfGap",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 605,
+        "line_end": 605,
+        "end_column": 62,
+        "statement_sha256": "3b5d06c4ddefa9b5bb6989840b2a532031511486cfe121f9a2a8e15c5d42e24c",
+        "role": "Separates the ranks from the half-gap."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.hundred_mul_m_le_k",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 195,
+        "line_end": 195,
+        "end_column": 44,
+        "statement_sha256": "bb3c9b520a66c67c0d9cfe0a921cd74f57c22cf5f9a4210c1cec3541cdc1dafc",
+        "role": "Compact also obtains 100m≤k."
+      },
+      {
+        "declaration": "Data.k_add_t_add_one_le_h₂",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 210,
+        "line_end": 210,
+        "end_column": 56,
+        "statement_sha256": "e92bb14acb3bdee45cbdb36a4f9e9370fe89d3cabaaf1ba805d337a089469e10",
+        "role": "Ends its rank estimates with the same separation from the half-gap."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.hundred_mul_m_le_k (grh/src/New/Reduction/Data/Magnitudes.lean:572), New.Data.n_mono (grh/src/New/Reduction/Data/Magnitudes.lean:581), New.Data.k_even (grh/src/New/Reduction/Data/Magnitudes.lean:586), New.Data.r_add_six_le_t (grh/src/New/Reduction/Data/Magnitudes.lean:596), New.Data.k_add_t_add_one_le_halfGap (grh/src/New/Reduction/Data/Magnitudes.lean:605). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:571–612.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 571,
+      "line_end": 612
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.k_add_t_add_one_le_halfGap and the local argument, grh/src/New/Reduction/Data/Magnitudes.lean:571–612",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L605"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

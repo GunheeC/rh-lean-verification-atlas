@@ -4,8 +4,13 @@
   "title_ko": "주어진 허용 튜플과 자료 구조의 성분 일치",
   "statement_md": "Fix P as in RH.1.4.2. Take natural x,n,m,r,s,b,N, real W, a finite set T of infinite places of P.E(s), a pair of naturals (p₀,p₁), and algebraic integers α in P.K and β in P.E(s). Assume the tuple satisfies New.Parameters.IsAdmissibleData (grh/src/New/Reduction/Data/Existence.lean:552–588), and assume the nine large-scale conditions of RH.1.4.2.3 at (n,log x,W).\n\nThen there is D in Data P with first cutoff x, second cutoff ⌊exp W⌋, scale b, ranks m,r, exponent s, and exactly the specified T, (p₀,p₁), α,N,β. This is New.Data.HasFields (grh/src/New/Reduction/Data/Existence.lean:593–616). Moreover W−1≤D.logX₁ and W⁶≤D.logB≤W⁶+1, where the two log fields are the natural logarithms of the second cutoff and b.",
   "statement_md_ko": "허용 조건과 큰 척도 조건을 만족하는 특정 튜플이 주어지면 모든 지정 성분을 보존하는 자료 D와 두 로그 추정이 존재한다는 진술이다.",
-  "proof_md": "TODO: verify the uniqueness steps for m,r,s,b, the floor and logarithm bounds, and the transfer of each arithmetic and field component to the same D. The equalities for T and β compare objects whose types depend on the exponent s. See New.Parameters.IsAdmissibleData.exists_hasFields (grh/src/New/Reduction/Data/Existence.lean:734–794).",
-  "children": [],
+  "proof_md": "Write y=log x and x₁=⌊exp W⌋. From the large-scale bounds W≥1 and y≥100, x is positive. Uniqueness of a least element identifies the supplied m,r with RH.1.4.2.4.1. Because 2ˢ=m²² and powers of 2 are strictly increasing, its exponent s is the same. RH.1.4.2.4.3 now has exactly the same modulus q₁(s)x₁ as the supplied minimum; uniqueness identifies its b. Thus the rank bounds, W−1≤log x₁≤W, W⁶≤log b≤W⁶+1 and 6log W≤log log b≤6log W+1 all apply to the given values.\n\nTo construct D, 100log log b≤100(6log W+1)≤y, and 10¹²c≤log W≤log log b. Further 2·10⁶y≤W and W≥2·10⁸ imply 10⁶y≤W−1≤log x₁ and 10⁶log x₁≤10⁶W≤W²≤log b; taking logs of log x₁≤W and using 6log W≤log log b supplies the sixth-power constraint. Copy the specified set, residues, primes and generators, with the same piecewise weight used to specify N. Exponentiating the three log fields recovers the positive integer fields. Each field equality is reflexive after choosing s, including the two dependent fields in RH.1.4.2.4.4. See New.Parameters.IsAdmissibleData.exists_hasFields (grh/src/New/Reduction/Data/Existence.lean:734–794).",
+  "children": [
+    "RH.1.4.2.4.1",
+    "RH.1.4.2.4.2",
+    "RH.1.4.2.4.3",
+    "RH.1.4.2.4.4"
+  ],
   "alt_proofs": [],
   "anchors": {
     "O": null,
@@ -16,7 +21,8 @@
         "line_start": 734,
         "line_end": 740,
         "end_column": 44,
-        "statement_sha256": "f671c9e0ed8d104b8e6a480b33edbcd54818b8254f8baec6f3c69772fa38134f"
+        "statement_sha256": "f671c9e0ed8d104b8e6a480b33edbcd54818b8254f8baec6f3c69772fa38134f",
+        "role": "Node statement in the readable edition."
       }
     ],
     "G-compact": null
@@ -27,7 +33,7 @@
   },
   "math_verdicts": [],
   "anchor_verdicts": [],
-  "status": "open",
+  "status": "drafted",
   "parent": "RH.1.4.2",
   "machine_computation": true,
   "lib_inputs": [],
@@ -55,6 +61,26 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "proof_md_ko": "최소 원소의 유일성으로 m,r를 맞추고 2의 거듭제곱의 단사성으로 s를 맞춘다. 같은 q₁(s)x₁의 최소 배수이므로 b도 일치한다. 로그 구간과 큰 척도의 부등식들을 합쳐 D의 크기 조건을 얻는다. 주어진 T, 두 소수, 생성원과 가중치를 그대로 넣으면 지수에 의존하는 두 등식을 포함한 열한 성분의 등식이 성립한다.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 729,
+      "line_end": 794
     }
   ]
 }

@@ -23,7 +23,8 @@
         "line_start": 293,
         "line_end": 295,
         "end_column": 66,
-        "statement_sha256": "0f03bc1245279b372b1e64eef95832c229c8c8ee340ae6f5d567ba9a95d4c930"
+        "statement_sha256": "0f03bc1245279b372b1e64eef95832c229c8c8ee340ae6f5d567ba9a95d4c930",
+        "role": "Principal statement for this reading step — integral_primeRemainder."
       },
       {
         "declaration": "New.LSeries_lambdaKResidueClass",
@@ -31,7 +32,8 @@
         "line_start": 230,
         "line_end": 233,
         "end_column": 87,
-        "statement_sha256": "73b3a13431bef0c268f4e440caafe9c3fa20195e4b93f28ee6fad7ffa2c44194"
+        "statement_sha256": "73b3a13431bef0c268f4e440caafe9c3fa20195e4b93f28ee6fad7ffa2c44194",
+        "role": "Supporting definition or intermediate estimate used in the argument — LSeries_lambdaKResidueClass."
       }
     ],
     "G-compact": [
@@ -88,5 +90,17 @@
   "lib_inputs": [
     "New.laplace_pow",
     "New.integrableOn_laplace_of_abs_le"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 228,
+      "line_end": 258
+    },
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+      "line_start": 291,
+      "line_end": 328
+    }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "id": "RH.2.1",
+  "parent": "RH.2",
+  "title": "Select independent translated images",
+  "title_ko": "평행이동한 상에서 독립족 고르기",
+  "statement_md": "Fix admissible data D. Let X be its ramified source, d its target dimension and b its weight scale. A(a) supplies a spanning set S of short integral vectors in X. For the finite set t of group elements given by B, there are n independent vectors in the union of the images of S, one image for each translate in t, with (1−4/b²)d ≤ n ≤ d. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–113`)",
+  "statement_md_ko": "허용 자료 D에서 X는 분기 원공간, d는 표적 차원, b는 가중치 척도다. A(a)의 짧은 정수 벡터 집합 S가 X를 생성한다. B가 주는 유한 집합 t의 각 평행이동에 의한 S의 상들을 합치면 그 안에서 (1−4/b²)d ≤ n ≤ d인 독립 벡터 n개를 고를 수 있다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–113`)",
+  "proof_md": "The span of a union of linear images of S is the sum of their spans. Each span is the entire range of the associated map because S spans X. Select a basis of this sum from the union itself. Its size is the dimension bounded below by B, and independence gives the upper bound in the ambient target. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–113`)",
+  "proof_md_ko": "선형사상으로 보낸 S의 상이 생성하는 공간은 각 사상의 치역이다. 따라서 상들의 합집합이 생성하는 공간은 치역들의 합이다. 그 합집합에서 기저를 택하면 B의 차원 하계가 곧 기저의 크기에 대한 하계가 된다. 표적 공간 안에서 독립이므로 n ≤ d이다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–113`)",
+  "children": [
+    "RH.2.A",
+    "RH.2.B"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.star_inequality",
+        "path": "grh/src/New/Reduction/MainInequality.lean",
+        "line_start": 87,
+        "line_end": 88,
+        "end_column": 53,
+        "statement_sha256": "4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362",
+        "role": "Parent theorem; lines 91–113 select the independent family using A(a) and B."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.exists_family_covolumeSq_le",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 78,
+        "line_end": 81,
+        "end_column": 99,
+        "statement_sha256": "bd7808f00f36f14188528b8f42802f98b8a22103de607414e8e5db76acf4927c",
+        "role": "Compact family selection, also packaging its index and covolume bounds."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/MainInequality.lean",
+      "line_start": 89,
+      "line_end": 113
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "RH.2.T.17",
+  "parent": "RH.2.T",
+  "title": "Why the height budget for one is nonnegative",
+  "title_ko": "상수 1의 높이 예산이 음수가 될 수 없는 이유",
+  "statement_md": "For an algebraic H and an algebraically closed normed field F of characteristic zero with the cardinality of ℂ, a uniform bound exp(b) for H under all isomorphisms ℂ→F bounds the norm from ℚ(H) by exp([ℚ(H):ℚ]b) after mapping to F. A height witness for the constant family 1 consequently has nonnegative budget.",
+  "statement_md_ko": "ℂ와 기수가 같은 표수 0의 대수적으로 닫힌 노름체 F에 대해, 모든 동형 ℂ→F에서 대수적 수 H의 노름이 exp(b) 이하이면 ℚ(H)에서 ℚ로의 체 노름을 F로 보낸 값의 노름은 exp([ℚ(H):ℚ]b) 이하이다. 이로부터 상수족 1의 높이 예산이 음이 아님을 얻는다.",
+  "proof_md": "Extend each embedding of ℚ(H) into F to an isomorphism by the imported extension theorem. The field norm is a product over these embeddings, giving the degree factor. Now take the multiplier H of a height witness for 1. At all identifications above 2, H is uniformly bounded; the imported isAlgebraic_of_norm_complexToCp_le gives algebraicity. Its rational norm q≠0 has logarithmic bounds nα at infinity and n hℓ log ℓ at ℓ, with n=[ℚ(H):ℚ]>0. Apply T.1 below cutoff |num(q)|+den(q)+1. The finite budget gives 0≤nc and hence 0≤c. (New.HeightLe.norm_algebraMap_norm_gen_le, grh/src/New/Reduction/Lattices/Heights.lean:175)",
+  "proof_md_ko": "가져온 확장 정리로 ℚ(H)에서 F로의 각 매장을 ℂ→F 동형으로 연장한다. 체 노름은 이들 매장에서 취한 값의 곱이므로 차수만큼 비용이 든다. 이제 1의 높이 증거인 H를 택한다. 2 위의 모든 동형에서 일률적 노름 경계가 있으므로 가져온 isAlgebraic_of_norm_complexToCp_le에 의해 H는 대수적이다. 0이 아닌 유리수 체 노름 q의 로그 경계는 아르키메데스 자리에서 nα, 소수 ℓ에서 n hℓ log ℓ이다(n=[ℚ(H):ℚ]>0). |num(q)|+den(q)+1을 절단점으로 T.1을 적용한다. 유한합 예산으로 0≤nc를 얻고 n으로 나눈다. (New.HeightLe.norm_algebraMap_norm_gen_le, grh/src/New/Reduction/Lattices/Heights.lean:175)",
+  "children": [
+    "RH.2.T.1",
+    "RH.2.T.16"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.HeightLe.norm_algebraMap_norm_gen_le",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 175,
+        "line_end": 178,
+        "end_column": 107,
+        "statement_sha256": "417fb8e93cc31b3f384bb732aefb770565a6f7047d89e3dad2122a13e8a618fb",
+        "role": "Bounds a rational field norm through extended embeddings."
+      },
+      {
+        "declaration": "New.HeightLe.nonneg_of_one",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 191,
+        "line_end": 191,
+        "end_column": 52,
+        "statement_sha256": "95cc88396de305f2e9f0b44a3efd94764f25cde2cecc5e4bbc50faaa80fac821",
+        "role": "Uses 2-adic boundedness and the rational product formula."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "HeightLe.nonneg",
+        "path": "grh-compact/src/New/Heights/Heights.lean",
+        "line_start": 65,
+        "line_end": 65,
+        "end_column": 50,
+        "statement_sha256": "4c68674689b2fa5ce98341fab9c056e04fc0d04e302c268338c2501c665694af",
+        "role": "Proves nonnegativity for compact's eventual-cutoff height."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.exists_ringEquiv_extend (grh/src/Lib/General/Geometry/GaloisCovers.lean:65)",
+    "New.isAlgebraic_of_norm_complexToCp_le (grh/src/Lib/General/NumberTheory/PadicLimitsValuation.lean:50)"
+  ],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+      "line_start": 173,
+      "line_end": 221
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

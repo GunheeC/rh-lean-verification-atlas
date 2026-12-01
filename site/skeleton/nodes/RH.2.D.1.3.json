@@ -1,0 +1,150 @@
+{
+  "id": "RH.2.D.1.3",
+  "parent": "RH.2.D.1",
+  "title": "The ambient conductor and the CM scale",
+  "title_ko": "상위 원분체의 차수와 CM 상수",
+  "statement_md": "Let q₂=(q₀d)^(s+6). Then q₁d ∣ q₂ and gcd(q₁,d)=1. Define K = ℚ(√−d), E = K(ζ), its set Φ of infinite places, and Ω = exp(chowlaSelbergConst(d))·2π/rd(E), where rd is the root discriminant.",
+  "statement_md_ko": "q₂=(q₀d)^(s+6)이라 놓으면 q₁d ∣ q₂이고 gcd(q₁,d)=1이다. K = ℚ(√−d), E = K(ζ), 그 무한소 자리 집합 Φ와 Ω = exp(chowlaSelbergConst(d))·2π/rd(E)를 정의한다. rd는 근판별식이다.",
+  "proof_md": "Remove the common factor q₀d. The remaining 3^(⌊log₃s⌋+5)·2^s divides 6^(s+5), and 6 divides q₀d. To see coprimality, if d divided q₁ the splitting lemma would give χ_K(d)=1, whereas the character of modulus d vanishes there. The remaining symbols are definitions at this level.",
+  "proof_md_ko": "공통 인수 q₀d를 떼면 3^(⌊log₃s⌋+5)·2^s는 6^(s+5)의 약수이고 6 ∣ q₀d이다. 만약 d ∣ q₁이면 분해 보조정리에 따라 χ_K(d)=1이지만 법 d의 이 지표는 d에서 0이다. 나머지 기호는 이 층에서 정한 정의이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.q₁_mul_d_dvd_q₂",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 181,
+        "line_end": 181,
+        "end_column": 82,
+        "statement_sha256": "d122651b0de8b4abc2a14cbf28dd41288e0bc4e09879534750e858f3cf062eaf",
+        "role": "multiple used in level congruences"
+      },
+      {
+        "declaration": "New.Parameters.coprime_q₁_d",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 188,
+        "line_end": 188,
+        "end_column": 45,
+        "statement_sha256": "7df5381c7d09bf7114acb94cdcd4d845e9001dbf3e4911c2d7071a4f3c30a41a",
+        "role": "coprimality proof"
+      },
+      {
+        "declaration": "New.Parameters.K",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 171,
+        "line_end": 171,
+        "end_column": 36,
+        "statement_sha256": "1644a8c2175804bc7a41eaa64c164d28d16aa0240ea9bd1d44d31874936235c1",
+        "role": "quadratic subfield"
+      },
+      {
+        "declaration": "New.Parameters.E",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 195,
+        "line_end": 195,
+        "end_column": 12,
+        "statement_sha256": "7d80f4ddecb236b07254c2f936245d444ef1a388ee5581ed1c3e011f2c3c188f",
+        "role": "field E"
+      },
+      {
+        "declaration": "New.Parameters.Φ",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 200,
+        "line_end": 200,
+        "end_column": 26,
+        "statement_sha256": "226b4fa3c3e92fb4d9250a1b709781149d182850356c09506554cf822ad819b4",
+        "role": "infinite places"
+      },
+      {
+        "declaration": "New.Parameters.bigOmega",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 204,
+        "line_end": 204,
+        "end_column": 18,
+        "statement_sha256": "7dcf231f88004e9f0aa7a286cb4caeffb8d36998538d06a7fea76d1e3930b583",
+        "role": "Ω normalization"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.N₁_mul_d_dvd_M_omega",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 71,
+        "line_end": 71,
+        "end_column": 63,
+        "statement_sha256": "ddaee5e8471aeb4adc0757dceb9d8dbb7b6f6f2eaa3d80a01a291138a9ee7b19",
+        "role": "N₁d divides Mω"
+      },
+      {
+        "declaration": "Parameters.coprime_N₁_d",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 74,
+        "line_end": 74,
+        "end_column": 45,
+        "statement_sha256": "bf8894e56251b593507cf7614554ca0d0d51258eab65709cb1e3d3c1fbf01933",
+        "role": "coprimality"
+      },
+      {
+        "declaration": "Parameters.bigOmega",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 87,
+        "line_end": 87,
+        "end_column": 12,
+        "statement_sha256": "4ad477b54a01aefa018fc9744d9758367953044ec2a8b486f9bf96034c35742a",
+        "role": "Ω normalization"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra",
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 168,
+      "line_end": 208
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.q₁_mul_d_dvd_q₂; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L181"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

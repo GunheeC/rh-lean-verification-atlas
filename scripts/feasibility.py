@@ -373,6 +373,9 @@ def update_indicators(root, as_of, check):
     nodes, judgments = skeleton_evidence(root, events, day, aliases)
     snapshot = summarize(day, nodes, events, judgments, inputs, aliases)
     snapshot.update({'editions': measured_editions(root, inputs), 'machine': machine_evidence(root, metas, day.isoformat())})
+    coverage = read_json(root / 'skeleton/evidence/reduction_coverage.json')
+    require(coverage['target'] == snapshot['editions']['G']['commit'], 'Unexpected editorial coverage revision')
+    snapshot['reduction_editorial_lines'] = dict(coverage['totals'])
     weeks = update_series(previous, snapshot)
     files = {path: json_text({'schema_version': 1, 'weeks': weeks}),
              root / 'progress/GATES.md': gates_markdown(weeks)}

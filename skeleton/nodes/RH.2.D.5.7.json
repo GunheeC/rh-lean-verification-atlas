@@ -1,0 +1,102 @@
+{
+  "id": "RH.2.D.5.7",
+  "parent": "RH.2.D.5",
+  "title": "Finite sums and logarithms of factorials",
+  "title_ko": "유한합과 계승의 로그",
+  "statement_md": "For a finite set S with |S|≤exp(l) and a real-valued function v satisfying |v(y)|≤exp(h) at every argument, |Σ_{y∈S}v(y)|≤exp(l+h). An upper exponent for |log F|+|log G| also bounds log(FG) in absolute value, one for A log F bounds log(Fᴬ), and one for A log A bounds log(A!) for a natural A.",
+  "statement_md_ko": "유한집합 S가 |S|≤exp(l)을 만족하고 실함수 v의 모든 값에서 |v(y)|≤exp(h)이면 |Σ_{y∈S}v(y)|≤exp(l+h)이다. |log F|+|log G|의 상계 지수는 log(FG)의 상계 지수이고 A log F의 상계 지수는 log(Fᴬ)의 상계 지수이다. 자연수 A에 대해 A log A의 상계 지수는 log(A!)에도 적용된다.",
+  "proof_md": "The triangle inequality bounds the sum by |S|exp(h). Apply the exponential addition formula. For logarithms use the real logarithm conventions in Lean (in particular log 0=0), the product identity on nonzero factors and the power identity. Since 1≤A!≤Aᴬ, the logarithm of the factorial is nonnegative and bounded by A log A.",
+  "proof_md_ko": "합의 절댓값은 삼각부등식에 의해 |S|exp(h) 이하이다. 지수의 덧셈 공식을 쓴다. 로그에는 Lean 실수 로그의 규약(log 0=0), 영이 아닌 인자에 대한 곱 공식 및 거듭제곱 공식을 적용한다. 1≤A!≤Aᴬ이므로 계승의 로그는 음이 아니고 A log A 이하이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.hasLogUpper_of_abs_le",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 341,
+        "line_end": 341,
+        "end_column": 85,
+        "statement_sha256": "04f7737a356adb8767ec2330023336f020e9294c9b9e167ad1aaf3d979d1451e",
+        "role": "Transfers the absolute-value estimate obtained from the triangle inequality."
+      },
+      {
+        "declaration": "New.Data.hasLogUpper_of_le_of_nonneg",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 346,
+        "line_end": 347,
+        "end_column": 21,
+        "statement_sha256": "02521d041f3d2cb9330bab863ab793022872f72605aa70ca03ee6bffe021ac19",
+        "role": "Transfers the factorial estimate to a logarithm known to be nonnegative."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.hasLogUpper_of_abs_le",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 94,
+        "line_end": 94,
+        "end_column": 61,
+        "statement_sha256": "ef8a21a46372195b7b534a33e69c39a14036da265a1dcea48332546390f2d6a8",
+        "role": "Compact uses the same absolute-value transfer rule for its finite-sum instance at lines 184–186."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.hasLogUpper_of_abs_le (grh/src/New/Reduction/Data/Magnitudes.lean:341), New.Data.hasLogUpper_of_le_of_nonneg (grh/src/New/Reduction/Data/Magnitudes.lean:346). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:546–570.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 546,
+      "line_end": 570
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.hasLogUpper_of_abs_le and the local argument, grh/src/New/Reduction/Data/Magnitudes.lean:546–570",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L341"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

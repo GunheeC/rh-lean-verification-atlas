@@ -4,8 +4,10 @@
   "title_ko": "두 지표 예산의 결합",
   "statement_md": "In a twisted lattice let y and y′ be families on finite index sets with index bounds δ and δ′. On the disjoint union of those index sets, the combined family has index bound δ+δ′.",
   "statement_md_ko": "두 유한 형식족을 분리합으로 합치면 지표 예산은 합으로 제어된다.",
-  "proof_md": null,
-  "children": [],
+  "proof_md": "For each prime add the two nonnegative losses. For each identification put the two carrying matrices in diagonal blocks. Their determinants multiply and each output row is an integral row of one original family. Summing the new losses times log ℓ over a finite set gives the budget δ+δ′. (New.TwistedLattice.IndexLe.sumElim, grh/src/New/Reduction/Lattices/TwistedLattice.lean:207)",
+  "children": [
+    "RH.2.T.18"
+  ],
   "alt_proofs": [],
   "anchors": {
     "O": null,
@@ -16,7 +18,8 @@
         "line_start": 207,
         "line_end": 208,
         "end_column": 67,
-        "statement_sha256": "28224c20a845f6e683b136678635d6318330ab02c5f8b1aa434324fb869473f6"
+        "statement_sha256": "28224c20a845f6e683b136678635d6318330ab02c5f8b1aa434324fb869473f6",
+        "role": "Combines the local loss functions and block matrices."
       }
     ],
     "G-compact": null
@@ -39,11 +42,31 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "lattices/geometry of numbers"
+  ],
+  "proof_md_ko": "각 소수에서 음이 아닌 두 손실을 더한다. 각 동형에서 두 행렬을 대각 블록에 놓으면 행렬식은 곱이고, 출력 행은 원래 두 족 중 한쪽의 정수적 행이다. 새 손실에 log ℓ을 곱하여 유한합을 취하면 경계는 δ+δ′이다. (New.TwistedLattice.IndexLe.sumElim, grh/src/New/Reduction/Lattices/TwistedLattice.lean:207)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 205,
+      "line_end": 215
+    }
   ]
 }

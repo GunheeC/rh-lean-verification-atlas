@@ -1,0 +1,131 @@
+{
+  "id": "RH.2.D.1.6",
+  "parent": "RH.2.D.1",
+  "title": "Counting places by polynomial substitution",
+  "title_ko": "다항식 치환으로 자리 수 세기",
+  "statement_md": "There are Tφ(q₀) infinite places and T of them reduce to 1 modulo q₀, where T=towerDeg(s).",
+  "statement_md_ko": "무한소 자리는 Tφ(q₀)개이고 그중 법 q₀에서 1로 가는 것은 T개이다. 여기서 T=towerDeg(s)이다.",
+  "proof_md": "If p is prime and p ∣ N, Φ_N(X^{p^k}) = Φ_{Np^k}(X) over any commutative ring: induct by one substitution X↦X^p, retaining p ∣ Np^k. Apply this at 2 and 3, both divisors of q₀. Taking polynomial degrees over ℂ gives φ(q₁)=Tφ(q₀). The units modulo q₁ index the places and reduce onto the units modulo q₀; divide the source cardinality by the index φ(q₀) to count the kernel.",
+  "proof_md_ko": "소수 p가 N의 약수이면 임의의 가환환에서 Φ_N(X^{p^k}) = Φ_{Np^k}(X)이다. X↦X^p 치환을 한 번씩 적용하며 p ∣ Np^k임을 쓰면 귀납이 된다. q₀의 소인수 2와 3에 적용하고 ℂ 위 다항식 차수를 비교하면 φ(q₁)=Tφ(q₀)이다. 자리를 지표화하는 법 q₁의 단위원군은 법 q₀의 단위원군으로 전사한다. 핵의 크기는 전체 크기를 지표 φ(q₀)로 나눈 값이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.numInfPlaces_E",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 353,
+        "line_end": 353,
+        "end_column": 88,
+        "statement_sha256": "781ea954044790eaa0aa84e565b00bde923211ca6f0fa50b62947fd99d492e4e",
+        "role": "total number of places"
+      },
+      {
+        "declaration": "New.Parameters.card_placeClass_eq_one_eq_towerDeg",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 362,
+        "line_end": 363,
+        "end_column": 57,
+        "statement_sha256": "fb3a880e55e39b760c04e0feb32bc75e0b2dfc58f4bc4ec7e2456f1a9f544c42",
+        "role": "size of the kernel"
+      },
+      {
+        "declaration": "New.Parameters.expand_pow_cyclotomic",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 335,
+        "line_end": 336,
+        "end_column": 79,
+        "statement_sha256": "5ea3c1d38351e29f09be11492bf6ed83c51cc3355ee38174ef333ab377dad367",
+        "role": "prime-power polynomial identity"
+      },
+      {
+        "declaration": "New.Parameters.expand_towerDeg_cyclotomic",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 345,
+        "line_end": 346,
+        "end_column": 79,
+        "statement_sha256": "959cd4be86b09c54fb4bc3b2dfbdaeefffd4d4a6b90aefcdd0d50cb15f1d050c",
+        "role": "applying both substitutions"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.expand_pow_cyclotomic",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 156,
+        "line_end": 157,
+        "end_column": 64,
+        "statement_sha256": "c48b527e370e547d177a262b83a157c6ad150d75154e7ee473267ed980a97167",
+        "role": "polynomial identity"
+      },
+      {
+        "declaration": "Parameters.card_infinitePlace_E",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 168,
+        "line_end": 169,
+        "end_column": 29,
+        "statement_sha256": "daf53342971e41ea32fa4155ab907eb3edce73d2f0d2c4a9848d8a29c2830e52",
+        "role": "cardinality of all places"
+      },
+      {
+        "declaration": "Parameters.card_placeClass_eq",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 174,
+        "line_end": 175,
+        "end_column": 3,
+        "statement_sha256": "ba079cdb24e34c0c375cc5d1a2eea2fd796f4564bf1b6859bd9e40bfc002d936",
+        "role": "kernel cardinality"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 334,
+      "line_end": 369
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.numInfPlaces_E; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L353"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "RH.1.4.2.4.2",
+  "parent": "RH.1.4.2.4",
+  "title": "Rounding two cutoffs without losing a logarithmic unit",
+  "title_ko": "로그 오차 1 이내에서 두 절단점을 정수화하기",
+  "statement_md": "For W≥0, x₁=⌊exp W⌋ satisfies W−1≤log x₁≤W. If W≥1, 0<q≤Wⁿ and n+1≤W, the least multiple b of qx₁ strictly above exp(W⁶) satisfies W⁶≤log b≤W⁶+1 and 6log W≤log log b≤6log W+1.",
+  "statement_md_ko": "내림으로 정한 x₁과 지정 배수 중 최소인 b에서 로그 및 이중 로그 오차를 1로 제한한다.",
+  "proof_md": "Since x₁≥1, x₁≤exp W<x₁+1≤2x₁≤e x₁. For a positive integer step d≤exp U the first allowed multiple above exp U is d(⌊exp U/d⌋+1), positive and ≤exp U+d≤e exp U. Set U=W⁶ and d=q x₁. Indeed d≤Wⁿexp W≤exp((n+1)W)≤exp(W⁶), since W≥1, n+1≤W. Taking logs gives the first b interval. As W⁶≥1, W⁶+1≤eW⁶, and another log gives the second.\n\nNew.log_floor_exp_mem_Icc (grh/src/New/Reduction/Data/Existence.lean:435) · New.exists_isLeast_dvd_and_exp_lt (grh/src/New/Reduction/Data/Existence.lean:443) · New.pow_mul_exp_le_exp_pow_six (grh/src/New/Reduction/Data/Existence.lean:457) · New.exists_isLeast_dvd_log_log_mem_Icc (grh/src/New/Reduction/Data/Existence.lean:467).",
+  "proof_md_ko": "x₁≥1이므로 exp W는 x₁과 e x₁ 사이이다. 보폭 d가 exp U 이하면 문턱을 엄격히 넘는 첫 배수는 d(⌊exp U/d⌋+1)이며 크기는 e exp U 이하이다. d=q x₁, U=W⁶을 쓰고 W⁶≥1에서 다시 로그를 취한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.log_floor_exp_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 435,
+        "line_end": 435,
+        "end_column": 95,
+        "statement_sha256": "f1191daccf19103d68f705b76a0f5254c8ee4b6085abe664d836733e3549446c",
+        "role": "First cutoff."
+      },
+      {
+        "declaration": "New.exists_isLeast_dvd_and_exp_lt",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 443,
+        "line_end": 444,
+        "end_column": 92,
+        "statement_sha256": "d51efe6e0bd341fd5b7be12047c002d00e657d843345b5f342a6f2479c6251d0",
+        "role": "Strict least multiple."
+      },
+      {
+        "declaration": "New.pow_mul_exp_le_exp_pow_six",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 457,
+        "line_end": 458,
+        "end_column": 33,
+        "statement_sha256": "aa90e963528d374a4aea67d395a72199d3a2b1dd43a895f32f93a05b13643b6f",
+        "role": "Upper bound for the step."
+      },
+      {
+        "declaration": "New.exists_isLeast_dvd_log_log_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 467,
+        "line_end": 471,
+        "end_column": 57,
+        "statement_sha256": "91c65c02f5555467471a499d57f61c2711ebe071b73b7fcb1a386c428c6fcfff",
+        "role": "Both logarithmic intervals."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: no separate declaration with this interface identified in DataExist.lean; the real-scale construction is embedded in exists_data (lines 49–108)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.log_floor_exp_mem_Icc",
+    "url": null
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 433,
+      "line_end": 480
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

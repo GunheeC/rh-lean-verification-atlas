@@ -4,7 +4,7 @@
   "title_ko": "개별 켤레 노름에서 얻는 그람 상계",
   "statement_md": "In a twisted lattice, let z consist of n vectors. Assume every twisted-lattice squared norm normSqAt(zᵢ,σ) is at most exp(h) for every field automorphism σ of ℂ and every i. The covolume bound L.CovolumeLe(z,n·h) follows.",
   "statement_md_ko": "모든 켤레에서 n개 벡터 각각의 제곱 노름이 exp(h) 이하이면 여체적의 로그 상계는 nh이다.",
-  "proof_md": null,
+  "proof_md": "Fix σ and form the Gram matrix of the σ-transformed coordinate vectors of the untwisted lifts. The rational coordinate form is positive definite, hence positive semidefinite. Apply the imported norm_det_formGram_le (Hadamard bound) to its diagonal bounds exp(h); the resulting determinant bound is exp(nh). (New.TwistedLattice.covolumeLe_of_normSqAt_le, grh/src/New/Reduction/Lattices/TwistedLattice.lean:317)",
   "children": [],
   "alt_proofs": [],
   "anchors": {
@@ -16,7 +16,8 @@
         "line_start": 317,
         "line_end": 319,
         "end_column": 26,
-        "statement_sha256": "82ddfb12e7ff8d4e7d34adf5513739e39c919ff36c8a5a8cb1a9dcc747e8e069"
+        "statement_sha256": "82ddfb12e7ff8d4e7d34adf5513739e39c919ff36c8a5a8cb1a9dcc747e8e069",
+        "role": "Applies the positive-semidefinite Hadamard bound."
       }
     ],
     "G-compact": [
@@ -48,12 +49,40 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "lattices/geometry of numbers",
     "algebra/linear algebra"
+  ],
+  "proof_md_ko": "σ를 고정하고 비틀지 않은 올림의 좌표에 σ를 적용한 뒤 그람 행렬을 만든다. 유리수 좌표 형식은 양의 정부호이므로 양의 준정부호이다. 각 대각 성분의 경계 exp(h)를 가져온 보조정리 norm_det_formGram_le(하다마르 부등식)에 대입해 행렬식 경계 exp(nh)를 얻는다. (New.TwistedLattice.covolumeLe_of_normSqAt_le, grh/src/New/Reduction/Lattices/TwistedLattice.lean:317)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 310,
+      "line_end": 320
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.TwistedLattice.covolumeLe_of_normSqAt_le",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L317-L319"
+  },
+  "lib_inputs": [
+    "New.norm_det_formGram_le (grh/src/Lib/General/LinearAlgebra/GramDeterminant.lean:116)"
   ]
 }

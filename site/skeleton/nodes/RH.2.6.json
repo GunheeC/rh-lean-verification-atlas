@@ -1,0 +1,112 @@
+{
+  "id": "RH.2.6",
+  "parent": "RH.2",
+  "title": "Subtract the expected contribution at two cutoffs",
+  "title_ko": "두 절단점에서 기대 주항 빼기",
+  "statement_md": "For D use R for the total remainder and Rq(z) for the normalized prime remainder. Write A=|Φa|, B=|Φb| and q=q₀; x and x₁ are the two cutoffs and a is the long order. Then R=a[B(Rq(x)−Rq(x₁))+A R₁(x₁)]. (`New.Data.sum_aPlaces_primeSum`, `grh/src/New/Reduction/PrimeSums.lean:132–182`)",
+  "statement_md_ko": "D의 총나머지를 R, 정규화한 소수 나머지를 Rq(z)라 하자. A=|Φa|, B=|Φb|, q=q₀이고 x와 x₁은 두 절단점, a는 긴 차수다. 그러면 R=a[B(Rq(x)−Rq(x₁))+A R₁(x₁)]이다. (`New.Data.sum_aPlaces_primeSum`, `grh/src/New/Reduction/PrimeSums.lean:132–182`)",
+  "proof_md": "Interchange the finite place and integer sums. Apply the normalized identity at (1,x₁), (q,x) and (q,x₁); cq cancels in the difference. The remaining main term is a[A(log x₁+c₁)+B(log x−log x₁)/φ(q)]. The mean of log κ contributes the same term after multiplying the expected value by A, since f=Aφ(q). Subtract to get the displayed equality. (`New.Data.sum_aPlaces_primeSum`, `grh/src/New/Reduction/PrimeSums.lean:132–182`)",
+  "proof_md_ko": "자리 합과 정수 합을 맞바꾸고 (1,x₁), (q,x), (q,x₁)에 정규화 항등식을 쓴다. cq는 차에서 소거된다. 남는 주항은 a[A(log x₁+c₁)+B(log x−log x₁)/φ(q)]이다. f=Aφ(q)와 두 가중치의 로그 평균을 쓰면 기대값에 A를 곱한 것도 이 주항과 같다. 두 식을 빼면 결론이 나온다. (`New.Data.sum_aPlaces_primeSum`, `grh/src/New/Reduction/PrimeSums.lean:132–182`)",
+  "children": [
+    "RH.2.3",
+    "RH.2.4",
+    "RH.2.5"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.sum_aPlaces_primeSum",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 135,
+        "line_end": 140,
+        "end_column": 63,
+        "statement_sha256": "2a6a60cdacb0cd7f22144002330d18ff1679e6aa58e5662c6febeaa75deacca2",
+        "role": "Sum of the actual prime weights."
+      },
+      {
+        "declaration": "New.Data.sum_log_weight",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 153,
+        "line_end": 154,
+        "end_column": 102,
+        "statement_sha256": "bb32f1d6e237f23ee6ffbb98d921ea326f41ba6daa7a7028b6e022741473c899",
+        "role": "Logarithmic mean of the two weights."
+      },
+      {
+        "declaration": "New.Data.card_aPlaces_mul_mainPrimeSum",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 165,
+        "line_end": 168,
+        "end_column": 61,
+        "statement_sha256": "849351ff1bdefbd5b00b9201342ce0c7c4a39103e87ab14600e666f7bbd1fcae",
+        "role": "Expected contribution with the same main terms."
+      },
+      {
+        "declaration": "New.Data.totalRemainder_eq",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 177,
+        "line_end": 180,
+        "end_column": 49,
+        "statement_sha256": "2f122b320148467627c1218ae8bc67bbe5f7097445b84572880fddaa0757bf5d",
+        "role": "Exact signed remainder after subtraction."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.remainder_eq",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 86,
+        "line_end": 87,
+        "end_column": 97,
+        "statement_sha256": "a350614f7ecdc00c25ec78b508895f3f04afa2b9ffa9f1315c4db956d67961cb",
+        "role": "Compact counterpart with tops, thick places and primeError."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/PrimeSums.lean",
+      "line_start": 132,
+      "line_end": 182
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

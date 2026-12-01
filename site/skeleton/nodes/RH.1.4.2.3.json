@@ -1,0 +1,77 @@
+{
+  "id": "RH.1.4.2.3",
+  "title": "One exponent works for every sufficiently large cutoff",
+  "title_ko": "충분히 큰 모든 절단점에 공통인 지수",
+  "statement_md": "Fix P=(q₀,d) as in RH.1.4.2 and 0<δ<1/100. There exists a natural n such that, for all sufficiently large natural x, the following inequalities hold simultaneously for y=log x and W=x^(δ/6). Let h be the class number of P.K and c the real constant New.Parameters.constantBound (grh/src/New/Reduction/Data/AdmissibleData.lean:50–52).\n\nWe have 100(6 log W+1)≤y, 10¹²c≤log W, 2·10⁶y≤W, 2h+2≤W, 0<n, n+1≤W, 99q₀dy≤n log W, (5184y)^n≤W and 7776yn·2^n≤W. These nine conditions define New.Parameters.IsLargeScale (grh/src/New/Reduction/Data/Existence.lean:621–640).",
+  "statement_md_ko": "P와 δ를 정한 뒤 지수 n 하나를 먼저 고르면 충분히 큰 모든 자연수 x에서 아홉 척도 부등식이 동시에 성립한다는 진술이다.",
+  "proof_md": "Set a=δ/6 and choose the single integer n>max(0,99q₀d/a). For x>0 put y=log x, so W=exp(ay). For each (C,j)=(2·10⁶,1),(5184ⁿ,n),(7776n2ⁿ,1), the (j+1)-st term of exp(ay) gives W≥(ay)^(j+1)/(j+1)!≥Cyʲ as soon as y≥C(j+1)!/a^(j+1), y≥0. Also require ay≥10¹²c and W≥max(2h+2,n+1), which hold past fixed thresholds. The linear bound n log W≥99q₀dy follows from na>99q₀d. Finally y≥100/(1−100δ) gives 100(6log W+1)=100δy+100≤y. Taking the maximum of these finitely many thresholds in y, then the ceiling of its exponential in x, yields one tail for all nine fields. See New.Parameters.exists_eventually_isLargeScale (grh/src/New/Reduction/Data/Existence.lean:647–674).",
+  "children": [
+    "RH.1.4.2.3.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.exists_eventually_isLargeScale",
+        "line_start": 647,
+        "line_end": 649,
+        "end_column": 89,
+        "statement_sha256": "69aa34ad27da5842fe44518823f5067578c2e03eeccf14f14b97d840f18479ec",
+        "role": "Node statement in the readable edition."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a historical O declaration with these hypotheses and conclusion.",
+    "G-compact": "TODO: identify a G-compact declaration with these nine simultaneous inequalities. The proof of exists_data chooses an exponent with different bounds (grh-compact/src/New/Data/DataExist.lean:49–60)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "parent": "RH.1.4.2",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "proof_md_ko": "먼저 a=δ/6과 n>max(0,99q₀d/a)를 고정한다. exp(ay)의 j+1차 항을 쓰면 y≥C(j+1)!/a^(j+1) 이후에는 Cyʲ≤W이다. 세 다항식과 상수 조건의 문턱값, 그리고 100/(1−100δ)의 최댓값을 취한다. 그 값의 지수함수 이상인 자연수 x에서 아홉 조건이 함께 성립한다.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 642,
+      "line_end": 674
+    }
+  ]
+}

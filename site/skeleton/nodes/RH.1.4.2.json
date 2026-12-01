@@ -3,14 +3,15 @@
   "title": "Admissible data at every large integer",
   "title_ko": "큰 정수마다 허용 자료의 존재",
   "statement_md": "Let P consist of a positive multiple q₀ of 18480 and a prime d for which q₀ divides 2(d+1) but does not divide d+1. For each 0 < δ < 1/100 there is an integer X such that every integer x ≥ X admits a tuple D with first cutoff x, positive rank m ≥ √x, log b ≤ 2x^δ and second cutoff satisfying log x₁ ≥ x^(δ/12). The tuple may vary with x.",
-  "statement_md_ko": "P와 δ를 고정하면 충분히 큰 각 자연수 x에서 순위와 두 절단점 조건을 갖춘 자료 D가 존재한다는 Lean 진술이며, 이 자료 구성의 손증명은 열려 있다.",
-  "proof_md": "Set W=x^(δ/6). RH.1.4.2.3 first fixes n depending on P and δ, uniformly for all sufficiently large x. RH.1.4.2.1 then supplies the window hypothesis with M=q₀d and exponent n+7 since W tends to infinity. RH.1.4.2.5 uses those windows and the sparse-place result RH.1.4.2.2 to construct an admissible tuple. RH.1.4.2.4 must realize this very tuple as the fields of D. This order of choice is explicit in New.eventually_exists_data (grh/src/New/Reduction/Data/Existence.lean:898–915).\n\nConditionally on these inputs, W−1≤log x₁ and W⁶≤log b≤W⁶+1. For all sufficiently large x, z=x^(δ/12)≥2, so W−1=z²−1≥z, and x^δ+1≤2x^δ. The rank condition gives √x≤m. New.eventually_exists_data_scales (grh/src/New/Reduction/OneSidedBound.lean:74–89) makes this projection.\n\nTODO: complete the hand derivations of the sparse-place density, simultaneous large-scale bounds, norm and prime choices, and compatibility of the prescribed fields. The four open child nodes record the separate obligations.",
+  "statement_md_ko": "P와 0<δ<1/100을 고정하면 충분히 큰 각 자연수 x에 대해 순위와 두 절단점 부등식을 동시에 갖춘 자료 D가 존재한다.",
+  "proof_md": "Choose n uniformly in x by RH.1.4.2.3. Now M=q₀d is a positive multiple of 4 and W=x^(δ/6) tends to infinity. The prime-window input RH.1.4.2.1 gives all k and U on one tail for (M,n+7). Intersect this tail with the large-scale tail. RH.1.4.2.5 then supplies the admissible tuple, and RH.1.4.2.6 matches its prescribed fields in D. Substitute D.towerExp=s and D.natX₁=⌊exp W⌋ into the least-multiple condition, and D.m=m, D.r=r into their least-power conditions. Thus D.natX=x, W−1≤D.logX₁ and W⁶≤D.logB≤W⁶+1, with the same D for all bounds. These steps are New.eventually_exists_data (grh/src/New/Reduction/Data/Existence.lean:898–923).\n\nRestrict to x≥1 and z=x^(δ/12)≥2. Then W−1=z²−1≥z, and W⁶+1=x^δ+1≤2x^δ. The lower rank bound gives √x≤D.m, and exponentiating D.logX identifies the real cutoff D.x with the natural cutoff x. This gives exactly the projection used by New.eventually_exists_data_scales (grh/src/New/Reduction/OneSidedBound.lean:74–89). The project prime-window, quadratic-field, and two-squares results are named leaves.",
   "children": [
     "RH.1.4.2.1",
     "RH.1.4.2.2",
     "RH.1.4.2.3",
     "RH.1.4.2.4",
-    "RH.1.4.2.5"
+    "RH.1.4.2.5",
+    "RH.1.4.2.6"
   ],
   "alt_proofs": [],
   "anchors": {
@@ -22,7 +23,8 @@
         "line_start": 74,
         "line_end": 76,
         "end_column": 79,
-        "statement_sha256": "5f3f55a215c79ec1d6e98e582fbd836d353adf29d287ec56ff5950fffddf1310"
+        "statement_sha256": "5f3f55a215c79ec1d6e98e582fbd836d353adf29d287ec56ff5950fffddf1310",
+        "role": "Projected bounds used by OneSidedBound."
       },
       {
         "path": "grh/src/New/Reduction/Data/Existence.lean",
@@ -30,7 +32,8 @@
         "line_start": 898,
         "line_end": 906,
         "end_column": 62,
-        "statement_sha256": "875c8c3193573a628fd6b273408efdd893939086d72c96b93ca31ba758ed0991"
+        "statement_sha256": "875c8c3193573a628fd6b273408efdd893939086d72c96b93ca31ba758ed0991",
+        "role": "Stronger existence result with integer cutoffs and uniquely specified ranks."
       }
     ],
     "G-compact": [
@@ -50,7 +53,7 @@
   },
   "math_verdicts": [],
   "anchor_verdicts": [],
-  "status": "open",
+  "status": "drafted",
   "edition_notes_md": "G specifies integer cutoffs and a tuple matching the supplied fields. The compact theorem uses real cutoff parameters and different scale bounds (exists_data, grh-compact/src/New/Data/DataExist.lean:49–51).",
   "parent": "RH.1.4",
   "machine_computation": true,
@@ -83,8 +86,8 @@
       "author": "OpenAI Codex"
     },
     {
-      "field": "proof_md",
-      "paragraph": 3,
+      "field": "proof_md_ko",
+      "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
     },
@@ -93,6 +96,29 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    }
+  ],
+  "proof_md_ko": "n을 먼저 고른 뒤 W→∞를 써서 법 M=q₀d와 지수 n+7의 모든 소수 구간이 한꺼번에 성립하는 문턱을 얻는다. 같은 x에서 허용 튜플의 존재와 임의 튜플을 담는 정리를 합친다. 탑 지수와 정수 절단점을 대입하면 b,m,r의 최소성이 보존된다. 마지막으로 z=x^(δ/12)≥2이면 z²−1≥z, x^δ+1≤2x^δ여서 필요한 약한 척도 범위가 따른다.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 4,
+      "line_end": 30
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 41,
+      "line_end": 51
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 889,
+      "line_end": 923
+    },
+    {
+      "path": "grh/src/New/Reduction/OneSidedBound.lean",
+      "line_start": 74,
+      "line_end": 89
     }
   ]
 }

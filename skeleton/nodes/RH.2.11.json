@@ -1,0 +1,130 @@
+{
+  "id": "RH.2.11",
+  "parent": "RH.2",
+  "title": "Identify integrality, length and volume",
+  "title_ko": "정수성·길이·부피의 식별",
+  "statement_md": "Fix D. A target vector y is integral at ι over ℓ exactly when every allowed Θϑ y is integral there. Its squared length at an automorphism σ of ℂ is the squared length of Θ₁y at σ. The twisted volume at ϑ is chainDeterminant(ϑ), and the lift is injective for each m-fold twist. (`New.Data.mem_integralVectors_targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:84–116`)",
+  "statement_md_ko": "D를 고정한다. ℓ 위 ι에서 표적 벡터 y가 정수라는 조건은 모든 허용 ϑ에 대해 Θϑ y가 ι에서 정수라는 조건이다. ℂ의 자기동형 σ에서의 제곱 길이는 Θ₁y의 σ-제곱 길이와 같다. ϑ의 부피는 chainDeterminant(ϑ)이며 모든 m중 꼬임에서 올림은 단사다. (`New.Data.mem_integralVectors_targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:84–116`)",
+  "proof_md": "Expand the definition of integralVectors. For the norm, both coordinate sums agree because each stabilizer in the mass formula has order one. The determinant agrees by definition. Finally the lift is the inclusion of the target followed by lowerChainAtLevel, and each map is injective. (`New.Data.mem_integralVectors_targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:84–116`)",
+  "proof_md_ko": "integralVectors를 전개하면 첫 조건이 나온다. 질량 공식에서 안정자 차수가 전부 1이므로 노름을 주는 두 좌표합이 일치한다. 행렬식은 정의로 일치한다. 올림은 표적의 포함 사상에 이어 lowerChainAtLevel을 적용한 것으로, 두 사상이 각각 단사다. (`New.Data.mem_integralVectors_targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:84–116`)",
+  "children": [
+    "RH.2.9",
+    "RH.2.10"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.mem_integralVectors_targetLattice",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 90,
+        "line_end": 92,
+        "end_column": 99,
+        "statement_sha256": "2cc69ee736aa9768cde646264bf1bd76b2cd55d7a78fe1ecf721b8385399f184",
+        "role": "Integral membership tested at every allowed twist."
+      },
+      {
+        "declaration": "New.Data.normSqAt_targetLattice",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 102,
+        "line_end": 103,
+        "end_column": 58,
+        "statement_sha256": "a650154b1f49ab591fdeebad63911eec075ff384a533ea9c482bf30e2f9f9b61",
+        "role": "Conjugate squared norm in value coordinates."
+      },
+      {
+        "declaration": "New.Data.volume_targetLattice",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 108,
+        "line_end": 108,
+        "end_column": 98,
+        "statement_sha256": "d1b335910b09078b8c8fd87ea2a3f77c55231884a2108e4744e4b043f56838c3",
+        "role": "Volume as the chain determinant."
+      },
+      {
+        "declaration": "New.Data.injective_lift_targetLattice",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 113,
+        "line_end": 114,
+        "end_column": 48,
+        "statement_sha256": "0bcee7828fe7f0752b2d82deca1a665ced22e486d35b805ac8ea786bef252540",
+        "role": "Injectivity on the target subspace."
+      },
+      {
+        "declaration": "New.Data.lowerChainAtLevel_injective",
+        "path": "grh/src/New/Determinant/Chain/ChainNorms.lean",
+        "line_start": 794,
+        "line_end": 795,
+        "end_column": 47,
+        "statement_sha256": "956579893ceca0eb1306da8120c253c4fd07071c8e17aa5884785863a989bc3a",
+        "role": "Project input: injectivity before restriction to the target subspace."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.Θ",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 27,
+        "line_end": 27,
+        "end_column": 48,
+        "statement_sha256": "27bcb9b7bec34406c976208cdb4ce17c70ad71c7f27d793bb09e09f4e1a9bbf2",
+        "role": "Compact restriction to the row subspace."
+      },
+      {
+        "declaration": "Data.𝔷",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 30,
+        "line_end": 30,
+        "end_column": 30,
+        "statement_sha256": "dd2339812268a58e965ec648c79ee34290727c442148e18a944844130f5027c8",
+        "role": "Compact squared determinant of the restricted lift."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "automorphic forms/theta lifts"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+      "line_start": 84,
+      "line_end": 116
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

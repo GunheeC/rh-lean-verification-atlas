@@ -1,0 +1,92 @@
+{
+  "id": "RH.1.4.2.5.1",
+  "parent": "RH.1.4.2.5",
+  "title": "Pairing two ideals in the same class",
+  "title_ko": "같은 유수류에서 두 아이디얼 짝짓기",
+  "statement_md": "Let K be a number field of class number h and let (Iᵢ,Jᵢ), 0≤i≤h, be pairs of finite-place ideals with each IᵢJᵢ principal. For some i≠j, IᵢJⱼ is principal.",
+  "statement_md_ko": "유수가 h인 수체의 h+1개 쌍 IᵢJᵢ가 각각 주 아이디얼이면 서로 다른 i,j에서 IᵢJⱼ가 주 아이디얼이다.",
+  "proof_md": "There are h ideal classes and h+1 first ideals, hence [Iᵢ]=[Iⱼ] for distinct indices. Now [Iᵢ][Jⱼ]=[Iⱼ][Jⱼ]=1, which says exactly that IᵢJⱼ is principal. The crossed index on J matters for obtaining two different rational primes later.\n\nNew.exists_ne_isPrincipal_mul (grh/src/New/Reduction/Data/Existence.lean:274).",
+  "proof_md_ko": "비둘기집 원리에 의해 [Iᵢ]=[Iⱼ]인 서로 다른 첨자가 있다. 이때 [Iᵢ][Jⱼ]=[Iⱼ][Jⱼ]=1이므로 원하는 생성원이 존재한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.exists_ne_isPrincipal_mul",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 274,
+        "line_end": 277,
+        "end_column": 94,
+        "statement_sha256": "a9725766b1306aaf718f2eb7b4a459c7262a81109991f2a18ae43aceb11dc8ed",
+        "role": "Class-group pigeonhole."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_mul_principal",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 41,
+        "line_end": 42,
+        "end_column": 104,
+        "statement_sha256": "f0ab0ed687e1b65cd36b9d6ef0404639c1ea0d12203e61122bfe289e7fd5f738",
+        "role": "Same class-group pigeonhole using the two inverse classes."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.exists_ne_isPrincipal_mul",
+    "url": null
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 272,
+      "line_end": 285
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "RH.2.16",
+  "parent": "RH.2",
+  "title": "Pass from local divisibility to integral translates",
+  "title_ko": "국소 나눗셈 조건에서 정수적인 평행이동으로",
+  "statement_md": "Fix D and a p-adic identification ι over ℓ. If every valid chain datum for every twist of level prime to ℓ sends φ to gauge at most ℓ^(eℓ−gainℓ), then Bsφ is integral in the target lattice at ι for every s. The full source dimension dX is at most twice the ramified dimension rX. (`New.Data.finrank_sourceForm_le_two_mul`, `grh/src/New/Reduction/ShortAndEnough.lean:288–336`)",
+  "statement_md_ko": "D와 ℓ 위의 p진 식별 ι를 고정한다. ℓ과 레벨이 서로소인 모든 꼬임의 모든 유효한 사슬 자료가 φ를 게이지 ℓ^(eℓ−gainℓ) 이하로 보내면, 모든 s에서 Bsφ가 표적 격자의 ι-정수 벡터이다. 전체 원공간 차원 dX는 분기 차원 rX의 두 배 이하이다. (`New.Data.finrank_sourceForm_le_two_mul`, `grh/src/New/Reduction/ShortAndEnough.lean:288–336`)",
+  "proof_md": "Fix an allowed m-fold twist. Use its seesaw datum to identify the lower-chain image. Since gℓ is the floor of gainℓ−eℓ, scaling by ℓ^(−gℓ) brings the gauge down to 1. The scalar c has exactly the same local norm. Good projection of the translated, scaled form preserves integrality; testing all such twists gives the conclusion. Separately the project ramification estimate gives rX ≥ (1−f/(N−1))dX, and the scale bound makes f/(N−1) ≤ 1/2. (`New.Data.finrank_sourceForm_le_two_mul`, `grh/src/New/Reduction/ShortAndEnough.lean:288–336`)",
+  "proof_md_ko": "허용된 m중 꼬임을 고르고 시소 자료로 아래 사슬의 상을 식별한다. gℓ가 gainℓ−eℓ의 내림이므로 ℓ^(−gℓ)를 곱하면 게이지가 1 이하가 된다. c의 국소 노름도 이 값과 정확히 같다. 이렇게 조정한 형식을 평행이동하여 좋은 부분으로 사영해도 정수성이 보존된다. 모든 꼬임에서 검사하면 결론이 나온다. 별도로 분기 추정 rX ≥ (1−f/(N−1))dX와 f/(N−1) ≤ 1/2로 차원 비교를 얻는다. (`New.Data.finrank_sourceForm_le_two_mul`, `grh/src/New/Reduction/ShortAndEnough.lean:288–336`)",
+  "children": [
+    "RH.2.11",
+    "RH.2.12",
+    "RH.2.13",
+    "RH.2.14"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.finrank_sourceForm_le_two_mul",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 290,
+        "line_end": 291,
+        "end_column": 70,
+        "statement_sha256": "3767a22c43b64282cfa7bf78a3866633245e6118a1c8d604e75b9cf8e90f5849",
+        "role": "Ramified source has at least half the full source dimension."
+      },
+      {
+        "declaration": "New.Data.normalizedPoincare_mem_integralVectors",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 304,
+        "line_end": 309,
+        "end_column": 68,
+        "statement_sha256": "2f1adadbcc7d6f33367107e93a5ccde6e387996f060caaccc42f14c177d9cf1d",
+        "role": "Twist-uniform gauge estimate implies integrality after scaling and projection."
+      },
+      {
+        "declaration": "New.Data.le_finrank_ramifiedSourceForms",
+        "path": "grh/src/New/UpperBound/Size/ShortColumns.lean",
+        "line_start": 944,
+        "line_end": 945,
+        "end_column": 96,
+        "statement_sha256": "69af473859de4c79baaed4b0abae8124fa97f02c950f560230ee1d3072f775a4",
+        "role": "Statement input: lower bound for the dimension of the ramified subspace."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Compact proves lifted integrality while establishing its joint short-forms statement."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "automorphic forms/theta lifts"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+      "line_start": 288,
+      "line_end": 336
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

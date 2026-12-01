@@ -1,0 +1,95 @@
+{
+  "id": "RH.1.4.2.6",
+  "parent": "RH.1.4.2",
+  "title": "Packing every admissible tuple on the same eventual tail",
+  "title_ko": "충분히 큰 모든 점에서 임의의 허용 튜플 담기",
+  "statement_md": "Fix 0<δ<1/100. For every large natural x and every admissible tuple at W=x^(δ/6), there is D matching that tuple, with D.logX₁≥W−1 and D.logB between x^δ and x^δ+1.",
+  "statement_md_ko": "δ를 고정한 뒤 충분히 큰 모든 x에서 허용 튜플이 어느 것이든 같은 성분을 갖는 D를 얻는다.",
+  "proof_md": "First choose n and the eventual large-scale tail independently of a tuple. For each x there and any tuple satisfying admissibility, apply the field-matching lemma and rewrite W⁶=x^δ by the real-power multiplication law for a nonnegative base (also valid here at positive x). The existentially produced D depends on the tuple. This implication alone does not assert that a tuple exists.\n\nNew.eventually_exists_data_of_isAdmissibleData (grh/src/New/Reduction/Data/Existence.lean:800) · New.rpow_div_six_pow_six (grh/src/New/Reduction/Data/Existence.lean:542).",
+  "proof_md_ko": "먼저 튜플과 무관하게 큰 척도의 문턱을 택한다. 그 이후 각 x에서 임의의 허용 튜플을 구조에 담고 W⁶=x^δ를 대입한다. 튜플 존재에는 별도의 구성이 필요하다.",
+  "children": [
+    "RH.1.4.2.3",
+    "RH.1.4.2.4"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.eventually_exists_data_of_isAdmissibleData",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 800,
+        "line_end": 807,
+        "end_column": 64,
+        "statement_sha256": "d86737f2a3d922ce2b8a1015014304aefef79dd11b2a0eae5e0fdd253a8fd913",
+        "role": "Universal eventual conversion for a given tuple."
+      },
+      {
+        "declaration": "New.rpow_div_six_pow_six",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 542,
+        "line_end": 542,
+        "end_column": 93,
+        "statement_sha256": "ba48f41e2196307482da0213b0edba146d3ed80173c994aa2c26718dfa79322e",
+        "role": "Real-power normalization."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: no separate declaration with this interface identified in DataExist.lean; the real-scale construction is embedded in exists_data (lines 49–108)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 542,
+      "line_end": 543
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 796,
+      "line_end": 810
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

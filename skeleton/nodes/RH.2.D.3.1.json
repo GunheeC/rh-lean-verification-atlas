@@ -1,0 +1,120 @@
+{
+  "id": "RH.2.D.3.1",
+  "parent": "RH.2.D.3",
+  "title": "How much shifting a weight can cost",
+  "title_ko": "무게를 옮길 때 생기는 오차",
+  "statement_md": "For admissible D, let a=xb and κ be the weight at a fixed infinite place. Then a/x₁≤κ≤a/x=b and κ+x⁴²≤2b. For 0≤i≤4m, the shifted weight κ+(i+1)Δ/2 lies in [κ,κ+x⁴²] and its log is at most log κ+1/x. At i=2j this bounds κⱼ for 0≤j≤2m; every κⱼ inherits the lower bounds of κ for any j.",
+  "statement_md_ko": "허용 자료에서 a=xb, κ는 한 무한소점의 무게라 하자. a/x₁≤κ≤a/x=b이고 κ+x⁴²≤2b이다. 0≤i≤4m이면 κ+(i+1)Δ/2는 [κ,κ+x⁴²]에 속하며 로그는 log κ+1/x 이하이다. i=2j로 두면 0≤j≤2m에서 κⱼ의 상계를 얻는다. 모든 자연수 j에 대해 κ의 하계는 κⱼ의 하계이기도 하다.",
+  "proof_md": "Split on membership in the distinguished places to get the two endpoints. Scale separation gives x⁴²≤b, (4m+1)Δ/2≤x⁴² and x⁴²≤κ/x. Thus the shifted weight is at most κ(1+1/x)≤κ exp(1/x); positivity permits taking logarithms. The lower bound follows directly from κⱼ−Δ/2=κ+jΔ.",
+  "proof_md_ko": "지정 소점 집합에 속하는지로 나누면 두 끝값이 나온다. 척도 비교로 x⁴²≤b, (4m+1)Δ/2≤x⁴², x⁴²≤κ/x를 얻는다. 따라서 이동한 무게는 κ(1+1/x)≤κ exp(1/x) 이하이고 양수이므로 로그를 취할 수 있다. 하계에는 κⱼ−Δ/2=κ+jΔ를 쓴다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.weight_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 57,
+        "line_end": 57,
+        "end_column": 77,
+        "statement_sha256": "211a5a7492ae4787d715666f3b2ade75e9adc224a861dd5a6b856770cbe29a42",
+        "role": "Bounds the two possible base weights."
+      },
+      {
+        "declaration": "New.Data.shiftedWeight_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 88,
+        "line_end": 89,
+        "end_column": 85,
+        "statement_sha256": "eecdb2123866abb1952e846552af25250df63b57a79af0c0987c77a4e08a9c36",
+        "role": "Controls all shifts through index 4m."
+      },
+      {
+        "declaration": "New.Data.log_shiftedWeight_le",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 97,
+        "line_end": 98,
+        "end_column": 63,
+        "statement_sha256": "3a9457fe57c8721a29aa9ae0e359ca4f752d62f3df7a98abb72d20ee0d338e3e",
+        "role": "Turns additive displacement into a logarithmic bound."
+      },
+      {
+        "declaration": "New.Data.log_liftWeight_le",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 131,
+        "line_end": 132,
+        "end_column": 60,
+        "statement_sha256": "3d036272701633f8fe2474e67a01815f8ccec2f67be8cbc99b36db37812bae23",
+        "role": "Specializes to even shift index 2j."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.log_w_le",
+        "path": "grh-compact/src/New/Data/Weights.lean",
+        "line_start": 51,
+        "line_end": 51,
+        "end_column": 71,
+        "statement_sha256": "422bb883fc9297ca1e076210879b7e957b9917a75e110d93f733f54cdef2ef62",
+        "role": "Proves the analogous logarithmic bound for a rounded lift weight relative to a nominal weight."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "G source: New.Data.weight_mem_Icc (grh/src/New/Reduction/Data/LevelAndTwists.lean:57), New.Data.shiftedWeight_mem_Icc (grh/src/New/Reduction/Data/LevelAndTwists.lean:88), New.Data.log_shiftedWeight_le (grh/src/New/Reduction/Data/LevelAndTwists.lean:97), New.Data.log_liftWeight_le (grh/src/New/Reduction/Data/LevelAndTwists.lean:131). The associated local derivations and instances are in grh/src/New/Reduction/Data/LevelAndTwists.lean:55–135.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+      "line_start": 55,
+      "line_end": 135
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.log_liftWeight_le and the local argument, grh/src/New/Reduction/Data/LevelAndTwists.lean:55–135",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L131-L132"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

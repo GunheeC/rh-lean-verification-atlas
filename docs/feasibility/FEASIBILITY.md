@@ -28,7 +28,7 @@ Assume 46 working weeks per year for 10 years. These are staffing scenarios. Eac
 The low scenario fits with the owner + 1. The central scenario barely fits with + 3 and needs + 5 for a 30% margin. The draft calls for + 11 in the high scenario: + 8 cover the bare 12,500 hours, while + 11 cover 16,250 hours with the 30% margin. Congruences and UpperBound also require an estimated 2–3 specialists across Galois representations, p-adic Hodge theory and Shimura varieties.
 
 <!-- BEGIN specialist counts -->
-**Specialists needed · provenance: ai.** The 44 second-layer nodes can each require several fields. Node counts by field are analytic NT 9, automorphic forms/theta lifts 20, Galois representations 5, p-adic Hodge 2, Shimura varieties 1, harmonic analysis/representation theory 13, lattices/geometry of numbers 18, algebra/linear algebra 13. [Field assignments](../../skeleton/FIELDS.md)
+**Specialists needed · provenance: ai.** The 44 second-layer nodes can each require several fields. Node counts by field are analytic NT 9, automorphic forms/theta lifts 20, Galois representations 5, p-adic Hodge 2, Shimura varieties 1, harmonic analysis/representation theory 13, lattices/geometry of numbers 18, algebra/linear algebra 13. Across Paper II's 139 public, reduction and boundary-input nodes, 116 have field tags: analytic NT 68, automorphic forms/theta lifts 13, Galois representations 0, p-adic Hodge 0, Shimura varieties 0, harmonic analysis/representation theory 2, lattices/geometry of numbers 30, algebra/linear algebra 53. The scopes overlap. [Field assignments](../../skeleton/FIELDS.md)
 <!-- END specialist counts -->
 
 ## 3. Historical comparisons

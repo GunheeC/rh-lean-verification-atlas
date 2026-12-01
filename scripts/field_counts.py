@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import sys
 
+from paper_from_skeleton import ordered_nodes
+
 ROOT = Path(__file__).resolve().parents[1]
 BRANCHES = ("A", "B", "C", "T")
 KOREAN = {
@@ -28,9 +30,10 @@ def read_map(root):
     for branch in BRANCHES:
         parent = f"RH.2.{branch}"
         root_node = json.loads((paths / f"{parent}.json").read_text())
-        for identifier in root_node["children"]:
-            if identifier in [f"RH.2.{other}" for other in BRANCHES]:
-                continue
+        for i in range(1, 12):
+            identifier = f"{parent}.{i}"
+            if identifier not in root_node["children"]:
+                raise ValueError(f"Historical second-layer node {identifier} is missing from {parent}")
             node = json.loads((paths / f"{identifier}.json").read_text())
             fields = node.get("fields", [])
             if node.get("parent") != parent or not fields or len(fields) != len(set(fields)):
@@ -41,9 +44,11 @@ def read_map(root):
     return members
 
 
-def field_map(members):
+def field_map(members, scope):
     content = [
-        "# Specialist fields in the second-layer map",
+        "# Specialist fields for the second-layer map and Reduction",
+        "",
+        "## Round 14 second-layer baseline",
         "",
         f"**Field assignments · provenance: ai · OpenAI Codex.** The {len(members)} direct subnodes below "
         "identify the expertise needed to read particular statements. A node can call for several fields. "
@@ -63,24 +68,48 @@ def field_map(members):
         links = [f"[{identifier.removeprefix('RH.2.')}](nodes/{identifier}.json)"
                  for _, identifier, fields in members if field in fields]
         content.append(f"| {field} | {', '.join(links)} | provenance: ai |")
+    tagged = [n for n in scope if n.get("fields")]
+    for n in tagged:
+        fields = n["fields"]
+        if len(fields) != len(set(fields)) or set(fields) - KOREAN.keys():
+            raise ValueError(f"Check specialist assignments for {n['id']}")
+    content.extend(["", "## Current Paper II scope", "",
+                    f"**provenance: ai** Of {len(scope)} public, reduction and boundary-input nodes in Paper II, "
+                    f"{len(tagged)} have specialist tags. This table includes tagged nodes already present above. "
+                    "The two scopes overlap. Counts measure tagged nodes and carry no time or human-review judgment.",
+                    "", "| Field | Distinct tagged nodes | Paper II nodes |", "|---|---:|---|"])
+    for field in KOREAN:
+        ids = [n["id"] for n in tagged if field in n["fields"]]
+        links = ", ".join(f"[{i}](nodes/{i}.json)" for i in ids)
+        content.append(f"| {field} | {len(ids)} | {links or '—'} |")
+    missing = [n["id"] for n in scope if not n.get("fields")]
+    content.extend(["", "**provenance: ai** Field assignment TODO: " + (
+        ", ".join(f"[{i}](nodes/{i}.json)" for i in missing) if missing else "none") + "."])
     return "\n".join(content) + "\n"
 
 
-def summary(members, korean):
+def summary(members, scope, korean):
+    tagged = [n for n in scope if n.get("fields")]
+    current = Counter(f for n in tagged for f in n["fields"])
+    current_terms = ", ".join(f"{label if korean else field} {current[field]}" for field, label in KOREAN.items())
     counts = Counter(field for _, _, fields in members for field in fields)
     if korean:
         terms = ", ".join(f"{label} {counts[field]}" for field, label in KOREAN.items())
         return (f"**필요 전문 분야 · provenance: ai** 2층 지도 {len(members)}개 노드에서 한 노드에 복수 분야를 "
-                f"배정할 수 있다. 분야별 노드 수는 {terms}이다. [노드별 분야표](../../skeleton/FIELDS.md)")
+                f"배정할 수 있다. 분야별 노드 수는 {terms}이다. 논문 II의 공개 진술·환원·경계 입력 {len(scope)}개 중 "
+                f"{len(tagged)}개에 분야 태그가 있다. 이 범위에서는 {current_terms}이다. 두 집합은 겹친다. "
+                "[노드별 분야표](../../skeleton/FIELDS.md)")
     terms = ", ".join(f"{field} {counts[field]}" for field in KOREAN)
     return (f"**Specialists needed · provenance: ai.** The {len(members)} second-layer nodes can each "
-            f"require several fields. Node counts by field are {terms}. "
+            f"require several fields. Node counts by field are {terms}. Across Paper II's {len(scope)} public, "
+            f"reduction and boundary-input nodes, {len(tagged)} have field tags: {current_terms}. The scopes overlap. "
             "[Field assignments](../../skeleton/FIELDS.md)")
 
 
 def outputs(root):
     members = read_map(root)
-    result = {root / "skeleton/FIELDS.md": field_map(members)}
+    scope = ordered_nodes(root)
+    result = {root / "skeleton/FIELDS.md": field_map(members, scope)}
     for name, korean in [("FEASIBILITY.md", False), ("FEASIBILITY.ko.md", True)]:
         path = root / "docs/feasibility" / name
         current = path.read_text()
@@ -90,7 +119,7 @@ def outputs(root):
         _, marker, after = rest.partition(END)
         if not marker:
             raise ValueError(f"Misordered specialist counts block in {path}")
-        result[path] = before + BEGIN + "\n" + summary(members, korean) + "\n" + END + after
+        result[path] = before + BEGIN + "\n" + summary(members, scope, korean) + "\n" + END + after
     return result
 
 

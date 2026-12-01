@@ -1,0 +1,89 @@
+{
+  "id": "RH.1.4.2.2.4",
+  "parent": "RH.1.4.2.2",
+  "title": "Dyadic choice of side length and the sixth-power loss",
+  "title_ko": "정육면체 한 변의 선택과 여섯제곱 손실",
+  "statement_md": "Assume n>0, 1≤W≤2ˢ≤Wⁿ, (2l₀)ⁿ≤W, 3l₀n2ⁿ≤W³ and 2l₀(L+1)<2ˢ. The sparse set may be chosen with towerDeg(s)≤|T|W⁶.",
+  "statement_md_ko": "가정을 만족하는 W에서 희소 자리 집합의 개수에 대한 여섯제곱 하한을 얻는다.",
+  "proof_md": "Take H=2ᵏ with Hⁿ≤2ˢ/W<(2H)ⁿ; this is possible as 2ˢ/W≥1 and 2ⁿ>1. Then H≤W, and (2l₀H)ⁿ≤WHⁿ≤2ˢ. The previous construction gives Hⁿ≤|T|nH². Substitute in towerDeg(s)=3l₀2ˢ≤3l₀·2ⁿHⁿW: the remaining factor is (3l₀n2ⁿ)WH²≤W³·W·W²=W⁶.\n\nNew.Parameters.exists_isSparse (grh/src/New/Reduction/Data/Existence.lean:244).",
+  "proof_md_ko": "Hⁿ≤2ˢ/W<(2H)ⁿ인 이진 거듭제곱 H를 고른다. H≤W이며 자릿수가 들어갈 조건도 성립한다. 정육면체의 하한 Hⁿ≤|T|nH²를 탑 차수 공식에 대입하면 남은 세 인수의 곱이 W⁶ 이하이다.",
+  "children": [
+    "RH.1.4.2.2.3"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.exists_isSparse",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 244,
+        "line_end": 250,
+        "end_column": 22,
+        "statement_sha256": "16aad1b835945d164c0c009c4b173ab47b0d1ad1562be11ce7b19842e099d38b",
+        "role": "Optimized side length and cardinality."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_data",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "The dyadic side choice and final cardinality calculation occur in exists_data:65–67,105–108 with the compact parameters."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 239,
+      "line_end": 270
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

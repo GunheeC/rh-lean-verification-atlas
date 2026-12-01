@@ -1,0 +1,139 @@
+{
+  "id": "RH.2.D.5.1",
+  "parent": "RH.2.D.5",
+  "title": "Scale hypotheses, exact weights and congruences",
+  "title_ko": "척도 가정·정확한 무게·합동식",
+  "statement_md": "For admissible D let C be its fixed parameter bound; q₀,d are the modulus and prime, s the tower exponent, q₁ the conductor factor. Write X=log x, Y=log x₁, B=log b. One has C≥max(64,q₀,d,φ(q₀)), 10¹²C≤log B, 100 log B≤X, 10⁶X≤Y, 10⁶Y≤B and 6 log Y≤log B. At each infinite place the natural weight κ is b or a/x₁, with a=xb, and q₁ divides κ.",
+  "statement_md_ko": "허용 자료에서 C는 고정 매개변수 상계, q₀,d는 모듈러스와 소수, s는 탑 지수, q₁은 도체 인자라 하자. X=log x, Y=log x₁, B=log b로 쓰면 C≥max(64,q₀,d,φ(q₀)), 10¹²C≤log B, 100 log B≤X, 10⁶X≤Y, 10⁶Y≤B, 6 log Y≤log B이다. 각 무한소점의 자연수 무게 κ는 b 또는 a/x₁이며 a=xb이고 q₁이 κ를 나눈다.",
+  "proof_md": "In C the remaining terms beyond q₀+2d+6 are nonnegative; d>64 and φ(q₀)≤q₀. The five scale bounds are fields of D. The divisibility q₁x₁∣b makes division exact and leaves q₁ as a factor; split on membership in the distinguished places. Expanding the shifted weight gives κⱼ=κ+jΔ+Δ/2. Since q₁d divides q₂², each supplied congruence pᵢ≡1 modulo q₂² also holds modulo q₁d and q₂² divides pᵢ−1. The specified powers r=3^(e+1) and m=2^(e′+1) give odd r and even m.",
+  "proof_md_ko": "C에서 q₀+2d+6 이외의 항은 음이 아니며 d>64, φ(q₀)≤q₀이다. 다섯 척도 부등식은 D의 가정이다. q₁x₁∣b이므로 나눗셈이 정확하고 q₁ 인자가 남는다. 지정 소점 여부로 나누어 적용한다. 이동 무게를 전개하면 κⱼ=κ+jΔ+Δ/2이다. q₁d∣q₂²이므로 pᵢ≡1 (mod q₂²)에서 q₁d에 대한 합동식과 q₂²∣pᵢ−1을 얻는다. r=3^(e+1), m=2^(e′+1)이므로 r는 홀수, m은 짝수이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.le_constantBound",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 56,
+        "line_end": 60,
+        "end_column": 33,
+        "statement_sha256": "5a9e04160beac84fe276a53a9b44c5a6e72da2b303ecf5991ed921d32bbc4db1",
+        "role": "Bounds the fixed modulus, prime and totient by the chosen constant."
+      },
+      {
+        "declaration": "New.Data.scale_inequalities",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 77,
+        "line_end": 82,
+        "end_column": 36,
+        "statement_sha256": "84cce5f92c4a253f3ab24b2eae8fbaf23d6cae0b82cc31af48f471b6006412e1",
+        "role": "Lists the five log-scale assumptions."
+      },
+      {
+        "declaration": "New.Data.cast_weight",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 112,
+        "line_end": 112,
+        "end_column": 100,
+        "statement_sha256": "173c759b09078ece347ed169a60f065097e9bac80776c1c9b84b6f0fe5937915",
+        "role": "Gives the real value of the natural-number weight."
+      },
+      {
+        "declaration": "New.Data.q₁_dvd_weight",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 127,
+        "line_end": 127,
+        "end_column": 58,
+        "statement_sha256": "2e11a004f34b65408521afe4121a198a2b31e8260c1997fe9ea456d1621d2471",
+        "role": "Records the divisibility surviving exact division."
+      },
+      {
+        "declaration": "New.Data.levelPrime_modEq_one",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 144,
+        "line_end": 144,
+        "end_column": 91,
+        "statement_sha256": "09fe17bb95ea3a103771662553ad0f264ad4cb73e19da7e8733f639d1fdd20ca",
+        "role": "Transfers the auxiliary-prime congruence to the conductor."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.c_ge",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 21,
+        "line_end": 21,
+        "end_column": 80,
+        "statement_sha256": "62cddee140846829f6aeb2f0a0b58c1f722086aceaae0a1df826f609a518342a",
+        "role": "Bounds the analogous fixed compact constant."
+      },
+      {
+        "declaration": "Data.nominalWeight",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 134,
+        "line_end": 134,
+        "end_column": 29,
+        "statement_sha256": "dd097fb3ff78bf736cc8373150408958fb899e79ec8b914d2f77030c4feab5ad",
+        "role": "Compact defines a nominal weight before rounding; G uses exact integer divisibility."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.le_constantBound (grh/src/New/Reduction/Data/Magnitudes.lean:56), New.Data.scale_inequalities (grh/src/New/Reduction/Data/Magnitudes.lean:77), New.Data.cast_weight (grh/src/New/Reduction/Data/Magnitudes.lean:112), New.Data.q₁_dvd_weight (grh/src/New/Reduction/Data/Magnitudes.lean:127), New.Data.levelPrime_modEq_one (grh/src/New/Reduction/Data/Magnitudes.lean:144). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:55–164.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 55,
+      "line_end": 164
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.cast_weight and the local argument, grh/src/New/Reduction/Data/Magnitudes.lean:55–164",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L112"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "RH.2.T.13",
+  "parent": "RH.2.T",
+  "title": "Products of endomorphisms modulo a scalar power",
+  "title_ko": "스칼라 거듭제곱을 법으로 하는 자기준동형의 곱",
+  "statement_md": "For each endomorphism of a finite ordered list assume it preserves M and carries M onto its image modulo pⁿM up to a colength divisor pʲ with j at most its assigned real budget. Their ordered product satisfies the same condition with the sum of budgets.",
+  "statement_md_ko": "유한 리스트의 각 자기준동형이 M을 보존하고, 어떤 자연수 j가 지정된 실수 예산 이하이며 M에서 그 상과 pⁿM의 합으로 가는 여길이 경계가 pʲ라고 하자. 리스트 순서대로 곱한 자기준동형에도 같은 조건이 성립하고 예산은 합이다.",
+  "proof_md": "Induct on the list. The empty product is the identity of M with exponent zero. At a new head obtain its exponent i and the tail exponent j. Both maps preserve M. Compose their colength witnesses modulo pⁿM (T.12); the divisibility budget is pⁱpʲ=pⁱ⁺ʲ and the cost bound is additive in the order given. (New.IsOntoUpToColength, grh/src/New/Reduction/Lattices/Colength.lean:104)",
+  "proof_md_ko": "빈 리스트에는 항등사상과 지수 0을 쓴다. 머리의 지수를 i, 꼬리의 지수를 j라 하면 두 사상 모두 M을 보존한다. pⁿM을 법으로 여길이 증거를 리스트 순서로 합성한다(T.12). 경계는 pⁱpʲ=pⁱ⁺ʲ이고 지수는 예산의 합 이하이다. (New.IsOntoUpToColength, grh/src/New/Reduction/Lattices/Colength.lean:104)",
+  "children": [
+    "RH.2.T.12"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.IsOntoUpToColength",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 104,
+        "line_end": 104,
+        "end_column": 91,
+        "statement_sha256": "2b7974b531a2f505ec589739e976e02bed1e79f6872a495b510742b7fe989ce2",
+        "role": "Defines the exponent and preservation condition."
+      },
+      {
+        "declaration": "New.IsOntoUpToColength.prod",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 112,
+        "line_end": 114,
+        "end_column": 57,
+        "statement_sha256": "931f34ced9d00316858b9bf4388dc9a8c7240c5f2ea418d8cf007ebf3af34af6",
+        "role": "Inducts on the ordered endomorphism list."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: Find an ordered-product bound for this colength predicate in compact."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+      "line_start": 100,
+      "line_end": 123
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

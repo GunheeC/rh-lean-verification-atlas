@@ -1,0 +1,90 @@
+{
+  "id": "RH.2.D",
+  "parent": "RH.2",
+  "title": "Admissible input data at a fixed parameter",
+  "title_ko": "고정 매개변수의 허용 데이터",
+  "statement_md": "Fix parameters P. An input D of type New.Data P packages the chosen tower, scales, finite sets and their compatibility conditions. Once such D is supplied, the five groups below define the field and place objects, restate its hypotheses, and derive the level, size and magnitude estimates used by the main inequality.",
+  "statement_md_ko": "매개변수 P를 고정한다. New.Data P의 원소 D에는 선택된 탑, 척도, 유한 집합과 그 사이의 조건이 들어 있다. 이 D가 주어지면 아래 다섯 묶음에서 체와 자리, 허용성 조건, 레벨 및 크기 추정을 차례로 읽을 수 있다.",
+  "proof_md": "First form the tower and label its places (RH.2.D.1). Unpack the hypotheses on D (RH.2.D.2) before using them to construct the level and twists (RH.2.D.3). The numerical arguments derive size inequalities from these hypotheses (RH.2.D.4) and compare logarithmic magnitudes on the chosen places (RH.2.D.5). Existence of a compatible D at the required asymptotic scales is the separate argument RH.1.4.2.",
+  "proof_md_ko": "먼저 탑과 자리의 번호를 정하고(RH.2.D.1), D에 들어 있는 가정을 펼친다(RH.2.D.2). 이 가정으로 레벨과 꼬임을 구성하고(RH.2.D.3), 수치적 크기 부등식을 얻은 뒤(RH.2.D.4), 선택된 자리에서 로그 크기를 비교한다(RH.2.D.5). 필요한 점근 척도에서 이 조건을 동시에 만족하는 D의 존재는 RH.1.4.2에서 따로 다룬다.",
+  "children": [
+    "RH.2.D.1",
+    "RH.2.D.2",
+    "RH.2.D.3",
+    "RH.2.D.4",
+    "RH.2.D.5"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 77,
+        "line_end": 77,
+        "end_column": 35,
+        "statement_sha256": "baa3d6567121dfaedbefa65dc1a0576a7acf4e03c033cc20d772207eae5e74d7",
+        "role": "Specifies the compatible data carried by this argument."
+      },
+      {
+        "declaration": "New.Parameters",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 64,
+        "line_end": 64,
+        "end_column": 24,
+        "statement_sha256": "5f8c477f5d6c7474c0cf9c4a38ecece39117982fed831b329486d25c86d74ba3",
+        "role": "Specifies the fixed parameters on which the data depend."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 22,
+        "line_end": 22,
+        "end_column": 31,
+        "statement_sha256": "38cb8266cd7b069526f5af9944d6b9a77ecd373c0bd4f3f9cbb2d46d569a8cde",
+        "role": "Compact package at a fixed P; its own field list is the comparison boundary."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

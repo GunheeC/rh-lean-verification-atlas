@@ -1,0 +1,85 @@
+{
+  "id": "RH.2.T.21",
+  "parent": "RH.2.T",
+  "title": "The index of a family in a finite union",
+  "title_ko": "유한 합집합에 들어가는 족의 지표",
+  "statement_md": "Suppose every finite family in each of k specified sets has index bound δ. Every finite family in their union has index bound kδ.",
+  "statement_md_ko": "k개 집합 각각에서 그 안의 모든 유한 족의 지표가 δ 이하라고 하자. 이 집합들의 합집합 안에 있는 임의의 유한 족의 지표는 kδ 이하이다.",
+  "proof_md": "Induct on the finite set of labels. An empty union forces an empty family and allows zero losses. For a new set partition the index set according to membership in that set. Reindex the first part by Fin of its cardinality and apply its hypothesis; apply induction to the rest. T.5 combines the bounds, and the reindexing bijection restores the given family. (New.TwistedLattice.indexLe_card_mul, grh/src/New/Reduction/Lattices/TwistedLattice.lean:220)",
+  "proof_md_ko": "집합의 유한 지표 집합에 귀납한다. 빈 합집합에서는 족이 비어 손실을 0으로 둔다. 집합을 하나 추가할 때 그 원소인지에 따라 족의 지표를 분할한다. 첫 부분은 크기에 맞는 Fin으로 재배열해 해당 집합의 가정을 적용하고 나머지는 귀납 가정을 쓴다. T.5로 두 경계를 더하고 전단사로 원래 족에 돌아간다. (New.TwistedLattice.indexLe_card_mul, grh/src/New/Reduction/Lattices/TwistedLattice.lean:220)",
+  "children": [
+    "RH.2.T.5",
+    "RH.2.T.18"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice.indexLe_card_mul",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 220,
+        "line_end": 223,
+        "end_column": 25,
+        "statement_sha256": "be548361319b8f499f92e36027e5203c52bc9c7bf40ec35e097855901f2fef84",
+        "role": "Splits the finite family according to membership."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Compact gives a corresponding finite-union conclusion for the concrete short forms and their row index."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 217,
+      "line_end": 241
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

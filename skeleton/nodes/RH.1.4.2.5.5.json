@@ -1,0 +1,83 @@
+{
+  "id": "RH.1.4.2.5.5",
+  "parent": "RH.1.4.2.5",
+  "title": "Weights by natural-number division",
+  "title_ko": "자연수 나눗셈으로 정한 가중치",
+  "statement_md": "For integers 1≤x≤x₁≤b, either choice of b or ⌊xb/x₁⌋ belongs to [1,b].",
+  "statement_md_ko": "1≤x≤x₁≤b이면 T 밖의 자연수 몫과 T 안의 값 b는 모두 [1,b]에 속한다.",
+  "proof_md": "Since x₁>0 and xb≥b≥x₁, the floor quotient is at least one; since xb≤x₁b, it is at most b. The choice b itself also lies in the interval.\n\nNew.ite_mul_div_mem_Icc (grh/src/New/Reduction/Data/Existence.lean:533).",
+  "proof_md_ko": "x₁≤xb≤x₁b 양변을 양수 x₁로 나누고 내림한다. T 안에서는 가중치가 b 자체이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.ite_mul_div_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 533,
+        "line_end": 534,
+        "end_column": 67,
+        "statement_sha256": "b3c3d4ecde8b1b1aad30ca41f536fcd1ab5a291af0348fedffa8aed9af353ad6",
+        "role": "Bound on both choices for a weight."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: no separate declaration with this interface identified in DataExist.lean; the real-scale construction is embedded in exists_data (lines 49–108)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "leaf": {
+    "kind": "elementary",
+    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.ite_mul_div_mem_Icc",
+    "url": null
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 531,
+      "line_end": 537
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

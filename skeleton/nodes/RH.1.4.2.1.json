@@ -16,7 +16,8 @@
         "line_start": 389,
         "line_end": 391,
         "end_column": 87,
-        "statement_sha256": "ddd2c08154712f3d0f65d8b4d7e865250d81a9b2269dc15eee77251b009bd410"
+        "statement_sha256": "ddd2c08154712f3d0f65d8b4d7e865250d81a9b2269dc15eee77251b009bd410",
+        "role": "Uniform window theorem used as a project-proved analytic input."
       }
     ],
     "G-compact": [
@@ -26,7 +27,8 @@
         "line_start": 69,
         "line_end": 71,
         "end_column": 110,
-        "statement_sha256": "d7f5dcb8a8b09ad54e24d152fcb29ea90889a0d643ace9ebb2fbf32e58db267e"
+        "statement_sha256": "d7f5dcb8a8b09ad54e24d152fcb29ea90889a0d643ace9ebb2fbf32e58db267e",
+        "role": "Compact edition of the uniform prime-window input."
       }
     ]
   },
@@ -43,9 +45,9 @@
     "New.exists_prime_modEq_one_log_mem"
   ],
   "leaf": {
-    "kind": "literature-backed",
-    "reference": "New.exists_prime_modEq_one_log_mem; grh/REFERENCES.md:168; upstream cites Montgomery–Vaughan, Cor. 11.19 (printed source unverified).",
-    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L168"
+    "kind": "project-proof",
+    "reference": "New.exists_prime_modEq_one_log_mem (grh/src/Lib/Analytic/Primes.lean:389–391). Printed literature comparison unverified.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean#L389-L391"
   },
   "provenance": [
     {
@@ -67,10 +69,17 @@
       "author": "OpenAI Codex"
     },
     {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
       "field": "edition_notes_md",
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
     }
-  ]
+  ],
+  "proof_md_ko": "M과 A를 먼저 고정하고 하나의 문턱으로 허용되는 k와 U 전체에 대한 결론을 얻는다. 이 입력의 원문 증명은 New.exists_prime_modEq_one_log_mem (grh/src/Lib/Analytic/Primes.lean:389–391)이다."
 }

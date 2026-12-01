@@ -1,0 +1,120 @@
+{
+  "id": "RH.2.D.5.2",
+  "parent": "RH.2.D.5",
+  "title": "Transferring exponents across an interval",
+  "title_ko": "구간의 끝점에서 내부로 지수 옮기기",
+  "statement_md": "Given real G≤F≤H with exp(l)≤G and |H|≤exp(h), F has every lower exponent c≤l and every upper exponent c≥h. In particular the lower bound forces F>0. This comparison also initializes the calculus for positive naturals, 1, and exponentials.",
+  "statement_md_ko": "실수 G≤F≤H에 대해 exp(l)≤G, |H|≤exp(h)라 하자. c≤l인 c는 모두 F의 하계 지수이며 c≥h인 c는 모두 상계 지수이다. 특히 F>0이다. 이 비교와 지수함수의 기본 성질로 양의 자연수, 1, 지수함수 값에서 계산을 시작한다.",
+  "proof_md": "Chain exp(l)≤G≤F to obtain positivity, hence |F|=F. The upper chain is F≤H≤|H|≤exp(h); monotonicity of exp weakens either endpoint. For a nonzero natural A use 1≤A≤exp(A), since A+1≤exp(A); 1 has exponent 0 on both sides, and exp(c) has exponent c.",
+  "proof_md_ko": "exp(l)≤G≤F에서 양수성을 얻어 |F|=F로 바꾼다. 위쪽에서는 F≤H≤|H|≤exp(h)이고 지수함수의 단조성으로 양 끝을 완화한다. 양의 자연수 A에는 A+1≤exp(A)를 써서 1≤A≤exp(A)로 둔다. 1의 양쪽 지수는 0, exp(c)의 양쪽 지수는 c이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.hasLogUpper_iff",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 175,
+        "line_end": 175,
+        "end_column": 59,
+        "statement_sha256": "664e2fae88c63985097363fa7f3a1d04383082d7296a81dc5c7f428266dd847b",
+        "role": "Unpacks the upper exponent as an absolute-value inequality."
+      },
+      {
+        "declaration": "New.Data.hasLogLower_iff",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 179,
+        "line_end": 179,
+        "end_column": 57,
+        "statement_sha256": "a0dbced56019eef5784dc3b6c164fa520afea219cccdc48140802932cb262c59",
+        "role": "Unpacks the lower exponent, which implies positivity."
+      },
+      {
+        "declaration": "New.Data.HasLogBound.of_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 193,
+        "line_end": 196,
+        "end_column": 23,
+        "statement_sha256": "24b39bf20fc95de72e132970040b63d612cc10c6b996511f13fa20f04fd9cfe8",
+        "role": "Transfers both endpoint estimates to an interior point."
+      },
+      {
+        "declaration": "New.Data.HasLogBound.of_lower_of_upper",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 208,
+        "line_end": 210,
+        "end_column": 67,
+        "statement_sha256": "bd5c244d52a88ec3cbc9a85a8e4a9218319fb813802d8e1b82c00c4a87f16049",
+        "role": "Weakens two bounds for the same quantity."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.HasLogBound.pos",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 43,
+        "line_end": 43,
+        "end_column": 49,
+        "statement_sha256": "566c9673ff7508879583b36c6a3c949f118a024ef270fcf97c27c668c31e5cf1",
+        "role": "Compact derives the same positivity from a lower exponent. Its interval rule follows at line 49."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.hasLogUpper_iff (grh/src/New/Reduction/Data/Magnitudes.lean:175), New.Data.hasLogLower_iff (grh/src/New/Reduction/Data/Magnitudes.lean:179), New.Data.HasLogBound.of_mem_Icc (grh/src/New/Reduction/Data/Magnitudes.lean:193), New.Data.HasLogBound.of_lower_of_upper (grh/src/New/Reduction/Data/Magnitudes.lean:208). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:165–234.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 165,
+      "line_end": 234
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.HasLogBound.of_mem_Icc and the local argument, grh/src/New/Reduction/Data/Magnitudes.lean:165–234",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L193-L196"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

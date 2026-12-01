@@ -1,0 +1,139 @@
+{
+  "id": "RH.2.13",
+  "parent": "RH.2",
+  "title": "Normalize the gains by a single rational number",
+  "title_ko": "한 유리수로 모든 소수의 이득 정규화",
+  "statement_md": "For D put gℓ=⌊gainℓ−eℓ⌋ and T={small nonsplit primes below x₁}∪{N}. Then c=∏ℓ∈T ℓ^(−gℓ)>0 is rational, has ℓ-adic absolute value |ℓ|ℓ^(−gℓ) at every prime, and log c ≤ −Σsmall gainℓ log ℓ + fa(log b)³+b. (`New.Data.gainExponent`, `grh/src/New/Reduction/ShortAndEnough.lean:85–165`)",
+  "statement_md_ko": "D에서 gℓ=⌊gainℓ−eℓ⌋, T={x₁ 미만의 작은 비분해 소수}∪{N}이라 두자. 유리수 c=∏ℓ∈T ℓ^(−gℓ)는 양수이고 모든 소수에서 ℓ진 절댓값은 |ℓ|ℓ^(−gℓ)이다. 또한 log c ≤ −Σsmall gainℓ log ℓ + fa(log b)³+b이다. (`New.Data.gainExponent`, `grh/src/New/Reduction/ShortAndEnough.lean:85–165`)",
+  "proof_md": "Every factor is a power of a positive prime. At ℓ all other prime factors are units; if ℓ is outside T both its gain and its error vanish. Taking real logarithms turns the product into a sum. Rounding costs at most ΣT log ℓ ≤ ⌈x₁⌉ x₁+log N ≤ b. The weighted errors cost at most fa(log b)³, and adding N to the gain sum contributes zero. (`New.Data.gainExponent`, `grh/src/New/Reduction/ShortAndEnough.lean:85–165`)",
+  "proof_md_ko": "각 인자는 양의 소수의 정수승이다. ℓ진 자리에서는 다른 모든 소수가 단위이며 T 밖의 ℓ에서는 이득과 오차가 모두 0이다. 실수 로그를 취하면 곱이 합이 된다. 내림의 손실은 ΣT log ℓ ≤ ⌈x₁⌉ x₁+log N ≤ b, 오차의 가중합은 fa(log b)³ 이하이다. N의 이득은 0이므로 이득합에 N을 더해도 값이 같다. (`New.Data.gainExponent`, `grh/src/New/Reduction/ShortAndEnough.lean:85–165`)",
+  "children": [
+    "RH.2.12",
+    "RH.2.D"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.gainExponent",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 89,
+        "line_end": 89,
+        "end_column": 32,
+        "statement_sha256": "f69d8401047f285fa0412b114b9a78c1ef81def73a87eb762b05413fd4be748a",
+        "role": "Round the net gain down."
+      },
+      {
+        "declaration": "New.Data.invGainFactor",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 93,
+        "line_end": 93,
+        "end_column": 23,
+        "statement_sha256": "2cbead50939066f0f77bf8da8e471d5e258451606c8fae776c0983e82f7b2419",
+        "role": "Rational normalizing scalar."
+      },
+      {
+        "declaration": "New.Data.prime_of_mem_smallNonsplitPrimes_union",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 98,
+        "line_end": 99,
+        "end_column": 11,
+        "statement_sha256": "69feb515cd2fcd2a581e3239c61b8e26b8021719c927f08fbd0b4046bfbe06ba",
+        "role": "Prime support."
+      },
+      {
+        "declaration": "New.Data.invGainFactor_pos",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 106,
+        "line_end": 106,
+        "end_column": 45,
+        "statement_sha256": "b7c223b107283706240eafc46ff8202dd172d799c9fb243d8a9963d03142d2d1",
+        "role": "Positivity."
+      },
+      {
+        "declaration": "New.Data.sum_log_smallNonsplitPrimes_union_le",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 112,
+        "line_end": 112,
+        "end_column": 101,
+        "statement_sha256": "1f65bea63d0f73992d9782e5834a1952976831fe19c8560da08459d3a1519199",
+        "role": "Price of rounding."
+      },
+      {
+        "declaration": "New.Data.log_invGainFactor_le",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 127,
+        "line_end": 128,
+        "end_column": 98,
+        "statement_sha256": "1e13179af7a659a70db414ab5dd14aacef46d28657cb7977d05044d12805d57e",
+        "role": "Archimedean logarithm."
+      },
+      {
+        "declaration": "New.Data.norm_invGainFactor",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 153,
+        "line_end": 154,
+        "end_column": 81,
+        "statement_sha256": "c978d511d3d7351b9c9a30a69b22bf98c323f351d6b837b7fe25080d386ba118",
+        "role": "Local norm for every prime, including those off support."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_rat_log_eq_and_padic_norm_eq",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 21,
+        "line_end": 23,
+        "end_column": 71,
+        "statement_sha256": "3002fb447bb77bb7d3dfc2622a1bc2210d190ea23ea24cffff68cd230f858613",
+        "role": "Compact rational realization of integral exponents; its signs are chosen inside short_forms."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "lattices/geometry of numbers"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+      "line_start": 85,
+      "line_end": 165
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "RH.2.T.16",
+  "parent": "RH.2.T",
+  "title": "A common multiplier for local heights",
+  "title_ko": "국소 높이에 공통인 승수",
+  "statement_md": "An identification ι consists of a prime ℓ and a field isomorphism ℂ≃ℚ̄ℓ. Height ≤ c for y means some H≠0 has |σH|≤exp(α) for every complex automorphism and |ι(Hyι)|≤ℓ^hℓ with hℓ≥0; α+Σhℓ log ℓ≤c on every finite prime set. These budgets add for products and multiply by n for the nth power.",
+  "statement_md_ko": "동형 ι는 소수 ℓ과 체 동형 ℂ≃ℚ̄ℓ의 쌍이다. y의 높이가 c 이하라는 것은 어떤 H≠0과 α, hℓ≥0에 대해 모든 복소 자기동형에서 |σH|≤exp(α), 모든 ι에서 |ι(Hyι)|≤ℓ^hℓ이며 모든 유한 소수 집합에서 α+Σhℓ log ℓ≤c임을 뜻한다. 곱의 예산은 더하고 n제곱에서는 n배 한다.",
+  "proof_md": "Local norm domination retains the witness; a rational power of an integer coprime to ℓ has local norm 1, as seen by raising to the positive denominator. Given signed local logarithmic bounds eℓ, take hℓ=max(eℓ,0)/log ℓ at primes: sum on the subset where eℓ≥0. Choose H=1 for direct local estimates and H itself for the constant H⁻¹. Multiply witnesses for two families, adding both archimedean and prime bounds. Induct on finite products, starting with H=1 and zero costs, and repeat one factor n times. (New.PrimePadicIso, grh/src/New/Reduction/Lattices/Heights.lean:30)",
+  "proof_md_ko": "국소 노름이 줄면 같은 증거를 쓴다. ℓ과 서로소인 자연수의 유리수 거듭제곱은 양의 분모만큼 제곱해 보면 국소 노름이 1이다. 부호 있는 로그 경계 eℓ에서는 소수마다 hℓ=max(eℓ,0)/log ℓ로 두고 eℓ≥0인 부분집합에 유한합 가정을 적용한다. 직접 국소 경계에는 H=1, 상수 H⁻¹에는 H를 승수로 택한다. 두 족의 승수를 곱하고 아르키메데스 및 소수별 예산을 각각 더한다. 빈 곱의 비용은 0이며 유한 곱에 대한 귀납과 같은 인자의 반복으로 거듭제곱을 다룬다. (New.PrimePadicIso, grh/src/New/Reduction/Lattices/Heights.lean:30)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.PrimePadicIso",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 30,
+        "line_end": 30,
+        "end_column": 30,
+        "statement_sha256": "41bb9f26cf3b08acc3243b278e53bb6cf694761ad466149e089377544d272a03",
+        "role": "Specifies the prime and abstract p-adic identification."
+      },
+      {
+        "declaration": "New.HeightLe",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 41,
+        "line_end": 41,
+        "end_column": 57,
+        "statement_sha256": "e6342c6f1b6f0c3783f720e505fd179fd6264879f74bd74506aa1e8f8b9a3330",
+        "role": "Defines the common-multiplier budget."
+      },
+      {
+        "declaration": "New.HeightLe.mono",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 77,
+        "line_end": 78,
+        "end_column": 98,
+        "statement_sha256": "22443af9301ed116b382c75233220ab244c51a0c24889447eb5ea1c0bb800258",
+        "role": "Preserves a witness under local domination."
+      },
+      {
+        "declaration": "New.HeightLe.rpow_mul",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 88,
+        "line_end": 90,
+        "end_column": 85,
+        "statement_sha256": "17ecde7b8c7215d1e2961aa32d9d1f99ad85a5db63da9d7598fa504c725e5e6c",
+        "role": "Checks that a prime-to-ℓ rational-power factor has unit norm."
+      },
+      {
+        "declaration": "New.HeightLe.of_mul_le",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 107,
+        "line_end": 109,
+        "end_column": 103,
+        "statement_sha256": "65e63f0aff7efecab5276c938e6cc41865c375f7e918b005931230fd47641c3e",
+        "role": "Discards negative signed local costs on each finite set."
+      },
+      {
+        "declaration": "New.HeightLe.of_le",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 125,
+        "line_end": 126,
+        "end_column": 94,
+        "statement_sha256": "90f5244ea481c199bde1399369fca8a20297f4ed702ca4118313b6dff4dcf00c",
+        "role": "Chooses common multiplier one."
+      },
+      {
+        "declaration": "New.HeightLe.inv_const",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 134,
+        "line_end": 135,
+        "end_column": 47,
+        "statement_sha256": "b5258c7757d95655a39cdec49f707c62dcdac819b8dbaa8890b9b9d1176f6d66",
+        "role": "Chooses H for the inverse constant."
+      },
+      {
+        "declaration": "New.HeightLe.mul",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 141,
+        "line_end": 141,
+        "end_column": 81,
+        "statement_sha256": "ee81a72b00033ac09a9d7234f8451f761bb20526872a9d535f5654acd760de9f",
+        "role": "Multiplies two witnesses."
+      },
+      {
+        "declaration": "New.HeightLe.prod",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 159,
+        "line_end": 160,
+        "end_column": 93,
+        "statement_sha256": "d8858819dc063ef1a97cbe1c2a7d8b0d922c0f618e2da00ff749c0b4d1c37844",
+        "role": "Iterates over finite products."
+      },
+      {
+        "declaration": "New.HeightLe.pow",
+        "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+        "line_start": 169,
+        "line_end": 169,
+        "end_column": 66,
+        "statement_sha256": "70b7d91955c3778a462c9e766143b0db635d39db599c2bee8bd40f5b04bc986b",
+        "role": "Specializes a repeated product to powers."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "HeightLe",
+        "path": "grh-compact/src/New/Heights/Heights.lean",
+        "line_start": 21,
+        "line_end": 21,
+        "end_column": 30,
+        "statement_sha256": "61762c978af17aedb05520890f3b81617f02847a7553b99c0e5d42d2f0a2dfb3",
+        "role": "Related compact height uses signed logarithmic errors and eventual prime cutoffs."
+      },
+      {
+        "declaration": "HeightLe.mul",
+        "path": "grh-compact/src/New/Heights/Heights.lean",
+        "line_start": 47,
+        "line_end": 47,
+        "end_column": 83,
+        "statement_sha256": "4c909223402cf49783a7bab6d6fb14faed33ba7e2b52f7a9683ceed0a7909701",
+        "role": "Multiplies witnesses for the compact height."
+      },
+      {
+        "declaration": "HeightLe.pow",
+        "path": "grh-compact/src/New/Heights/Heights.lean",
+        "line_start": 59,
+        "line_end": 59,
+        "end_column": 74,
+        "statement_sha256": "e40a88f032c223d7d475945e916a26026aeddab084828b80f5d2e4b35dcf53ba",
+        "role": "Iterates the compact product bound."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+      "line_start": 27,
+      "line_end": 48
+    },
+    {
+      "path": "grh/src/New/Reduction/Lattices/Heights.lean",
+      "line_start": 72,
+      "line_end": 171
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.HeightLe.mul",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Heights.lean#L141"
+  }
+}

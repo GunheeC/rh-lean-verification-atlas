@@ -1,0 +1,89 @@
+{
+  "id": "RH.1.3.3",
+  "title": "A Tauberian theorem for a divided difference",
+  "title_ko": "분할차 변환의 타우버 정리",
+  "parent": "RH.1.3",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Let R be a measurable real function, F a complex function, and L a real constant. Assume |R(v)−R(u)|≤L(v−u) when 0≤u≤v≤u+1. For Re s>2 suppose ∫₀^∞ R(v)exp((1−s)v)dv=(F(s)−F(1))/(s−1). Suppose some fixed natural A has the following property: for each sufficiently large real l, F is complex differentiable and |F(s)|≤l^A whenever Re s≥1−1/l^A and |s|≤exp l. Then for each natural B, |R(u)|≤1/u^B for every sufficiently large real u.",
+  "statement_md_ko": "국소 립시츠 조건과 분할차 변환의 영역별 제어로부터 모든 고정 거듭제곱 차수의 점별 감쇠를 얻는다.",
+  "proof_md": "For large u set k=floor(u^(2B+4)) and H=(k+1)/u. Differentiate the transform k times at 1+H and normalize by the constant turning v^kexp(−Hv) into a gamma density. This coefficient averages R around the mean u with standard deviation u/√(k+1). Chaining the given unit-step bounds makes R Lipschitz on the whole ray. The moment bound then controls the difference between the coefficient and R(u) by 2L/u^(B+1).\n\nPut l=(2B+5)log u and η=l^(−A). The disc of radius H+η about 1+H fits in the controlled region for large u. Use the removable divided difference of F at 1 and Cauchy’s estimate there. The extra η in the radius yields a geometric gain in k, bounding the same normalized coefficient by 1/u^(B+1). Adding the errors gives (1+2L)/u^(B+1), which is ≤1/u^B eventually.",
+  "edition_notes_md": "G’s gamma/Taylor proof uses explicit k, H, l and η (Tauberian.lean:319–376). The module describes the book’s comparison as a contour argument. G: `New.eventually_abs_le_inv_pow_of_transform` (grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean:319–325), `New.norm_taylorCoeff_dslope_le_inv_pow` (grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean:292–296). TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73).",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.eventually_abs_le_inv_pow_of_transform",
+        "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean",
+        "line_start": 319,
+        "line_end": 325,
+        "end_column": 48,
+        "statement_sha256": "b0d0f066dd8b0f73548086ef6d8b3dd7f954c3cdce93539d32f7e877e4681c40"
+      },
+      {
+        "declaration": "New.norm_taylorCoeff_dslope_le_inv_pow",
+        "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean",
+        "line_start": 292,
+        "line_end": 296,
+        "end_column": 87,
+        "statement_sha256": "0d4b1f911540cdb4d1430738cf18913462e5dc3248271bc16fb0511ec0b95bb2"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a declaration in O proving this precise statement or matching this local argument.",
+    "G-compact": "TODO: no corresponding pointwise PNT step identified in G-compact. Its cutoff argument uses IsPolar.exists_window_sub_mul_le (grh-compact/src/New/Endgame/OneSidedCriterion.lean:73)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.eventually_abs_le_inv_pow_of_transform",
+    "New.norm_taylorCoeff_transform_sub_le_of_lipschitz",
+    "New.norm_taylorCoeff_dslope_le_inv_pow",
+    "New.eventually_log_pow_le_and_pow_le_exp_sqrt",
+    "New.one_sub_le_re_and_norm_le_of_mem_closedBall"
+  ],
+  "leaf": {
+    "kind": "literature-backed",
+    "reference": "New.eventually_abs_le_inv_pow_of_transform. REFERENCES.md:104 identifies Montgomery–Vaughan for the module. G cites §6.2 as a contour method for the passage to PNT; the gamma/Taylor proof and exact hypothesis match are unverified against the book.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L104"
+  }
+}

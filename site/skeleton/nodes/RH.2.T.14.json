@@ -1,0 +1,96 @@
+{
+  "id": "RH.2.T.14",
+  "parent": "RH.2.T",
+  "title": "Smith factors and the cost of adjoining generators",
+  "title_ko": "스미스 인자와 생성원을 더할 때의 여길이",
+  "statement_md": "Over a valuation domain, if L contains the image of a square matrix A and det A divides z, the whole coordinate module maps into L with colength dividing z. For a finite set s in any module V this gives the bound z^|s| from N+span(s) to N+zV.",
+  "statement_md_ko": "값매김 정역에서 부분모듈 L이 정사각행렬 A의 상을 포함하고 det A가 z를 나누면 전체 좌표 모듈에서 L로 가는 여길이 경계는 z이다. 임의의 모듈 V 안의 유한 집합 s에 대해 N+span(s)에서 N+zV로 가는 경계는 z의 |s|제곱이다.",
+  "proof_md": "Use the imported Smith decomposition A=g diag(d)g′ with invertible outer factors. Require coordinate j of g⁻¹x to lie in (dⱼ), one coordinate at a time; T.3 charges dⱼ, T.12 multiplies the charges. Once all hold, g⁻¹x=diag(d)w, so x=A(g′⁻¹w). The product of the dⱼ is associated to det A. Apply the result to zI on Oˢ and push along the linear combination map Oˢ→V, working modulo N+zV. (New.ColengthDvd.of_det_dvd, grh/src/New/Reduction/Lattices/Colength.lean:160)",
+  "proof_md_ko": "양 끝 행렬이 가역인 스미스 분해 A=g diag(d)g′를 가져온다. g⁻¹x의 j번째 좌표가 (dⱼ)에 들도록 하나씩 조건을 건다. T.3의 비용 dⱼ들을 T.12로 곱한다. 모든 조건이 성립하면 g⁻¹x=diag(d)w이므로 x=A(g′⁻¹w)이다. dⱼ의 곱과 det A는 단위배이다. Oˢ의 zI에 적용하고 Oˢ→V 선형결합 사상으로 N+zV를 법으로 옮긴다. (New.ColengthDvd.of_det_dvd, grh/src/New/Reduction/Lattices/Colength.lean:160)",
+  "children": [
+    "RH.2.T.3",
+    "RH.2.T.12"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.ColengthDvd.of_det_dvd",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 160,
+        "line_end": 162,
+        "end_column": 95,
+        "statement_sha256": "ff0fe917b85b86ddf74d7a24cc12a5e09337ce9afe71bae6a15e72376bb2631f",
+        "role": "Applies Smith factors and successive single-coordinate conditions."
+      },
+      {
+        "declaration": "New.colengthDvd_top_smul_top",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 189,
+        "line_end": 190,
+        "end_column": 80,
+        "statement_sha256": "05e5523a8b4c17e5d20b54e205cda51bf3446353e8d1d021390bfb654b18e44d",
+        "role": "Specializes to a scalar matrix."
+      },
+      {
+        "declaration": "New.colengthDvd_sup_span",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 199,
+        "line_end": 200,
+        "end_column": 79,
+        "statement_sha256": "847f8bebf8ec42c7cf02e2888cdf6a3310e91e13544123032f9b5d9c8babe3a6",
+        "role": "Pushes the scalar bound to a finite spanning family."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: Locate a compact result covering arbitrary L and A over a valuation domain."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.IsValuationPair.smith_normal_form (grh/src/Lib/General/LinearAlgebra/IntegralLattices.lean:257)"
+  ],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+      "line_start": 154,
+      "line_end": 208
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

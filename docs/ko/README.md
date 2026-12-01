@@ -8,11 +8,11 @@
 
 [이번 주 패킷 · draft](../../weekly/2026-W49/PACKET.ko.md) · [세 트랙](../plan/THREE_TRACKS.ko.md) · [블루프린트](../../site/blueprint/index.ko.html) · [10년 검증 가능성](../feasibility/FEASIBILITY.ko.md) · [관문별 결과](../../progress/GATES.md) · [주간 기록](../../weekly/2026-W49/LOG.ko.md)
 
-[논문 II 초안](../../papers/II/paper_II.pdf) · [한국어 요약](../../papers/II/summary.ko.md) · [루빈스타인 해설과의 차이](../../skeleton/evidence/rubinstein_divergences.md) · [Lib 문헌 대조표](../../progress/lib_matching.md)
+[논문 II 초안](../../papers/II/paper_II.pdf) · [한국어 요약](../../papers/II/summary.ko.md) · [Reduction 줄별 범위](../../skeleton/evidence/reduction_coverage.md) · [루빈스타인 해설과의 차이](../../skeleton/evidence/rubinstein_divergences.md) · [Lib 문헌 대조표](../../progress/lib_matching.md)
 
 | 지표 | 측정값 |
 |---|---|
-| 골격 노드 (전체 / 진술만 / 초안 / 미해결 / 사람 판정) | 86 / 50 / 31 / 5 / 0 |
+| 골격 노드 (전체 / 진술만 / 초안 / 미해결 / 사람 판정) | 172 / 37 / 135 / 0 / 0 |
 | 사람 시간 (주간 / 누적) | 0 / 0 |
 | 판정 노드당 중앙 시간 | 자료 부족 |
 | 최근 4주 판정자 / 전공자 | 0 / 0 |

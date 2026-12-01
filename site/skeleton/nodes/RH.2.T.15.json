@@ -1,0 +1,88 @@
+{
+  "id": "RH.2.T.15",
+  "parent": "RH.2.T",
+  "title": "From a determinant bound to a module length",
+  "title_ko": "행렬식 나눗셈에서 모듈 길이로",
+  "statement_md": "Over a discrete valuation ring assume M is finitely generated and ColengthDvd M N z. The length of the image of M in V/N is at most length(O/(z)). For a map onto up to colength pˡ modulo pⁿM, the corresponding length is at most l·length(O/(p)) for an exponent l within the given budget.",
+  "statement_md_ko": "이산값매김환에서 M이 유한생성이고 ColengthDvd M N z이면 V/N 안에서 M의 상의 길이는 length(O/(z)) 이하이다. pⁿM을 법으로 pˡ의 여길이 조건이 주어지면 예산 내의 어떤 지수 l에 대해 대응하는 길이는 l·length(O/(p)) 이하이다.",
+  "proof_md": "Apply the determinant witness to generators Φ of M. Write its matrix Q diag(a) P in Smith form; Ψ=PΦ still generates M and aⱼΨⱼ is zero in V/N. Thus the product of the O/(aⱼ) maps onto the image of M. Its length is the valuation of the product of the aⱼ, which divides z. The DVR cyclic-quotient length formula compares this with length(O/(z)); taking z=pˡ multiplies the valuation by l. (New.ColengthDvd.relLength_le, grh/src/New/Reduction/Lattices/Colength.lean:216)",
+  "proof_md_ko": "M의 생성족 Φ에 행렬 증거를 적용한다. 행렬을 Q diag(a)P로 분해하면 Ψ=PΦ도 생성족이고 aⱼΨⱼ는 V/N에서 0이다. 따라서 O/(aⱼ)들의 유한 곱에서 M의 상으로 전사한다. 그 곱의 길이는 aⱼ 곱의 값매김이며 이 곱은 z를 나눈다. 이산값매김환의 순환 몫 길이 공식으로 length(O/(z))와 비교한다. z=pˡ이면 값매김은 l배가 된다. (New.ColengthDvd.relLength_le, grh/src/New/Reduction/Lattices/Colength.lean:216)",
+  "children": [
+    "RH.2.T.12",
+    "RH.2.T.13"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.ColengthDvd.relLength_le",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 216,
+        "line_end": 218,
+        "end_column": 53,
+        "statement_sha256": "eea0093911dd347760c1b847ceed3d5e76a5ef7f7225db142d66bbca3e5a887a",
+        "role": "Bounds the length of the image of M modulo N."
+      },
+      {
+        "declaration": "New.IsOntoUpToColength.exists_relLength_le",
+        "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+        "line_start": 257,
+        "line_end": 259,
+        "end_column": 106,
+        "statement_sha256": "f5b8f92932d41d089758c61f4d305c75812d13860f8d1bd82ab8c4a431341903",
+        "role": "Specializes the DVR length formula to the bounded exponent."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: Locate a compact relative-length comparison with the same finite-generation hypotheses."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [
+    "New.IsValuationPair.smith_normal_form (grh/src/Lib/General/LinearAlgebra/IntegralLattices.lean:257)",
+    "New.length_quot_span_eq_addVal (grh/src/Lib/General/Algebra/FittingIdealsAndLengths.lean:241)"
+  ],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+      "line_start": 210,
+      "line_end": 262
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

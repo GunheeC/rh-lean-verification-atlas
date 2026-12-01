@@ -1,0 +1,121 @@
+{
+  "id": "RH.2.5",
+  "parent": "RH.2",
+  "title": "Count the translated b-places for each integer",
+  "title_ko": "정수마다 평행이동한 b-자리 세기",
+  "statement_md": "For D let Φa and Φb be the a- and b-places, and q=q₀ the modulus. There are towerDeg(towerExp) a-places and f=|Φa|φ(q) infinite places. For each natural n, exactly |Φb| of the τ∈Φa satisfy placeOfInt(−n)τ ∈ Φb when n ≡ 1 mod q, and none do otherwise. (`New.Data.card_aPlaces`, `grh/src/New/Reduction/PrimeSums.lean:75–130`)",
+  "statement_md_ko": "D의 a-자리와 b-자리 집합을 각각 Φa, Φb, 법을 q=q₀라 하자. |Φa|=towerDeg(towerExp)이고 무한 자리 수는 f=|Φa|φ(q)이다. 자연수 n에 대해 placeOfInt(−n)τ ∈ Φb인 τ∈Φa는 n ≡ 1 mod q일 때 정확히 |Φb|개이고 그 밖에는 없다. (`New.Data.card_aPlaces`, `grh/src/New/Reduction/PrimeSums.lean:75–130`)",
+  "proof_md": "Use the count of places above class 1 and the tower degree formula. Conditional on a translated place being in class −1, its preimage is in class 1 precisely for n ≡ 1. Multiplication by the placeOfInt group element is a bijection even when one cannot treat n as a unit modulo q. Every a-place therefore contributes the baseline with weight a/x₁; only the counted places replace that weight by a/x, with λq supplying the indicator. (`New.Data.card_aPlaces`, `grh/src/New/Reduction/PrimeSums.lean:75–130`)",
+  "proof_md_ko": "1류 위의 자리 수와 탑의 차수 공식을 쓴다. 이동한 자리가 −1류에 속할 때 그 원상이 1류인 조건은 n ≡ 1이다. placeOfInt가 주는 군 원소를 곱하는 사상은 전단사이므로 n 자체의 가역성을 가정할 필요가 없다. 모든 a-자리의 기본 가중치는 a/x₁이고, 센 자리에서만 a/x로 바꾼다. 이 보정에 λq의 지시함수가 붙는다. (`New.Data.card_aPlaces`, `grh/src/New/Reduction/PrimeSums.lean:75–130`)",
+  "children": [
+    "RH.2.3",
+    "RH.2.D"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.card_aPlaces",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 79,
+        "line_end": 79,
+        "end_column": 53,
+        "statement_sha256": "0468a4c1886467cb0ace22d122ceedb1ecb148e115a03c40697844fa5c47e09a",
+        "role": "Cardinality of the 1-class."
+      },
+      {
+        "declaration": "New.Data.f_eq_card_aPlaces_mul",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 83,
+        "line_end": 83,
+        "end_column": 63,
+        "statement_sha256": "418b15c3ee8eecf956ca5503843b4aaf7a10695f01c53d41d829f241cc877c50",
+        "role": "All infinite places counted by classes."
+      },
+      {
+        "declaration": "New.Data.mem_aPlaces_iff_of_mul_mem_bPlaces",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 89,
+        "line_end": 91,
+        "end_column": 46,
+        "statement_sha256": "9e1d718f6890895d1bff7799acfd6d76f650af00d1f9690a0b699091bd05e02c",
+        "role": "Residue condition after translation."
+      },
+      {
+        "declaration": "New.Data.card_filter_mem_bPlaces",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 101,
+        "line_end": 103,
+        "end_column": 53,
+        "statement_sha256": "b8742e76ac0d1e28f221fa33e3b45125632b7efb5d1bcb6e7511ab4e99cbee8f",
+        "role": "Cardinality of the translated intersection."
+      },
+      {
+        "declaration": "New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 114,
+        "line_end": 119,
+        "end_column": 79,
+        "statement_sha256": "85959a6ec704b475f9c50dcd850366e139c68a55716db502a78f7ea1d8798d54",
+        "role": "Weighted contribution for one integer."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.remainder_eq",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 86,
+        "line_end": 87,
+        "end_column": 97,
+        "statement_sha256": "a350614f7ecdc00c25ec78b508895f3f04afa2b9ffa9f1315c4db956d67961cb",
+        "role": "Matching place count occurs inside the compact remainder proof, lines 89–95."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/PrimeSums.lean",
+      "line_start": 75,
+      "line_end": 130
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

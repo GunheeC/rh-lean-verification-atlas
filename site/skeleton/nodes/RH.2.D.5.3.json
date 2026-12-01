@@ -1,0 +1,111 @@
+{
+  "id": "RH.2.D.5.3",
+  "parent": "RH.2.D.5",
+  "title": "Rules for products, sums, powers and reciprocals",
+  "title_ko": "곱·합·거듭제곱·역수의 지수 계산",
+  "statement_md": "With upper exponents l,h on real F,G, the product has upper exponent l+h and the sum has upper exponent max(l,h)+1. With lower exponents the product rule is the same, and the sum has lower exponent max(l,h). Natural powers multiply the exponent by their power; square roots halve it. Taking reciprocals exchanges direction when the original number is positive.",
+  "statement_md_ko": "실수 F,G의 상계 지수가 l,h이면 곱의 상계 지수는 l+h, 합의 상계 지수는 max(l,h)+1이다. 하계 지수도 곱에서는 더하지만 합에서는 max(l,h)만 쓴다. 자연수 거듭제곱에서는 지수에 차수를 곱하고 제곱근에서는 반으로 나눈다. 양수의 역수에서는 상계와 하계의 방향이 바뀐다.",
+  "proof_md": "For multiplication use |FG|=|F||G| and exp(l+h)=exp(l)exp(h); lower bounds ensure positive factors. For addition apply the triangle inequality and 2≤exp(1), or observe that a sum of positive terms dominates either summand. Monotonicity gives the power and square-root rules. A lower bound makes F positive, giving an upper reciprocal bound; obtaining a lower reciprocal bound from an upper bound also requires a positive lower bound. Division is multiplication by that reciprocal. Natural casts preserve +, × and powers; for a natural ceiling use F≤⌈F⌉₊≤|F|+1.",
+  "proof_md_ko": "곱에는 |FG|=|F||G|와 exp(l+h)=exp(l)exp(h)를 쓴다. 하계가 있으면 두 인자는 양수이다. 합의 상계에는 삼각부등식과 2≤exp(1)을 쓰고, 하계에는 양수의 합이 각 항 이상임을 쓴다. 거듭제곱과 제곱근은 단조성을 따른다. 원래의 하계는 양수성을 주므로 역수의 상계가 되고, 원래 상계에서 역수의 하계를 얻을 때도 양의 하계가 필요하다. 나눗셈은 역수와의 곱이고 자연수의 형 변환은 합·곱·거듭제곱을 보존한다. 자연수 올림에는 F≤⌈F⌉₊≤|F|+1을 쓴다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.hasLogUpper_iff",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 175,
+        "line_end": 175,
+        "end_column": 59,
+        "statement_sha256": "664e2fae88c63985097363fa7f3a1d04383082d7296a81dc5c7f428266dd847b",
+        "role": "The upper-bound definition controls absolute values in the product, sum and ceiling rules."
+      },
+      {
+        "declaration": "New.Data.hasLogLower_iff",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 179,
+        "line_end": 179,
+        "end_column": 57,
+        "statement_sha256": "a0dbced56019eef5784dc3b6c164fa520afea219cccdc48140802932cb262c59",
+        "role": "The lower-bound definition supplies positivity in the inverse and lower sum rules."
+      },
+      {
+        "declaration": "New.Data.HasLogBound.pos",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 183,
+        "line_end": 183,
+        "end_column": 49,
+        "statement_sha256": "566c9673ff7508879583b36c6a3c949f118a024ef270fcf97c27c668c31e5cf1",
+        "role": "Gives the positivity needed to reverse inequality under inversion."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.HasLogBound",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 18,
+        "line_end": 19,
+        "end_column": 15,
+        "statement_sha256": "4cb944aae1ad4f5084b8d8ec6fc589361eeec395982388d22ffde1bca6b1b8b1",
+        "role": "Compact defines the same inequalities; its product, sum and reciprocal implementations follow at lines 63–92."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.hasLogUpper_iff (grh/src/New/Reduction/Data/Magnitudes.lean:175), New.Data.hasLogLower_iff (grh/src/New/Reduction/Data/Magnitudes.lean:179), New.Data.HasLogBound.pos (grh/src/New/Reduction/Data/Magnitudes.lean:183). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:235–327.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 235,
+      "line_end": 327
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.hasLogLower_iff and the local argument, grh/src/New/Reduction/Data/Magnitudes.lean:235–327",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L179"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

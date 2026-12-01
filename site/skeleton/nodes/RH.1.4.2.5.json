@@ -1,0 +1,102 @@
+{
+  "id": "RH.1.4.2.5",
+  "title": "Constructing an admissible tuple from prime windows",
+  "title_ko": "소수 구간에서 허용 튜플 구성",
+  "statement_md": "Fix P=(q₀,d) as in RH.1.4.2, natural x,n, and real W. Assume the nine large-scale inequalities of RH.1.4.2.3 at (n,log x,W). For every integer k>1 with (q₀d)^k≤W^(n+7) and real U in [W,W^(n+7)], assume there is a prime p congruent to 1 modulo (q₀d)^k with log p in [U,U+W].\n\nThen there exist natural m,r,s,b,N, a finite set T of infinite places of P.E(s), two primes p₀,p₁ and algebraic integers α in P.K and β in P.E(s) satisfying New.Parameters.IsAdmissibleData (grh/src/New/Reduction/Data/Existence.lean:552–588). In particular m,r are the least powers of 2 and 3 at least √x and x⁵ respectively, 2^s=m^22, and b is the least multiple of q₁⌊exp W⌋ strictly greater than exp(W⁶), with q₁=P.q₁(s). The set T lies in class −1 modulo q₀, satisfies the sparsity condition of RH.1.4.2.2 and obeys towerDeg(s)≤|T| log b.\n\nThe distinct primes p₀,p₁ lie in [b^10,b^11]. All three primes p₀,p₁,N are 1 modulo (q₀d)^(2(s+6)), and α times its conjugate equals p₀p₁ in P.K while β times its conjugate equals N in P.E(s). The lower bound for log N is New.Parameters.logLevelMin evaluated at s,m, the weights b on T and xb/⌊exp W⌋ elsewhere, the product p₀p₁, and log b; the upper bound adds √(log b). The defining formula is in grh/src/New/Reduction/Data/AdmissibleData.lean:67–69.",
+  "statement_md_ko": "큰 척도와 모든 관련 소수 구간의 가정에서 희소 자리, 순위, 두 노름 등식, 크기·합동 조건을 동시에 만족하는 한 튜플을 구성해야 한다.",
+  "proof_md": "Set y=log x and use y≥100, 2·10⁶y≤W, 100(6log W+1)≤y. They imply x>0 and W≤exp(y/2). Choose the least ranks and s, then RH.1.4.2.2 supplies T because 2ˢ≤Wⁿ by the modulus bound. Choose b by minimum, set L=log b and x₁=⌊exp W⌋. We have W⁶≤L≤W⁶+1, x≤x₁ and x₁∣b, so x₁≤b. Define the weights on and off T as specified. The density estimate with W⁶ is at least as strong as the required estimate with L.\n\nFor k=2(s+6)>1 the modulus q₂²=(q₀d)ᵏ≤Wⁿ is allowed. Every start U in [L,24mL] satisfies W≤U≤W^(n+7): m≤m²²=2ˢ≤Wⁿ, and 24L≤24(W⁶+1)≤W⁷ since W≥2·10⁸. Also (2h+2)W≤W²≤L. The pair of log windows and the class-group norm argument give distinct p₀,p₁ in [b¹⁰,b¹¹]. Their product meets the final level lemma, since q₁d≤exp L and all weights lie in [1,b]. The resulting N,β and the pair and α furnish every condition of the tuple. See New.Parameters.IsLargeScale.exists_isAdmissibleData (grh/src/New/Reduction/Data/Existence.lean:820–888).",
+  "children": [
+    "RH.1.4.2.2",
+    "RH.1.4.2.4.1",
+    "RH.1.4.2.4.3",
+    "RH.1.4.2.5.1",
+    "RH.1.4.2.5.2",
+    "RH.1.4.2.5.3",
+    "RH.1.4.2.5.4",
+    "RH.1.4.2.5.5"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.IsLargeScale.exists_isAdmissibleData",
+        "line_start": 820,
+        "line_end": 826,
+        "end_column": 48,
+        "statement_sha256": "d1d43971cfa5c39a96a144c5a4d6aad9d7b749eb860970dcd19018a0b2069cf8",
+        "role": "Node statement in the readable edition."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a historical O declaration with these hypotheses and conclusion.",
+    "G-compact": "TODO: identify a G-compact declaration with the same window hypotheses and admissible-data predicate. Related prime and norm choices occur inside exists_data (grh-compact/src/New/Data/DataExist.lean:49–98)."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "parent": "RH.1.4.2",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.FinPlace.exists_natCast_mem",
+    "New.QuadField.q_eq_iff_chiK_ne_neg_one",
+    "New.QuadField.prime_inert_or_eq_mul",
+    "New.QuadField.absNorm_span_eq_mul_star",
+    "New.HasPrimitiveRoot5040.exists_mul_self_eq_neg_one"
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "proof_md_ko": "y와 W로부터 순위를 먼저 선택해 T와 최소 배수 b를 정한다. L=log b이면 W⁶≤L≤W⁶+1이다. m≤Wⁿ, 24L≤W⁷이므로 [L,24mL]의 모든 시작점에 같은 법 q₂²의 소수 구간 가정을 쓸 수 있다. 서로 다른 두 소수와 α를 구한 뒤 그 곱과 같은 가중치를 써서 N,β를 얻는다. 이 순서로 하나의 튜플이 모든 조건을 갖춘다.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 812,
+      "line_end": 888
+    }
+  ]
+}

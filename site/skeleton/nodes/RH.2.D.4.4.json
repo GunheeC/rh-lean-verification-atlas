@@ -1,0 +1,93 @@
+{
+  "id": "RH.2.D.4.4",
+  "parent": "RH.2.D.4",
+  "title": "The off-place weight between two scales",
+  "title_ko": "비지정 소점 무게의 양쪽 여유",
+  "statement_md": "For admissible D put a=xb. The off-place quotient obeys x⁹⁹⁹≤a/x₁≤b/x⁹⁹⁹.",
+  "statement_md_ko": "허용 자료에 대해 a=xb라 두면 지정 집합 밖의 무게는 x⁹⁹⁹≤a/x₁≤b/x⁹⁹⁹를 만족한다.",
+  "proof_md": "Write a/x₁=exp(log x+log b−log x₁). Since log x>0, 10⁶ log x≤log x₁ and 10⁶ log x₁≤log b, the exponent is at least 999 log x and at most log b−999 log x. Exponentiating preserves both weak inequalities.",
+  "proof_md_ko": "a/x₁=exp(log x+log b−log x₁)로 쓴다. log x>0, 10⁶ log x≤log x₁, 10⁶ log x₁≤log b이므로 지수는 999 log x 이상이고 log b−999 log x 이하이다. 증가함수인 지수함수를 양쪽에 적용한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.a_div_x₁_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/Sizes.lean",
+        "line_start": 182,
+        "line_end": 182,
+        "end_column": 85,
+        "statement_sha256": "f67bffe0b5ee91e813c83bf398bd1264ff240cab20a0534007d87dfc21e850e4",
+        "role": "Bounds the weight at unselected places using the exact value of a."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.nominalWeight_mem_Icc",
+        "path": "grh-compact/src/New/Data/Weights.lean",
+        "line_start": 14,
+        "line_end": 15,
+        "end_column": 55,
+        "statement_sha256": "424d47afafdce369a6361efc652ba438ef0e5d9f3a5d88b54b46a73dffe2c896",
+        "role": "Supplies the compact nominal-weight interval beginning at a/x₁; compact rounds a before forming that quotient."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "G source: New.Data.a_div_x₁_mem_Icc (grh/src/New/Reduction/Data/Sizes.lean:182). The associated local derivations and instances are in grh/src/New/Reduction/Data/Sizes.lean:176–197.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Sizes.lean",
+      "line_start": 176,
+      "line_end": 197
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.a_div_x₁_mem_Icc and the local argument, grh/src/New/Reduction/Data/Sizes.lean:176–197",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L182"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

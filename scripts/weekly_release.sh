@@ -27,6 +27,9 @@ verify() (
   cd "$1"
   echo "Checking skeleton, indicators, blueprint, weekly receipts and packet hashes"
   "$py" scripts/skeleton_check.py ${source_args[@]+"${source_args[@]}"}
+  coverage_source=()
+  if [[ -n "${ATLAS_G_CHECKOUT:-}" ]]; then coverage_source+=(--g "$ATLAS_G_CHECKOUT"); fi
+  "$py" scripts/reduction_coverage.py --check ${coverage_source[@]+"${coverage_source[@]}"}
   "$py" scripts/field_counts.py --check
   "$py" scripts/paper_from_skeleton.py --check
   if [[ -n "${ATLAS_G_CHECKOUT:-}" ]]; then

@@ -1,0 +1,121 @@
+{
+  "id": "RH.2.D.5.5",
+  "parent": "RH.2.D.5",
+  "title": "Rank bounds before the tower construction",
+  "title_ko": "탑을 쓰기 전의 차원 부등식",
+  "statement_md": "For admissible D write k=r+1−m and t=5r. The scale separation together with √x≤m≤2√x and x⁵≤r≤3x⁵ implies m≥10000, r+1=k+m and r/2≤k≤r. The registered exponential bounds put k between exp(−2)x⁵ and exp(3)x⁵, and t between x⁵ and exp(8)x⁵.",
+  "statement_md_ko": "허용 자료에서 k=r+1−m, t=5r라 하자. 척도 가정과 √x≤m≤2√x, x⁵≤r≤3x⁵에서 m≥10000, r+1=k+m, r/2≤k≤r를 얻는다. 지수 상·하계로 쓰면 exp(−2)x⁵≤k≤exp(3)x⁵, x⁵≤t≤exp(8)x⁵이다.",
+  "proof_md": "The separated scales force √x to exceed 10000 and 2√x≤r/2. Thus natural-number subtraction in k is exact. Use 1≤m≤r/2 in k=r+1−m to locate it in [r/2,r]; use t=5r for the last pair of bounds. The same calculus bounds π between 1 and exp(4), and the fixed constant C by log b through the scale hypotheses.",
+  "proof_md_ko": "척도 간격에 의해 √x가 10000보다 크고 2√x≤r/2이다. 따라서 k의 자연수 뺄셈은 정확하다. k=r+1−m에 1≤m≤r/2를 넣으면 r/2≤k≤r가 되고, t에는 t=5r를 대입한다. π에는 1≤π≤exp(4)를 쓰며 고정 상수 C는 척도 가정으로 log b 이하이다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.ten_thousand_le_m",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 436,
+        "line_end": 436,
+        "end_column": 39,
+        "statement_sha256": "acb5478b3eb2773c6632d0dc41f4ae6f6206f6465e9896c5536ee95b7e63982a",
+        "role": "Extracts a lower bound for the number of lifts."
+      },
+      {
+        "declaration": "New.Data.r_add_one",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 440,
+        "line_end": 440,
+        "end_column": 37,
+        "statement_sha256": "a73e2a10f50badafddc0111d04f727a010b6004f4525bc41d212c7a7e402ba99",
+        "role": "Ensures exactness of the natural subtraction in k."
+      },
+      {
+        "declaration": "New.Data.k_le_r",
+        "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+        "line_start": 445,
+        "line_end": 445,
+        "end_column": 26,
+        "statement_sha256": "0cbce721f111246524fb57de720dcc91f3f1ea378045c800a23edc11660d2a37",
+        "role": "Gives the upper endpoint k≤r."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.le_m",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 137,
+        "line_end": 137,
+        "end_column": 26,
+        "statement_sha256": "210eb9f72c6b9b3b63132340b26509d8b5b7b8b31361ec449b5ebf9b9f0b2464",
+        "role": "Derives the same numerical lower bound for m in compact."
+      },
+      {
+        "declaration": "Data.k_le_r",
+        "path": "grh-compact/src/New/Data/Magnitudes.lean",
+        "line_start": 141,
+        "line_end": 141,
+        "end_column": 26,
+        "statement_sha256": "0cbce721f111246524fb57de720dcc91f3f1ea378045c800a23edc11660d2a37",
+        "role": "Gives the same comparison k≤r."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.ten_thousand_le_m (grh/src/New/Reduction/Data/Magnitudes.lean:436), New.Data.r_add_one (grh/src/New/Reduction/Data/Magnitudes.lean:440), New.Data.k_le_r (grh/src/New/Reduction/Data/Magnitudes.lean:445). The associated local derivations and instances are in grh/src/New/Reduction/Data/Magnitudes.lean:416–461.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Magnitudes.lean",
+      "line_start": 416,
+      "line_end": 461
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.r_add_one and the local argument, grh/src/New/Reduction/Data/Magnitudes.lean:416–461",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean#L440"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

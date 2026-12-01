@@ -4,8 +4,10 @@
   "title_ko": "유계 열벡터로 유한족 확장",
   "statement_md": "Suppose a finite family y has covolume bound c in a twisted lattice L. Adjoin n vectors, each with squared norm at most exp(h) at every complex conjugate. The combined family has covolume bound c+nh, allowing the cost to depend only on the extra columns.",
   "statement_md_ko": "기존 여체적 예산 c에 켤레 노름이 제어된 열 n개를 덧붙이면 예산은 c+nh이다.",
-  "proof_md": null,
-  "children": [],
+  "proof_md": "At fixed σ the Gram matrix for the combined family is positive semidefinite. Its two diagonal blocks are exactly the original Gram matrices. The imported Fischer determinant inequality bounds its determinant norm by the product of the block determinant norms. Use exp(c) for the first and exp(nh) from T.6 for the second. (New.TwistedLattice.CovolumeLe.sumElim, grh/src/New/Reduction/Lattices/TwistedLattice.lean:330)",
+  "children": [
+    "RH.2.T.6"
+  ],
   "alt_proofs": [],
   "anchors": {
     "O": null,
@@ -16,7 +18,26 @@
         "line_start": 330,
         "line_end": 332,
         "end_column": 43,
-        "statement_sha256": "598d84a4b082f155c3845bad48198b88feeb43f3ff0cb31d824c17cefdb8cd74"
+        "statement_sha256": "598d84a4b082f155c3845bad48198b88feeb43f3ff0cb31d824c17cefdb8cd74",
+        "role": "Applies Fischer to join the two Gram blocks."
+      },
+      {
+        "declaration": "New.TwistedLattice.toBlocks₁₁_formGram_sumElim",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 251,
+        "line_end": 251,
+        "end_column": 97,
+        "statement_sha256": "376876159046c22b8d5e9151d1705de07a0016a658899981b128e00c51e534f0",
+        "role": "Identifies the original-family diagonal Gram block."
+      },
+      {
+        "declaration": "New.TwistedLattice.toBlocks₂₂_formGram_sumElim",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 255,
+        "line_end": 255,
+        "end_column": 97,
+        "statement_sha256": "27777d9181382784634a0195986cad7d4764fcf21f52d040d0a4c8949e5cf9fc",
+        "role": "Identifies the added-family diagonal Gram block."
       }
     ],
     "G-compact": [
@@ -48,12 +69,41 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "lattices/geometry of numbers",
     "algebra/linear algebra"
+  ],
+  "proof_md_ko": "σ를 고정하면 합친 족의 그람 행렬은 양의 준정부호이고 두 대각 블록은 원래의 그람 행렬이다. 가져온 피셔 행렬식 부등식으로 전체 행렬식 노름을 두 블록 행렬식 노름의 곱으로 억제한다. 첫 경계는 exp(c), 둘째 경계는 T.6의 exp(nh)이다. (New.TwistedLattice.CovolumeLe.sumElim, grh/src/New/Reduction/Lattices/TwistedLattice.lean:330)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 245,
+      "line_end": 257
+    },
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 322,
+      "line_end": 342
+    }
+  ],
+  "lib_inputs": [
+    "New.fischer_det_inequality (grh/src/Lib/General/LinearAlgebra/MinorProducts.lean:246)",
+    "New.posSemidef_formGram (grh/src/Lib/General/LinearAlgebra/GramDeterminant.lean:104)"
   ]
 }

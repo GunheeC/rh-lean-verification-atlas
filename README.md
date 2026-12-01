@@ -8,11 +8,11 @@ AI cross-reviewed; not a claim that RH is proved
 
 [Weekly packet · draft](weekly/2026-W49/PACKET.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
 
-[Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
+[Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [Reduction line coverage](skeleton/evidence/reduction_coverage.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
 
 | Indicator | Evidence |
 |---|---|
-| Nodes (total / statement only / drafted / open / judged) | 86 / 50 / 31 / 5 / 0 |
+| Nodes (total / statement only / drafted / open / judged) | 172 / 37 / 135 / 0 / 0 |
 | Logged human hours (week / cumulative) | 0 / 0 |
 | Median hours per judged node | insufficient data |
 | Active judges / specialists (4 weeks) | 0 / 0 |

@@ -1,0 +1,120 @@
+{
+  "id": "RH.2.D.3.5",
+  "parent": "RH.2.D.3",
+  "title": "Computing the character of one lift",
+  "title_ko": "한 리프트에 쓰이는 지표의 무게 계산",
+  "statement_md": "For admissible D and natural j, write χ₀ for the initial character of weight −κ₀, χ_M for the weight-zero level character with tame part ω, and υ for the splitting character of weight one. With Δ the gap, μⱼ⁰=χ₀(υ⁻Δχ_M)ʲ has weight −κⱼ and tame part ωʲ. Multiplication by a tame θ with local characters ψ preserves the weight and gives tame part ωʲψ.",
+  "statement_md_ko": "허용 자료와 자연수 j에 대해 χ₀는 무게 −κ₀의 초기 지표, χ_M은 순분기 성분이 ω인 무게 0의 레벨 지표, υ는 무게 1의 분할 지표라 하자. 간격 Δ에 대해 μⱼ⁰=χ₀(υ⁻Δχ_M)ʲ의 무게는 −κⱼ, 순분기 성분은 ωʲ이다. 국소 지표가 ψ인 순분기 지표 θ를 곱하면 무게는 같고 순분기 성분은 ωʲψ이다.",
+  "proof_md": "The single step υ⁻Δχ_M has weight −Δ and tame part ω. Weights add under multiplication, local characters multiply, and κⱼ=κ₀+jΔ. Taking its j-th power and multiplying by χ₀ gives the claim. Apply the same product rule once more using the zero weight of θ.",
+  "proof_md_ko": "υ⁻Δχ_M의 무게는 −Δ이고 순분기 성분은 ω이다. 지표의 곱에서 무게는 더하고 국소 지표는 곱한다. κⱼ=κ₀+jΔ이므로 j제곱 후 χ₀를 곱하면 된다. θ의 무게는 0이므로 곱 공식을 한 번 더 적용한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.untwistedLiftChar",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 308,
+        "line_end": 308,
+        "end_column": 45,
+        "statement_sha256": "fc0f10d024d7df45ea8eab36ed19bc6d5999826230b58f2de5612f86902c5ef1",
+        "role": "Builds the character before twisting."
+      },
+      {
+        "declaration": "New.Data.untwistedLiftChar_hasWeight",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 318,
+        "line_end": 320,
+        "end_column": 31,
+        "statement_sha256": "8ac9311439b212d8e543d34f54a8c13c26c59503c9aa8fe83d96c29cc0e5885d",
+        "role": "Computes its weight and local characters."
+      },
+      {
+        "declaration": "New.Data.liftChar",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 332,
+        "line_end": 332,
+        "end_column": 54,
+        "statement_sha256": "d5ee800a117f34aacdbce34de61e76d5a05611d524c029f64bbe8d7400c6222f",
+        "role": "Multiplies by the extra tame character."
+      },
+      {
+        "declaration": "New.Data.liftTamePart",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 336,
+        "line_end": 336,
+        "end_column": 98,
+        "statement_sha256": "6a7a3d880ad60fcc8a2b6948f8301eff248a1f2b58336865262e9941264d9021",
+        "role": "Defines the local characters after twisting."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.mu₀_hasWeight",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 213,
+        "line_end": 213,
+        "end_column": 76,
+        "statement_sha256": "9571de398331267446840ab1bf331d3664d53027f6143c66ddf47eb654b3aa0f",
+        "role": "Computes the compact base character weight and tame part in the same multiplication."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts"
+  ],
+  "edition_notes_md": "G source: New.Data.untwistedLiftChar (grh/src/New/Reduction/Data/LevelAndTwists.lean:308), New.Data.untwistedLiftChar_hasWeight (grh/src/New/Reduction/Data/LevelAndTwists.lean:318), New.Data.liftChar (grh/src/New/Reduction/Data/LevelAndTwists.lean:332), New.Data.liftTamePart (grh/src/New/Reduction/Data/LevelAndTwists.lean:336). The associated local derivations and instances are in grh/src/New/Reduction/Data/LevelAndTwists.lean:303–347.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+      "line_start": 303,
+      "line_end": 347
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.untwistedLiftChar_hasWeight and the local argument, grh/src/New/Reduction/Data/LevelAndTwists.lean:303–347",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L318-L320"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

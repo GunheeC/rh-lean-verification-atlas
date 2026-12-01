@@ -1,0 +1,88 @@
+{
+  "id": "RH.2.A",
+  "title": "Theorem A. Short integral forms and their index",
+  "title_ko": "정리 A. 짧은 정수적 형식과 지표",
+  "statement_md": "Write H for the main amount, R for the total remainder and b for the weight. Integral ramified source forms whose untwisted lifts under every translated normalized Poincaré map have squared norm at most exp(H−mR+fa(log b)⁴) at every complex automorphism span the source. For any finite set t of translates, if every member of a finite target family comes from an integral source form under one of these translates, its logarithmic index is at most 2|t|·dim(source)·fa(log b)³.",
+  "statement_md_ko": "주항을 H, 총나머지를 R, 가중치를 b라 하자. 정규화된 푸앵카레 사상의 모든 평행이동에서, 비틀지 않은 올림의 노름 제곱이 모든 복소수체 자기동형에 대해 exp(H−mR+fa(log b)⁴) 이하인 정수적 분기 원천 형식들이 원천 공간을 생성한다. 유한한 평행이동 집합 t에 대해, 유한 표적족의 각 원소가 이들 중 하나에 의한 정수적 원천 형식의 상이면 그 족의 로그 지표는 2|t|·dim(원천)·fa(log b)³ 이하이다.",
+  "proof_md": null,
+  "children": [
+    "RH.2.A.1",
+    "RH.2.A.2",
+    "RH.2.A.3",
+    "RH.2.A.4",
+    "RH.2.A.5",
+    "RH.2.A.6",
+    "RH.2.A.7",
+    "RH.2.A.8",
+    "RH.2.A.9",
+    "RH.2.A.10",
+    "RH.2.A.11"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.span_short_integralRamified_eq_top",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 254,
+        "line_end": 257,
+        "end_column": 83,
+        "statement_sha256": "af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e"
+      },
+      {
+        "declaration": "New.Data.indexLe_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 373,
+        "line_end": 375,
+        "end_column": 90,
+        "statement_sha256": "32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.short_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 138,
+        "line_end": 141,
+        "end_column": 96,
+        "statement_sha256": "a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f",
+        "role": "Both spanning and index bounds in one statement, with a different normalization."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: O has lattice-index estimates, but no match for these projected maps, integrality conditions and bounds is established."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "edition_notes_md": "G separates the spanning and index statements (`New.Data.span_short_integralRamified_eq_top` and `New.Data.indexLe_normalizedPoincare`, grh/src/New/Reduction/ShortAndEnough.lean:254–257,373–375). Its `New.Data.errorUnit` equals f·a·(log b)³ (grh/src/New/Reduction/Data/AdmissibleData.lean:255). G-compact chooses a positive rational scaling of the projected Poincaré maps and gives both the short spanning family and the index bound |t|·dim(columns)·budget for that scaling (`Data.short_forms`, grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141).",
+  "edition_notes_md_ko": "G에서 생성과 지표는 두 선언 `New.Data.span_short_integralRamified_eq_top`, `New.Data.indexLe_normalizedPoincare`(grh/src/New/Reduction/ShortAndEnough.lean:254–257,373–375)으로 나뉜다. `New.Data.errorUnit`은 f·a·(log b)³이다(grh/src/New/Reduction/Data/AdmissibleData.lean:255). G-compact는 사영된 푸앵카레 사상들에 곱할 양의 유리수를 택하고 그 정규화에서 짧은 생성족과 |t|·dim(열 공간)·budget의 지표 상계를 함께 준다(`Data.short_forms`, grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141)."
+}

@@ -1,0 +1,130 @@
+{
+  "id": "RH.2.D.3.6",
+  "parent": "RH.2.D.3",
+  "title": "Why powers in the chain remain twists",
+  "title_ko": "열의 거듭제곱이 꼬임으로 남는 조건",
+  "statement_md": "For admissible D let I be the integers 1 through m, regarded as natural indices. Taking the n-th power of a tame θ preserves the nominated set Q and raises every residue character to power n. An m-fold twist requires ψ_wⁿ≠1 for every w in Q and n in I; for such n, θⁿ is a twist on that same Q.",
+  "statement_md_ko": "허용 자료에서 I는 1에서 m까지의 자연수 첨자이다. 순분기 지표 θ의 n제곱은 명시한 집합 Q를 그대로 쓰고 각 잉여체 지표를 n제곱한다. m중 꼬임에서는 Q의 모든 w와 I의 모든 n에 대해 ψ_wⁿ≠1을 요구하므로 θⁿ 역시 같은 Q 위의 꼬임이다.",
+  "proof_md": "Weight zero is preserved by powering, and triviality outside Q is preserved because 1ⁿ=1. Coprimality and disjointness depend only on Q. The added m-fold condition supplies precisely the remaining field of the twist structure. The identity supplies the empty-set example; inserting θʲ into the character of lift j gives the chain character.",
+  "proof_md_ko": "거듭제곱해도 무게는 0이고 1ⁿ=1이므로 Q 밖에서 자명하다. 서로소성과 켤레 조건은 Q에만 의존한다. 꼬임의 남은 조건은 m중 비자명성에서 바로 나온다. Q가 빈 항등 지표가 예이며 j번째 리프트에 θʲ를 넣으면 열의 지표를 얻는다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.LiftIndex",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 349,
+        "line_end": 349,
+        "end_column": 26,
+        "statement_sha256": "dc1993780f15a7697810e80df7c5c559d8d963852f0cf0b4aea9222ea777c023",
+        "role": "Defines the allowable natural indices."
+      },
+      {
+        "declaration": "New.Data.TameChar.pow",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 361,
+        "line_end": 361,
+        "end_column": 70,
+        "statement_sha256": "f990c2c822f75f12e34d13b495ad836b8f8fc926a75558e3c205310b60974eda",
+        "role": "Retains Q under powers of a tame character."
+      },
+      {
+        "declaration": "New.Data.MFoldTwist",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 372,
+        "line_end": 372,
+        "end_column": 36,
+        "statement_sha256": "56c4ed85fb8cb552df2cfb5fc697ed2747b125b0f9608503f94b000d2c8f0dde",
+        "role": "Excludes cancellation on Q through power m."
+      },
+      {
+        "declaration": "New.Data.MFoldTwist.powTwist",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 387,
+        "line_end": 387,
+        "end_column": 84,
+        "statement_sha256": "11cb49a3b20173f0b0e0e82bf219b0b565c2e48d86fb4dad4671f49c84d11932",
+        "role": "Produces a twist at the chosen lift index."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.MFoldTwist",
+        "path": "grh-compact/src/New/Exchange/LValueRatio.lean",
+        "line_start": 27,
+        "line_end": 28,
+        "end_column": 25,
+        "statement_sha256": "3e5298b20cee8ef583b76c146f94d343670619c7b22a04e194b2b4452c4f779c",
+        "role": "The compact structure imposes the same finite list of nontriviality conditions."
+      },
+      {
+        "declaration": "Data.MFoldTwist.powTwist",
+        "path": "grh-compact/src/New/Exchange/LValueRatio.lean",
+        "line_start": 39,
+        "line_end": 39,
+        "end_column": 63,
+        "statement_sha256": "bc835339bc36b2c438aa98376d0a7b91f20e65f993fd64d871e312348033ee11",
+        "role": "Packages a permitted power as a twist."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts",
+    "algebra/linear algebra"
+  ],
+  "edition_notes_md": "G source: New.Data.LiftIndex (grh/src/New/Reduction/Data/LevelAndTwists.lean:349), New.Data.TameChar.pow (grh/src/New/Reduction/Data/LevelAndTwists.lean:361), New.Data.MFoldTwist (grh/src/New/Reduction/Data/LevelAndTwists.lean:372), New.Data.MFoldTwist.powTwist (grh/src/New/Reduction/Data/LevelAndTwists.lean:387). The associated local derivations and instances are in grh/src/New/Reduction/Data/LevelAndTwists.lean:348–395.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+      "line_start": 348,
+      "line_end": 395
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.MFoldTwist.powTwist and the local argument, grh/src/New/Reduction/Data/LevelAndTwists.lean:348–395",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L387"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "RH.2.D.2.1",
+  "parent": "RH.2.D.2",
+  "title": "Integer scales and power-of-prime ranks",
+  "title_ko": "정수 크기와 소수 거듭제곱 랭크",
+  "statement_md": "Write X=log x, X₁=log x₁ and L=log b. The positive integral scales satisfy 10¹²c ≤ log L, 100 log L ≤ X, 10⁶X ≤ X₁, 10⁶X₁ ≤ L and 6 log X₁ ≤ log L. The lift count m lies in [√x,2√x] and the target rank r in [x⁵,3x⁵].",
+  "statement_md_ko": "X=log x, X₁=log x₁, L=log b라 쓰자. 양의 정수 크기들은 10¹²c ≤ log L, 100 log L ≤ X, 10⁶X ≤ X₁, 10⁶X₁ ≤ L, 6 log X₁ ≤ log L을 만족한다. 올림 횟수 m은 [√x,2√x], 목표 랭크 r은 [x⁵,3x⁵]에 있다.",
+  "proof_md": "Here c adds the vacuum bound, 2d+6, q₀, the absolute Chowla–Selberg constant and the sum over primitive q₀-th roots w of |log ‖Φ′_{q₀}(w)‖|. The record gives exp X=x, exp X₁=x₁, exp L=b and integers e,u≥0 with m=2^(e+1), s=22(e+1), r=3^(u+1). Thus 2^s=m²²; it also requires s≤32X and q₁x₁ ∣ b. To check admissibility one verifies these conditions for the proposed values.",
+  "proof_md_ko": "여기서 c는 진공 상계, 2d+6, q₀, Chowla–Selberg 상수의 절댓값, 그리고 원시 q₀차 단위근 w에 대한 |log ‖Φ′_{q₀}(w)‖|의 합을 더한 값이다. 기록에는 exp X=x, exp X₁=x₁, exp L=b와 함께 m=2^(e+1), s=22(e+1), r=3^(u+1)을 주는 음이 아닌 정수 e,u가 들어간다. 따라서 2^s=m²²이다. s≤32X와 q₁x₁ ∣ b도 요구한다. 제시된 수들이 허용되는지 판단하려면 이 조건들을 확인한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 77,
+        "line_end": 77,
+        "end_column": 35,
+        "statement_sha256": "baa3d6567121dfaedbefa65dc1a0576a7acf4e03c033cc20d772207eae5e74d7",
+        "role": "scale/rank fields at lines 78–124"
+      },
+      {
+        "declaration": "New.Parameters.constantBound",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 50,
+        "line_end": 50,
+        "end_column": 55,
+        "statement_sha256": "96f1730041c82164b4d281ae222b5e7b74d9aaaf82cdb5c8952daf8bb7fe4149",
+        "role": "constant c depending only on P"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 22,
+        "line_end": 22,
+        "end_column": 31,
+        "statement_sha256": "38cb8266cd7b069526f5af9944d6b9a77ecd373c0bd4f3f9cbb2d46d569a8cde",
+        "role": "analogous scale inequalities and powers, with real logarithms as data"
+      },
+      {
+        "declaration": "Parameters.c",
+        "path": "grh-compact/src/New/Data/AdmissibleData.lean",
+        "line_start": 15,
+        "line_end": 15,
+        "end_column": 18,
+        "statement_sha256": "61b6de0cb9cb1f6757e878f3258963cfc5dd750269eed17d49918c809626b371",
+        "role": "compact normalization of c via a chosen generator bound"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 47,
+      "line_end": 53
+    },
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 70,
+      "line_end": 124
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Data; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L77"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "RH.2.D.1.5",
+  "parent": "RH.2.D.1",
+  "title": "Choose one embedding at each infinite place",
+  "title_ko": "각 무한소 자리에서 매장 하나 선택하기",
+  "statement_md": "Fix an embedding ι of E in ℂ extending the given inclusion of K. The rule g ↦ place(ι∘g) bijects Gal(E/K) with Φ. It transports a commutative group law, identifies Φ with (ℤ/q₁)×, and gives the CM type Φᵥ=ι∘gᵥ.",
+  "statement_md_ko": "K의 주어진 포함을 연장하는 매장 ι:E→ℂ를 고정한다. g ↦ place(ι∘g)는 Gal(E/K)와 Φ 사이의 전단사이다. 이로써 Φ에 가환군 연산을 옮기고 Φ를 (ℤ/q₁)×와 동일시하며 CM 유형 Φᵥ=ι∘gᵥ를 얻는다.",
+  "proof_md": "Two complex embeddings giving one place either coincide or differ by conjugation. In the latter case restriction to K would make its fixed embedding real. This gives injectivity; transitivity over the unique infinite place of K gives surjectivity. The action on the chosen primitive root identifies the Galois group with the units by irreducibility. For an integer ν use its unit class when possible and the identity otherwise; for m dividing q₁, reduce a place label modulo m. Each chosen embedding still fixes K.",
+  "proof_md_ko": "동일한 자리를 주는 복소매장 둘은 같거나 복소켤레이다. 후자라면 K에 제한했을 때 고정된 매장이 실매장이 되어 모순이다. 이로써 단사성을 얻고, K의 유일한 무한소 자리 위의 추이성으로 전사성을 얻는다. 원분다항식의 기약성 때문에 원시근에 대한 작용은 갈루아 군을 단위원군과 동일시한다. 정수 ν의 잉여류가 가역이면 그 자리를 택하고 그 밖에는 항등 자리를 택한다. m ∣ q₁이면 자리 표지를 법 m으로 줄인다. 선택된 모든 매장은 K의 포함을 연장한다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.algHom_eq_of_mk_eq",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 253,
+        "line_end": 254,
+        "end_column": 84,
+        "statement_sha256": "beaa0cab68ec31bc74bf1755c70490d078dbcffc23340b246509b7a0fdb4fb22",
+        "role": "injectivity after restricting to K"
+      },
+      {
+        "declaration": "New.Parameters.galOfPlace",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 278,
+        "line_end": 278,
+        "end_column": 43,
+        "statement_sha256": "03abcb2a29b193e87498ad7caf41647d6d4446a3a703caab911dbed3273e0186",
+        "role": "place-to-automorphism equivalence"
+      },
+      {
+        "declaration": "New.Parameters.placeMulEquiv",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 282,
+        "line_end": 282,
+        "end_column": 51,
+        "statement_sha256": "44129e0506f17140224e82b6d1d1febabaf6d3c3c1241eeb69aae6b1897306bc",
+        "role": "unit labels"
+      },
+      {
+        "declaration": "New.Parameters.placeOfInt",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 287,
+        "line_end": 287,
+        "end_column": 34,
+        "statement_sha256": "be76c8f98150f87fa7d43cb6c1ee1e52e72116eba93f5bb75c9e5f391aaa8cd7",
+        "role": "unit/nonunit convention"
+      },
+      {
+        "declaration": "New.Parameters.placeClass",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 292,
+        "line_end": 292,
+        "end_column": 72,
+        "statement_sha256": "8238b74bdab06734609875f3a4a89dbc0c7cc86d270952450b068d6ad9c3f394",
+        "role": "reduction homomorphism"
+      },
+      {
+        "declaration": "New.Parameters.ζ",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 296,
+        "line_end": 296,
+        "end_column": 14,
+        "statement_sha256": "f689da5c196a4d5cf0bb1c117c1f9e39168a40a7638fa82b470e8123ee112ac1",
+        "role": "chosen primitive root"
+      },
+      {
+        "declaration": "New.Parameters.phi_algebraMap",
+        "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "line_start": 307,
+        "line_end": 308,
+        "end_column": 39,
+        "statement_sha256": "fb64b82b2fa83a71e5ae39bd10d6975b7199284dc78243762d7c33c586ca5a05",
+        "role": "restriction of a CM embedding"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Parameters.algHom_eq_of_mk_eq",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 116,
+        "line_end": 116,
+        "end_column": 105,
+        "statement_sha256": "47204be1e3113061cd2f7a2b6ebe5bc9b29c47c4cc3b8bbbb11648994f32410d",
+        "role": "excludes conjugate K-embeddings"
+      },
+      {
+        "declaration": "Parameters.galOfPlace",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 127,
+        "line_end": 127,
+        "end_column": 43,
+        "statement_sha256": "03abcb2a29b193e87498ad7caf41647d6d4446a3a703caab911dbed3273e0186",
+        "role": "transported group equivalence"
+      },
+      {
+        "declaration": "Parameters.placeOfInt",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 135,
+        "line_end": 135,
+        "end_column": 17,
+        "statement_sha256": "64d973e7acf8a17bb69850283ed6b234dcaa7e540d81c408d5a5c980f5554e5e",
+        "role": "unit/nonunit convention"
+      },
+      {
+        "declaration": "Parameters.phi_algebraMap",
+        "path": "grh-compact/src/New/Data/Different.lean",
+        "line_start": 148,
+        "line_end": 148,
+        "end_column": 70,
+        "statement_sha256": "c5df930563140f7fe07b07ff13df9efd2e9dec20a895a506ee61b634f89d8515",
+        "role": "CM restriction"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "line_start": 250,
+      "line_end": 333
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.algHom_eq_of_mk_eq; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L253-L254"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

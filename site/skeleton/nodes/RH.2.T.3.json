@@ -4,8 +4,10 @@
   "title_ko": "하나의 가분 조건의 여길이",
   "statement_md": "Over a valuation domain O, let M be a submodule, f an O-linear functional into O and a an element of O. Intersecting M with the inverse image of the ideal (a) under f gives a submodule whose colength in M divides a in the source predicate ColengthDvd.",
   "statement_md_ko": "값매김 정역 위에서 선형 함수의 값이 (a)에 속하도록 제한한 부분가군의 여길이는 a에 의해 제어된다.",
-  "proof_md": null,
-  "children": [],
+  "proof_md": "For a nonempty tuple Φ, choose p with maximal principal ideal (f(Φₚ)); ideals are comparable in a valuation domain. Write f(Φᵢ)=cᵢ f(Φₚ). Replace Φₚ by aΦₚ and the other vectors by Φᵢ−cᵢΦₚ. The resulting vectors lie in M and their images are multiples of a. The row matrix changes one column of the identity, and its determinant is a. For the empty tuple use the identity. (New.colengthDvd_inf_comap_span, grh/src/New/Reduction/Lattices/Colength.lean:131)",
+  "children": [
+    "RH.2.T.12"
+  ],
   "alt_proofs": [],
   "anchors": {
     "O": null,
@@ -16,7 +18,8 @@
         "line_start": 131,
         "line_end": 132,
         "end_column": 72,
-        "statement_sha256": "c8c28749afcef5db78b1555c5c7b2756bfc438c11a93cf9f7df5cadf54428df2"
+        "statement_sha256": "c8c28749afcef5db78b1555c5c7b2756bfc438c11a93cf9f7df5cadf54428df2",
+        "role": "Constructs the single-column matrix for one congruence."
       }
     ],
     "G-compact": null
@@ -39,12 +42,32 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "lattices/geometry of numbers",
     "algebra/linear algebra"
+  ],
+  "proof_md_ko": "공집합이 아닌 족 Φ에서 (f(Φₚ))가 최대인 p를 고른다. 값매김 정역에서는 이 주아이디얼들을 비교할 수 있으므로 f(Φᵢ)=cᵢf(Φₚ)이다. p번째를 aΦₚ로, 다른 벡터를 Φᵢ−cᵢΦₚ로 바꾼다. 모두 M에 속하고 f의 값은 a의 배수다. 행 결합을 주는 행렬은 단위행렬에서 한 열만 바뀌어 행렬식이 a이다. 빈 족에는 단위행렬을 쓴다. (New.colengthDvd_inf_comap_span, grh/src/New/Reduction/Lattices/Colength.lean:131)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/Colength.lean",
+      "line_start": 125,
+      "line_end": 152
+    }
   ]
 }

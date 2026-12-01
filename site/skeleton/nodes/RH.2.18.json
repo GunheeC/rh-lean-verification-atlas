@@ -1,0 +1,139 @@
+{
+  "id": "RH.2.18",
+  "parent": "RH.2",
+  "title": "Read the dimension and translate budgets of B",
+  "title_ko": "B의 차원 비율과 평행이동 개수 읽기",
+  "statement_md": "For fixed D let X be the ramified source, d the target dimension and b the weight scale. Statement input B gives d > 0 and a finite t with |t|dim X ≤ 5d log(1+2b²). The sum of the ranges of Bs for s∈t has dimension at least (1−4/b²)d. (`New.Data.range_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:381–453`)",
+  "statement_md_ko": "D에서 X는 분기 원공간, d는 표적 차원, b는 가중치 척도다. 입력 B는 d > 0과 |t|dim X ≤ 5d log(1+2b²)를 만족하는 유한 t를 준다. s∈t에 대한 Bs 치역의 합은 차원이 (1−4/b²)d 이상이다. (`New.Data.range_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:381–453`)",
+  "proof_md": "The local interface takes ε=1/(8b²) in the imported spread estimate. Full-source translates miss at most 16εd=2d/b², and the count coefficient (5/2)(1+log(1/(16ε))) is bounded by 5 log(1+2b²). Restricting the source can lose at most |t| times its codimension. The ramification and scale estimates bound this by a further 2d/b². As both normalizing scalars are nonzero, restriction gives exactly the ranges of Bs. Positivity comes from the project nonzero target theorem. (`New.Data.range_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:381–453`)",
+  "proof_md_ko": "레벨 내에서 퍼짐 추정에 ε=1/(8b²)를 대입한다. 전체 원공간을 쓴 평행이동의 누락 차원은 16εd=2d/b² 이하이고, 개수 계수 (5/2)(1+log(1/(16ε)))는 5 log(1+2b²) 이하이다. 분기 부분으로 제한하면 그 여차원의 |t|배만큼 차원을 잃을 수 있다. 분기 추정과 척도 조건으로 추가 손실을 2d/b² 이하로 누른다. 두 정규화 스칼라가 모두 0이 아니므로 제한 뒤 치역은 정확히 Bs의 치역이다. d의 양수성은 표적이 0차원이 아니라는 프로젝트 정리에서 온다. (`New.Data.range_normalizedPoincare`, `grh/src/New/Reduction/ShortAndEnough.lean:381–453`)",
+  "children": [
+    "RH.2.14",
+    "RH.2.D"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.range_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 386,
+        "line_end": 387,
+        "end_column": 81,
+        "statement_sha256": "1f61a197f6e2c25e6eece13bbcdb85f77a569f51617180fb17ba68d0c0e2a976",
+        "role": "The nonzero scalars do not change a range."
+      },
+      {
+        "declaration": "New.Data.five_halves_mul_one_add_log_le",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 393,
+        "line_end": 394,
+        "end_column": 82,
+        "statement_sha256": "bbfa3f52f7cc9a59405ca9b6d6db6fa142aefec2b21c1708db52d68fad2ec73a",
+        "role": "Logarithmic bound for the number of translates."
+      },
+      {
+        "declaration": "New.Data.targetDim_pos",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 403,
+        "line_end": 403,
+        "end_column": 37,
+        "statement_sha256": "4f3b85e69b398a1c0227d8de64006e7321d0f90e6fd0e7a151f5881957cc6f44",
+        "role": "Strict positivity of target dimension."
+      },
+      {
+        "declaration": "New.Data.exists_le_finrank_iSup_range_normalizedPoincare",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 410,
+        "line_end": 413,
+        "end_column": 102,
+        "statement_sha256": "13a73b8d06770c1cdb8368000decd79796aa1b4ad948f74f85fd111db2f289f7",
+        "role": "Local conversion from full source to ramified source."
+      },
+      {
+        "declaration": "New.Data.enough_forms",
+        "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+        "line_start": 448,
+        "line_end": 452,
+        "end_column": 102,
+        "statement_sha256": "37430fd019b6056e385ca87b1f66a5249232e50e64ec78116ece6bd4e5f0b05d",
+        "role": "B packages positivity, translate count and span share."
+      },
+      {
+        "declaration": "New.Data.isSpread_goodPoincare",
+        "path": "grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "line_start": 339,
+        "line_end": 339,
+        "end_column": 84,
+        "statement_sha256": "fe341e3a1aa1ffa3c5cbb4984b0344bb816fd2dc762514eb1878ecd7efbb600e",
+        "role": "Statement input: spread for all source forms."
+      },
+      {
+        "declaration": "New.Data.finrank_targetForms_ne_zero",
+        "path": "grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "line_start": 307,
+        "line_end": 307,
+        "end_column": 67,
+        "statement_sha256": "54422924353521ac69b092bf82d326ed4f44944606552d01e97697bd8a1328c0",
+        "role": "Statement input: target is nonzero."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.enough_forms",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 173,
+        "line_end": 175,
+        "end_column": 61,
+        "statement_sha256": "5d41a9569f8658ebaa6c3fe57279d33eb3651635464a920b35df53721bd6a755",
+        "role": "Compact B uses log(1+b²), states positivity of both spaces, and gives the same dimension fraction."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "harmonic analysis/representation theory",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/ShortAndEnough.lean",
+      "line_start": 381,
+      "line_end": 453
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

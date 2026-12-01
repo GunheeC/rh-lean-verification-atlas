@@ -4,8 +4,11 @@
   "title_ko": "재척도한 그람 행렬식의 높이",
   "statement_md": "Let y have index bound δ, choose an allowed twist θ(ι) at each prime identification ι, and add n′ vectors z. Suppose γ(ι) times each θ(ι)-lift of z belongs to the lattice at both ι and its conjugate. The local Gram determinant of the lifts of the combined family, multiplied by (‖γ(ι)‖²)^n′, has height at most 2δ.",
   "statement_md_ko": "추가한 벡터의 재척도된 올림이 각 동형과 켤레 동형에서 정수적이면 가중 그람 행렬식의 높이는 2δ 이하이다.",
-  "proof_md": null,
-  "children": [],
+  "proof_md": "Take the prime losses e from the IndexLe witness. At ι and its conjugate the same prime occurs, so both local carrying matrices have loss e(ℓ). Use the same allowed twist and the given scalar-integrality hypotheses at both places. The two-place determinant estimate bounds the scaled Gram norm by exp(2e(ℓ)log ℓ). Its logarithmic errors sum to at most 2δ on every finite set of primes, giving the height witness with common multiplier 1. (New.TwistedLattice.heightLe_pow_mul_det_gram, grh/src/New/Reduction/Lattices/TwistedLattice.lean:450)",
+  "children": [
+    "RH.2.T.16",
+    "RH.2.T.20"
+  ],
   "alt_proofs": [],
   "anchors": {
     "O": null,
@@ -16,7 +19,8 @@
         "line_start": 450,
         "line_end": 456,
         "end_column": 87,
-        "statement_sha256": "2b80bc529404e0d8aacafda7a11f356d1f88cc677aaaf04624693be332c804d4"
+        "statement_sha256": "2b80bc529404e0d8aacafda7a11f356d1f88cc677aaaf04624693be332c804d4",
+        "role": "Combines the local Gram estimates into a global height witness."
       }
     ],
     "G-compact": null
@@ -39,12 +43,32 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "lattices/geometry of numbers",
     "algebra/linear algebra"
+  ],
+  "proof_md_ko": "IndexLe의 증거에서 소수별 손실 e를 꺼낸다. ι와 켤레 동형의 소수는 같으므로 양쪽 행렬의 손실은 같은 e(ℓ)이다. 두 곳에서 같은 허용 꼬임과 가정된 스칼라 정수성을 써서 정규화된 그람 행렬식의 국소 노름을 exp(2e(ℓ)log ℓ)로 억제한다. 임의의 유한 소수 집합에서 로그 오차의 합은 2δ 이하이므로 공통 승수 1로 높이 경계를 얻는다. (New.TwistedLattice.heightLe_pow_mul_det_gram, grh/src/New/Reduction/Lattices/TwistedLattice.lean:450)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 445,
+      "line_end": 463
+    }
   ]
 }

@@ -1,0 +1,98 @@
+{
+  "id": "RH.1.4.2.2.3",
+  "parent": "RH.1.4.2.2",
+  "title": "From exponents to sparse places",
+  "title_ko": "지수 집합을 희소 자리 집합으로 보내기",
+  "statement_md": "If (2l₀H)ⁿ≤2ˢ and 2l₀(L+1)<2ˢ, there is a set T of at least Hⁿ/(nH²) places in class −1 modulo q₀ sparse for every prime ℓ≤L. Sparsity forbids two signed ratios with 0<i<j<l₀ as in the parent.",
+  "statement_md_ko": "두 크기 조건에서 곱셈 위수와 자릿수 구성을 결합해 희소 조건을 모든 ℓ≤L에 대해 동시에 얻는다.",
+  "proof_md": "Map each exponent e from the digit construction, with total weight bound 2l₀ and modulus 2ˢ, to the place of −gᵉ. Projection to modulus 2^(s+v) separates the exponents since 0≤e<2ˢ. Every image is −1 modulo both q₀ and 3l₀. If ℓ=2, square the first signed ratio modulo 3l₀ to get 4ⁱ=1. Since v₃(4−1)=1, cubing a unit 1+3ᵈu (3∤u, d≥1) increases that valuation by one, by binomial expansion; exponents coprime to 3 preserve it. Thus the order of 4 modulo 3l₀ is l₀, contradicting 0<i<l₀.\n\nFor odd ℓ, compare the 2j-th and 2i-th powers of the two ratios modulo 2^(s+v). Both equal ℓ^(2ij); hence 2j e₂≡2(j−i)e₁+2i e₃ modulo 2ˢ. Both weights are positive and their sum is <2l₀. The digit construction forces e₁=e₂=e₃, giving ℓ^(2i)≡1 modulo 2^(s+1). Write i=2ᵃu with u odd. The valuation of ℓ^(2i)−1 is v₂(ℓ−1)+v₂(ℓ+1)+a, by factoring ℓ²−1 and squaring repeatedly (ℓ²≡1 modulo 8); an odd power preserves it. One of ℓ±1 has valuation 1 and the other is ≤ℓ+1, so 2ˢ≤(ℓ+1)·2i≤(L+1)·2l₀, a contradiction.\n\nNew.Parameters.exists_large_isSparse (grh/src/New/Reduction/Data/Existence.lean:167).",
+  "proof_md_ko": "서로 다른 지수는 2^(s+v) 법에서 구분된다. ℓ=2이면 3l₀ 법에서 4ⁱ=1인데, 4의 위수가 l₀이므로 불가능하다. 홀수 ℓ에서는 두 비를 각각 2j, 2i 제곱하여 자릿수 정리의 양의 가중합을 얻는다. 세 지수가 같아지면 ℓ^(2i)−1의 2진 지수를 계산해 2ˢ≤(ℓ+1)2i를 얻고 처음의 엄격한 상계와 모순된다.",
+  "children": [
+    "RH.1.4.2.2.1",
+    "RH.1.4.2.2.2"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.exists_large_isSparse",
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "line_start": 167,
+        "line_end": 172,
+        "end_column": 22,
+        "statement_sha256": "43ce45c224b52e1d9a708829d2f397f38dea670e598c388a99cd3cb78d77282a",
+        "role": "Place-set construction and both prime cases."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "exists_data",
+        "path": "grh-compact/src/New/Data/DataExist.lean",
+        "line_start": 49,
+        "line_end": 51,
+        "end_column": 70,
+        "statement_sha256": "d8fc4003f4843973951725c3c699638e1c3481dffa74badd294955afcbfe6b1a",
+        "role": "In exists_data:84–94 compact packages the image-ratio condition directly with its group version of the digit-sphere lemma, using a different three-term predicate."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.two_pow_le_of_pow_eq_one"
+  ],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/Existence.lean",
+      "line_start": 162,
+      "line_end": 237
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

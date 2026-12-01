@@ -1,0 +1,94 @@
+{
+  "id": "RH.2.10",
+  "parent": "RH.2",
+  "title": "Give the target its twisted lattice",
+  "title_ko": "표적 형식의 꼬인 격자 구성",
+  "statement_md": "For D the space of good target forms acquires a twisted lattice: an m-fold twist ϑ supplies a chain map Θϑ into forms on Yₘ at its level and character. At a prime ℓ it is allowed when ℓ is coprime to the modulus norm. Its local module at an identification ι above ℓ consists of forms integral there. (`New.Data.targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:55–82`)",
+  "statement_md_ko": "D의 좋은 표적 형식 공간에 꼬인 격자를 준다. m중 꼬임 ϑ에서 그 레벨과 지표에 해당하는 Yₘ 위 형식으로 가는 사슬 사상 Θϑ를 쓴다. 소수 ℓ이 법의 노름과 서로소일 때 이 꼬임을 허용한다. ℓ 위의 식별 ι에서 국소 가군은 그 자리의 정수 형식으로 정한다. (`New.Data.targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:55–82`)",
+  "proof_md": "To bound the pairing of forms integral at the conjugate of ι and at ι, use the local pairing estimate with denominator 1: every class stabilizer has order 1. For the trivial twist, take value coordinates at class representatives in the Weyl module basis. The value metric is positive definite and gives the required inner product since all stabilizers are trivial. (`New.Data.targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:55–82`)",
+  "proof_md_ko": "켤레 ι와 ι에서 각각 정수적인 두 형식의 짝짓기에는 분모 1인 국소 추정을 쓴다. 모든 류 안정자의 차수가 1이기 때문이다. 자명한 꼬임에서는 류 대표에서의 값을 바일 가군 기저로 전개한 좌표를 택한다. 그 값에 주어진 계량은 양의 정부호이고 안정자가 자명하여 필요한 내적과 일치한다. (`New.Data.targetLattice`, `grh/src/New/Reduction/IntegralTargetForms.lean:55–82`)",
+  "children": [
+    "RH.2.9",
+    "RH.2.T"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.targetLattice",
+        "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+        "line_start": 64,
+        "line_end": 64,
+        "end_column": 61,
+        "statement_sha256": "25e14b3875a1b946d4f62e73d634c5642e7b8e662b3f6aaf45b3b51c11a3e649",
+        "role": "Construction, including the local integral pairings and the untwisted coordinate metric."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.Θ",
+        "path": "grh-compact/src/New/Rows/RowVolume.lean",
+        "line_start": 27,
+        "line_end": 27,
+        "end_column": 48,
+        "statement_sha256": "27bcb9b7bec34406c976208cdb4ce17c70ad71c7f27d793bb09e09f4e1a9bbf2",
+        "role": "Compact uses a chain restricted to rows."
+      },
+      {
+        "declaration": "Data.IndexLe",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 130,
+        "line_end": 130,
+        "end_column": 46,
+        "statement_sha256": "bec2303907f621ab67e8147a8e7f991edc7f92f909d8a7f879ba9536f6d986cb",
+        "role": "Compact packages clearing matrices using lifted rows instead of this twisted-lattice structure."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "automorphic forms/theta lifts",
+    "lattices/geometry of numbers"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/IntegralTargetForms.lean",
+      "line_start": 55,
+      "line_end": 82
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

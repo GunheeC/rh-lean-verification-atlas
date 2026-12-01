@@ -195,9 +195,11 @@ def weekly_indicators(root, ko):
         links = [(name, path) for name, path in links if path != log]
     links.insert(0, packet_link)
     resources = ([("논문 II 초안", "papers/II/paper_II.pdf"), ("한국어 요약", "papers/II/summary.ko.md"),
+                  ("Reduction 줄별 범위", "skeleton/evidence/reduction_coverage.md"),
                   ("루빈스타인 해설과의 차이", "skeleton/evidence/rubinstein_divergences.md"),
                   ("Lib 문헌 대조표", "progress/lib_matching.md")] if ko else
                  [("Paper II draft", "papers/II/paper_II.pdf"), ("Korean summary", "papers/II/summary.ko.md"),
+                  ("Reduction line coverage", "skeleton/evidence/reduction_coverage.md"),
                   ("Rubinstein comparison", "skeleton/evidence/rubinstein_divergences.md"),
                   ("Lib matching table", "progress/lib_matching.md")])
     lines = ["<!-- weekly:indicators:start -->", "", f"## {heading} · {week}", "",

@@ -23,7 +23,8 @@
         "line_start": 116,
         "line_end": 117,
         "end_column": 72,
-        "statement_sha256": "06655f093d922d486492077d37e8f7fc612326de3a4c9a80a369349efdc468b4"
+        "statement_sha256": "06655f093d922d486492077d37e8f7fc612326de3a4c9a80a369349efdc468b4",
+        "role": "Principal statement for this reading step — abs_primeRemainder_sub_le."
       },
       {
         "declaration": "New.abs_primeRemainder_exp_sub_le",
@@ -31,7 +32,8 @@
         "line_start": 137,
         "line_end": 138,
         "end_column": 80,
-        "statement_sha256": "9ffa4a0995968f5c7a579fac312ab4e9298a1f17d1d623b7ec279ac8406ac87b"
+        "statement_sha256": "9ffa4a0995968f5c7a579fac312ab4e9298a1f17d1d623b7ec279ac8406ac87b",
+        "role": "Supporting definition or intermediate estimate used in the argument — abs_primeRemainder_exp_sub_le."
       },
       {
         "declaration": "New.primeRemainder_eq_integral_countError_sub",
@@ -39,7 +41,8 @@
         "line_start": 80,
         "line_end": 81,
         "end_column": 94,
-        "statement_sha256": "f96e06a2741fc0cbf609abda69b10ef07d2be3b4979161729b50c16a08ca0bbc"
+        "statement_sha256": "f96e06a2741fc0cbf609abda69b10ef07d2be3b4979161729b50c16a08ca0bbc",
+        "role": "Supporting definition or intermediate estimate used in the argument — primeRemainder_eq_integral_countError_sub."
       }
     ],
     "G-compact": null
@@ -84,5 +87,12 @@
   ],
   "status": "drafted",
   "machine_computation": true,
-  "lib_inputs": []
+  "lib_inputs": [],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+      "line_start": 45,
+      "line_end": 146
+    }
+  ]
 }

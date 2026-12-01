@@ -1,0 +1,93 @@
+{
+  "id": "RH.2.7",
+  "parent": "RH.2",
+  "title": "Bound the finite prime contribution",
+  "title_ko": "유한 소수 기여의 상·하계",
+  "statement_md": "For any place τ of fixed D and real 0 ≤ y ≤ a, its prime sum S(y,τ) satisfies 0 ≤ S(y,τ) ≤ 4y log x₁ ≤ y log b. Here a is the long order, x₁ the second cutoff and b the weight scale. (`New.Data.lambdaKResidueClass_mul_posPart_le_ite`, `grh/src/New/Reduction/PrimeSums.lean:184–230`)",
+  "statement_md_ko": "고정된 D의 자리 τ와 실수 0 ≤ y ≤ a에 대해 소수합 S(y,τ)는 0 ≤ S(y,τ) ≤ 4y log x₁ ≤ y log b이다. a는 긴 차수, x₁은 둘째 절단점, b는 가중치 척도다. (`New.Data.lambdaKResidueClass_mul_posPart_le_ite`, `grh/src/New/Reduction/PrimeSums.lean:184–230`)",
+  "proof_md": "Above ⌊x₁⌋ the positive part vanishes because each weight is at least a/x₁. At n≥1 below the cutoff, bound λ1(n) by twice the von Mangoldt value Λ(n) and the positive part by y/n. Sum the nonnegative terms and use ΣΛ(n)/n ≤ 2 log ⌊x₁⌋ followed by 4 log x₁ ≤ log b. (`New.Data.lambdaKResidueClass_mul_posPart_le_ite`, `grh/src/New/Reduction/PrimeSums.lean:184–230`)",
+  "proof_md_ko": "모든 가중치가 a/x₁ 이상이므로 ⌊x₁⌋보다 큰 n에서는 양의 부분이 0이다. 절단점 이하의 n≥1에서 λ1(n) ≤ 2Λ(n)과 양의 부분 ≤ y/n을 쓴다. 음이 아닌 항을 더한 뒤 ΣΛ(n)/n ≤ 2 log ⌊x₁⌋와 4 log x₁ ≤ log b를 적용한다. (`New.Data.lambdaKResidueClass_mul_posPart_le_ite`, `grh/src/New/Reduction/PrimeSums.lean:184–230`)",
+  "children": [
+    "RH.2.3",
+    "RH.2.D"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.lambdaKResidueClass_mul_posPart_le_ite",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 187,
+        "line_end": 190,
+        "end_column": 95,
+        "statement_sha256": "30ea16dd2d69a431502aff9b229fe3b777d2715f836a916c369c4d40602066c7",
+        "role": "Majorant for one summand with explicit support."
+      },
+      {
+        "declaration": "New.Data.primeSum_le",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 206,
+        "line_end": 207,
+        "end_column": 41,
+        "statement_sha256": "3da25597671f256b66f455fc4bf8cca87d86c1725eb2740f82add95aaaf06f83",
+        "role": "Sum of the majorant."
+      },
+      {
+        "declaration": "New.Data.primeSum_mem_Icc",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 223,
+        "line_end": 224,
+        "end_column": 46,
+        "statement_sha256": "6838a99afa2658901baff3656b196a2b89143b0033883463515cb9371ece64d9",
+        "role": "Nonnegative two-sided bound."
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition.",
+    "G-compact": "TODO: locate a standalone compact bound with these two endpoints and hypotheses; broader estimates in the compact endgame have different conclusions."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/PrimeSums.lean",
+      "line_start": 184,
+      "line_end": 230
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

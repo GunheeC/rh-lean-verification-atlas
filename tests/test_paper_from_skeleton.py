@@ -8,10 +8,13 @@ import paper_from_skeleton as paper
 
 
 class PaperTests(unittest.TestCase):
-    def test_reduction_graph_does_not_import_the_lower_map_into_the_paper(self):
+    def test_reduction_includes_data_and_lattices_and_stops_at_the_three_inputs(self):
         nodes = paper.ordered_nodes(paper.ROOT)
-        expected = {p.stem for p in (paper.ROOT / "skeleton/nodes").glob("RH.1.*.json")}
-        self.assertEqual({n["id"] for n in nodes}, expected | {"RH.0", "RH.1"})
+        ids = {n["id"] for n in nodes}
+        self.assertTrue({"RH.0", "RH.1", "RH.2", "RH.2.D", "RH.2.T", *paper.BOUNDARY} <= ids)
+        self.assertFalse(any(uid.startswith(b + ".") for uid in ids for b in paper.BOUNDARY))
+        self.assertTrue(any(n["id"].startswith("RH.2.D.") and n.get("proof_md") for n in nodes))
+        self.assertTrue(any(n["id"].startswith("RH.2.T.") and n.get("proof_md") for n in nodes))
         contents = paper.manuscript(paper.ROOT, nodes, paper.korean_sections(nodes))
         self.assertEqual(contents.count(r"\section*{Statement "), len(nodes))
         self.assertEqual(contents.count(r"\section*{한국어 요약 "), 2)
@@ -37,7 +40,7 @@ class PaperTests(unittest.TestCase):
                 (destination / p.name).symlink_to(p)
             summary = destination / "summary.ko.md"
             summary.write_text("stale")
-            with patch.object(paper, "compile_pdf", side_effect=AssertionError("unexpected TeX build")):
+            with patch.object(paper, "render_reading_pdf", side_effect=AssertionError("unexpected PDF rebuild")):
                 with self.assertRaisesRegex(ValueError, "summary.ko.md"):
                     paper.build(root, check=True)
             self.assertEqual(summary.read_text(), "stale")

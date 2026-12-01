@@ -1,0 +1,138 @@
+{
+  "id": "RH.2.D.3.3",
+  "parent": "RH.2.D.3",
+  "title": "The prime level in its prescribed window",
+  "title_ko": "지정 구간 안의 소수 레벨",
+  "statement_md": "For admissible D let f be the number of infinite places, M=p₀p₁ the product of the auxiliary primes and R the root discriminant of E. Put λ=m(Σᵥ log κ(v))/f+(m−1)log(MR/(2π))−(15/2)log b. Then m log b≤λ≤24m log b, λ≤log N≤λ+√(log b), m log b≤log N≤30m log b, and N≡1 modulo q₁d.",
+  "statement_md_ko": "허용 자료에서 무한소점 수를 f, 보조소수의 곱을 M=p₀p₁, E의 근판별식을 R이라 하자. λ=m(Σᵥ log κ(v))/f+(m−1)log(MR/(2π))−(15/2)log b로 놓으면 m log b≤λ≤24m log b, λ≤log N≤λ+√(log b), m log b≤log N≤30m log b이며 N≡1 (mod q₁d)이다.",
+  "proof_md": "Apply the parameter-level estimate for logLevelMin with 1≤κ(v)≤b, the bounds on M and the rank/scale inequalities. Substitute the interval for log N in D, then absorb √(log b) into 6m log b. Primality is supplied by D; its congruence modulo q₂² descends by divisibility. In particular N≥b¹⁰¹. The separate bound x⁻¹³≤Ω≤1 follows by writing Ω=exp(c)·2π/R, with c the Chowla–Selberg constant of d, and bounding |c|+6 by log x and R between x¹⁰ and x¹².",
+  "proof_md_ko": "매개변수의 logLevelMin 부등식에 1≤κ(v)≤b, M의 범위와 차원·척도 조건을 넣는다. D가 주는 log N 구간에서 √(log b)≤6m log b를 쓰면 된다. 소수성은 D에서 오고 q₁d가 q₂²를 나누므로 합동식이 내려온다. 특히 N≥b¹⁰¹이다. 별도로 Ω=exp(c)·2π/R에서 c를 d의 Chowla–Selberg 상수라 하면 |c|+6≤log x와 x¹⁰≤R≤x¹²를 이용해 x⁻¹³≤Ω≤1을 얻는다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.logLevelTarget",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 198,
+        "line_end": 198,
+        "end_column": 24,
+        "statement_sha256": "ee914d469616a7bf9b16243ac45d001ce1c3f70a17ae369f709016810e2652bd",
+        "role": "Defines the lower end of the logarithmic level window."
+      },
+      {
+        "declaration": "New.Data.logLevelTarget_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 212,
+        "line_end": 212,
+        "end_column": 90,
+        "statement_sha256": "564be00a3f3610f8b6c5156d18848703b12b23a9e85cfa8d188b59f81dbd20dc",
+        "role": "Bounds that endpoint."
+      },
+      {
+        "declaration": "New.Data.N_modEq_one",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 222,
+        "line_end": 222,
+        "end_column": 57,
+        "statement_sha256": "0c2b345884ba157964788bd50ba3cb4e34843305b0eb2bd640ab0fbc1b2d628b",
+        "role": "Reduces the supplied congruence to the cyclotomic conductor."
+      },
+      {
+        "declaration": "New.Data.log_N_mem_Icc_logLevelTarget",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 228,
+        "line_end": 229,
+        "end_column": 72,
+        "statement_sha256": "abbe3eedcce06e3d2444762f548b7fb876ba26c6fdc03701ac25ae2e2aecc971",
+        "role": "Records the short window supplied by D."
+      },
+      {
+        "declaration": "New.Data.log_N_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+        "line_start": 234,
+        "line_end": 234,
+        "end_column": 77,
+        "statement_sha256": "dec2e1f7a3fe14e46ddad82fdb728ecec9378bb943f5b718dfd246205c15050d",
+        "role": "Combines the two interval bounds."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.logLevelTarget_mem_Icc",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 137,
+        "line_end": 137,
+        "end_column": 94,
+        "statement_sha256": "d524e8676d8bacbe15d866d8284c9185b502c12a8c617c5726e3dc86ea0b32cb",
+        "role": "Compact allows 29m log b as its upper endpoint bound; G obtains 24m log b."
+      },
+      {
+        "declaration": "Data.log_N_mem_Icc",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 161,
+        "line_end": 161,
+        "end_column": 77,
+        "statement_sha256": "7c2c0702b0a32bdb113ce1a361061cbd20c634c173abfa8e3d9f7f2ba5ec80f5",
+        "role": "The final compact upper bound for log N is also 30m log b."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "edition_notes_md": "G source: New.Data.logLevelTarget (grh/src/New/Reduction/Data/LevelAndTwists.lean:198), New.Data.logLevelTarget_mem_Icc (grh/src/New/Reduction/Data/LevelAndTwists.lean:212), New.Data.N_modEq_one (grh/src/New/Reduction/Data/LevelAndTwists.lean:222), New.Data.log_N_mem_Icc_logLevelTarget (grh/src/New/Reduction/Data/LevelAndTwists.lean:228), New.Data.log_N_mem_Icc (grh/src/New/Reduction/Data/LevelAndTwists.lean:234). The associated local derivations and instances are in grh/src/New/Reduction/Data/LevelAndTwists.lean:179–254.",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/LevelAndTwists.lean",
+      "line_start": 179,
+      "line_end": 254
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.Data.log_N_mem_Icc and the local argument, grh/src/New/Reduction/Data/LevelAndTwists.lean:179–254",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L234"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

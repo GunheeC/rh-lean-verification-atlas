@@ -1,0 +1,95 @@
+{
+  "id": "RH.2.3",
+  "parent": "RH.2",
+  "title": "Normalize the weighted prime sum",
+  "title_ko": "가중 소수합의 정규화",
+  "statement_md": "Fix a prime d. Write λq(n) for lambdaKResidueClass d q n; it equals λ1(n) if n ≡ 1 mod q and vanishes otherwise. For q ≠ 0, an integer A ≥ 0 and a real cutoff 0 < z ≤ A, let Rq(z) be primeRemainder d q z and cq the real part of logDerivMean d q 1. Then Σ₁≤ₙ≤A λq(n)(A/n−A/z)₊ = A(Rq(z)+log(z)/φ(q)+cq), with u₊ = max(u,0). (`New.lambdaKResidueClass_eq_ite`, `grh/src/New/Reduction/PrimeSums.lean:34–51`)",
+  "statement_md_ko": "소수 d를 고정하고 λq(n)=lambdaKResidueClass d q n라 하자. n ≡ 1 mod q이면 λq=λ1이고 나머지는 0이다. q ≠ 0, 자연수 A, 실수 0 < z ≤ A에서 Rq(z)=primeRemainder d q z, cq=Re(logDerivMean d q 1)라 두면 Σ₁≤ₙ≤A λq(n)(A/n−A/z)₊ = A(Rq(z)+log(z)/φ(q)+cq)이다. u₊는 max(u,0)이다. (`New.lambdaKResidueClass_eq_ite`, `grh/src/New/Reduction/PrimeSums.lean:34–51`)",
+  "proof_md": "Expand the residue-class indicator and use that Z/1Z has one element. The normalized identity is the already expressed finite sum for primeRemainder; multiply through by A. The inequality z > 0 ensures A is nonzero. (`New.lambdaKResidueClass_eq_ite`, `grh/src/New/Reduction/PrimeSums.lean:34–51`)",
+  "proof_md_ko": "잉여류 지시함수를 전개하고 Z/1Z가 한 원소라는 사실을 쓴다. primeRemainder의 유한합 전개식에 A를 곱하면 등식이 된다. z > 0이므로 A로 나누는 단계도 정당하다. (`New.lambdaKResidueClass_eq_ite`, `grh/src/New/Reduction/PrimeSums.lean:34–51`)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.lambdaKResidueClass_eq_ite",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 38,
+        "line_end": 39,
+        "end_column": 89,
+        "statement_sha256": "a33e024f154371054f7e0a82ccf98cd4ef34e08d2e2f6a31a2a9b7c1074dbb18",
+        "role": "Congruence-class indicator."
+      },
+      {
+        "declaration": "New.sum_lambdaKResidueClass_mul_posPart",
+        "path": "grh/src/New/Reduction/PrimeSums.lean",
+        "line_start": 45,
+        "line_end": 47,
+        "end_column": 78,
+        "statement_sha256": "b12792a7fc553f4dfea17ba845cc75fb0e4459d5b0f0bf0d62e96fd60b6b747f",
+        "role": "Normalization of each weighted remainder sum."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.remainder_eq",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 86,
+        "line_end": 87,
+        "end_column": 97,
+        "statement_sha256": "a350614f7ecdc00c25ec78b508895f3f04afa2b9ffa9f1315c4db956d67961cb",
+        "role": "The compact remainder calculation employs the corresponding weighted cutoffs; its constants are normalized differently."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT"
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.lambdaKResidueClass_eq_ite",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L38-L39"
+  },
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/PrimeSums.lean",
+      "line_start": 34,
+      "line_end": 51
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

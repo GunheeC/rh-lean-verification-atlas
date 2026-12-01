@@ -1,0 +1,114 @@
+{
+  "id": "RH.2.D.2.8",
+  "parent": "RH.2.D.2",
+  "title": "Bounding the target before choosing its prime",
+  "title_ko": "소수 선택에 앞선 목표 로그의 상하계",
+  "statement_md": "For fixed P and natural s,m,M, let κ be natural weights on Φ and put b=eᴸ. Assume m≥2, L≥7, every κ lies in [1,b], b²⁰≤M≤b²², and q₁d≤b. Then λ=logLevelMin(P,s,m,κ,M,L) lies in [mL,24mL].",
+  "statement_md_ko": "고정된 P와 자연수 s,m,M에 대해 Φ 위의 자연수 가중치 κ 및 b=eᴸ를 택한다. m≥2, L≥7, 각 κ ∈ [1,b], b²⁰≤M≤b²², q₁d≤b를 가정하면 λ=logLevelMin(P,s,m,κ,M,L)는 [mL,24mL]에 있다.",
+  "proof_md": "The conductor q₁d lies in the different of E by the cited project input. The different bound gives 1≤rd(E)≤q₁d≤b. The preceding estimates put the mean log μ in [0,L] and S=log(M rd(E)/(2π)) in [19L,23L]. In λ=mμ+(m−1)S−7.5L both coefficients are nonnegative. Its lower bound (19(m−1)−7.5)L is at least mL for m≥2. Its upper bound (m+23(m−1)−7.5)L is at most 24mL. No choice of N has entered this estimate.",
+  "proof_md_ko": "인용한 프로젝트 명제에 의해 q₁d는 E의 차분 아이디얼에 속한다. 그러므로 1≤rd(E)≤q₁d≤b이다. 앞의 추정에서 로그 평균 μ는 [0,L]에 있고 S=log(M rd(E)/(2π))는 [19L,23L]에 있다. λ=mμ+(m−1)S−7.5L에서 계수 둘은 음이 아니다. 하계 (19(m−1)−7.5)L은 m≥2일 때 mL 이상이고 상계 (m+23(m−1)−7.5)L은 24mL 이하이다. 이 계산에는 N의 선택이 필요하지 않다.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Parameters.logLevelMin_mem_Icc",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 338,
+        "line_end": 342,
+        "end_column": 57,
+        "statement_sha256": "c7f4533986ae711c2c65a0cc1512272c4e466e2a18051b9fe63ea1ba6cbaaf1d",
+        "role": "conditional window with coefficient 24"
+      },
+      {
+        "declaration": "New.Parameters.logLevelMin",
+        "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+        "line_start": 67,
+        "line_end": 67,
+        "end_column": 110,
+        "statement_sha256": "5c0010cb3ca30e1d72c4270b14d6dc2cf45aeab5f529441fea92f71f87b1d9d8",
+        "role": "definition expanded in the proof"
+      },
+      {
+        "declaration": "New.Parameters.conductor_mem_differentIdeal",
+        "path": "grh/src/New/Derivatives/Field/PrimeDecomposition.lean",
+        "line_start": 278,
+        "line_end": 279,
+        "end_column": 81,
+        "statement_sha256": "8bf04a9af9707e138af96418a5b52bb7d8e5b1d5b6fb7efd7141bb053c56ea14",
+        "role": "imported conductor membership in the different"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.logLevelTarget",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 133,
+        "line_end": 133,
+        "end_column": 18,
+        "statement_sha256": "917b54aac2c3b6405f00ff321e365d36f0cd78cda7135aa387937e3c9b2cde9e",
+        "role": "compact target uses nominal weights"
+      },
+      {
+        "declaration": "Data.logLevelTarget_mem_Icc",
+        "path": "grh-compact/src/New/Seesaw/IndexTypes.lean",
+        "line_start": 137,
+        "line_end": 137,
+        "end_column": 94,
+        "statement_sha256": "d524e8676d8bacbe15d866d8284c9185b502c12a8c617c5726e3dc86ea0b32cb",
+        "role": "compact upper constant is 29 and assumes its data record"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "analytic NT",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "line_start": 331,
+      "line_end": 362
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "Project declaration New.Parameters.logLevelMin_mem_Icc; see the local argument or defining data at the G anchors.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L338-L342"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "RH.2.T.18",
+  "parent": "RH.2.T",
+  "title": "A single integral matrix for all allowed twists",
+  "title_ko": "모든 허용 꼬임에 공통인 정수 행렬",
+  "statement_md": "At a prime identification ι over ℓ, put Oι={x∈ℂ : |ιx|≤1}. A matrix u over Oι carries a family into a submodule with loss a when its row combinations lie there and |ι(det u)|≥ℓ^(−a). IndexLe(y,δ) chooses one such matrix at each identification for the intersection of the inverse images of all allowed lattices, with nonnegative prime losses of total logarithmic cost ≤δ on finite prime sets.",
+  "statement_md_ko": "ℓ 위의 동형 ι에 대해 Oι={x∈ℂ : |ιx|≤1}로 둔다. Oι 위의 행렬 u가 손실 a로 벡터족을 부분모듈에 보낸다는 것은 행 결합들이 그 안에 들고 |ι(det u)|≥ℓ^(−a)임을 뜻한다. IndexLe(y,δ)는 각 동형마다 허용 꼬임들의 원상 격자 교집합으로 보내는 한 행렬을 택하며, 음이 아닌 소수별 손실의 가중 로그합이 모든 유한 소수 집합에서 δ 이하임을 요구한다.",
+  "proof_md": "The conjugate identification sends x to ι(conj x). Composing ι with completion preserves its norm. If x divides ℓʲ in Oι, multiplicativity and the norm ≤1 of the quotient give |ιx| ≥ ℓ⁻ʲ. Block diagonal matrices multiply determinants and add losses. Pulling back the allowed lattices and intersecting says precisely that every allowed lift is integral. One may increase δ or reindex both rows and columns along a bijection, which preserves the determinant and the integral row conditions. (New.PrimePadicIso.conj, grh/src/New/Reduction/Lattices/TwistedLattice.lean:52)",
+  "proof_md_ko": "켤레 동형은 x를 ι(conj x)로 보낸다. 완비화로 보내도 노름은 보존된다. Oι에서 x가 ℓʲ를 나누면 몫의 노름은 1 이하이므로 |ιx|≥ℓ⁻ʲ이다. 블록 대각합은 행렬식을 곱하고 손실을 더한다. 원상들의 교집합에 속한다는 것은 모든 허용 올림이 정수적이라는 뜻이다. δ를 높이거나 전단사에 따라 행과 열에 같은 번호를 다시 붙이면 같은 경계를 얻는다. (New.PrimePadicIso.conj, grh/src/New/Reduction/Lattices/TwistedLattice.lean:52)",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.PrimePadicIso.conj",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 52,
+        "line_end": 52,
+        "end_column": 27,
+        "statement_sha256": "36b1991716260a4faf32007d551ea46b4098e6b7b72d244161d461562d5b158c",
+        "role": "Defines conjugation of a prime identification."
+      },
+      {
+        "declaration": "New.PrimePadicIso.place",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 55,
+        "line_end": 55,
+        "end_column": 34,
+        "statement_sha256": "9fa5381e1c1d09b177f567bdd5b97fdd22e3763e42f2f22d906a908433e065e7",
+        "role": "Passes to the completed local field."
+      },
+      {
+        "declaration": "New.PrimePadicIso.integers",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 58,
+        "line_end": 58,
+        "end_column": 38,
+        "statement_sha256": "7f1ebf7fe6b7e70901d83a3f5def8c24222452c280107e6ad306a5b85131ea25",
+        "role": "Forms the valuation ring by pullback."
+      },
+      {
+        "declaration": "New.PrimePadicIso.conj_snd_apply",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 60,
+        "line_end": 60,
+        "end_column": 75,
+        "statement_sha256": "0c222de78655a31110f0ec4a38bac1cf55c4f945d233ac5b51031298ec5c4b4b",
+        "role": "Evaluates the conjugate identification."
+      },
+      {
+        "declaration": "New.PrimePadicIso.norm_place",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 63,
+        "line_end": 63,
+        "end_column": 68,
+        "statement_sha256": "37e48520b7e263a7e490137a6009cabd47f75670e475b359423d47a2ffd8b9ad",
+        "role": "Preserves the norm after completion."
+      },
+      {
+        "declaration": "New.PrimePadicIso.inv_pow_le_norm_of_dvd",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 67,
+        "line_end": 68,
+        "end_column": 66,
+        "statement_sha256": "280f80db4d1bf4d48fa7bb3f5b777ad090613efa8c13c22a1040eeda35982c23",
+        "role": "Bounds a divisor of a prime power from below."
+      },
+      {
+        "declaration": "New.PrimePadicIso.Carries",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 75,
+        "line_end": 76,
+        "end_column": 93,
+        "statement_sha256": "7831c1027c8fece1fd560495422eada44bb9014b3ee16ac4076e870eb8fe899a",
+        "role": "Specifies a matrix carrying a family."
+      },
+      {
+        "declaration": "New.PrimePadicIso.Carries.fromBlocks",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 86,
+        "line_end": 91,
+        "end_column": 63,
+        "statement_sha256": "6d63a5c0e0f3281c4dc10b2d70781bd283e2d350862774877e50f12e6d2e875d",
+        "role": "Combines carrying matrices in blocks."
+      },
+      {
+        "declaration": "New.TwistedLattice.integralVectors",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 146,
+        "line_end": 146,
+        "end_column": 66,
+        "statement_sha256": "e742753855868c6b706b6dd2c823cc3ba936cadb29fd3197260cda381ffc64e6",
+        "role": "Intersects pullbacks over allowed twists."
+      },
+      {
+        "declaration": "New.TwistedLattice.mem_integralVectors",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 150,
+        "line_end": 151,
+        "end_column": 106,
+        "statement_sha256": "37bd233cfcf253831c1353ede460e5aaa3b3a5d7b12d62bbab1094bc281cf8fb",
+        "role": "Tests membership at each allowed twist."
+      },
+      {
+        "declaration": "New.TwistedLattice.IndexLe",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 159,
+        "line_end": 159,
+        "end_column": 43,
+        "statement_sha256": "48eb71670e84276499175ad0fa38afac92f4adf240a8ddfe35f533027aeede95",
+        "role": "Collects local carrying matrices with prime budgets."
+      },
+      {
+        "declaration": "New.TwistedLattice.IndexLe.mono",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 168,
+        "line_end": 168,
+        "end_column": 106,
+        "statement_sha256": "e6c3ef45a492a6914ada2c70d5b288e1ab7e6ea99ebdbaa307cb0d24b41c72b0",
+        "role": "Weakens the index budget."
+      },
+      {
+        "declaration": "New.TwistedLattice.IndexLe.of_comp_equiv",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 174,
+        "line_end": 175,
+        "end_column": 18,
+        "statement_sha256": "0d929320912242b0fd2d16e317fbf2d1b0d28be31a3f576fb548c3442d050da9",
+        "role": "Renumbers the entire carrying matrix."
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.IndexLe",
+        "path": "grh-compact/src/New/Endgame/ShortAndEnough.lean",
+        "line_start": 130,
+        "line_end": 130,
+        "end_column": 46,
+        "statement_sha256": "bec2303907f621ab67e8147a8e7f991edc7f92f909d8a7f879ba9536f6d986cb",
+        "role": "Compact comparison: the concrete row matrix can depend on the twist and uses a logarithmic local budget."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify the corresponding statement in the historical O edition."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": false,
+  "lib_inputs": [],
+  "fields": [
+    "lattices/geometry of numbers",
+    "algebra/linear algebra"
+  ],
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 47,
+      "line_end": 100
+    },
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 140,
+      "line_end": 179
+    }
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "New.TwistedLattice.IndexLe",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L159"
+  }
+}

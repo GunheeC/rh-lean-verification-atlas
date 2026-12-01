@@ -4,8 +4,11 @@
   "title_ko": "국소 여길이에서 전역 로그 지표로",
   "statement_md": "For a twisted lattice L and finite vector family y, assume nonnegative e(ℓ) with every finite prime sum Σe(ℓ)log ℓ≤δ. At each prime identification over ℓ suppose there is a module M containing all yᵢ whose colength condition relative to L.integralVectors is ColengthDvd(M,L.integralVectors,ℓʲ), with j≤e(ℓ). Then L.IndexLe(y,δ).",
   "statement_md_ko": "모든 소수에서 주어진 국소 여길이 지수들의 로그 가중합으로 전체 벡터족의 로그 지표를 제한한다.",
-  "proof_md": null,
-  "children": [],
+  "proof_md": "At each ι, apply the assumed colength witness to y itself. Its matrix sends all rows into the intersection of the allowed pullback lattices and has determinant dividing ℓʲ. The valuation-ring bound gives |ι(det u)| ≥ ℓ⁻ʲ ≥ ℓ^(−e(ℓ)). Use this matrix with the supplied finite prime-sum bound in the definition of IndexLe. (New.TwistedLattice.indexLe_of_colengthDvd, grh/src/New/Reduction/Lattices/TwistedLattice.lean:188)",
+  "children": [
+    "RH.2.T.12",
+    "RH.2.T.18"
+  ],
   "alt_proofs": [],
   "anchors": {
     "O": null,
@@ -16,7 +19,8 @@
         "line_start": 188,
         "line_end": 194,
         "end_column": 18,
-        "statement_sha256": "c969e735b4343f5c2d868bee9aa7e695c92d311c6901b9901c42fe3f1eb2a17c"
+        "statement_sha256": "c969e735b4343f5c2d868bee9aa7e695c92d311c6901b9901c42fe3f1eb2a17c",
+        "role": "Turns a determinant divisibility certificate into IndexLe."
       }
     ],
     "G-compact": null
@@ -39,12 +43,32 @@
       "paragraph": 1,
       "kind": "ai",
       "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
     }
   ],
-  "status": "statement-only",
+  "status": "drafted",
   "parent": "RH.2.T",
   "fields": [
     "lattices/geometry of numbers",
     "analytic NT"
+  ],
+  "proof_md_ko": "각 ι에서 여길이 조건을 족 y 자체에 적용한다. 얻은 행렬은 모든 행을 허용 꼬임의 원상 격자들의 교집합으로 보내고 행렬식은 ℓʲ를 나눈다. 값매김환의 노름 성질로 |ι(det u)|≥ℓ⁻ʲ≥ℓ^(−e(ℓ))이다. 이 행렬과 주어진 유한 소수합 경계를 IndexLe의 증거로 쓴다. (New.TwistedLattice.indexLe_of_colengthDvd, grh/src/New/Reduction/Lattices/TwistedLattice.lean:188)",
+  "reading_ranges": [
+    {
+      "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+      "line_start": 180,
+      "line_end": 203
+    }
   ]
 }
