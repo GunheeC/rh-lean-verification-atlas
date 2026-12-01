@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 if command -v python3.11 >/dev/null; then py=python3.11; else py=python3; fi
 export PYTHONDONTWRITEBYTECODE=1
 export GIT_TERMINAL_PROMPT=0
+export GIT_ALLOW_PROTOCOL=file
+export GIT_NO_LAZY_FETCH=1
 export PYTHONNOUSERSITE=1
 case "$#" in
   0) as_of=(--as-of "$(TZ=America/Chicago date +%F)") ;;
@@ -40,6 +42,7 @@ verify() (
   "$py" scripts/kernel_week.py --check
   "$py" scripts/feasibility.py --check
   "$py" scripts/blueprint.py --check
+  "$py" scripts/packet_from_nodes.py --check ${coverage_source[@]+"${coverage_source[@]}"}
   "$py" scripts/weekly_records.py
   "$py" scripts/packet_pdf.py --check
   "$py" -m unittest discover -s scripts

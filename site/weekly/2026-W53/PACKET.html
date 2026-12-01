@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-W53 · The main inequality for an admissible datum · RH verification atlas</title><link rel="stylesheet" href="../../atlas.css"></head><body><header><div class="bar"><a class="brand" href="../../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../../index.html">Home</a> <a href="../../STATUS.html">Status</a> <a href="../../MAP.html">Map</a> <a href="../../dashboard/index.html">Tracks</a> <a href="../../lookup/search.html">Search declarations</a></nav></div></header><main><h1 id="2026-w53--the-main-inequality-for-an-admissible-datum">2026-W53 · The main inequality for an admissible datum</h1>
+<p>Draft pending M1 before owner judging. The editorial reading budget is 3–4 hours. The Lean excerpts reproduce declaration headers from pinned G; M1 type output belongs in the <a href="M1_TYPES.html">machine record</a>. <em>provenance: ai</em></p>
+<p>RH.1.4 uses RH.2 at the integer cutoff. This week fixes an admissible datum and compares an upper bound for a Gram determinant with the lower bound for that same family. Track the index coefficient and the dimension lost when choosing independent vectors. <a href="../../targets/G/MAP.html">Target G map</a> <em>provenance: ai</em></p>
+<p>Pinned G source <code>72fead102f663d5c7a407964a13dc0cf9d977207</code> · Atlas skeleton revision <code>7725d493d7046052b2f4e2ee22c6cc022a260b42</code>. <em>provenance: ai</em></p>
+<h2 id="inputs-and-background">Inputs and background</h2>
+<p>Assume the admissible datum and its scale inequalities. A supplies short spanning forms and an index bound; B bounds the translate count while retaining most of the target dimension; C supplies a lower bound for a sufficiently large independent family. Their hypotheses are given separately in the steps. Their proofs lie outside this packet. <a href="../../skeleton/nodes/RH.2.D.json">Admissible data</a> · <a href="../../skeleton/nodes/RH.2.T.json">Twisted lattice</a> <em>provenance: ai</em></p>
+<h2 id="g-016-s1--the-main-inequality">G-016-S1 · The main inequality</h2>
+<p>Node <a href="../../skeleton/nodes/RH.2.json">RH.2</a> · assembly · drafted <em>provenance: ai</em></p>
+<p><strong>Statement.</strong> Fix parameters P and an admissible datum D : Data P. Write m for its number of lifts, f for the number of infinite places, a for the long order, b for the weight scale and R for its signed total remainder. Then mR ≤ fa(log b)⁵. This is a bound for the supplied datum. Constructing D at the required cutoffs is a separate existence step. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:82–88</code>; <code>New.Data.totalRemainder</code>, <code>grh/src/New/Reduction/PrimeSums.lean:71–73</code>.) <em>provenance: ai</em></p>
+<p><strong>Proof sketch.</strong> Use B to choose few translates whose images fill at least (1−4/b²) of the target dimension d. A(a) supplies a spanning set of short integral source forms. Select a basis of size n from their translated images. Let H be the main amount, E=fa(log b)⁴ and I=10 log(1+2b²) fa(log b)³. Hadamard and A(b) give bounds n(H−mR+E) on the log squared covolume and dI on the index. C bounds their combination below by d(H−3E), with coefficient two on the index. Since n≤d and H+E≥0, this comparison gives n·mR≤d(4E+2I). The scale bounds give d/2≤n, d&gt;0 and |2(4E+2I)|≤fa(log b)⁵. Division by n finishes. A, B and C are statement inputs here. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–156</code>.) <em>provenance: ai</em></p>
+<p><code>New.star_inequality</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a> <em>provenance: ai</em></p>
+<pre><code>theorem star_inequality {P : Parameters} (D : Data P) :
+    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5</code></pre>
+<p><strong>Question.</strong> Read the binder D : Data P in the pinned statement. Which quantities in mR ≤ fa(log b)⁵ depend on that supplied D? What separate existence statement would be needed to use the bound at an arbitrarily prescribed sufficiently large integer cutoff? <em>provenance: ai</em></p>
+<div class="scroll"><table>
+<thead><tr><th>Verdict · owner</th><th>time_minutes · owner</th></tr></thead>
+<tbody><tr><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="g-016-s2--subtract-the-expected-contribution-at-two-cutoffs">G-016-S2 · Subtract the expected contribution at two cutoffs</h2>
+<p>Node <a href="../../skeleton/nodes/RH.2.6.json">RH.2.6</a> · computation · drafted <em>provenance: ai</em></p>
+<p><strong>Statement.</strong> For D use R for the total remainder and Rq(z) for the normalized prime remainder. Write A=|Φa|, B=|Φb| and q=q₀; x and x₁ are the two cutoffs and a is the long order. Then R=a[B(Rq(x)−Rq(x₁))+A R₁(x₁)]. (<code>New.Data.sum_aPlaces_primeSum</code>, <code>grh/src/New/Reduction/PrimeSums.lean:132–182</code>) <em>provenance: ai</em></p>
+<p><strong>Proof sketch.</strong> Interchange the finite place and integer sums. Apply the normalized identity at (1,x₁), (q,x) and (q,x₁); cq cancels in the difference. The remaining main term is a[A(log x₁+c₁)+B(log x−log x₁)/φ(q)]. The mean of log κ contributes the same term after multiplying the expected value by A, since f=Aφ(q). Subtract to get the displayed equality. (<code>New.Data.sum_aPlaces_primeSum</code>, <code>grh/src/New/Reduction/PrimeSums.lean:132–182</code>) <em>provenance: ai</em></p>
+<p><code>New.Data.totalRemainder_eq</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L177-L180">grh/src/New/Reduction/PrimeSums.lean:177–180</a> <em>provenance: ai</em></p>
+<pre><code>lemma totalRemainder_eq :
+    D.totalRemainder =
+      D.a * (#D.bPlaces * (primeRemainder P.d P.q₀ D.x - primeRemainder P.d P.q₀ D.x₁) +
+        #D.aPlaces * primeRemainder P.d 1 D.x₁)</code></pre>
+<p><code>New.Data.card_aPlaces_mul_mainPrimeSum</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L165-L168">grh/src/New/Reduction/PrimeSums.lean:165–168</a> <em>provenance: ai</em></p>
+<pre><code>lemma card_aPlaces_mul_mainPrimeSum :
+    #D.aPlaces * D.mainPrimeSum =
+      D.a * (#D.aPlaces * (D.logX₁ + (logDerivMean P.d 1 1).re) +
+        #D.bPlaces * ((D.logX - D.logX₁) / P.q₀.totient))</code></pre>
+<p><strong>Question.</strong> Using q=q₀ and the two cutoff values x,x₁, expand R/a with its multiplicities |Φa| and |Φb|. Where does subtraction at x₁ remove the q-dependent constant, and which main term is cancelled by |Φa| times the expected value? <em>provenance: ai</em></p>
+<div class="scroll"><table>
+<thead><tr><th>Verdict · owner</th><th>time_minutes · owner</th></tr></thead>
+<tbody><tr><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="g-016-s3--theorem-a-short-integral-forms-and-their-index">G-016-S3 · Theorem A. Short integral forms and their index</h2>
+<p>Node <a href="../../skeleton/nodes/RH.2.A.json">RH.2.A</a> · appeal-to-input · statement-only <em>provenance: ai</em></p>
+<p><strong>Statement.</strong> Write H for the main amount, R for the total remainder and b for the weight. Integral ramified source forms whose untwisted lifts under every translated normalized Poincaré map have squared norm at most exp(H−mR+fa(log b)⁴) at every complex automorphism span the source. For any finite set t of translates, if every member of a finite target family comes from an integral source form under one of these translates, its logarithmic index is at most 2|t|·dim(source)·fa(log b)³. <em>provenance: ai</em></p>
+<p><strong>Use as an input.</strong> A(a) supplies the span of the set of integral ramified forms that are short simultaneously for every translate and complex automorphism. A(b) charges 2|t| dim(source)·fa(log b)³ for a finite family from the translated images of integral ramified forms. In New.star_inequality the first statement is used at grh/src/New/Reduction/MainInequality.lean:98–109, the second at lines 120–129. Read both as inputs here. <em>provenance: ai</em></p>
+<p><code>New.Data.span_short_integralRamified_eq_top</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257">grh/src/New/Reduction/ShortAndEnough.lean:254–257</a> <em>provenance: ai</em></p>
+<pre><code>theorem span_short_integralRamified_eq_top :
+    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),
+      (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤
+        exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)} = ⊤</code></pre>
+<p><code>New.Data.indexLe_normalizedPoincare</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375">grh/src/New/Reduction/ShortAndEnough.lean:373–375</a> <em>provenance: ai</em></p>
+<pre><code>theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.targetForms}
+    (hy : ∀ i : Fin n, ∃ s ∈ t, y i ∈ D.normalizedPoincare s &#x27;&#x27; D.integralRamified) :
+    D.targetLattice.IndexLe y (#t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit))</code></pre>
+<p><strong>Question.</strong> Keep the two quantifier patterns apart. Which single source set must satisfy all size tests in A(a)? In A(b) may the chosen translate depend on the family member, and which factor then pays for the number of translates? <em>provenance: ai</em></p>
+<div class="scroll"><table>
+<thead><tr><th>Verdict · owner</th><th>time_minutes · owner</th></tr></thead>
+<tbody><tr><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="g-016-s4--theorem-b-a-few-translates-nearly-span">G-016-S4 · Theorem B. A few translates nearly span</h2>
+<p>Node <a href="../../skeleton/nodes/RH.2.B.json">RH.2.B</a> · appeal-to-input · statement-only <em>provenance: ai</em></p>
+<p><strong>Statement.</strong> The target dimension d is positive. For weight b there exists a finite set t of translates such that |t|·dim(source) ≤ 5d·log(1+2b²), while the sum of the images of the corresponding Poincaré maps has dimension at least (1−4/b²)d. <em>provenance: ai</em></p>
+<p><strong>Use as an input.</strong> B supplies one t with a lower bound on the span and an upper bound on the count times the ramified source dimension. New.star_inequality unpacks both bounds with positivity of the target dimension at grh/src/New/Reduction/MainInequality.lean:91–94. It uses that same t for basis extraction at lines 104–113 and for the index at lines 120–129. <em>provenance: ai</em></p>
+<p><code>New.Data.enough_forms</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452">grh/src/New/Reduction/ShortAndEnough.lean:448–452</a> <em>provenance: ai</em></p>
+<pre><code>theorem enough_forms :
+    0 &lt; D.targetDim ∧
+    ∃ t : Finset D.chosenGL,
+      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
+      (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range)</code></pre>
+<p><strong>Question.</strong> Write the positivity, upper count and lower dimension clauses of B. Which two inequalities must hold for the same finite set t? If two different sets separately met the two inequalities, which later estimate on the selected family would lose its justification? <em>provenance: ai</em></p>
+<div class="scroll"><table>
+<thead><tr><th>Verdict · owner</th><th>time_minutes · owner</th></tr></thead>
+<tbody><tr><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="g-016-s5--select-independent-translated-images">G-016-S5 · Select independent translated images</h2>
+<p>Node <a href="../../skeleton/nodes/RH.2.1.json">RH.2.1</a> · assembly · drafted <em>provenance: ai</em></p>
+<p><strong>Statement.</strong> Fix admissible data D. Let X be its ramified source, d its target dimension and b its weight scale. A(a) supplies a spanning set S of short integral vectors in X. For the finite set t of group elements given by B, there are n independent vectors in the union of the images of S, one image for each translate in t, with (1−4/b²)d ≤ n ≤ d. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>) <em>provenance: ai</em></p>
+<p><strong>Proof sketch.</strong> The span of a union of linear images of S is the sum of their spans. Each span is the entire range of the associated map because S spans X. Select a basis of this sum from the union itself. Its size is the dimension bounded below by B, and independence gives the upper bound in the ambient target. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>) <em>provenance: ai</em></p>
+<p><code>New.star_inequality</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a> <em>provenance: ai</em></p>
+<pre><code>theorem star_inequality {P : Parameters} (D : Data P) :
+    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5</code></pre>
+<p><strong>Question.</strong> Prove that the span of the union of the translated images of the short set equals the sum of the full ranges in B. Why choose a basis from this union itself? Identify the properties of its members that an arbitrary basis of that span need not retain. <em>provenance: ai</em></p>
+<div class="scroll"><table>
+<thead><tr><th>Verdict · owner</th><th>time_minutes · owner</th></tr></thead>
+<tbody><tr><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="g-016-s6--theorem-c-a-lower-bound-for-long-integral-forms">G-016-S6 · Theorem C. A lower bound for long integral forms</h2>
+<p>Node <a href="../../skeleton/nodes/RH.2.C.json">RH.2.C</a> · appeal-to-input · statement-only <em>provenance: ai</em></p>
+<p><strong>Statement.</strong> Let d be the target dimension, H the main amount, b the weight and y a complex-linearly independent family of n target forms with n ≥ (1−4/b²)d. Suppose the logarithmic index is at most δ and the absolute Gram determinant of the untwisted lifts is at most exp(c) at every conjugate. Then d·(H−3fa(log b)⁴) ≤ c+2δ. <em>provenance: ai</em></p>
+<p><strong>Use as an input.</strong> New.Data.integral_forms_long (grh/src/New/Determinant/Twist/LongForms.lean:214–217) is the lower-bound input for this same y. In New.star_inequality (grh/src/New/Reduction/MainInequality.lean:114–134), its covolume argument is n(H−mR+E), its index argument is dI, and its conclusion is d(H−3E) ≤ n(H−mR+E)+2dI. Here E=fa(log b)⁴ and I=10log(1+2b²)fa(log b)³. <em>provenance: ai</em></p>
+<p><code>New.Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217">grh/src/New/Determinant/Twist/LongForms.lean:214–217</a> <em>provenance: ai</em></p>
+<pre><code>theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
+    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
+    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
+    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ</code></pre>
+<p><strong>Question.</strong> For the selected independent family y, identify which hypothesis of C is certified by its size, which by Hadamard at every conjugate, and which by A(b). On which side of the comparison does twice the logarithmic index occur? <em>provenance: ai</em></p>
+<div class="scroll"><table>
+<thead><tr><th>Verdict · owner</th><th>time_minutes · owner</th></tr></thead>
+<tbody><tr><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="g-016-s7--compare-one-family-and-cancel-the-main-term">G-016-S7 · Compare one family and cancel the main term</h2>
+<p>Node <a href="../../skeleton/nodes/RH.2.2.json">RH.2.2</a> · inequality · drafted <em>provenance: ai</em></p>
+<p><strong>Statement.</strong> For fixed D put H = mainAmount, R = totalRemainder, m = number of lifts, E = fa(log b)⁴ and I = 10 log(1+2b²)·fa(log b)³. Here f counts infinite places and a is the long order. If y is the selected family of n vectors and d is the target dimension, its log squared covolume is bounded by n(H−mR+E) and its index by dI. These bounds give mR ≤ fa(log b)⁵. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>) <em>provenance: ai</em></p>
+<p><strong>Proof sketch.</strong> Hadamard applied at each conjugate gives the covolume bound. For the index use A(b) and the count in B. C now gives d(H−3E) ≤ n(H−mR+E)+2dI. Since H+E ≥ 0 and n ≤ d, subtraction yields n·mR ≤ d(4E+2I). The scale bound 4/b² ≤ 1/2 gives 0 &lt; d ≤ 2n. Replace the error by its absolute value and use |2(4E+2I)| ≤ fa(log b)⁵ before cancelling n. No sign is needed for R. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>) <em>provenance: ai</em></p>
+<p><code>New.star_inequality</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a> <em>provenance: ai</em></p>
+<pre><code>theorem star_inequality {P : Parameters} (D : Data P) :
+    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5</code></pre>
+<p><strong>Question.</strong> From the comparison in C derive n·mR ≤ d(4E+2I), recording the sign needed when replacing n by d. Derive n&gt;0 from B and the scale bound. How does the absolute error estimate justify the last division even if the remainder R is negative? <em>provenance: ai</em></p>
+<div class="scroll"><table>
+<thead><tr><th>Verdict · owner</th><th>time_minutes · owner</th></tr></thead>
+<tbody><tr><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="scope-of-a-verdict">Scope of a verdict</h2>
+<p>A positive verdict concerns the stated step and its correspondence to the cited G declaration. Input proofs and other nodes have separate records. After M1 passes, the owner enters each verdict and actual reading time in the <a href="VERDICTS.html">verdict form</a>. <em>provenance: ai</em></p></main><footer><a href="../../help.html">Using the local edition</a></footer></body></html>

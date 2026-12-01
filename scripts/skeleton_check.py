@@ -229,14 +229,30 @@ def check_legacy(root, nodes):
             require(path and path[0] in heads and path[-1] == row["unit"] and set(path) <= expected_units and
                     all(edge in edges for edge in zip(path, path[1:])), f"{row['unit']}: invalid archived graph path")
     require(Counter(units) == Counter(sorted(expected_units)), "Missing, extra, or duplicate legacy unit")
-    required_weeks = {"2026-W49", "2026-W50"} | {row["week"] for row in mapping["weekly_steps"]}
-    require(all(re.fullmatch(r"[0-9]{4}-W[0-9]{2}", w) for w in required_weeks), "Invalid mapped week")
-    expected_steps = [(w, step["id"]) for w in required_weeks
-                      for step in read_json(root / "weekly" / w / "meta.json")["steps"]]
+    expected_steps = []
+    planned_nodes = {}
+    for path in sorted((root / "weekly").glob("*/meta.json")):
+        week = path.parent.name
+        require(re.fullmatch(r"[0-9]{4}-W[0-9]{2}", week), "Invalid packet week")
+        meta = read_json(path)
+        require(meta["week"] == week, f"{week}: inconsistent packet metadata")
+        packet_ids = [step["id"] for step in meta["steps"]]
+        expected_steps.extend((week, step) for step in packet_ids)
+        plan_path = path.with_name("reading_plan.json")
+        if plan_path.is_file():
+            plan = read_json(plan_path)
+            require(plan["week"] == week and plan["unit"] in meta["units"] and
+                    plan["target_commit"] == meta["target_commit"] and
+                    [step["id"] for step in plan["steps"]] == packet_ids,
+                    f"{week}: reading plan and packet identity differ")
+            planned_nodes.update({(week, step["id"]): step["node"] for step in plan["steps"]})
     steps = []
     for row in mapping["weekly_steps"]:
         identifiers(row)
-        steps.append((row["week"], row["step"]))
+        key = (row["week"], row["step"])
+        steps.append(key)
+        if key in planned_nodes:
+            require(row["nodes"] == [planned_nodes[key]], f"{key}: wrong primary reading-plan node")
     require(Counter(steps) == Counter(expected_steps), "Missing, extra, or duplicate legacy weekly step")
 
 

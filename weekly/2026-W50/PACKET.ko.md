@@ -1,104 +1,239 @@
-# 2026-W50 · 한쪽에서 얻은 상계로 영점 없는 반평면 찾기
+# 2026-W50 · 한쪽 소수합 경계에서 비소멸까지
 
-**소유자용 초안 · 2026년 12월 7–13일 · 예상 3시간.** 대상 G의 읽기용 판 `grh/`, 커밋 `72fead102f663d5c7a407964a13dc0cf9d977207`. Claude의 패킷 검토를 기다리는 초안이다.
+상태는 초안이다. 판정 전 M1을 통과해야 한다. 편집상 주간 읽기 분량은 3–4시간이다. 아래 Lean 발췌는 고정된 G 원문의 선언부이며 M1의 타입 출력은 [기계 기록](M1_TYPES.md)에 둔다.
+*provenance: ai*
 
-## 이번 주에 읽을 내용
+다섯 공개 정리는 반평면 결과 RH.1을 거친다. 그 안에서 RH.1.1은 허용되는 각 소수 비틀기에 대한 궁극적 상계를 β 오른쪽에서의 비소멸로 바꾼다. 모든 문자를 동시에 처리하는 소수의 선택과 유수의 부호로 영점을 배제하는 과정을 읽는다. [대상 G 지도](../../targets/G/MAP.md)
+*provenance: ai*
 
-가중 소수합의 오차를 충분히 큰 곳에서 위로 제한하면, 주어진 반평면에서 디리클레 L-함수의 영점을 어떻게 배제할 수 있는지 읽는다. 이차 비틀기를 택하여 유수 식에서 빼는 항을 먼저 없애고, Landau 보조정리와 음이 아닌 영점 차수의 합을 차례로 적용하는 과정을 추적한다.
+고정 원문 G `72fead102f663d5c7a407964a13dc0cf9d977207` · 아틀라스 노드 판 `7725d493d7046052b2f4e2ee22c6cc022a260b42`.
+*provenance: ai*
 
-**전체 논증에서의 위치.** 공개 정리들은 `New.grh`를 직접 쓰거나 반사를 거쳐 쓴다. `New.grh`의 반평면 논증에서는 중간값 $\beta$를 고르고 더 큰 법에서 상계를 구한 다음, 유도된 문자에 `New.LFunction_ne_zero_of_primeRemainder_le`를 적용한 뒤 원래 문자로 돌아온다. 이번 주에는 그 판정법의 내부를 읽는다. [대상 G의 지도](../../targets/G/MAP.md) · [Main.lean:4–22](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L4-L22) · [OneSidedBound.lean:239–246](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239-L246) · [OneSidedBound.lean:255–267](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L255-L267)
+## 이번 주의 전제와 배경
 
-## 이번 주에 전제로 쓰는 결과
+판정법의 궁극적 상계는 가정으로 둔다. 프로젝트 입력 RH.1.2는 유리형 변환을 주며 유수를 영점 차수 차의 가중합으로 나타낸다. 이 유도는 W51에서 읽는다. Lib의 영밀도 정리와 Landau 입력은 아래에서 각각 사용할 때 진술한다. [변환과 유수](../../skeleton/nodes/RH.1.2.json)
+*provenance: ai*
 
-아래의 수학 설명과 질문은 연결된 선언을 따라 읽기 위한 비형식적 풀이이다. 확인할 정리의 정확한 Lean 진술은 S3에 있다. $R_{d,q}=$ `New.primeRemainder d q`로 쓰고, $\varphi$는 오일러 파이 함수이다.
+<!-- step G-013-S1 -->
 
-- **대상 G의 가정.** 합동류에 속하는 각 소수에 대하여 충분히 큰 곳에서의 상계를 가정한다. `New.grh`에서 이 상계를 얻는 과정은 후속 패킷에서 읽는다. [Criterion.lean:37–42](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L42) · [OneSidedBound.lean:255–264](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L255-L264)
-- **대상 G의 New 입력(W51 예정).** `New.isPolar_primeRemainder`는 S2의 차수 차로 유수를 나타내는 변환을 준다. 그 근원이 되는 급수 항등식도 S2에 함께 실었다. 두 명제의 가정과 정확한 진술은 S2에서 볼 수 있다. [PrimeError.lean:263–266](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L263-L266) · [PrimeError.lean:405–418](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L405-L418)
-- **대상 G의 Lib 입력.** `New.IsPolar E r`는 가측성, 양의 실수축에서의 지수 성장 상계, $\Re s>2$에서 변환과 일치하는 유리형 함수를 요구한다. $\Re\rho>0$에서는 이 함수에 $s-\rho$를 곱하고 $\rho$를 뺀 근방에서 극한을 취한 값이 $r(\rho)$이다. [EntireLFunction.lean:76–85](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L76-L85)
-- **대상 G의 Lib 입력.** `New.quadTwist_apply`는 정수에서 비튼 문자의 값을 원래 문자와 르장드르 기호의 곱으로 나타낸다. 가역인 합동류에 속한 모든 소수가 법 8로 7이고 주어진 법과 서로소라고 하자. $\beta>1/2$이면 `New.exists_entireL_quadTwist_ne_zero`는 S4에서 모든 문자에 공통으로 쓸 소수와 높이 범위에서의 비소멸을 준다. [EntireLFunction.lean:39–46](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L39-L46) · [QuadraticTwist.lean:796–800](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L796-L800)
-- **대상 G의 Lib 입력.** `New.analyticOrderNatAt_entireL_eq_zero_iff`에 따르면 차수가 0인 것과 함수값이 0이 아닌 것은 동치이다. `New.entireL_ne_zero`는 $\Re s\ge1$에서 비소멸을 준다. `New.IsPolar.landau`는 $\beta>0$, 그 오른쪽 실수점에서 유수의 실수부가 음이 아니라는 조건, $E$의 궁극적 상계로부터 $\Re\rho>\beta$인 곳에서 $r(\rho)=0$을 준다. [EntireLFunction.lean:130–138](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L130-L138) · [EntireLFunction.lean:172–175](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L172-L175) · [Landau.lean:217–220](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L217-L220)
-- **증명에 쓰이는 Mathlib 성질.** 자연수를 법 $q$로 보낸 값이 같으면 두 수는 합동이고, 서로소 조건은 가역성을 준다. $v$가 무한대로 가면 지수함수도 무한대로 가며, $e^v$의 실수 거듭제곱은 지수가 $(\beta-1)v$인 지수함수로 바뀐다. 자연수의 유한합이 0이면 각 항이 0이다. 각각의 사용 위치는 [Criterion.lean:47–55](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L47-L55), [Criterion.lean:75–77](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L75-L77), [Criterion.lean:81–84](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L81-L84)이다.
+## G-013-S1 · 이차 꼬임에서 영점을 갖는 소수의 개수
 
-배경 개념은 디리클레 문자, 로그 미분, 영점의 차수, 유수, 라플라스 변환의 단측 상계이다.
+노드 [RH.1.1.1.1](../../skeleton/nodes/RH.1.1.1.1.json) · inequality · drafted
+*provenance: ai*
 
-<!-- step G-002-S1 -->
+법 N≥1, δ>0, 높이 H와 잉여류를 고정하고 X를 변화시킨다. 그 류의 소수는 모두 법 8에서 7이고 N과 서로소여야 한다. 영점 영역의 Re s≥1/2+9δ, |Im s|≤H 양쪽 부등식에는 경계가 포함된다.
+*provenance: ai*
 
-### G-002-S1 · 오차항을 정의하는 네 함수
+**진술.** 양의 정수 N, 실수 δ>0, 높이 H와 법 N의 잉여류 a를 고정한다. a에 속하는 모든 소수 d는 d≡7 (mod 8)이고 gcd(N,d)=1이라고 가정한다. X까지의 이 소수 중 어떤 법 N의 지표 ξ와 어떤 s에서 Re s≥1/2+9δ, |Im s|≤H, L(s,ξ(·/d))=0인 것을 센다. (·/d)는 르장드르 기호이며 곱은 법 Nd의 지표이다. 한 소수는 한 번만 세며, 자연수 X→∞일 때 그 개수는 O(X^(1−δ/2))이다. 상수와 문턱은 고정한 자료에 의존할 수 있다.
+*provenance: ai*
 
-*definition-unfolding* · 소수 $d$와 양의 정수 $q$에 대해 $n\equiv1\pmod q$이면 $\lambda(n)=\Lambda(n)(1-(n/d))$이고 다른 합동류에서는 0이다. $x\ge1$일 때 `New.lambdaKSum`의 $r=0$인 합에서 $r=1$인 합을 빼면 $\sum_{1\le n\le x}\lambda(n)(1/n-1/x)$가 된다. `New.primeRemainder`에서 빼는 상수는 $G_q=$ `New.logDerivMean d q`의 $\Re G_q(1)$이다. $G_q$의 분자에서는 각 문자의 비튼 함수와 원래 함수의 로그 미분의 차를 모두 더한 뒤 1을 뺀다.
+**증명 개요.** 도체 M인 원시 지표 ψ를 고정한다. d≡7 (mod 8), gcd(M,d)=1, Md≤T²인 소수를 보자. 지정된 영역에 꼬임의 영점이 있으면 세 직선 보간 추정으로 세타 꼬리 적분 J가 큰 T에서 T^(2δ)보다 커진다. J는 u>1/T에서 꼬인 세타 급수와 뫼비우스 가중 계수에 대응하는 세타 급수의 절댓값을 du/u로 적분한 합이다. 이차 상호법칙으로 꼬임 계수를 d의 야코비 기호로 바꾸고 평활화한 평균제곱 추정과 코시–슈바르츠를 적용하면 전체 꼬리는 O(T^(2+δ))이다. 양의 항을 각 나쁜 소수의 하계로 나누면 그 수는 O(T^(2−δ))이다.
+*provenance: ai*
 
-**확인 질문.** 유한합에 $r=0,1$을 대입하라. 두 가중치 $1/n$, $1/x$, 로그항의 부호, $1$에서 취한 실수부가 위 오차항과 일치하는가?
+일반적인 법 N의 지표 ξ를 유도하는 원시 지표의 도체 M은 N을 나눈다. Re s>0에서 추가 오일러 인자는 0이 아니므로 ξ 꼬임의 영점은 원시 꼬임의 영점이다. T²=NX로 두면 d≤X에서 Md≤T²이다. 유한 개 ξ에 대한 예외 집합의 합집합을 잡고 T^(2−δ)=(NX)^(1−δ/2)를 대입한다. 보간과 평균제곱 정리는 프로젝트의 해석적 입력이다.
+*provenance: ai*
 
-[PrimeError.lean:45–50](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L45-L50)
-
-```lean
-def lambdaKResidueClass (n : ℕ) : ℝ := residueClass (1 : ZMod q) n * (1 - chiK d n)
-
-/-- The sum `y ^ (-r) ∑_{1 ≤ n ≤ y} λ(n) n ^ (r - 1)` with `λ = lambdaKResidueClass d q`, used for
-`r = 0` and `r = 1`. -/
-def lambdaKSum (r : ℕ) (y : ℝ) : ℝ :=
-  (∑ n ∈ Icc 1 ⌊y⌋₊, lambdaKResidueClass d q n / n * n ^ r) / y ^ r
-```
-
-[PrimeError.lean:56–58](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L56-L58)
+`New.zero_density_quadTwist` · [grh/src/Lib/Analytic/QuadraticTwist.lean:732–735](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L732-L735)
+*provenance: ai*
 
 ```lean
-def logDerivMean [NeZero q] (s : ℂ) : ℂ :=
-  (∑ ψ : DirichletCharacter ℂ q,
-    (logDeriv (entireL (quadTwist ψ d)) s - logDeriv (entireL ψ) s) - 1) / φ q
+lemma zero_density_quadTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {a : ZMod N}
+    (h_class : ∀ d : ℕ, d.Prime → (d : ZMod N) = a → d % 8 = 7 ∧ N.Coprime d) :
+    (fun X : ℕ ↦ (#{d ∈ Ioc 0 X | IsBadPrime a (1 / 2 + 9 * δ) H d} : ℝ)) =O[atTop]
+      fun X : ℕ ↦ (X : ℝ) ^ (1 - δ / 2)
 ```
 
-[PrimeError.lean:65–66](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L65-L66)
+**확인 질문.** 여러 지표 또는 여러 영점이 실패를 증언할 때도 한 번만 세는 대상은 무엇인가? 도체 M에서의 두 세타 꼬리 추정으로부터 T²=NX를 대입한 뒤의 지수 1−δ/2를 유도할 수 있는가?
+*provenance: ai*
 
-```lean
-def primeRemainder [NeZero q] (x : ℝ) : ℝ :=
-  lambdaKSum d q 0 x - lambdaKSum d q 1 x - x.log / φ q - re (logDerivMean d q 1)
-```
-
-**근거.** [PrimeError.lean:39–50](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L39-L50)
+| 판정 · 소유자 | time_minutes · 소유자 |
+|---|---|
+|  |  |
 
 <!-- /step -->
 
-<!-- step G-002-S2 -->
+<!-- step G-013-S2 -->
 
-### G-002-S2 · 소수합에서 넘겨받는 두 명제
+## G-013-S2 · 모든 꼬임에 공통인 소수
 
-*appeal-to-input* · $d$가 $q$와 서로소인 홀수 소수이면 $\Re s>1$에서 가중치의 디리클레 급수는 $s/(\varphi(q)(s-1))+G_q(s)$이다. $d\equiv7\pmod8$이고 $d$와 $q$가 서로소이면 `New.isPolar_primeRemainder`는 $E(v)=R_{d,q}(e^v)$의 변환에 대한 유수를 준다. 분자에서 각 항은 원래 함수의 영점 차수에서 비튼 함수의 영점 차수를 $\mathbb C$ 안에서 뺀 값이다. 판정법이 직접 호출하는 것은 두 번째 명제다. 두 입력의 증명은 소수합 오차를 다루는 다음 패킷의 읽기 범위다.
+노드 [RH.1.1.1](../../skeleton/nodes/RH.1.1.1.json) · appeal-to-input · drafted
+*provenance: ai*
 
-**확인 질문.** 두 선언의 가정을 대조하라. 유수의 분모가 $\varphi(q)s(1-s)$인가? Lean에서 0으로 나눌 때의 정의에 따르면 $s=1$에서 식의 값은 얼마인가?
+법 q>0에서 가역인 류가 주어지고 H와 β>1/2를 먼저 고정한다. Re s≥β, |Im s|≤H인 닫힌 영역에서의 비소멸이 뒤에서 필요한 실수축도 포함하는지 살핀다.
+*provenance: ai*
 
-[PrimeError.lean:263–266](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L263-L266)
+**진술.** 양의 법 q의 가역 잉여류 a에서 모든 소수 d가 d≡7 (mod 8), gcd(d,q)=1을 만족한다고 하자. 실수 H와 β>1/2를 주면, 그 류에 속하는 소수 d 하나가 존재하여 모든 법 q의 디리클레 지표 χ와 모든 Re s≥β, |Im s|≤H인 s에서 E_{χ*}(s)≠0이다. 여기서 χ*=χ(·/d)이고 E는 주지표일 때 (s−1)L(s,χ)를 1에서 해석적으로 연장한 함수, 그 밖에는 L(s,χ)이다.
+*provenance: ai*
+
+**증명 개요.** β≥1이면 먼저 3/4에서 시작하는 더 큰 영역을 쓴다. 1/2<β<1이면 δ=(β−1/2)/9를 택한다. 어떤 법 q 지표의 꼬임에 지정된 영역의 영점이 있을 때 그 소수를 예외라 하면 앞의 프로젝트 정리에서 X까지 예외는 O(X^(1−δ/2))개이다. 만일 합동류의 모든 소수가 예외이면 이진 구간 [2ʲ,2ʲ⁺¹)에서 log(p)/p의 합은 O((j+1)2^(−jδ/2))이고, 이를 합하면 수렴한다. 이는 가역 잉여류에서 그 소수합이 발산한다는 결과와 모순이다. 남은 소수 d 하나는 모든 지표에 동시에 쓸 수 있다.
+*provenance: ai*
+
+`New.exists_entireL_quadTwist_ne_zero` · [grh/src/Lib/Analytic/QuadraticTwist.lean:796–800](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L796-L800)
+*provenance: ai*
 
 ```lean
-lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}
-    (hs : 1 < s.re) :
-    LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s =
-      s / (φ q * (s - 1)) + logDerivMean d q s := by
+lemma exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N}
+    (hβ : 1 / 2 < β) (ha : IsUnit a)
+    (h_class : ∀ d : Primes, ((d : ℕ) : ZMod N) = a → (d : ℕ) % 8 = 7 ∧ N.Coprime d) :
+    ∃ d : Primes, ((d : ℕ) : ZMod N) = a ∧ ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ),
+      β ≤ s.re → |s.im| ≤ H → entireL (quadTwist ξ d) s ≠ 0
 ```
 
-[PrimeError.lean:414–418](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L414-L418)
+**확인 질문.** 가역 잉여류의 모든 소수가 예외라고 가정하자. 앞 단계의 계수로 [2ʲ,2ʲ⁺¹)에서 log p / p의 합은 얼마 이하인가? 그 모순으로 상자 안의 모든 χ와 s에 공통인 d 하나를 고를 수 있는 이유는 무엇인가?
+*provenance: ai*
 
-```lean
-lemma isPolar_primeRemainder (hd : d % 8 = 7) (h_cop : q.Coprime d) :
-    IsPolar (fun v : ℝ ↦ primeRemainder d q (Real.exp v)) fun s : ℂ ↦
-      (∑ ψ : DirichletCharacter ℂ q,
-        (analyticOrderNatAt (entireL ψ) s - analyticOrderNatAt (entireL (quadTwist ψ d)) s : ℂ)) /
-        φ q / (s * (1 - s)) := by
-```
-
-**근거.** [PrimeError.lean:405–418](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L405-L418)
+| 판정 · 소유자 | time_minutes · 소유자 |
+|---|---|
+|  |  |
 
 <!-- /step -->
 
-<!-- step G-002-S3 -->
+<!-- step G-013-S3 -->
 
-### G-002-S3 · 판정법의 양화 순서
+## G-013-S3 · 테일러 항의 양성과 수렴 구간 연장
 
-*definition-unfolding* · $8$의 배수인 양의 정수 $q_0$, $q_0$와 서로소이고 $d_0\equiv7\pmod8$인 자연수 $d_0$, 실수 $\beta>1/2$를 고정한다. $d\equiv d_0\pmod{q_0}$인 각 소수 $d$에 대하여 충분히 큰 모든 실수 $x$에서 $R_{d,q_0}(x)\le x^{\beta-1}$라고 가정한다. 그러면 법 $q_0$의 모든 문자 $\psi$와 $\Re\rho>\beta$, $\rho\ne1$인 모든 $\rho$에서 $L(\rho,\psi)\ne0$이다. 아래는 증명 시작 기호를 포함한 Lean 선언의 머리 부분이다.
+노드 [RH.1.1.2.1](../../skeleton/nodes/RH.1.1.2.1.json) · inequality · drafted
+*provenance: ai*
 
-**확인 질문.** $x$의 하한이 $d$에 의존해도 되는 이유는 양화 순서의 어디에 드러나는가? 원시 문자 조건, 오차항의 하계, 실수 영점에 대한 사전 가정이 들어 있는가?
+양의 측도 μ와 모든 곳에서 X≤0인 실수 가측함수 X를 쓴다. 실수 내부 수렴점에서 해석적 함수의 싹은 F(z)=∫exp(zX)dμ와 일치해야 하며, σ≤z인 실수 σ에서 그 테일러 급수가 수렴한다는 가정도 필요하다.
+*provenance: ai*
 
-[Criterion.lean:37–42](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L42)
+**진술.** ℝ 위의 양의 측도 μ와 모든 y에서 X(y)≤0인 실수값 가측함수 X에 대해 F(s)=∫exp(sX)dμ라 놓는다. 실수 z가 지수 적분 수렴집합의 내부점이고 g가 z의 복소 근방에서 F와 일치한다고 하자. 실수 σ≤z에서 g의 z 중심 테일러 급수가 수렴하면 ∫exp(σX)dμ도 유한하다.
+*provenance: ai*
+
+**증명 개요.** z−ε가 수렴집합의 내부점이 되도록 ε>0을 잡는다. t≥0에서 tᵏexp(−εt/2)가 유계이므로 |X|의 다항식에 exp(zX)를 곱한 함수는 적분 가능하다. 조금 더 작은 근방에서도 같은 지배를 얻어 적분 안에서 미분할 수 있다. σ에서의 k번째 테일러 항은 exp(zX)((σ−z)X)ᵏ/k!의 적분이다. 모든 항이 음이 아니므로 단조수렴정리에 의해 그 합은 exp(σX)의 적분이다. 테일러 급수의 합이 유한하므로 이 적분도 유한하다.
+*provenance: ai*
+
+a의 공에서 해석적인 함수가 오른쪽에서 변환과 일치하면 z>a를 a에 가까이 택한다. z 중심의 반지름 절반짜리 공이 원래 공 안에 들도록 하면 같은 논증으로 a 바로 왼쪽의 실수 σ들까지 적분 가능성을 연장한다.
+*provenance: ai*
+
+`New.mem_integrableExpSet_of_summable_taylor` · [grh/src/Lib/Analytic/Landau.lean:47–51](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L47-L51)
+*provenance: ai*
+
+```lean
+lemma mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → ℝ} (hX : Measurable X)
+    (hX_nonpos : ∀ y : ℝ, X y ≤ 0) {z σ : ℝ} (hz : z ∈ interior (integrableExpSet X μ)) {g : ℂ → ℂ}
+    (hg_eq : g =ᶠ[𝓝 (z : ℂ)] complexMGF X μ) (hσ_le : σ ≤ z)
+    (hg : Summable fun k : ℕ ↦ (k ! : ℂ)⁻¹ • (σ - z : ℂ) ^ k • iteratedDeriv k g z) :
+    σ ∈ integrableExpSet X μ
+```
+
+`New.exists_Ioi_subset_integrableExpSet_of_analyticAt` · [grh/src/Lib/Analytic/Landau.lean:160–164](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L160-L164)
+*provenance: ai*
+
+```lean
+lemma exists_Ioi_subset_integrableExpSet_of_analyticAt {μ : Measure ℝ} {X : ℝ → ℝ}
+    (hX : Measurable X) (hX_nonpos : ∀ y : ℝ, X y ≤ 0) {a : ℝ}
+    (ha : Ioi a ⊆ interior (integrableExpSet X μ)) {g : ℂ → ℂ} (hg : AnalyticAt ℂ g a)
+    (hg_eq : ∀ᶠ x : ℝ in 𝓝[>] a, g =ᶠ[𝓝 (x : ℂ)] complexMGF X μ) :
+    ∃ b : ℝ, b < a ∧ Ioi b ⊆ integrableExpSet X μ
+```
+
+**확인 질문.** σ≤z이고 X≤0일 때 적분할 테일러 항을 모두 음이 아니게 하는 부호는 무엇인가? 단조수렴정리를 쓰기 전에 왜 z보다 왼쪽에 있는 내부 수렴점이 필요한가?
+*provenance: ai*
+
+| 판정 · 소유자 | time_minutes · 소유자 |
+|---|---|
+|  |  |
+
+<!-- /step -->
+
+<!-- step G-013-S4 -->
+
+## G-013-S4 · 변환의 유수를 없애는 란다우 논증
+
+노드 [RH.1.1.2](../../skeleton/nodes/RH.1.1.2.json) · appeal-to-input · drafted
+*provenance: ai*
+
+β>0, 실수 가측성, IsPolar의 성장·유리형 연장 조건, 충분히 큰 v에서의 한쪽 상계와 모든 실수 t>β에서의 유수 부호를 사용한다. 마지막 부호 조건의 영역과 복소수 ρ에 대한 결론의 영역을 구별한다.
+*provenance: ai*
+
+**진술.** 실수값 가측함수 E가 v≥0에서 |E(v)|≤C exp v를 만족한다고 하자. Re s>2에서 Φ(s)=∫₀^∞ E(v)exp((1−s)v)dv인 변환이 전 평면에 유리형으로 연장되며, Re s>0의 가능한 극은 단순극이고 정칙점에서는 0으로 둔 유수를 r(s)라 하자. β>0, 충분히 큰 v에서 E(v)≤exp((β−1)v), 모든 실수 t>β에서 Re r(t)≥0이면, 모든 복소수 ρ에서 Re ρ>β일 때 r(ρ)=0이다.
+*provenance: ai*
+
+**증명 개요.** 꼬리에서는 E(v)≤exp((β−1)v)를 쓰고 남은 유계 구간에서는 |E(v)|≤C exp v를 써서 K≥1을 고른다. 그러면 K exp(βv)−exp(v)E(v)가 양의 측도의 밀도이다. 그 exp(−sv) 변환 F는 오른쪽에서 Ψ(s)=K/(s−β)−Φ(s)와 같다. β와 실수 비수렴점들을 합친 집합의 상한을 a라 한다. 충분히 오른쪽에서 수렴하므로 a는 유한하다. 지배 미분과 유리형 함수의 일치 정리를 쓰면 Re s>a에서 F는 해석적이고 제거 가능한 점을 연장한 Ψ와 같다.
+*provenance: ai*
+
+a>β라 하자. t가 오른쪽에서 a로 갈 때 (t−a)F(t)는 음이 아닌 실수이고 극한은 −r(a)이다. 가정 Re r(a)≥0을 더하면 그 극한은 0이다. 가능한 극은 단순극이므로 제거된다. a 근처의 해석적 연장에 앞 단계의 테일러 논증을 적용하면 a의 왼쪽 한 구간에서도 적분 가능하다. 이는 a가 정한 수렴 경계와 모순이므로 a=β이고 Re s>β에서 모든 유수는 0이다.
+*provenance: ai*
+
+`New.IsPolar.landau` · [grh/src/Lib/Analytic/Landau.lean:217–220](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L217-L220)
+*provenance: ai*
+
+```lean
+lemma IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β)
+    (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v))
+    {ρ : ℂ} (hρ : β < ρ.re) :
+    r ρ = 0
+```
+
+**확인 질문.** 왜 하나의 K로 반직선 전체에서 exp(v)E(v)≤K exp(βv)를 만들 수 있는가? 양의 변환의 수렴 경계 a가 β보다 크다면 왜 단순극 후보의 유수는 0이며 무엇이 a의 정의와 모순되는가?
+*provenance: ai*
+
+| 판정 · 소유자 | time_minutes · 소유자 |
+|---|---|
+|  |  |
+
+<!-- /step -->
+
+<!-- step G-013-S5 -->
+
+## G-013-S5 · 닫힌 우반평면의 비소멸
+
+노드 [RH.1.1.3.1](../../skeleton/nodes/RH.1.1.3.1.json) · case-split · drafted
+*provenance: ai*
+
+양의 법 q의 지표 χ를 고정한다. 주지표의 1에서의 극을 제거한 전해석 함수 Eχ와 원래의 L(s,χ)를 구별한다.
+*provenance: ai*
+
+**진술.** 양의 법 q의 디리클레 지표 χ와 Re s≥1인 복소수 s에 대해 χ가 주지표가 아니거나 s≠1이면 L(s,χ)≠0이다. 주지표의 s=1에서는 정칙화 함수 Eχ의 값이 q를 나누는 소수 p에 대한 (1−1/p)의 유한곱이어서 역시 0이 아니다. 따라서 Eχ는 닫힌 오른쪽 반평면 전체에서 비소멸이다.
+*provenance: ai*
+
+**증명 개요.** χ가 주지표가 아니거나 s≠1일 때 Re s≥1에서의 L(s,χ) 비소멸에 고정된 Mathlib 정리를 쓴다. 그 정리는 경계 Re s=1도 포함하며, 열린 반평면에서는 수렴하는 L 급수의 비소멸을 쓴다. 주지표의 s=1에서 정칙화한 값은 q의 서로 다른 소인수 p에 대한 (1−1/p)의 곱이다. 각 p≥2에서 인수가 양수이고 q=1의 빈 곱은 1이다. s≠1에서는 s−1을 곱해도 비소멸이 보존된다.
+*provenance: ai*
+
+`New.entireL_ne_zero` · [grh/src/Lib/Analytic/EntireLFunction.lean:131](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L131)
+*provenance: ai*
+
+```lean
+lemma entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0
+```
+
+**확인 질문.** Re s=1에서 정칙화 함수의 값을 따로 계산해야 하는 (χ,s)는 무엇인가? 법이 1일 때도 그 값이 0이 아닌 이유는 무엇인가?
+*provenance: ai*
+
+| 판정 · 소유자 | time_minutes · 소유자 |
+|---|---|
+|  |  |
+
+<!-- /step -->
+
+<!-- step G-013-S6 -->
+
+## G-013-S6 · 유수의 부호와 소멸에서 영점 차수 읽기
+
+노드 [RH.1.1.3](../../skeleton/nodes/RH.1.1.3.json) · computation · drafted
+*provenance: ai*
+
+부호를 구할 때는 실수 반직선 전체, 결론에는 후보점 ρ에서 꼬인 지표들의 비소멸이 필요하다. 1에서는 변환의 제거 가능한 값을 쓴다.
+*provenance: ai*
+
+**진술.** β>1/2, q>0을 고정하고 법 q의 χ마다 Eχ의 s에서의 영점 차수를 mχ(s), 그 합을 n(s)라 하자. Eχ는 주지표일 때 (s−1)L(s,χ)의 해석적 연장이고 그 밖에는 L(s,χ)이다. 꼬인 지표들의 차수가 모두 0인 s≠0,1에서 변환의 유수는 n(s)/[φ(q)s(1−s)]이다. 모든 실수 t>β에서 꼬임이 비소멸이면 그 반직선에서 유수의 실수부는 음이 아니다. Re ρ>β, ρ≠1에서 꼬임들이 비소멸이고 유수가 0이면 모든 Eχ(ρ)가 0이 아니다. 1의 유수는 특이점 제거로 0이다.
+*provenance: ai*
+
+**증명 개요.** 앞 단계로 모든 Eχ가 Re s≥1에서 0이 아니므로 항등적으로 0인 경우도 없다. ρ 근방에서 Eχ는 (s−ρ)ᵐ과 0이 아닌 해석적 인자의 곱으로 쓸 수 있고, m은 음이 아닌 정수이다. 꼬인 지표가 모두 비소멸이면 분자는 원래 지표 차수들의 합 n(t)이다. β<t<1에서는 φ(q)t(1−t)>0이고, t>1에서는 분자가 0이다. t=1에서는 변환의 특이점이 제거되어 유수가 0이다. 이제 Re ρ>β>1/2, ρ≠1이면 분모 φ(q)ρ(1−ρ)가 0이 아니다. 유수가 0이면 n(ρ)=0이므로 각 m도 0이며, 국소 인수분해에서 Eχ(ρ)≠0을 얻는다.
+*provenance: ai*
+
+`New.analyticOrderNatAt_entireL_eq_zero_iff` · [grh/src/Lib/Analytic/EntireLFunction.lean:172–173](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L172-L173)
+*provenance: ai*
+
+```lean
+lemma analyticOrderNatAt_entireL_eq_zero_iff (s : ℂ) :
+    analyticOrderNatAt (entireL χ) s = 0 ↔ entireL χ s ≠ 0
+```
+
+`New.LFunction_ne_zero_of_primeRemainder_le` · [grh/src/New/Reduction/Zeros/Criterion.lean:37–42](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L42)
+*provenance: ai*
 
 ```lean
 theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}
@@ -106,156 +241,59 @@ theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (h
     (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →
       ∀ᶠ x : ℝ in atTop, primeRemainder d q₀ x ≤ x ^ (β - 1))
     (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β < ρ.re) :
-    ψ.LFunction ρ ≠ 0 := by
+    ψ.LFunction ρ ≠ 0
 ```
+
+**확인 질문.** 실수 t>β에서 1 미만, 1, 1 초과의 세 경우에 유수 부호를 각각 점검할 수 있는가? 꼬인 차수가 모두 0인 복소점 ρ≠1에서는 유수가 0이라는 사실이 왜 각 원래 지표의 영점 차수를 모두 0으로 만드는가?
+*provenance: ai*
+
+| 판정 · 소유자 | time_minutes · 소유자 |
+|---|---|
+|  |  |
 
 <!-- /step -->
 
-<!-- step G-002-S4 -->
+<!-- step G-013-S7 -->
 
-### G-002-S4 · 한 소수로 모든 문자를 동시에 비틀기
+## G-013-S7 · 한쪽 소수합 경계와 비소멸
 
-*appeal-to-input* · $\mathbb Z/q_0\mathbb Z$에서 나머지가 같으면 두 자연수는 법 $q_0$로 합동이다. $8\mid q_0$이므로 이 합동류에 속하는 소수들은 모두 법 8로 7이고 $q_0$와 서로소이다. 비틀기에 관한 입력을 $H=|\Im\rho|$로 적용하면, $\Re s\ge\beta$, $|\Im s|\le H$ 전체에서 모든 문자의 비튼 정칙함수를 동시에 영이 아니게 하는 소수 $d$ 하나를 얻는다.
+노드 [RH.1.1](../../skeleton/nodes/RH.1.1.json) · assembly · drafted
+*provenance: ai*
 
-**확인 질문.** 서로소 조건이 가역원 조건을 주는가? $\exists d$의 위치를 두 전칭 양화사와 비교하고 경계를 포함하는 두 부등호를 확인하라.
+β>1/2, 8의 양의 배수 q와 조건에 맞는 d₀를 고정한다. 각 소수 d≡d₀ (mod q)에 대해 실수 가중 나머지 R_d(x)가 충분히 큰 x에서 상계 x^(β−1)를 만족한다고 가정하며 그 문턱은 d마다 다를 수 있다. 결론의 범위는 이 법의 모든 지표와 Re ρ>β, ρ≠1인 점들이다.
+*provenance: ai*
 
-[Criterion.lean:47–56](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L47-L56)
+**진술.** β>1/2, 8의 양의 배수 q, q와 서로소이고 d₀≡7 (mod 8)인 자연수 d₀를 고정한다. 소수 d≡d₀ (mod q)에 대해 λ(n)은 n≡1 (mod q)에서 Λ(n)(1−(n/d)), 그 밖에서 0이다. φ(q)는 오일러 피 함수, Λ는 폰 망골트 함수, (·/d)는 르장드르 기호이다. Eχ는 주지표일 때 (s−1)L(s,χ)를 1까지 연장한 함수, 그 밖에는 L(s,χ)이고, χ*=χ(·/d)이다. 법 q의 지표 전체에 대해 G(s)=[Σχ(E′_{χ*}/E_{χ*}−E′χ/Eχ)(s)−1]/φ(q), c=Re G(1)라 쓴다. x>0에서 R_d(x)=Σ_{1≤n≤x}λ(n)(1/n−1/x)−log(x)/φ(q)−c이다. 모든 해당 소수 d에 대해 실수 문턱 X(d)가 있어 x≥X(d)이면 R_d(x)≤x^(β−1)이라 하자. 그러면 모든 법 q의 지표 ψ와 모든 ρ≠1, Re ρ>β에서 L(ρ,ψ)≠0이다.
+*provenance: ai*
+
+**증명 개요.** ψ와 ρ를 고정하고 H=|Im ρ|로 잡는다. 앞의 공통 소수 정리로 지정된 류에서 d를 하나 고르면 그 꼬임은 ρ와 모든 실수 t>β에서 모든 지표에 대해 비소멸이다. 합동식으로 d≡7 (mod 8), gcd(d,q)=1을 얻는다. RH.1.2의 변환에서 가능한 극은 단순극이고 명시적 유수 식이 있다. 지금 고른 점들에서는 꼬인 차수가 모두 0이므로 유수는 원래 차수의 합을 φ(q)s(1−s)로 나눈 값이다. 1에서는 제거 가능성을 쓴다.
+*provenance: ai*
+
+RH.1.1.3에서 실수 반직선의 유수 부호를 얻는다. 고른 d에 대한 상계에 x=exp v를 대입하고 란다우 정리를 적용하면 ρ의 유수가 0이다. 다시 차수 합의 논증으로 Eψ(ρ)≠0을 얻는다. 주지표일 때는 ρ−1≠0을 써서 원래 L 함수의 비소멸을 얻는다.
+*provenance: ai*
+
+`New.LFunction_ne_zero_of_primeRemainder_le` · [grh/src/New/Reduction/Zeros/Criterion.lean:37–42](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L42)
+*provenance: ai*
 
 ```lean
-  have h_mod (d : Primes) (hd : ((d : ℕ) : ZMod q₀) = d₀) : (d : ℕ) ≡ d₀ [MOD q₀] :=
-    (ZMod.natCast_eq_natCast_iff d d₀ q₀).1 hd
-  have h_class (d : Primes) (hd : ((d : ℕ) : ZMod q₀) = d₀) : (d : ℕ) % 8 = 7 ∧ q₀.Coprime d := by
-    have h_mod_eight : (d : ℕ) % 8 = d₀ % 8 := (h_mod d hd).of_dvd hq₀
-    exact ⟨h_mod_eight.trans hd₀_mod, Coprime.symm ((h_mod d hd).gcd_eq.trans hd₀_cop)⟩
-  obtain ⟨d, hd, h_twist⟩ : ∃ d : Primes, ((d : ℕ) : ZMod q₀) = d₀ ∧
-      ∀ (χ : DirichletCharacter ℂ q₀) (s : ℂ),
-        β ≤ re s → |im s| ≤ |ρ.im| → entireL (quadTwist χ d) s ≠ 0 :=
-    exists_entireL_quadTwist_ne_zero |ρ.im| hβ ((ZMod.isUnit_iff_coprime d₀ q₀).2 hd₀_cop) h_class
-  obtain ⟨hd_mod, hd_cop⟩ := h_class d hd
+theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}
+    (hd₀_mod : d₀ % 8 = 7) (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)
+    (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →
+      ∀ᶠ x : ℝ in atTop, primeRemainder d q₀ x ≤ x ^ (β - 1))
+    (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β < ρ.re) :
+    ψ.LFunction ρ ≠ 0
 ```
 
-**근거.** [QuadraticTwist.lean:796–800](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L796-L800)
+**확인 질문.** ψ와 ρ를 고정하고 H=|Im ρ|로 놓자. d를 고르는 단계와 그 d의 문턱 X(d)를 사용하는 단계의 순서는 어떠한가? 8∣q, d₀≡7 (mod 8), gcd(d₀,q)=1이 선택에 충분한 이유와 ρ≠1이 쓰이는 곳은 어디인가?
+*provenance: ai*
+
+| 판정 · 소유자 | time_minutes · 소유자 |
+|---|---|
+|  |  |
 
 <!-- /step -->
 
-<!-- step G-002-S5 -->
+## 판정의 범위
 
-### G-002-S5 · 띠 안에서 유수의 식 정리
-
-*computation* · 법 $q_0$의 모든 문자의 원래 정칙함수에 대해 자연숫값 영점 차수를 더한 값을 $n(s)$라 두자. 정해진 높이 범위 안에서 $\Re s>\beta$이면 비튼 함수가 영이 아니므로 차수가 모두 0이다. 유수 공식에 대입하면 $r(s)=n(s)/(\varphi(q_0)s(1-s))$가 남는다. 이 정리에는 허수부의 범위가 쓰인다.
-
-**확인 질문.** 실수부에 대한 엄격한 부등호로 비틀기 입력의 약한 부등호를 얻을 수 있는가? 유수 공식에서 차를 취하는 순서와 $n$의 정의를 비교하라.
-
-[Criterion.lean:57–64](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L57-L64)
-
-```lean
-  let n (s : ℂ) : ℕ := ∑ χ : DirichletCharacter ℂ q₀, analyticOrderNatAt (entireL χ) s
-  obtain ⟨r, h_polar, hr⟩ : ∃ r : ℂ → ℂ, IsPolar (fun v : ℝ ↦ primeRemainder d q₀ v.exp) r ∧
-      ∀ s : ℂ, β < s.re → |s.im| ≤ |ρ.im| → r s = n s / φ q₀ / (s * (1 - s)) := by
-    refine ⟨_, isPolar_primeRemainder hd_mod hd_cop, fun s h_re h_im ↦ ?_⟩
-    have h_twist_order (χ : DirichletCharacter ℂ q₀) :
-        analyticOrderNatAt (entireL (quadTwist χ d)) s = 0 :=
-      (analyticOrderNatAt_entireL_eq_zero_iff (quadTwist χ d) s).2 (h_twist χ s h_re.le h_im)
-    simp [n, h_twist_order]
-```
-
-**근거.** [EntireLFunction.lean:172–175](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L172-L175)
-
-<!-- /step -->
-
-<!-- step G-002-S6 -->
-
-### G-002-S6 · 실수축에서 유수의 부호
-
-*case-split* · 실수 $x>\beta$에서는 허수부가 0이다. $x\le1$이면 $x$와 $1-x$가 모두 음이 아니며 분자는 자연수의 합이다. $x\ge1$이면 `New.entireL_ne_zero`에 따라 모든 차수가 0이므로 $r(x)=0$이다. $x=1$에서 Lean의 나눗셈 정의에 따른 몫은 0이다.
-
-**확인 질문.** 첫 분기에서 $x=1$일 때 음이 아님만으로 충분한 이유는 무엇인가? $x>1$에서는 두 번째 분기가 음수인 분모의 부호 문제를 어떻게 처리하는가?
-
-[Criterion.lean:65–74](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L65-L74)
-
-```lean
-  -- `x (1 - x) ≥ 0` for `0 ≤ x ≤ 1`, and there is no zero at `x ≥ 1`.
-  have h_nonneg (x : ℝ) (hx : β < x) : 0 ≤ (r x).re := by
-    have h_real : r x = (n x / φ q₀ / (x * (1 - x)) : ℝ) := by simpa using hr x hx (by simp)
-    rw [h_real, ofReal_re]
-    obtain hx_le | hx_ge : x ≤ 1 ∨ 1 ≤ x := le_total x 1
-    · have h_denom : 0 ≤ x * (1 - x) := mul_nonneg (by linarith) (sub_nonneg.2 hx_le)
-      positivity
-    · have hn : n x = 0 := Finset.sum_eq_zero fun χ _ ↦
-        (analyticOrderNatAt_entireL_eq_zero_iff χ x).2 (entireL_ne_zero χ hx_ge)
-      simp [hn]
-```
-
-**근거.** [EntireLFunction.lean:130–138](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L130-L138)
-
-<!-- /step -->
-
-<!-- step G-002-S7 -->
-
-### G-002-S7 · 단측 Landau 보조정리 적용
-
-*appeal-to-input* · $x=e^v$로 둔다. $v\to+\infty$에서 선택한 $d$의 가정은 충분히 큰 $v$에 대해 $E(v)\le e^{(\beta-1)v}$를 준다. $\beta>0$이므로 유수에 대한 입력, 실수축의 부호, 방금 얻은 상계를 `New.IsPolar.landau`에 적용하여 $r(\rho)=0$을 얻는다.
-
-**확인 질문.** `h_polar.landau` 다음의 인자 네 개를 보조정리의 가정에 하나씩 대응시켜라. $\Re\rho>\beta$라는 엄격한 부등호는 어디에서 쓰이는가?
-
-[Criterion.lean:75–78](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L75-L78)
-
-```lean
-  have h_exp : ∀ᶠ v : ℝ in atTop, primeRemainder d q₀ v.exp ≤ Real.exp ((β - 1) * v) := by
-    filter_upwards [tendsto_exp_atTop.eventually (h_bound d (h_mod d hd))] with v hv
-    rwa [mul_comm, exp_mul]
-  have h_landau : r ρ = 0 := h_polar.landau (by linarith) h_nonneg h_exp hρ_re
-```
-
-**근거.** [Landau.lean:217–220](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L217-L220)
-
-<!-- /step -->
-
-<!-- step G-002-S8 -->
-
-### G-002-S8 · 차수의 합에서 주어진 문자로
-
-*assembly* · $|\Im\rho|$가 허용된 높이의 경계값이므로 $\rho$에서도 유수 공식을 쓸 수 있다. $q_0>0$, $\Re\rho>\beta>0$, $\rho\ne1$이므로 분모의 각 인자는 0이 아니다. 자연수인 영점 차수들의 합이 0이면 $\psi$의 차수도 0이다. 차수에 관한 보조정리로부터 $\mathrm{entireL}(\psi)(\rho)\ne0$을 얻는다.
-
-**확인 질문.** `le_rfl`은 높이 조건을 어떻게 충족하는가? 합의 각 항이 부호를 갖는 정수여도 개별 항의 소멸을 유도할 수 있는가?
-
-[Criterion.lean:79–84](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L79-L84)
-
-```lean
-  have hρ_ne_zero : ρ ≠ 0 := ne_zero_of_re_pos (by linarith)
-  rw [hr ρ hρ_re le_rfl] at h_landau
-  have h_count : n ρ = 0 := by
-    simpa [hρ_ne_zero, sub_ne_zero.2 hρ_ne.symm, NeZero.ne] using h_landau
-  have h_entire : entireL ψ ρ ≠ 0 := (analyticOrderNatAt_entireL_eq_zero_iff ψ ρ).1
-    (Finset.sum_eq_zero_iff.1 h_count ψ (Finset.mem_univ ψ))
-```
-
-**근거.** [EntireLFunction.lean:172–175](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L172-L175)
-
-<!-- /step -->
-
-<!-- step G-002-S9 -->
-
-### G-002-S9 · 주문자의 극을 제거한 함수에서 원래 함수로
-
-*case-split* · `New.entireL`의 정의를 편다. $\psi=1$이면 $\rho\ne1$이므로 $1$에서 바꾼 값은 영향을 주지 않는다. 이 점에서 함수값은 $(\rho-1)L(\rho,\psi)$이다. 곱이 0이 아니므로 두 번째 인자도 0이 아니다. $\psi\ne1$이면 정칙함수의 값이 곧 $L(\rho,\psi)$이다.
-
-**확인 질문.** $\rho\ne1$은 어느 식을 고쳐 쓰는 데 필요한가? 주문자 분기의 결론과 `exact h_entire`로 끝나는 분기의 결론을 대조하라.
-
-[Criterion.lean:85–91](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L85-L91)
-
-```lean
-  -- Away from `s = 1`, `entireL ψ` is `L(s, ψ)` or `(s - 1) L(s, ψ)`.
-  rw [entireL] at h_entire
-  split_ifs at h_entire with hψ
-  · subst hψ
-    rw [DirichletCharacter.LFunctionTrivChar₁, Function.update_of_ne hρ_ne] at h_entire
-    exact right_ne_zero_of_mul h_entire
-  · exact h_entire
-```
-
-<!-- /step -->
-
-## 이 패킷에서 확인할 수 있는 범위
-
-긍정적 판정이 내려진다면, 명시된 상계와 해석적 입력으로부터 주어진 $\rho$에서의 비소멸을 얻는 조건부 추론이 그 범위이다. 상계를 만드는 증명, 가져다 쓴 각 해석적 결과의 증명, `New.grh`에서 임의의 법으로 돌아가는 추론은 별도로 읽는다. 각 단계에 대한 본인의 판정은 [소유자 양식](VERDICTS.md)에 적는다.
+각 긍정 판정은 해당 단계의 진술·논증과 지정된 G 선언 사이의 대응에 한정된다. 입력 정리의 증명과 다른 노드의 판정은 별도로 기록한다. 소유자는 M1 통과 후 [판정 양식](VERDICTS.md)에 판정과 실제 읽은 시간을 적는다.
+*provenance: ai*

@@ -4,12 +4,21 @@ Gunhee Cho plans to read one packet personally each week from 30 November 2026. 
 
 <!-- weekly:index:start -->
 
-| Week (US Central) | Status | Packet | Print | Owner’s form | Machine | Weekly log | Weekly report |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-W49 · 11-30–12-06 | draft | [What exactly do the five theorems say?](2026-W49/PACKET.md) | [PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.md) | — |
-| 2026-W50 · 12-07–12-13 | draft | [A one-sided criterion for a zero-free half-plane](2026-W50/PACKET.md) | [PDF](2026-W50/packet.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
+| Week (US Central) | Status | Packet unit → map topics | Packet | Print | Owner’s form | Machine | Weekly log | Weekly report |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-W49 · 11-30–12-06 | draft | [G-001](../targets/G/MAP.md#g-001) | [What exactly do the five theorems say?](2026-W49/PACKET.md) | [EN PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.md) | — |
+| 2026-W50 · 12-07–12-13 | draft | G-013 → [G-002](../targets/G/MAP.md#g-002) | [From a one-sided prime bound to nonvanishing](2026-W50/PACKET.md) | [EN PDF](2026-W50/packet.pdf) · [KO PDF](2026-W50/packet.ko.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
+| 2026-W51 · 12-14–12-20 | draft | G-014 → [G-003](../targets/G/MAP.md#g-003), [G-004](../targets/G/MAP.md#g-004) | [The transform of the prime error and a pointwise cutoff estimate](2026-W51/PACKET.md) | [EN PDF](2026-W51/packet.pdf) · [KO PDF](2026-W51/packet.ko.pdf) | [2026-W51](2026-W51/VERDICTS.md) | [M0/M1/M2](2026-W51/MACHINE.md) | — | — |
+| 2026-W52 · 12-21–12-27 | draft | G-015 → [G-005](../targets/G/MAP.md#g-005), [G-008](../targets/G/MAP.md#g-008), [G-001](../targets/G/MAP.md#g-001) | [Real cutoffs, character induction and reflection](2026-W52/PACKET.md) | [EN PDF](2026-W52/packet.pdf) · [KO PDF](2026-W52/packet.ko.pdf) | [2026-W52](2026-W52/VERDICTS.md) | [M0/M1/M2](2026-W52/MACHINE.md) | — | — |
+| 2026-W53 · 12-28–01-03 | draft | G-016 → [G-006](../targets/G/MAP.md#g-006), [G-009](../targets/G/MAP.md#g-009), [G-010](../targets/G/MAP.md#g-010), [G-012](../targets/G/MAP.md#g-012) | [The main inequality for an admissible datum](2026-W53/PACKET.md) | [EN PDF](2026-W53/packet.pdf) · [KO PDF](2026-W53/packet.ko.pdf) | [2026-W53](2026-W53/VERDICTS.md) | [M0/M1/M2](2026-W53/MACHINE.md) | — | — |
 
 <!-- weekly:index:end -->
+
+## Reading the earlier W50 edition
+
+*provenance: ai*
+
+The W50 criterion packet now has unit G-013. The first W50 packet (G-002) is preserved at atlas commit `7725d493d7046052b2f4e2ee22c6cc022a260b42`. Read the archived English packet from the atlas root with `git show 7725d49:weekly/2026-W50/PACKET.md`, or list its files with `git ls-tree --name-only 7725d49:weekly/2026-W50`. The table links to the current edition for each week. Its packet-unit IDs identify the owner forms; the linked map topics locate the mathematics.
 
 ## From draft to report
 
@@ -39,6 +48,8 @@ Run `python scripts/record_verdicts.py YYYY-Www --owner-commit FULL_SHA` for a c
 
 ## Building a packet PDF
 
-From the atlas root, run `python scripts/packet_pdf.py 2026-W49` with the desired week. Building uses XeLaTeX from full TeX Live and Python with `mistune>=2,<3`. The PDF is typeset directly from the English Markdown. The build records the SHA-256 digests of both files in `packet.sha256` and embeds the English source digest in the PDF's subject. Run `python scripts/packet_pdf.py --check` to check all published file pairs using the Python standard library.
+*provenance: ai*
+
+From the atlas root, run `python scripts/packet_pdf.py 2026-W50` with the desired week. The skeleton-based weeks produce `packet.pdf` from `PACKET.md` and `packet.ko.pdf` from `PACKET.ko.md`. W49 retains its English print edition. New editions embed their exact source Markdown. Rebuilding them uses Mistune 2, ReportLab, pypdf and the fonts used by the reading PDF renderer. W49 uses its original XeLaTeX renderer. Run `python scripts/packet_pdf.py --check` to verify the source and PDF hashes for every week without rebuilding the documents.
 
 [Licenses, source notices and Mathlib authors](../targets/G/third_party/README.md)

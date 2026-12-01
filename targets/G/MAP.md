@@ -17,7 +17,7 @@ Read from the five public statements toward their inputs. The labels G-001 throu
 
 ### G-002
 
-**One-sided criterion.** [W50 packet](../../weekly/2026-W50/PACKET.md). Take β > 1/2, a positive multiple q₀ of 8, and a class d₀ coprime to q₀ with d₀ ≡ 7 modulo 8. A one-sided bound for every prime in that class excludes a zero at ρ ≠ 1 with Re ρ > β for each character modulo q₀. The pole calculation for the transform enters from G-003.
+**One-sided criterion.** [W50 judging packet G-013](../../weekly/2026-W50/PACKET.md). Take β > 1/2, a positive multiple q₀ of 8, and a class d₀ coprime to q₀ with d₀ ≡ 7 modulo 8. A one-sided bound for every prime in that class excludes a zero at ρ ≠ 1 with Re ρ > β for each character modulo q₀. The pole calculation for the transform enters from G-003.
 
 | Lean declaration | Pinned source range | Code lines in range |
 |---|---|---:|

@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "week": "2026-W53",
+  "import_module": "Main",
+  "declarations": [
+    {
+      "reason": "G-016-S1, G-016-S5, G-016-S7, G-016-S3, G-016-S4, G-016-S6 · G declaration cited in this reading step.",
+      "names": [
+        "New.star_inequality"
+      ],
+      "module": "New.Reduction.MainInequality"
+    },
+    {
+      "reason": "G-016-S2 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.totalRemainder_eq"
+      ],
+      "module": "New.Reduction.PrimeSums"
+    },
+    {
+      "reason": "G-016-S2 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.card_aPlaces_mul_mainPrimeSum"
+      ],
+      "module": "New.Reduction.PrimeSums"
+    },
+    {
+      "reason": "G-016-S3 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.span_short_integralRamified_eq_top"
+      ],
+      "module": "New.Reduction.ShortAndEnough"
+    },
+    {
+      "reason": "G-016-S3 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.indexLe_normalizedPoincare"
+      ],
+      "module": "New.Reduction.ShortAndEnough"
+    },
+    {
+      "reason": "G-016-S4 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.enough_forms"
+      ],
+      "module": "New.Reduction.ShortAndEnough"
+    },
+    {
+      "reason": "G-016-S6 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.integral_forms_long"
+      ],
+      "module": "New.Determinant.Twist.LongForms"
+    },
+    {
+      "reason": "G-016-S1 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.totalRemainder"
+      ],
+      "module": "New.Reduction.PrimeSums"
+    },
+    {
+      "reason": "G-016-S2 · G declaration cited in this reading step.",
+      "names": [
+        "New.Data.sum_aPlaces_primeSum"
+      ],
+      "module": "New.Reduction.PrimeSums"
+    },
+    {
+      "reason": "G-016-S4 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Algebra.Module.Submodule.Range",
+      "names": [
+        "LinearMap.range"
+      ]
+    },
+    {
+      "reason": "G-016-S3 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Analysis.Complex.Exponential",
+      "names": [
+        "Real.exp"
+      ]
+    },
+    {
+      "reason": "G-016-S4 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "names": [
+        "Real.log"
+      ]
+    },
+    {
+      "reason": "G-016-S3, G-016-S4 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "names": [
+        "Complex"
+      ]
+    },
+    {
+      "reason": "G-016-S2 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "names": [
+        "Complex.re"
+      ]
+    },
+    {
+      "reason": "G-016-S3, G-016-S4 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Data.Finset.Defs",
+      "names": [
+        "Finset"
+      ]
+    },
+    {
+      "reason": "G-016-S2 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Data.Nat.Totient",
+      "names": [
+        "Nat.totient"
+      ]
+    },
+    {
+      "reason": "G-016-S3, G-016-S4 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "names": [
+        "Module.finrank"
+      ]
+    },
+    {
+      "reason": "G-016-S3 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.LinearAlgebra.Span.Defs",
+      "names": [
+        "Submodule.span"
+      ]
+    }
+  ],
+  "additional_inputs": [
+    {
+      "reason": "G-016-S1, G-016-S3, G-016-S4, G-016-S5, G-016-S6, G-016-S7 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data",
+        "New.Data.b",
+        "New.Data.chosenGL",
+        "New.Data.errorUnit",
+        "New.Data.f",
+        "New.Data.integralRamified",
+        "New.Data.logB",
+        "New.Data.m",
+        "New.Data.mainAmount",
+        "New.Data.mainAmount_nonneg",
+        "New.Data.normSqAt_targetLattice",
+        "New.Data.normalizedPoincare",
+        "New.Data.ramifiedSourceForms",
+        "New.Data.targetDim",
+        "New.Data.targetForms",
+        "New.Data.targetLattice",
+        "New.Data.Θ",
+        "New.Parameters",
+        "New.TwistedLattice.covolumeLe_of_normSqAt_le",
+        "only"
+      ]
+    },
+    {
+      "reason": "G-016-S3 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.E",
+        "New.Data.IsChainDatum",
+        "New.Data.MFoldTwist.toTwist",
+        "New.Data.TameChar.one",
+        "New.Data.Translations",
+        "New.Data.Y",
+        "New.Data.compositeLift",
+        "New.Data.exists_lowerChain_poincare_eq",
+        "New.Data.gain",
+        "New.Data.indexLe_of_mem_image_normalizedPoincare",
+        "New.Data.log_invGainFactor_le",
+        "New.Data.lowerChain",
+        "New.Data.normSqAt_goodProjTranslate_le",
+        "New.Data.normSqAt_normalizedPoincare",
+        "New.Data.poincare",
+        "New.Data.projectedPoincare",
+        "New.Data.scaledInclusion",
+        "New.Data.smallNonsplitPrimes",
+        "New.Data.span_isShort_ramifiedSourceForms_eq_top",
+        "New.Data.weylNormSq_compositeLift_le",
+        "New.Gf",
+        "New.LevelPlaces.LevelForm.normSqAt",
+        "New.PadicPlace",
+        "New.PrimePadicIso.place",
+        "New.PrimePadicIso.prime",
+        "New.TwistedLattice.IndexLe",
+        "New.TwistedLattice.indexLe_card_mul",
+        "New.weylNormSq"
+      ]
+    },
+    {
+      "reason": "G-016-S1, G-016-S2, G-016-S3, G-016-S4, G-016-S5, G-016-S6, G-016-S7 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.HasLogBound.pos",
+        "New.Data.a",
+        "New.Data.le_of_hasLogBound"
+      ]
+    },
+    {
+      "reason": "G-016-S6 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.IsAuxiliaryForm",
+        "New.Data.IsAuxiliaryForm.normSqAt_lift_le",
+        "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+        "New.Data.exists_span_isAuxiliaryForm_eq_top",
+        "New.Data.heightLe_chainDeterminant_one_div",
+        "New.Data.injective_lift_targetLattice",
+        "New.Data.mul_completion_cost_le",
+        "New.Data.t",
+        "New.Data.volume_targetLattice",
+        "New.HeightLe",
+        "New.LevelPlaces.LevelForm.integralForms",
+        "New.PrimePadicIso",
+        "New.TwistedLattice.covolume_add_index_nonneg",
+        "New.exists_extend_basis_of_span_eq_top"
+      ]
+    },
+    {
+      "reason": "G-016-S3, G-016-S6 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.MFoldTwist"
+      ]
+    },
+    {
+      "reason": "G-016-S1, G-016-S2 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.aPlaces",
+        "New.Data.mainPrimeSum",
+        "New.Data.primeSum"
+      ]
+    },
+    {
+      "reason": "G-016-S2 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.bPlaces",
+        "New.Data.f_eq_card_aPlaces_mul",
+        "New.Data.logX",
+        "New.Data.logX₁",
+        "New.Data.sum_aPlaces_lambdaKResidueClass_mul_posPart",
+        "New.Data.sum_log_weight",
+        "New.Parameters.d",
+        "New.Parameters.q₀",
+        "New.logDerivMean",
+        "New.primeRemainder",
+        "New.sum_lambdaKResidueClass_mul_posPart"
+      ]
+    },
+    {
+      "reason": "G-016-S4 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.exists_le_finrank_iSup_range_normalizedPoincare",
+        "New.Data.targetDim_pos"
+      ]
+    },
+    {
+      "reason": "G-016-S2, G-016-S3 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.x"
+      ]
+    },
+    {
+      "reason": "G-016-S2, G-016-S6 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.x₁"
+      ]
+    }
+  ],
+  "routine_modules": {
+    "Init": "Kernel primitives, logical elimination, arithmetic, coercions and compiler-generated terms from Lean Init.",
+    "Std": "Standard-library implementations and instances used in elaborated arithmetic and finite constructions.",
+    "Lean": "Lean proof-producing elaboration and decision procedures; project declarations in their output are checked separately.",
+    "Batteries": "Pinned supporting library for tactics, data types and instances used by Mathlib."
+  },
+  "packet_statements": [
+    "New.star_inequality",
+    "New.Data.totalRemainder_eq",
+    "New.Data.card_aPlaces_mul_mainPrimeSum",
+    "New.Data.span_short_integralRamified_eq_top",
+    "New.Data.indexLe_normalizedPoincare",
+    "New.Data.enough_forms",
+    "New.Data.integral_forms_long",
+    "New.Data.totalRemainder",
+    "New.Data.sum_aPlaces_primeSum"
+  ]
+}

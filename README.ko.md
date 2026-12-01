@@ -6,7 +6,7 @@
 
 ## 이번 주 · 2026-W49
 
-[이번 주 패킷 · draft](weekly/2026-W49/PACKET.ko.md) · [세 트랙](docs/plan/THREE_TRACKS.ko.md) · [블루프린트](site/blueprint/index.ko.html) · [10년 검증 가능성](docs/feasibility/FEASIBILITY.ko.md) · [관문별 결과](progress/GATES.md) · [주간 기록](weekly/2026-W49/LOG.ko.md)
+[이번 주 패킷 · draft](weekly/2026-W49/PACKET.ko.md) · [주별 패킷과 PDF](weekly/README.ko.md) · [세 트랙](docs/plan/THREE_TRACKS.ko.md) · [블루프린트](site/blueprint/index.ko.html) · [10년 검증 가능성](docs/feasibility/FEASIBILITY.ko.md) · [관문별 결과](progress/GATES.md) · [주간 기록](weekly/2026-W49/LOG.ko.md)
 
 [논문 II 초안](papers/II/paper_II.pdf) · [한국어 요약](papers/II/summary.ko.md) · [Reduction 줄별 범위](skeleton/evidence/reduction_coverage.md) · [루빈스타인 해설과의 차이](skeleton/evidence/rubinstein_divergences.md) · [Lib 문헌 대조표](progress/lib_matching.md)
 
@@ -23,6 +23,9 @@
 | G-compact | 72fead10 · 794파일 · 물리 112,827줄 · 코드 76,149줄 |
 | 2026-W49 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
 | 2026-W50 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W51 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W52 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W53 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
 
 <!-- weekly:indicators:end -->
 
@@ -32,7 +35,7 @@
 
 2026년 11월 30일부터 Gunhee Cho가 매주 대상 G의 읽기용 판 `grh/`에서 한 패킷씩 직접 검증할 계획이다. 패킷과 판정 기록지를 주별로 두고, 읽기를 마친 뒤 진행 상황을 한국어와 영어로 공개한다.
 
-지금까지 패킷에 수록한 23단계 중 소유자가 확인한 단계는 **0개**다. 확인된 단계가 인용한 G의 Lean 원문은 중복을 제외하고 0줄이다. 모든 단계가 확인된 단위는 0개, 열린 쟁점은 0건이다.
+지금까지 패킷에 수록한 42단계 중 소유자가 확인한 단계는 **0개**다. 확인된 단계가 인용한 G의 Lean 원문은 중복을 제외하고 0줄이다. 모든 단계가 확인된 단위는 0개, 열린 쟁점은 0건이다.
 
 아래 기존 아틀라스와 v0.1.0 논문·블루프린트 PDF는 역사 자료인 대상 O를 다룬다. [주별 패킷과 기록](weekly/README.ko.md) · [G의 환원 단계 지도](targets/G/MAP.md) · [두 판본](targets/README.md)
 

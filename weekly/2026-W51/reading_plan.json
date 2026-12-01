@@ -1,0 +1,271 @@
+{
+  "week": "2026-W51",
+  "unit": "G-014",
+  "target_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "skeleton_commit": "7725d493d7046052b2f4e2ee22c6cc022a260b42",
+  "title_en": "The transform of the prime error and a pointwise cutoff estimate",
+  "title_ko": "소수 오차의 변환과 절단점의 점별 추정",
+  "scope_en": "RH.1 uses two properties of the same normalized prime remainder. RH.1.2 identifies the transform and its residues for the criterion; RH.1.3 obtains a pointwise estimate at the second cutoff for the one-sided bound.",
+  "scope_ko": "RH.1은 정규화된 소수 나머지의 두 성질을 이용한다. RH.1.2는 판정법에 투입할 변환과 유수를 구하고 RH.1.3은 한쪽 경계 논증에서 쓸 두 번째 절단점에서의 점별 추정을 준다.",
+  "inputs_en": "Character orthogonality on the units modulo q selects the congruence class. The logarithmic derivative turns a Dirichlet L-series into a von Mangoldt-weighted series in its half-plane of absolute convergence. The local zero-free and Tauberian estimates are project library inputs; compare their domains in the steps. [Prime error](../../skeleton/nodes/RH.1.2.json) · [Pointwise estimate](../../skeleton/nodes/RH.1.3.json)",
+  "inputs_ko": "법 q의 가역원에서 문자 직교성을 써서 합동류를 고른다. 절대수렴 반평면에서 디리클레 L-급수의 로그 미분은 폰 망골트 가중 급수로 표현된다. 국소 무영점 추정과 타우버 추정은 프로젝트 라이브러리 입력이다. 아래 단계에서 이들의 적용 영역을 대조한다. [소수 오차](../../skeleton/nodes/RH.1.2.json) · [점별 추정](../../skeleton/nodes/RH.1.3.json)",
+  "steps": [
+    {
+      "id": "G-014-S1",
+      "kind": "computation",
+      "node": "RH.1.2.1",
+      "anchors": [
+        "New.logDerivMean",
+        "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean"
+      ],
+      "statement_ko": "홀수 소수 d, d와 서로소인 양의 정수 q를 고정한다. φ(q)는 오일러 피 함수, Λ는 폰 망골트 함수이고 (·/d)는 르장드르 기호이다. λ(n)은 n≡1 (mod q)일 때 Λ(n)(1−(n/d)), 그 밖에는 0이다. 각 법 q 지표 χ에 대해 χ*=χ(·/d)라 쓰고, Eχ는 주지표이면 (s−1)L(s,χ)를 1까지 해석적으로 연장한 함수, 그 밖에는 L(s,χ)이다. G(s)=[Σχ(E′_{χ*}/E_{χ*}−E′χ/Eχ)(s)−1]/φ(q), c=Re G(1)라 놓는다. Re s>1에서 절대수렴하는 D(s)=Σ_{n≥1}λ(n)n^(−s)는 s/[φ(q)(s−1)]+G(s)와 같다.",
+      "question_en": "Use a unit that is 1 modulo q and a nonsquare modulo d to test whether a twist can be principal. Which term contributes 1/(s−1), and how does that produce the −1 in G?",
+      "question_ko": "q에서 1이고 d에서 비제곱인 단원을 사용하여 꼬임이 주지표일 수 있는지 판별하라. 어떤 항에서 1/(s−1)이 나오며 이것이 어떻게 G의 −1을 만드는가?",
+      "focus_en": "Keep d odd, q positive and coprime to d. Character orthogonality is applied before the logarithmic-derivative identity, in Re s>1.",
+      "focus_ko": "d는 홀수 소수, q는 d와 서로소인 양의 정수이다. Re s>1에서 지표 직교성을 적용한 뒤 폰 망골트 급수의 로그 미분 항등식을 적용한다.",
+      "proof_ko": "법 q의 모든 지표에 대해 χ(n)−χ*(n)을 평균하면 단원에서는 지표 직교성에 의해 n≡1 (mod q)의 지시함수에 1−(n/d)를 곱한 값이 나오고, 비단원에서는 모든 지표가 0이다. Λ(n)을 곱하면 λ(n)을 얻는다. Re s>1에서 해당 급수들은 절대수렴한다. RH.1.2.1.1의 폰 망골트 급수는 −L′/L이다. 주지표일 때 Eχ=(s−1)L을 로그 미분하면 급수는 1/(s−1)−E′χ/Eχ이고 비주지표에서는 극 보정이 없다.\n\n중국인의 나머지 정리로 q에서는 1이고 d에서는 이차 비잉여인 수를 고르면 그 단원에서 χ*의 값은 −1이다. 따라서 꼬임에는 주지표가 없고 극 보정은 원래 주지표에서만 생긴다. φ(q)로 나누고 1/(s−1)=s/(s−1)−1을 대입하면 G 안의 −1까지 복원된다.",
+      "sources": [
+        {
+          "declaration": "New.logDerivMean",
+          "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+          "start": 56,
+          "end": 56,
+          "raw_lines": "def logDerivMean [NeZero q] (s : ℂ) : ℂ :=\n",
+          "sha256": "dcd79ad40e636fca7452741d3b349f8cac052ebbb5b25a89ac818bfcb4ade73b"
+        },
+        {
+          "declaration": "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean",
+          "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+          "start": 263,
+          "end": 266,
+          "raw_lines": "lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}\n    (hs : 1 < s.re) :\n    LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s =\n      s / (φ q * (s - 1)) + logDerivMean d q s := by\n",
+          "sha256": "e6cd274ea814fdff66b5d6df8e01edfd1eb86780f50266e301d5eb3c83bd83a2"
+        }
+      ]
+    },
+    {
+      "id": "G-014-S2",
+      "kind": "computation",
+      "node": "RH.1.2.2",
+      "anchors": [
+        "New.LSeries_lambdaKResidueClass",
+        "New.integral_primeRemainder"
+      ],
+      "statement_ko": "홀수 소수 d와 서로소인 양의 법 q를 고정한다. φ(q)는 오일러 피 함수, Λ는 폰 망골트 함수이고 (·/d)는 르장드르 기호이다. λ(n)은 n≡1 (mod q)일 때 Λ(n)(1−(n/d)), 그 밖에는 0이다. 각 법 q 지표 χ에 대해 χ*=χ(·/d)라 쓰고, Eχ는 주지표이면 (s−1)L(s,χ)를 1까지 해석적으로 연장한 함수, 그 밖에는 L(s,χ)이다. G(s)=[Σχ(E′_{χ*}/E_{χ*}−E′χ/Eχ)(s)−1]/φ(q), c=Re G(1)라 놓는다. 양의 실수 x에서 R(x)=Σ_{1≤n≤x}λ(n)(1/n−1/x)−log(x)/φ(q)−c라 놓는다. Re s>2이면 ∫₀^∞R(exp v)exp((1−s)v)dv=(G(s)/s−c)/(s−1)이다.",
+      "question_en": "For r=0 and 1, integrate the nth term starting at v=log n. Which summable bound justifies the interchange at Re s>2? Track both transformed centering terms and cancel the apparent double pole.",
+      "question_ko": "r=0,1에 대해 v=log n에서 시작하는 n번째 항의 적분을 구하라. Re s>2에서 어떤 가합 상계가 합·적분 순서 교환을 정당화하는가? 중심화하는 두 항의 변환을 따라가며 이차 극 모양의 항을 소거할 수 있는가?",
+      "focus_en": "Distinguish the half-plane of the transform interchange (Re s>2) from the half-plane of the Dirichlet-series identity (Re s>1).",
+      "focus_ko": "변환에서 순서를 교환하는 반평면 Re s>2와 디리클레 급수 항등식의 반평면 Re s>1을 구별한다.",
+      "proof_ko": "r=0,1에 대해 Sᵣ(y)=y^(−r)Σ_{1≤n≤y}λ(n)n^(r−1)라 쓰면 y=exp v일 때 n번째 항은 v=log n에서 시작한다. n^(r−1)exp((1−s−r)v)를 그곳부터 무한대까지 적분하면 n^(−s)/(s+r−1)이다. λ(n)≤2n이고 Σn^(1−Re s)가 수렴해 합과 적분을 교환할 수 있다. 따라서 S₀−S₁의 변환은 D(s)/(s−1)−D(s)/s이다.\n\nv와 1의 변환은 각각 1/(s−1)²와 1/(s−1)이다. 계수 1/φ(q)와 c를 붙여 빼고 앞 단계의 D(s)=s/[φ(q)(s−1)]+G(s)를 대입한다. 이차 극 모양의 항이 정확히 상쇄되어 표시한 변환을 얻는다.",
+      "sources": [
+        {
+          "declaration": "New.LSeries_lambdaKResidueClass",
+          "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+          "start": 230,
+          "end": 233,
+          "raw_lines": "lemma LSeries_lambdaKResidueClass {s : ℂ} (hs : 2 < s.re) (r : ℕ) :\n    LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s =\n      (s + r - 1) *\n        ∫ v : ℝ in Set.Ioi 0, lambdaKSum d q r (rexp v) * Complex.exp ((1 - s) * v) := by\n",
+          "sha256": "5d1cead7f26f5cf36a41becba2226bfb4913f107c6856b8e70e7f037a0b2a69a"
+        },
+        {
+          "declaration": "New.integral_primeRemainder",
+          "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+          "start": 293,
+          "end": 295,
+          "raw_lines": "lemma integral_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs : 2 < s.re) :\n    ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (Real.exp v) * Complex.exp ((1 - s) * v) =\n      (logDerivMean d q s / s - re (logDerivMean d q 1)) / (s - 1) := by\n",
+          "sha256": "b38245ee689adb43a6a18cc131fddc1031c9e24d31d9db0a929740f6bd32ff72"
+        }
+      ]
+    },
+    {
+      "id": "G-014-S3",
+      "kind": "assembly",
+      "node": "RH.1.2",
+      "anchors": [
+        "New.lambdaKResidueClass",
+        "New.primeRemainder",
+        "New.isPolar_primeRemainder"
+      ],
+      "statement_ko": "법 8에서 7인 소수 d와 d에 서로소인 양의 정수 q를 고정한다. φ(q)는 오일러 피 함수, Λ는 폰 망골트 함수이고 (·/d)는 르장드르 기호이다. λ(n)은 n≡1 (mod q)일 때 Λ(n)(1−(n/d)), 그 밖에는 0이다. 각 법 q 지표 χ에 대해 χ*=χ(·/d)라 쓰고, Eχ는 주지표이면 (s−1)L(s,χ)를 1까지 해석적으로 연장한 함수, 그 밖에는 L(s,χ)이다. G(s)=[Σχ(E′_{χ*}/E_{χ*}−E′χ/Eχ)(s)−1]/φ(q), c=Re G(1)라 놓는다. 양의 실수 x에서 R(x)=Σ_{1≤n≤x}λ(n)(1/n−1/x)−log(x)/φ(q)−c라 놓는다. v↦R(exp v)는 가측이고 v≥0에서 |R(exp v)|≤(|c|+5)exp v이다. 핵 exp((1−s)v)에 대한 변환은 Re s>2에서 전 평면으로 유리형 연장되며 Re ρ>0에서 가능한 극은 단순극이다. ρ≠1인 이 반평면에서 유수는 Σχ(ordρ Eχ−ordρ E_{χ*})/[φ(q)ρ(1−ρ)]이다. 1에서는 특이점이 제거 가능하고 Lean의 0으로 나누기 정의에서도 유수 식은 값 0을 갖는다.",
+      "question_en": "From E(z)=(z−ρ)ᵐu(z) with u(ρ)≠0 derive the sign of the residue away from 0,1. At 1, c=Re G(1) is real by definition; what separate argument proves G(1)=c and makes the singularity removable?",
+      "question_ko": "ρ≠0,1일 때 u(ρ)≠0인 인수분해 E(z)=(z−ρ)ᵐu(z)에서 유수 식의 빼기 순서를 유도하라. 1에서 c=Re G(1)는 정의상 실수이다. G(1)=c임을 별도로 증명해 특이점을 제거하는 논증은 무엇인가?",
+      "focus_en": "For the residue follow RH.1.2.3, New.tendsto_logDerivMean_residue (grh/src/New/Reduction/Zeros/PrimeError.lean:387–391). For centering, the real transform on x>2 and analyticity along [1,∞) give Im G(1)=0 in RH.1.2.4, New.ofReal_re_logDerivMean_one (same file:335–336).",
+      "focus_ko": "유수 계산은 RH.1.2.3의 New.tendsto_logDerivMean_residue(grh/src/New/Reduction/Zeros/PrimeError.lean:387–391), 중심화는 RH.1.2.4의 New.ofReal_re_logDerivMean_one(같은 파일:335–336)를 함께 읽는다. 후자에서는 x>2에서 변환이 실수라는 사실과 [1,∞)를 따른 해석성을 써서 Im G(1)=0을 얻는다.",
+      "sources": [
+        {
+          "declaration": "New.lambdaKResidueClass",
+          "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+          "start": 45,
+          "end": 45,
+          "raw_lines": "def lambdaKResidueClass (n : ℕ) : ℝ := residueClass (1 : ZMod q) n * (1 - chiK d n)\n",
+          "sha256": "081b3a9dc9d922006048c3f115f5c7e9c7e6eb63216b4cf8803c6da481ba6a99"
+        },
+        {
+          "declaration": "New.primeRemainder",
+          "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+          "start": 65,
+          "end": 65,
+          "raw_lines": "def primeRemainder [NeZero q] (x : ℝ) : ℝ :=\n",
+          "sha256": "b81969fb11ba674a6d4b2fbcce38e374af2d08a89ea85fcb16e250b07f0774ff"
+        },
+        {
+          "declaration": "New.isPolar_primeRemainder",
+          "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+          "start": 414,
+          "end": 418,
+          "raw_lines": "lemma isPolar_primeRemainder (hd : d % 8 = 7) (h_cop : q.Coprime d) :\n    IsPolar (fun v : ℝ ↦ primeRemainder d q (Real.exp v)) fun s : ℂ ↦\n      (∑ ψ : DirichletCharacter ℂ q,\n        (analyticOrderNatAt (entireL ψ) s - analyticOrderNatAt (entireL (quadTwist ψ d)) s : ℂ)) /\n        φ q / (s * (1 - s)) := by\n",
+          "sha256": "2603eecaea1b4d20c41f182d1c8a217a7dfd50bfa3ba7eb6f1465efadfc75eb0"
+        }
+      ]
+    },
+    {
+      "id": "G-014-S4",
+      "kind": "inequality",
+      "node": "RH.1.3.1",
+      "anchors": [
+        "New.primeRemainder_eq_integral_countError_sub",
+        "New.abs_primeRemainder_sub_le",
+        "New.abs_primeRemainder_exp_sub_le"
+      ],
+      "statement_ko": "소수 d와 양의 정수 q를 고정한다. φ(q)는 오일러 피 함수, Λ는 폰 망골트 함수이고 (·/d)는 르장드르 기호이다. λ(n)은 n≡1 (mod q)일 때 Λ(n)(1−(n/d)), 그 밖에는 0이다. 각 법 q 지표 χ에 대해 χ*=χ(·/d)라 쓰고, Eχ는 주지표이면 (s−1)L(s,χ)를 1까지 해석적으로 연장한 함수, 그 밖에는 L(s,χ)이다. G(s)=[Σχ(E′_{χ*}/E_{χ*}−E′χ/Eχ)(s)−1]/φ(q), c=Re G(1)라 놓는다. 양의 실수 x에서 R(x)=Σ_{1≤n≤x}λ(n)(1/n−1/x)−log(x)/φ(q)−c라 놓는다. 1≤y≤z이면 |R(z)−R(y)|≤13(z−y)/y이다. 0≤u≤v≤u+1이면 |R(exp v)−R(exp u)|≤26(v−u)이다.",
+      "question_en": "Starting from the Chebyshev bound ΣΛ(n)≤6t, derive 13/t for the integrand, keeping the centering term t/φ(q). Exactly where are y≥1 and 0≤v−u≤1 used to get the constants 13 and 26?",
+      "question_ko": "체비쇼프 상계 ΣΛ(n)≤6t로부터 중심화 항 t/φ(q)를 남겨 둔 채 적분함수의 상계 13/t를 유도하라. 상수 13과 26을 얻을 때 y≥1과 0≤v−u≤1은 각각 어디에 쓰이는가?",
+      "focus_en": "This step permits any prime d and modulus q>0. RH.1.3.1.1 gives the Chebyshev input. The centering constant c drops out on subtraction.",
+      "focus_ko": "이 단계는 소수 d, 양의 법 q에 대해 쓸 수 있다. 체비쇼프 입력은 RH.1.3.1.1을 참조하며 중심화 상수 c는 두 값을 뺄 때 사라진다.",
+      "proof_ko": "A(t)=Σ_{0≤n≤t}λ(n)−t/φ(q)라 놓으면 n=0 항은 0이다. 0≤λ(n)≤2Λ(n)와 RH.1.3.1.1의 체비쇼프 상계에서 Σλ(n)≤12t와 |A(t)|≤13t를 얻는다. 1에서 y까지 A(t)/t²를 적분하면 각 n의 기여는 λ(n)(1/n−1/y)이고 연속항의 적분은 −log y/φ(q)이다. 따라서 이 적분은 R(y)+c이며 정수 y에도 성립한다.\n\ny,z의 식을 빼면 [y,z]에서 적분함수의 절댓값은 13/t≤13/y이다. 이것이 첫 부등식을 준다. y=exp u, z=exp v로 두고 h=v−u∈[0,1]에서 볼록성으로 exp h−1≤(e−1)h≤2h를 쓰면 두 번째 부등식을 얻는다.",
+      "sources": [
+        {
+          "declaration": "New.primeRemainder_eq_integral_countError_sub",
+          "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+          "start": 80,
+          "end": 81,
+          "raw_lines": "lemma primeRemainder_eq_integral_countError_sub {y : ℝ} (hy : 1 ≤ y) :\n    primeRemainder d q y = (∫ t in 1..y, countError d q t / t ^ 2) - re (logDerivMean d q 1) := by\n",
+          "sha256": "0bad3a838631cf8ac781ef2affb695ff4c3b0c1d4ebdabc406455e9d9ba84a0e"
+        },
+        {
+          "declaration": "New.abs_primeRemainder_sub_le",
+          "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+          "start": 116,
+          "end": 117,
+          "raw_lines": "lemma abs_primeRemainder_sub_le {y z : ℝ} (hy : 1 ≤ y) (hyz : y ≤ z) :\n    |primeRemainder d q z - primeRemainder d q y| ≤ 13 * ((z - y) / y) := by\n",
+          "sha256": "f11f1226185204384ebabae567d2554473b361dfb6adbf58aca284221b11b5e7"
+        },
+        {
+          "declaration": "New.abs_primeRemainder_exp_sub_le",
+          "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+          "start": 137,
+          "end": 138,
+          "raw_lines": "lemma abs_primeRemainder_exp_sub_le {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) (hvu : v ≤ u + 1) :\n    |primeRemainder d q (rexp v) - primeRemainder d q (rexp u)| ≤ 26 * (v - u) := by\n",
+          "sha256": "e37a01fb61895b16416bb1c92e5f5932b0e5f3daad49de8a77dd3d519473d1f0"
+        }
+      ]
+    },
+    {
+      "id": "G-014-S5",
+      "kind": "inequality",
+      "node": "RH.1.3.2",
+      "anchors": [
+        "New.norm_logDeriv_entireL_le",
+        "New.eventually_norm_logDeriv_entireL_le"
+      ],
+      "statement_ko": "양의 법 N과 그 법의 지표 χ를 고정한다. 주지표이면 Eχ는 (s−1)L(s,χ)의 1에서의 연장이고, 그 밖에는 Eχ=L(s,χ)이다. χ와 법에 의존할 수 있는 문턱 ℓ₀가 있어 모든 실수 ℓ≥ℓ₀와 모든 s에서 Re s≥1−ℓ⁻²⁵, |s|≤exp ℓ이면 Eχ(s)≠0이고 |E′χ(s)/Eχ(s)|≤2ℓ²⁵이다.",
+      "question_en": "In the explicit lemma identify the special near-1 premise when χ²=1. How does fixing χ before choosing ℓ₀ supply it, and why is the bound on |s| rather than just |Im s| relevant to the later disc?",
+      "question_ko": "명시적 보조정리에서 χ²=1일 때의 1 근방 가정을 찾아라. χ를 먼저 고정하고 ℓ₀를 택하면 그 가정을 어떻게 충족하는가? 뒤의 원판을 다룰 때 |Im s|뿐 아니라 |s|의 상계가 필요한 이유는 무엇인가?",
+      "focus_en": "The threshold is for one character. With χ fixed, assume ℓ≥10¹⁰ and N≤exp ℓ in the explicit version; its real-character hypothesis reads 1/ℓ≤|regularL(χ,z)| for |z−1|≤1/ℓ.",
+      "focus_ko": "문턱은 개별 지표에 대한 것이다. 명시적 판본에서는 χ를 고정하고 ℓ≥10¹⁰, N≤exp ℓ를 요구한다. 실수 지표의 근방 조건은 |z−1|≤1/ℓ이면 1/ℓ≤|regularL(χ,z)|라는 것이다.",
+      "proof_ko": "η=ℓ⁻²⁵라 놓고 보조 정칙화 함수 regularL의 값을 s와 s+2η에서 비교한다. 지정 영역에서 이동한 점의 절댓값 하계는 12/ℓ²²이고 두 점을 잇는 선분에서 도함수 상계를 적분한 변화량은 4/ℓ²² 이하이다. 이로써 비소멸과 로그 미분 상계를 얻는다. 실수 지표의 1 근방에는 χ에 의존하는 초기 근방 추정을 쓰고, 보조 정칙화를 Eχ와 그 로그 미분으로 바꾼다. ℓ≥10¹⁰, 고정 법의 크기 조건, 그 근방 조건을 동시에 만족하도록 문턱을 올리면 결론이 성립한다.",
+      "sources": [
+        {
+          "declaration": "New.norm_logDeriv_entireL_le",
+          "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean",
+          "start": 163,
+          "end": 167,
+          "raw_lines": "lemma norm_logDeriv_entireL_le (χ : DirichletCharacter ℂ N) {s : ℂ} {l : ℝ}\n    (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l)\n    (h_near : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖regularL χ z‖)\n    (h_re : 1 - 1 / l ^ 25 ≤ s.re) (h_norm : ‖s‖ ≤ rexp l) :\n    entireL χ s ≠ 0 ∧ ‖logDeriv (entireL χ) s‖ ≤ 2 * l ^ 25 := by\n",
+          "sha256": "9c6aa78361d26e32a8c3b9a7689e092ac415f2b8724a004172ac04ebddc2d2a3"
+        },
+        {
+          "declaration": "New.eventually_norm_logDeriv_entireL_le",
+          "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean",
+          "start": 196,
+          "end": 198,
+          "raw_lines": "theorem eventually_norm_logDeriv_entireL_le (χ : DirichletCharacter ℂ N) :\n    ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ 25 ≤ s.re → ‖s‖ ≤ rexp l →\n      entireL χ s ≠ 0 ∧ ‖logDeriv (entireL χ) s‖ ≤ 2 * l ^ 25 := by\n",
+          "sha256": "6b2281edfc0ed708cec52ad1f2d434b74609087dfa6412d59f8744e590d46cde"
+        }
+      ]
+    },
+    {
+      "id": "G-014-S6",
+      "kind": "appeal-to-input",
+      "node": "RH.1.3.3",
+      "anchors": [
+        "New.norm_taylorCoeff_dslope_le_inv_pow",
+        "New.eventually_abs_le_inv_pow_of_transform"
+      ],
+      "statement_ko": "가측 실수함수 R와 복소함수 F, 실수 L을 주고 0≤u≤v≤u+1에서 |R(v)−R(u)|≤L(v−u)라 하자. Re s>2에서 ∫₀^∞R(v)exp((1−s)v)dv=(F(s)−F(1))/(s−1)이라 가정한다. 어떤 고정 자연수 A가 있어 충분히 큰 모든 실수 ℓ 및 Re s≥1−ℓ^(−A), |s|≤exp ℓ인 모든 s에서 F가 복소 미분 가능하고 |F(s)|≤ℓ^A라고 하자. 그러면 각 자연수 B마다 모든 충분히 큰 실수 u에서 |R(u)|≤1/u^B이다.",
+      "question_en": "Why does H=(k+1)/u center the gamma average at u, and what does the unit-step Lipschitz estimate control? On the independent Cauchy side, which extra radius produces the gain over Hᵏ?",
+      "question_ko": "H=(k+1)/u일 때 감마 평균의 중심이 u가 되는 이유와 단위 구간 립시츠 추정이 제어하는 오차는 무엇인가? 별도의 코시 추정에서 반지름에 무엇을 더해야 Hᵏ에 비해 이득이 생기는가?",
+      "focus_en": "The Tauberian statement assumes one fixed A for the analytic region and allows a new threshold for each B. Verify the disc bound using |s|≤exp ℓ as well as the real-part restriction.",
+      "focus_ko": "타우버 정리는 해석 영역의 A를 하나 고정하고 각 B의 문턱은 달라도 되게 한다. 원판이 영역에 포함되는지 실수부 조건과 |s|≤exp ℓ 조건을 모두 써서 검사한다.",
+      "proof_ko": "큰 u에서 k=⌊u^(2B+4)⌋, H=(k+1)/u로 둔다. 1+H에서 변환을 k회 미분하고 정규화하면 vᵏexp(−Hv)에 비례하는 감마 확률밀도로 R를 평균한 계수를 얻는다. 평균은 u이고 표준편차는 u/√(k+1)이다. 단위 길이의 립시츠 추정을 이어 붙이면 반직선 전체에서 쓸 수 있다. 모멘트 추정을 적용하면 평균과 R(u)의 차이는 2L/u^(B+1) 이하이다.\n\nℓ=(2B+5)log u, η=ℓ^(−A)로 잡으면 큰 u에서 중심 1+H, 반지름 H+η인 원판이 제어 영역에 들어간다. 1에서 제거 가능하게 정의한 F의 분할차에 코시 추정을 쓰면 반지름의 여분 η 덕에 k차 계수에 기하급수적 이득이 생겨 같은 정규화 계수의 절댓값이 1/u^(B+1) 이하이다. 두 오차를 더한 (1+2L)/u^(B+1)는 결국 1/u^B 이하이다.",
+      "sources": [
+        {
+          "declaration": "New.norm_taylorCoeff_dslope_le_inv_pow",
+          "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean",
+          "start": 292,
+          "end": 296,
+          "raw_lines": "lemma norm_taylorCoeff_dslope_le_inv_pow {u l H : ℝ} {A B k : ℕ} (hu : 0 < u) (hl : 1 ≤ l)\n    (H_eq : H = (k + 1) / u) (hH : 1 < H) (hH_le : 4 * H ≤ u * u ^ (2 * B + 4))\n    (h_pow : l ^ (2 * A) ≤ u) (h_exp : u ^ (3 * B + 7) ≤ rexp (√u / 2))\n    (hF : ∀ s ∈ closedBall (1 + H : ℂ) (H + 1 / l ^ A), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) :\n    ‖(-H) ^ k * H / k ! * iteratedDeriv k (dslope F 1) (1 + H)‖ ≤ 1 / u ^ (B + 1) := by\n",
+          "sha256": "8b170a4257368bb8f8146c03641909046d7f71acc37a88213c95d00caea9d173"
+        },
+        {
+          "declaration": "New.eventually_abs_le_inv_pow_of_transform",
+          "path": "grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean",
+          "start": 319,
+          "end": 325,
+          "raw_lines": "theorem eventually_abs_le_inv_pow_of_transform (hR : Measurable R)\n    (h_lip : ∀ u v : ℝ, 0 ≤ u → u ≤ v → v ≤ u + 1 → |R v - R u| ≤ L * (v - u))\n    (h_transform : ∀ s : ℂ, 2 < s.re →\n      (F s - F 1) / (s - 1) = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v)) {A : ℕ}\n    (hF : ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ A ≤ s.re → ‖s‖ ≤ rexp l →\n      DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) (B : ℕ) :\n    ∀ᶠ u : ℝ in atTop, |R u| ≤ 1 / u ^ B := by\n",
+          "sha256": "7c38b74864158d9a29ab0400fc55fef4febedd9ab80a879b5842a28edd676bc6"
+        }
+      ]
+    },
+    {
+      "id": "G-014-S7",
+      "kind": "assembly",
+      "node": "RH.1.3",
+      "anchors": [
+        "New.eventually_norm_logDerivMean_div_le",
+        "New.eventually_abs_primeRemainder_le",
+        "New.tendsto_primeRemainder"
+      ],
+      "statement_ko": "홀수 소수 d와 서로소인 양의 정수 q를 고정한다. φ(q)는 오일러 피 함수, Λ는 폰 망골트 함수이고 (·/d)는 르장드르 기호이다. λ(n)은 n≡1 (mod q)일 때 Λ(n)(1−(n/d)), 그 밖에는 0이다. 각 법 q 지표 χ에 대해 χ*=χ(·/d)라 쓰고, Eχ는 주지표이면 (s−1)L(s,χ)를 1까지 해석적으로 연장한 함수, 그 밖에는 L(s,χ)이다. G(s)=[Σχ(E′_{χ*}/E_{χ*}−E′χ/Eχ)(s)−1]/φ(q), c=Re G(1)라 놓는다. 양의 실수 x에서 R(x)=Σ_{1≤n≤x}λ(n)(1/n−1/x)−log(x)/φ(q)−c라 놓는다. 모든 자연수 B에 대해 Y(d,q,B)가 존재하여 모든 실수 y≥Y에서 |R(y)|≤1/(log y)^B이다. 따라서 y→∞이면 R(y)→0이다.",
+      "question_en": "After taking the maximum of the finitely many character thresholds, why does exponent 26 absorb all constants and keep the region inside the exponent-25 zero-free regions? Which change of variable yields a pointwise estimate at every large cutoff, and what may its threshold depend on?",
+      "question_ko": "유한 개 지표 문턱의 최댓값을 취한 뒤 지수 26이 어떻게 상수를 흡수하면서 지수 25의 영점 없는 영역 안에 머무르는가? 어떤 변수 치환으로 모든 큰 절단점에서의 점별 상계를 얻으며, 그 문턱은 무엇에 의존할 수 있는가?",
+      "focus_en": "Fix d,q and B before the cutoff y varies. Distinguish this eventual pointwise bound from choosing some auxiliary cutoff in a window.",
+      "focus_ko": "d,q,B를 고정한 뒤 절단점 y를 변화시킨다. 여기서 얻는 것은 충분히 큰 모든 절단점에 대한 점별 추정이다.",
+      "proof_ko": "E(v)=R(exp v)는 가측이고 RH.1.3.1에 의해 단위 구간 립시츠 조건을 만족한다. RH.1.2.2와 RH.1.2.4를 합하면 이 함수의 라플라스 변환은 F(s)=G(s)/s의 1에서의 분할차이다. G에 나오는 법 q의 지표와 그 꼬임 각각에서 RH.1.3.2의 상계 2ℓ²⁵를 쓴다. 유한 개 문턱의 최댓값을 취하고 N이 법 q의 지표 수일 때 ℓ≥8N+2도 요구한다.\n\n더 좁은 영역 Re s≥1−ℓ⁻²⁶, |s|≤exp ℓ에서는 |s|≥1/2이고 모든 분모가 0이 아니다. 2N개의 로그 미분과 상수항 1을 삼각부등식으로 합하면 |F(s)|≤(8N+2)ℓ²⁵≤ℓ²⁶이고 F는 이곳에서 해석적이다. 따라서 A=26으로 RH.1.3.3을 적용한 뒤 v=log y로 바꾼다. B=1을 택하면 극한도 얻는다.",
+      "sources": [
+        {
+          "declaration": "New.eventually_norm_logDerivMean_div_le",
+          "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+          "start": 178,
+          "end": 181,
+          "raw_lines": "lemma eventually_norm_logDerivMean_div_le : ∀ᶠ l : ℝ in atTop, ∀ s : ℂ,\n    1 - 1 / l ^ 26 ≤ s.re → ‖s‖ ≤ rexp l →\n      DifferentiableAt ℂ (fun z : ℂ ↦ logDerivMean d q z / z) s ∧\n        ‖logDerivMean d q s / s‖ ≤ l ^ 26 := by\n",
+          "sha256": "fdf8505088ee830b85dbbaa4faf5c7267a84bacc64491b0facdff3808886b718"
+        },
+        {
+          "declaration": "New.eventually_abs_primeRemainder_le",
+          "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+          "start": 217,
+          "end": 218,
+          "raw_lines": "theorem eventually_abs_primeRemainder_le (hd : d ≠ 2) (h_cop : q.Coprime d) (B : ℕ) :\n    ∀ᶠ y : ℝ in atTop, |primeRemainder d q y| ≤ 1 / y.log ^ B := by\n",
+          "sha256": "cbbbc541534c5548649bccb2ca5f694ad0f2bfda87515ef194f574de7446248b"
+        },
+        {
+          "declaration": "New.tendsto_primeRemainder",
+          "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+          "start": 233,
+          "end": 234,
+          "raw_lines": "theorem tendsto_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) :\n    Tendsto (primeRemainder d q) atTop (𝓝 0) := by\n",
+          "sha256": "53168b8a9fdaa6ca866e01514812d35eee19d4ea5fdc9d92dc6346928582aefc"
+        }
+      ]
+    }
+  ]
+}

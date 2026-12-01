@@ -1,6 +1,6 @@
 # 2026-W50 · Machine stage
 
-Target G `72fead102f663d5c7a407964a13dc0cf9d977207` · Packet edition `c02e27f976a2c0bcad47e6fa6f1c4d328d796a984e31eaf0e3c95503d9023793`.
+Target G `72fead102f663d5c7a407964a13dc0cf9d977207` · Packet edition `4361ff7ab847f224d5e8bf256e2843a9112d463f016a4884ef0ed45418a73469`.
 
 **Weekly gate** · not-run (awaiting completion of the owner's pinned G build).
 
@@ -8,7 +8,7 @@ Target G `72fead102f663d5c7a407964a13dc0cf9d977207` · Packet edition `c02e27f97
 
 ## M0 · Source integrity
 
-Passed at 2026-12-01T09:12:44Z. The checkout matched the target commit. All 19 cited range instances and the four top files matched the pin.
+Passed at 2026-12-01T11:50:55Z. The checkout matched the target commit. All 9 cited range instances and the four top files matched the pin.
 
 | Pinned file | SHA-256 |
 |---|---|
@@ -42,7 +42,7 @@ Not run · awaiting completion of the owner's pinned G build.
 ## M2 · Monthly whole-development check
 
 Not run · no monthly Linux/bubblewrap run recorded by this date.
-Snapshot at the weekly M0 check (2026-12-01T09:12:44Z).
+Snapshot at the weekly M0 check (2026-12-01T11:50:55Z).
 
 The monthly check uses a clean target build with pinned dependencies on Linux and sandboxed kernel replay. [Build history and reported upstream revision](../../targets/G/machine_checks.md) · [Current programme counters](../../PROGRESS.md)
 

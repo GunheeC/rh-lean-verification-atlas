@@ -18,6 +18,7 @@ jobs:
       - run: python scripts/dashboard.py --check
       - run: python scripts/build_site.py --check
       - run: python scripts/packet_pdf.py --check
+      - run: python scripts/packet_from_nodes.py --check
       - run: python scripts/kernel_week.py --check
       - run: python scripts/skeleton_check.py
       - run: python scripts/reduction_coverage.py --check

@@ -21,7 +21,7 @@ def read_blob(directory, revision, path, archive_blobs):
         raise ValueError(f"Invalid repository path: {path}")
     if (directory / ".git").exists() or (directory / "objects").is_dir():
         # Read the immutable object, independent of the branch or working-tree contents.
-        env = {**os.environ, "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}
+        env = {**os.environ, "GIT_NO_REPLACE_OBJECTS": "1", "GIT_ALLOW_PROTOCOL": "file", "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}
         return subprocess.check_output(
             ["git", "-C", str(directory), "cat-file", "blob", f"{revision}:{path}"], env=env
         )

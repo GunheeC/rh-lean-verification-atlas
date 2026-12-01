@@ -1,6 +1,7 @@
 """Render target G's public census from current weekly editions and owner records."""
 from pathlib import Path
 from datetime import date, timedelta
+import json
 import re
 
 OWNER_NOTICE = "AI cross-reviewed; not a claim that RH is proved"
@@ -89,8 +90,10 @@ def dashboard_table(g):
 
 
 def week_index(root, metas, ko=False):
-    headings = (["주간 (미국 중부)", "상태", "패킷", "인쇄본", "소유자 기록지", "기계 검사", "주간 기록", "주간 보고"]
-                if ko else ["Week (US Central)", "Status", "Packet", "Print", "Owner’s form", "Machine", "Weekly log", "Weekly report"])
+    headings = (["주간 (미국 중부)", "상태", "패킷 단위 → 지도 항목", "패킷", "인쇄본", "소유자 기록지", "기계 검사", "주간 기록", "주간 보고"]
+                if ko else ["Week (US Central)", "Status", "Packet unit → map topics", "Packet", "Print", "Owner’s form", "Machine", "Weekly log", "Weekly report"])
+    target = json.loads((root / "targets/targets.json").read_bytes())["targets"]["G"]
+    topics = target.get("packet_topic_units", {})
     rows = [headings, ["---"] * len(headings)]
     for week, meta in sorted(metas.items()):
         monday = date.fromisocalendar(int(week[:4]), int(week[-2:]), 1)
@@ -103,7 +106,15 @@ def week_index(root, metas, ko=False):
         log = "LOG.ko.md" if ko else "LOG.md"
         def optional_link(filename, label):
             return f"[{label}]({week}/{filename})" if (root/"weekly"/week/filename).is_file() else "—"
-        rows.append([f"{week} · {monday:%m-%d}–{sunday:%m-%d}", meta["status"], f"[{title}]({week}/{name})",
-                     f"[PDF]({week}/packet.pdf)", f"[{week}]({week}/VERDICTS.md)", optional_link("MACHINE.md", "M0/M1/M2"),
+        unit_topics = []
+        for unit in meta["units"]:
+            mapped = topics.get(unit, [unit])
+            links = ", ".join(f"[{topic}](../targets/G/MAP.md#{topic.lower()})" for topic in mapped)
+            unit_topics.append(f"{unit} → {links}" if unit in topics else links)
+        pdf_links = [f"[{'영어 PDF' if ko else 'EN PDF'}]({week}/packet.pdf)"]
+        if (root/"weekly"/week/"packet.ko.pdf").is_file():
+            pdf_links.append(f"[{'한국어 PDF' if ko else 'KO PDF'}]({week}/packet.ko.pdf)")
+        rows.append([f"{week} · {monday:%m-%d}–{sunday:%m-%d}", meta["status"], ", ".join(unit_topics), f"[{title}]({week}/{name})",
+                     " · ".join(pdf_links), f"[{week}]({week}/VERDICTS.md)", optional_link("MACHINE.md", "M0/M1/M2"),
                      optional_link(log, week), result])
     return "\n".join("| " + " | ".join(row) + " |" for row in rows)

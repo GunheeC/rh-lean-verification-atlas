@@ -1,7 +1,10 @@
 """Regression checks for published human-reading counts. Uses no verdict records."""
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from weekly_public import OWNER_NOTICE, check_programme, evidence_notice, programme
+from weekly_public import OWNER_NOTICE, check_programme, evidence_notice, programme, week_index
 
 class WeeklyPublicCounts(unittest.TestCase):
     def setUp(self):
@@ -26,6 +29,28 @@ class WeeklyPublicCounts(unittest.TestCase):
         self.assertEqual(evidence_notice("index.html", "historical"), OWNER_NOTICE)
         self.assertEqual(evidence_notice("README.md", "historical"), OWNER_NOTICE)
         self.assertIsNone(evidence_notice("weekly/2026-W49/PACKET.md", "historical"))
+
+    def test_both_pdf_editions_and_topic_links_in_each_language(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "targets").mkdir()
+            topics = {"G-013": ["G-002"]}
+            (root / "targets/targets.json").write_text(json.dumps({"targets": {"G": {"packet_topic_units": topics}}}))
+            metas = {"2026-W49": {"units": ["G-001"], "status": "draft"},
+                     "2026-W50": {"units": ["G-013"], "status": "draft"}}
+            for week in metas:
+                folder = root / "weekly" / week
+                folder.mkdir(parents=True)
+                (folder / "PACKET.md").write_text("# " + week + " · Criterion\n")
+                (folder / "PACKET.ko.md").write_text("# " + week + " · 판정법\n")
+            (root / "weekly/2026-W50/packet.ko.pdf").touch()
+            for ko in (False, True):
+                table = week_index(root, metas, ko)
+                self.assertIn(f"2026-W50/PACKET{'.ko' if ko else ''}.md", table)
+                self.assertIn("2026-W50/packet.ko.pdf", table)
+                self.assertIn("2026-W50/packet.pdf", table)
+                self.assertNotIn("2026-W49/packet.ko.pdf", table)
+                self.assertIn("G-013 → [G-002](../targets/G/MAP.md#g-002)", table)
 
 if __name__ == "__main__":
     unittest.main()

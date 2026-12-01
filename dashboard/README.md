@@ -6,7 +6,7 @@ Target G weekly programme · Target O historical atlas
 
 | Measure | Target G · maintainer |
 |---|---:|
-| Checked steps / steps in current top-chain packets | 0 / 23 |
+| Checked steps / steps in current top-chain packets | 0 / 42 |
 | Distinct cited G Lean lines in checked steps | 0 |
 | Units with all current steps checked | 0 |
 | Open disputes | 0 |

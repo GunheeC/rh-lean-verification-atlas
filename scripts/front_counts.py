@@ -194,6 +194,9 @@ def weekly_indicators(root, ko):
     if not (root / log).is_file():
         links = [(name, path) for name, path in links if path != log]
     links.insert(0, packet_link)
+    index_path = "weekly/README" + lang
+    if packet_link[1] != index_path:
+        links.insert(1, ("주별 패킷과 PDF" if ko else "Packet calendar and PDFs", index_path))
     resources = ([("논문 II 초안", "papers/II/paper_II.pdf"), ("한국어 요약", "papers/II/summary.ko.md"),
                   ("Reduction 줄별 범위", "skeleton/evidence/reduction_coverage.md"),
                   ("루빈스타인 해설과의 차이", "skeleton/evidence/rubinstein_divergences.md"),

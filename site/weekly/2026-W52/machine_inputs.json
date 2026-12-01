@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "week": "2026-W52",
+  "import_module": "Main",
+  "declarations": [
+    {
+      "reason": "G-015-S1 · G declaration cited in this reading step.",
+      "names": [
+        "New.eventually_exists_data_scales"
+      ],
+      "module": "New.Reduction.OneSidedBound"
+    },
+    {
+      "reason": "G-015-S2 · G declaration cited in this reading step.",
+      "names": [
+        "New.eventually_primeRemainder_natCast_le"
+      ],
+      "module": "New.Reduction.OneSidedBound"
+    },
+    {
+      "reason": "G-015-S3 · G declaration cited in this reading step.",
+      "names": [
+        "New.eventually_primeRemainder_le_rpow"
+      ],
+      "module": "New.Reduction.OneSidedBound"
+    },
+    {
+      "reason": "G-015-S3 · G declaration cited in this reading step.",
+      "names": [
+        "New.dvd_two_mul_succ_and_not_dvd_succ"
+      ],
+      "module": "New.Reduction.OneSidedBound"
+    },
+    {
+      "reason": "G-015-S4 · G declaration cited in this reading step.",
+      "names": [
+        "New.grh"
+      ],
+      "module": "New.Reduction.OneSidedBound"
+    },
+    {
+      "reason": "G-015-S5 · G declaration cited in this reading step.",
+      "names": [
+        "New.zeros_on_line"
+      ],
+      "module": "New.Main"
+    },
+    {
+      "reason": "G-015-S5 · G declaration cited in this reading step.",
+      "names": [
+        "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero"
+      ],
+      "module": "Lib.Analytic.ZeroSymmetry"
+    },
+    {
+      "reason": "G-015-S5 · G declaration cited in this reading step.",
+      "names": [
+        "New.prod_euler_factor_ne_zero"
+      ],
+      "module": "Lib.Analytic.ZeroSymmetry"
+    },
+    {
+      "reason": "G-015-S6 · G declaration cited in this reading step.",
+      "names": [
+        "New.zeta_zeros_on_line"
+      ],
+      "module": "New.Main"
+    },
+    {
+      "reason": "G-015-S7 · G declaration cited in this reading step.",
+      "names": [
+        "riemannHypothesis"
+      ],
+      "module": "Main"
+    },
+    {
+      "reason": "G-015-S7 · G declaration cited in this reading step.",
+      "names": [
+        "riemannZeta_eq_zero_re"
+      ],
+      "module": "Main"
+    },
+    {
+      "reason": "G-015-S7 · G declaration cited in this reading step.",
+      "names": [
+        "LFunction_ne_zero_of_half_lt_re"
+      ],
+      "module": "Main"
+    },
+    {
+      "reason": "G-015-S7 · G declaration cited in this reading step.",
+      "names": [
+        "LFunction_eq_zero_re"
+      ],
+      "module": "Main"
+    },
+    {
+      "reason": "G-015-S7 · G declaration cited in this reading step.",
+      "names": [
+        "LFunction_eq_zero_re_of_isPrimitive"
+      ],
+      "module": "Main"
+    },
+    {
+      "reason": "G-015-S1 · G declaration cited in this reading step.",
+      "names": [
+        "New.eventually_exists_data"
+      ],
+      "module": "New.Reduction.Data.Existence"
+    },
+    {
+      "reason": "G-015-S5 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "names": [
+        "Complex"
+      ]
+    },
+    {
+      "reason": "G-015-S5 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "names": [
+        "Complex.re"
+      ]
+    },
+    {
+      "reason": "G-015-S5 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.Data.Nat.PrimeFin",
+      "names": [
+        "Nat.primeFactors"
+      ]
+    },
+    {
+      "reason": "G-015-S5 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.NumberTheory.LSeries.DirichletContinuation",
+      "names": [
+        "DirichletCharacter.LFunction"
+      ]
+    },
+    {
+      "reason": "G-015-S5 · mathematical object in the anchored Lean signature.",
+      "module": "Mathlib.NumberTheory.LSeries.DirichletContinuation",
+      "names": [
+        "DirichletCharacter.gammaFactor"
+      ]
+    }
+  ],
+  "additional_inputs": [
+    {
+      "reason": "G-015-S4, G-015-S7 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "DirichletLNonvanishingRightOfHalf"
+      ]
+    },
+    {
+      "reason": "G-015-S5, G-015-S7 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "DirichletLZerosOnLine"
+      ]
+    },
+    {
+      "reason": "G-015-S1 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data",
+        "New.Data.HasFields.m_eq",
+        "New.Data.HasFields.natB_eq",
+        "New.Data.HasFields.natX_eq",
+        "New.Data.HasFields.natX₁_eq",
+        "New.Data.HasFields.r_eq",
+        "New.Data.HasFields.towerExp_eq",
+        "New.Data.exp_logX",
+        "New.Data.m_mem",
+        "New.Data.natB",
+        "New.Data.natX",
+        "New.Data.natX₁",
+        "New.Data.q₁",
+        "New.Data.r",
+        "New.Data.towerExp",
+        "New.Parameters.IsAdmissibleData.isLeast_b",
+        "New.Parameters.IsAdmissibleData.isLeast_m",
+        "New.Parameters.IsAdmissibleData.isLeast_r",
+        "New.Parameters.IsLargeScale.exists_isAdmissibleData",
+        "New.Parameters.exists_eventually_isLargeScale",
+        "New.eventually_exists_data_of_isAdmissibleData",
+        "New.exists_prime_modEq_one_log_mem",
+        "New.rpow_div_six_pow_six"
+      ]
+    },
+    {
+      "reason": "G-015-S2 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.HasLogBound.pos",
+        "New.Data.primeRemainder_le",
+        "New.Data.x₁",
+        "New.eventually_abs_primeRemainder_exp_le"
+      ]
+    },
+    {
+      "reason": "G-015-S1, G-015-S2 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Data.logB",
+        "New.Data.logX₁",
+        "New.Data.m",
+        "New.Data.x",
+        "New.Parameters.d",
+        "New.Parameters.q₀"
+      ]
+    },
+    {
+      "reason": "G-015-S4 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.LFunction_ne_zero_of_primeRemainder_le"
+      ]
+    },
+    {
+      "reason": "G-015-S1, G-015-S2, G-015-S3 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Parameters"
+      ]
+    },
+    {
+      "reason": "G-015-S3 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Parameters.d_prime",
+        "New.Parameters.q₀_dvd_and_not_dvd",
+        "New.natFloor_rpow_le_two_mul_rpow",
+        "New.primeRemainder_sub_primeRemainder_floor_le",
+        "only"
+      ]
+    },
+    {
+      "reason": "G-015-S1, G-015-S3 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.Parameters.dvd_q₀"
+      ]
+    },
+    {
+      "reason": "G-015-S5 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.exists_isPrimitive_changeLevel_eq",
+        "New.gammaFactor_changeLevel"
+      ]
+    },
+    {
+      "reason": "G-015-S2, G-015-S3, G-015-S4 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "New.primeRemainder"
+      ]
+    },
+    {
+      "reason": "G-015-S7 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "PrimitiveDirichletLZerosOnLine"
+      ]
+    },
+    {
+      "reason": "G-015-S6, G-015-S7 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "RiemannZetaZerosOnLine"
+      ]
+    },
+    {
+      "reason": "G-015-S1, G-015-S2, G-015-S3, G-015-S4 · project references identified for these source declarations; M1 must compare the actual direct kernel constants.",
+      "names": [
+        "in"
+      ]
+    }
+  ],
+  "routine_modules": {
+    "Init": "Kernel primitives, logical elimination, arithmetic, coercions and compiler-generated terms from Lean Init.",
+    "Std": "Standard-library implementations and instances used in elaborated arithmetic and finite constructions.",
+    "Lean": "Lean proof-producing elaboration and decision procedures; project declarations in their output are checked separately.",
+    "Batteries": "Pinned supporting library for tactics, data types and instances used by Mathlib."
+  },
+  "packet_statements": [
+    "New.eventually_exists_data_scales",
+    "New.eventually_primeRemainder_natCast_le",
+    "New.eventually_primeRemainder_le_rpow",
+    "New.dvd_two_mul_succ_and_not_dvd_succ",
+    "New.grh",
+    "New.zeros_on_line",
+    "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero",
+    "New.prod_euler_factor_ne_zero",
+    "New.zeta_zeros_on_line",
+    "riemannHypothesis",
+    "riemannZeta_eq_zero_re",
+    "LFunction_ne_zero_of_half_lt_re",
+    "LFunction_eq_zero_re",
+    "LFunction_eq_zero_re_of_isPrimitive",
+    "New.eventually_exists_data"
+  ]
+}

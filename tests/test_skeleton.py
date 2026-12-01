@@ -78,6 +78,32 @@ class SkeletonTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "duplicate legacy"):
                     sk.check_legacy(sk.ROOT, sk.load_nodes())
 
+    def test_new_week_must_be_mapped_to_its_planned_primary_node(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            packet = root / "weekly/2030-W03"
+            packet.mkdir(parents=True)
+            (root / "data").mkdir()
+            (root / "skeleton").mkdir()
+            (root / "data/unit_graph.json").write_text('{"edges":[]}')
+            week, unit, sid = packet.name, "G-099", "G-099-S1"
+            (packet / "meta.json").write_text(json.dumps(dict(
+                week=week, units=[unit], target_commit="a" * 40, steps=[dict(id=sid)])))
+            (packet / "reading_plan.json").write_text(json.dumps(dict(
+                week=week, unit=unit, target_commit="a" * 40, steps=[dict(id=sid, node="RH.1")])))
+            path = root / "skeleton/legacy_map.json"
+            path.write_text('{"units": [], "weekly_steps": []}')
+            nodes = {"RH.0": {}, "RH.1": {}}
+            with self.assertRaisesRegex(ValueError, "Missing, extra, or duplicate legacy weekly step"):
+                sk.check_legacy(root, nodes)
+            row = dict(week=week, step=sid, nodes=["RH.0"], relation="reading-route", evidence="fixture")
+            path.write_text(json.dumps(dict(units=[], weekly_steps=[row])))
+            with self.assertRaisesRegex(ValueError, "wrong primary reading-plan node"):
+                sk.check_legacy(root, nodes)
+            row["nodes"] = ["RH.1"]
+            path.write_text(json.dumps(dict(units=[], weekly_steps=[row])))
+            sk.check_legacy(root, nodes)
+
     def test_edition_prefix_and_stale_cached_hash(self):
         nodes = sk.load_nodes()
         a = nodes["RH.0"]["anchors"]["G"][0]

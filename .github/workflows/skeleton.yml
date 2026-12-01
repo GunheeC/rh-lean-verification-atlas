@@ -40,3 +40,4 @@ jobs:
       - run: python scripts/skeleton_check.py --g pinned/g --o pinned/o --mathlib pinned/mathlib
       - run: python scripts/lib_matching.py --g pinned/g --check
       - run: python scripts/reduction_coverage.py --g pinned/g --check
+      - run: python scripts/packet_from_nodes.py --g pinned/g --check

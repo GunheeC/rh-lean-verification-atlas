@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Render a weekly English packet, or check committed packet/PDF pairs offline.
+"""Render both languages of skeleton-based weekly packets, or verify them offline.
 
-Build: Python with mistune>=2,<3, XeLaTeX (full TeX Live), and its fonts.
-Check: Python standard library only. Run from any directory.
+New packets need Mistune 2, ReportLab and pypdf to render. The historical W49
+English packet retains its original XeLaTeX workflow. All checks use the stdlib.
 """
 import argparse
 import hashlib
@@ -12,6 +12,9 @@ import re
 import subprocess
 import tempfile
 from urllib.parse import urljoin
+
+from paper_from_skeleton import pdf_text
+from reading_pdf import render_reading_pdf
 
 
 ATLAS = Path(__file__).resolve().parents[1]
@@ -59,7 +62,7 @@ class Renderer:
         self.math.append(match.group())
         return f"ZQMATH{len(self.math) - 1}QZ"
 
-    def document(self, source, week, digest):
+    def parse(self, source):
         import mistune
         if mistune.__version__.split(".")[0] != "2":
             raise ValueError("The packet renderer requires mistune>=2,<3")
@@ -70,7 +73,10 @@ class Renderer:
         for index in range(0, len(chunks), 2):
             chunks[index] = MATH.sub(self.math_placeholder, chunks[index])
         parse = mistune.create_markdown(renderer="ast", plugins=["table"])
-        nodes = parse("".join(chunks))
+        return parse("".join(chunks))
+
+    def document(self, source, week, digest):
+        nodes = self.parse(source)
         body = "".join(self.node(node) for node in nodes)
         return PREAMBLE.replace("WEEK", week).replace("DIGEST", digest) + body + "\n\\end{document}\n"
 
@@ -152,11 +158,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def manifest(markdown, pdf):
-    return f"{digest(markdown)}  PACKET.md\n{digest(pdf)}  packet.pdf\n"
+def manifest(markdown, pdf, lang=""):
+    return f"{digest(markdown)}  PACKET{lang}.md\n{digest(pdf)}  packet{lang}.pdf\n"
 
 
-def build(folder):
+def build_legacy(folder):
     markdown = (folder / "PACKET.md").read_bytes()
     week = folder.name
     document = Renderer(week).document(markdown.decode(), week, digest(markdown))
@@ -184,6 +190,136 @@ def build(folder):
     print(f"{week}: rendered {pages[1]} A4 pages")
 
 
+class ReadingBlocks(Renderer):
+    """Read the Markdown AST in source order. Links remain clickable in print."""
+
+    def inline(self, node, links):
+        kind = node["type"]
+        if kind in ("text", "escape"):
+            def math(match):
+                value = self.math[int(match[1])]
+                if value.startswith("$$"):
+                    value = "$" + value[2:-2].strip().replace("\n", " ") + "$"
+                return pdf_text(value)
+            return re.sub(r"ZQMATH(\d+)QZ", math, node.get("text", ""))
+        if kind == "codespan":
+            return node["text"]
+        if kind in ("newline", "softbreak", "linebreak"):
+            return " "
+        if kind == "inline_html" and node["text"].strip() in ("<br>", "<br/>", "<br />"):
+            return "\n"
+        if kind in {"strong", "emphasis", "link", "paragraph", "heading", "block_text", "table_cell"}:
+            value = "".join(self.inline(c, links) for c in node.get("children", []))
+            if kind == "link":
+                links.append((value, urljoin(self.web, node["link"])))
+            return value
+        raise ValueError(f"Unsupported packet inline {kind}")
+
+    def blocks(self, source):
+        blocks = []
+        def add_inline(node, style="paragraph", prefix=""):
+            links = []
+            text = prefix + self.inline(node, links).strip()
+            if len(links) == 1:
+                label, url = links[0]
+                blocks.append(("link" if text == label else style, text, url))
+            else:
+                if text:
+                    blocks.append((style, text))
+                blocks.extend(("link", label, url) for label, url in links)
+
+        def add(node, prefix=""):
+            kind = node["type"]
+            if kind in {"paragraph", "block_text", "heading"}:
+                style = ("title", "heading", "subhead")[min(node.get("level", 3), 3) - 1] if kind == "heading" else "paragraph"
+                add_inline(node, style, prefix)
+            elif kind == "block_code":
+                code = node["text"].rstrip("\n")
+                # A PDF paragraph otherwise collapses the declaration's Lean indentation.
+                code = re.sub(r"(?m)^ +", lambda m: "\u00a0" * len(m[0]), code)
+                blocks.append(("code", code))
+            elif kind == "list":
+                for i, item in enumerate(node["children"], node.get("start", 1)):
+                    mark = f"{i}. " if node.get("ordered") else "• "
+                    for j, child in enumerate(item["children"]):
+                        add(child, mark if j == 0 else "")
+            elif kind == "block_quote":
+                for child in node.get("children", []):
+                    add(child)
+            elif kind == "table":
+                head, body = node["children"]
+                links = []
+                headers = [self.inline(c, links) for c in head["children"]]
+                for row in body["children"]:
+                    values = [self.inline(c, links) for c in row["children"]]
+                    if len(values) != len(headers):
+                        raise ValueError("Incomplete packet table row")
+                    blocks.append(("paragraph", "  ·  ".join(f"{h}: {v}" for h, v in zip(headers, values))))
+                blocks.extend(("link", label, url) for label, url in links)
+            elif kind == "block_html" and re.fullmatch(r"\s*<!--.*?-->\s*", node["text"], re.S):
+                return
+            elif kind not in {"blank_line", "newline", "thematic_break"}:
+                raise ValueError(f"Unsupported packet block {kind}")
+        for node in self.parse(source):
+            add(node)
+        return blocks
+
+
+def carries_markdown(pdf, source):
+    # Our direct renderer stores Markdown as a raw EmbeddedFile stream. Check its full
+    # declared length and both delimiters so truncating a source cannot match its prefix.
+    header = b"/Type /EmbeddedFile\n/Length " + str(len(source)).encode() + b"\n>>\nstream\n"
+    return header + source + b"\nendstream" in pdf
+
+
+def check_pair(folder, lang="", bound=True):
+    markdown = (folder / f"PACKET{lang}.md").read_bytes()
+    pdf = (folder / f"packet{lang}.pdf").read_bytes()
+    expected = manifest(markdown, pdf, lang)
+    if expected != (folder / f"packet{lang}.sha256").read_text(encoding="ascii"):
+        raise ValueError(f"{folder.name}: packet{lang}.pdf or its source has changed")
+    if bound and (not pdf.startswith(b"%PDF-") or not pdf.rstrip().endswith(b"%%EOF") or not carries_markdown(pdf, markdown)):
+        raise ValueError(f"{folder.name}: packet{lang}.pdf must embed the exact PACKET{lang}.md")
+
+
+def build_reading(folder):
+    outputs = {}
+    for lang in ("", ".ko"):
+        try:
+            check_pair(folder, lang)
+            continue
+        except (OSError, ValueError):
+            pass
+        filename = f"PACKET{lang}.md"
+        markdown = (folder / filename).read_bytes()
+        blocks = ReadingBlocks(folder.name).blocks(markdown.decode("utf-8"))
+        if not blocks or blocks[0][0] != "title":
+            raise ValueError(f"{filename}: expected a packet title")
+        pdf = render_reading_pdf(blocks, blocks[0][1], {filename: markdown})
+        if not carries_markdown(pdf, markdown):
+            raise ValueError(f"Rendered PDF lacks {filename}")
+        outputs[f"packet{lang}.pdf"] = pdf
+        outputs[f"packet{lang}.sha256"] = manifest(markdown, pdf, lang).encode("ascii")
+    for name, content in outputs.items():
+        (folder / name).write_bytes(content)
+
+
+def process(folder, check):
+    if (folder / "reading_plan.json").is_file():
+        if not check:
+            build_reading(folder)
+        for lang in ("", ".ko"):
+            check_pair(folder, lang)
+        print(f"{folder.name}: English and Korean packets verified with exact Markdown attachments")
+    elif (folder / "packet.ko.sha256").exists() or (folder / "packet.ko.pdf").exists():
+        raise ValueError(f"{folder.name}: bilingual packet is missing reading_plan.json")
+    elif check:
+        check_pair(folder, bound=False)
+        print(f"{folder.name}: historical English packet and PDF match recorded hashes")
+    else:
+        build_legacy(folder)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("week", nargs="?", help="ISO week, e.g. 2026-W49")
@@ -200,13 +336,7 @@ def main():
         parser.error("supply a week to build, or --check to verify all weeks")
     try:
         for folder in folders:
-            if args.check:
-                pair = manifest((folder / "PACKET.md").read_bytes(), (folder / "packet.pdf").read_bytes())
-                if pair != (folder / "packet.sha256").read_text(encoding="ascii"):
-                    raise ValueError(f"{folder.name}: packet Markdown or PDF changed; rebuild the PDF")
-                print(f"{folder.name}: English packet and PDF match recorded hashes")
-            else:
-                build(folder)
+            process(folder, args.check)
     except (OSError, ValueError, ImportError) as exc:
         parser.exit(1, f"{exc}\n")
 

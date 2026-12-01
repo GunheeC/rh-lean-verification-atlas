@@ -6,7 +6,7 @@ AI cross-reviewed; not a claim that RH is proved
 
 ## This week · 2026-W49
 
-[Weekly packet · draft](weekly/2026-W49/PACKET.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
+[Weekly packet · draft](weekly/2026-W49/PACKET.md) · [Packet calendar and PDFs](weekly/README.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
 
 [Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [Reduction line coverage](skeleton/evidence/reduction_coverage.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
 
@@ -23,6 +23,9 @@ AI cross-reviewed; not a claim that RH is proved
 | G-compact | 72fead10 · 794 files · 112,827 physical lines · 76,149 code lines |
 | 2026-W49 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
 | 2026-W50 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W51 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W52 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W53 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
 
 <!-- weekly:indicators:end -->
 
@@ -32,7 +35,7 @@ AI cross-reviewed; not a claim that RH is proved
 
 Starting 30 November 2026, Gunhee Cho plans to check one packet per week in the readable `grh/` edition of target G. Packets and verdict forms are filed by week. Progress reports appear in English and Korean after the reading.
 
-The maintainer has checked **0 of 23** steps currently specified in top-chain packets. The checked steps cover 0 distinct Lean lines in target G. The record shows 0 fully checked units and 0 open disputes.
+The maintainer has checked **0 of 42** steps currently specified in top-chain packets. The checked steps cover 0 distinct Lean lines in target G. The record shows 0 fully checked units and 0 open disputes.
 
 The earlier atlas and both v0.1.0 PDFs document target O, retained as the historical edition. [Packets, verdicts and reports](weekly/README.md) · [Target G reduction map](targets/G/MAP.md) · [Edition register](targets/README.md)
 

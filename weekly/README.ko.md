@@ -4,12 +4,21 @@ Gunhee Cho는 2026년 11월 30일부터 매주 한 패킷씩 직접 읽고 수�
 
 <!-- weekly:index:start -->
 
-| 주간 (미국 중부) | 상태 | 패킷 | 인쇄본 | 소유자 기록지 | 기계 검사 | 주간 기록 | 주간 보고 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-W49 · 11-30–12-06 | draft | [다섯 정리는 정확히 무엇을 말하는가?](2026-W49/PACKET.ko.md) | [PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.ko.md) | — |
-| 2026-W50 · 12-07–12-13 | draft | [한쪽에서 얻은 상계로 영점 없는 반평면 찾기](2026-W50/PACKET.ko.md) | [PDF](2026-W50/packet.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
+| 주간 (미국 중부) | 상태 | 패킷 단위 → 지도 항목 | 패킷 | 인쇄본 | 소유자 기록지 | 기계 검사 | 주간 기록 | 주간 보고 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-W49 · 11-30–12-06 | draft | [G-001](../targets/G/MAP.md#g-001) | [다섯 정리는 정확히 무엇을 말하는가?](2026-W49/PACKET.ko.md) | [영어 PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.ko.md) | — |
+| 2026-W50 · 12-07–12-13 | draft | G-013 → [G-002](../targets/G/MAP.md#g-002) | [한쪽 소수합 경계에서 비소멸까지](2026-W50/PACKET.ko.md) | [영어 PDF](2026-W50/packet.pdf) · [한국어 PDF](2026-W50/packet.ko.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
+| 2026-W51 · 12-14–12-20 | draft | G-014 → [G-003](../targets/G/MAP.md#g-003), [G-004](../targets/G/MAP.md#g-004) | [소수 오차의 변환과 절단점의 점별 추정](2026-W51/PACKET.ko.md) | [영어 PDF](2026-W51/packet.pdf) · [한국어 PDF](2026-W51/packet.ko.pdf) | [2026-W51](2026-W51/VERDICTS.md) | [M0/M1/M2](2026-W51/MACHINE.md) | — | — |
+| 2026-W52 · 12-21–12-27 | draft | G-015 → [G-005](../targets/G/MAP.md#g-005), [G-008](../targets/G/MAP.md#g-008), [G-001](../targets/G/MAP.md#g-001) | [실수 절단점·문자의 유도·반사](2026-W52/PACKET.ko.md) | [영어 PDF](2026-W52/packet.pdf) · [한국어 PDF](2026-W52/packet.ko.pdf) | [2026-W52](2026-W52/VERDICTS.md) | [M0/M1/M2](2026-W52/MACHINE.md) | — | — |
+| 2026-W53 · 12-28–01-03 | draft | G-016 → [G-006](../targets/G/MAP.md#g-006), [G-009](../targets/G/MAP.md#g-009), [G-010](../targets/G/MAP.md#g-010), [G-012](../targets/G/MAP.md#g-012) | [허용 자료에 대한 주부등식](2026-W53/PACKET.ko.md) | [영어 PDF](2026-W53/packet.pdf) · [한국어 PDF](2026-W53/packet.ko.pdf) | [2026-W53](2026-W53/VERDICTS.md) | [M0/M1/M2](2026-W53/MACHINE.md) | — | — |
 
 <!-- weekly:index:end -->
+
+## 이전 W50 판본 읽기
+
+*provenance: ai*
+
+현재 W50 판정 패킷의 단위 번호는 G-013이다. 처음 만든 W50 패킷(G-002)은 아틀라스 커밋 `7725d493d7046052b2f4e2ee22c6cc022a260b42`에 보존되어 있다. 아틀라스 루트에서 `git show 7725d49:weekly/2026-W50/PACKET.ko.md`로 당시 한국어판을 읽고, `git ls-tree --name-only 7725d49:weekly/2026-W50`로 당시 파일 전체를 조회할 수 있다. 위 표는 각 주의 현재 판본으로 연결된다. 패킷 단위 번호는 소유자 기록지를 식별하고 지도 항목은 그 주에 읽을 수학의 위치를 가리킨다.
 
 ## 한 주의 진행
 
@@ -33,6 +42,8 @@ Gunhee Cho는 2026년 11월 30일부터 매주 한 패킷씩 직접 읽고 수�
 
 ## 패킷 PDF 만들기
 
-아틀라스 루트에서 `python scripts/packet_pdf.py 2026-W49`의 주차를 바꾸어 실행한다. 전체 TeX Live의 XeLaTeX와 `mistune>=2,<3`이 설치된 Python을 사용한다. 영문 Markdown에서 직접 PDF를 조판하고 두 파일의 SHA-256을 `packet.sha256`에 저장한다. PDF의 주제 메타데이터에도 영문 원문의 지문이 들어간다. `python scripts/packet_pdf.py --check`를 실행하면 Python 표준 라이브러리만으로 모든 주차의 파일 쌍을 대조할 수 있다.
+*provenance: ai*
+
+아틀라스 루트에서 `python scripts/packet_pdf.py 2026-W50`의 주차를 바꾸어 실행한다. 뼈대 노드로 구성한 주차는 `PACKET.md`로 영문 `packet.pdf`를, `PACKET.ko.md`로 한국어 `packet.ko.pdf`를 만든다. W49는 기존 영문 인쇄본을 보존한다. 새 판의 PDF에는 해당 언어의 Markdown 원문을 그대로 첨부한다. 재생성에는 Mistune 2, ReportLab, pypdf와 읽기용 PDF에 지정된 글꼴이 필요하다. W49의 기존 조판 도구는 XeLaTeX다. `python scripts/packet_pdf.py --check`로 모든 주차의 원문과 PDF 지문을 재조판 없이 대조할 수 있다.
 
 [Lean 인용문의 라이선스·출처 및 Mathlib 저자](../targets/G/third_party/README.md)
