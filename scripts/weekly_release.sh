@@ -34,6 +34,11 @@ verify() (
   "$py" scripts/reduction_coverage.py --check ${coverage_source[@]+"${coverage_source[@]}"}
   "$py" scripts/field_counts.py --check
   "$py" scripts/compact_routes.py --check
+  if [[ -n "${ATLAS_KERNEL_CHECKOUT:-}" ]]; then
+    "$py" scripts/kernel_guide.py --lean4lean "$ATLAS_KERNEL_CHECKOUT"
+  else
+    "$py" scripts/kernel_guide.py
+  fi
   "$py" scripts/paper_from_skeleton.py --check
   if [[ -n "${ATLAS_G_CHECKOUT:-}" ]]; then
     "$py" scripts/lib_matching.py --check --g "$ATLAS_G_CHECKOUT"

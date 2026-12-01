@@ -8,7 +8,7 @@
 
 [이번 주 패킷 · draft](weekly/2026-W49/PACKET.ko.md) · [주별 패킷과 PDF](weekly/README.ko.md) · [세 트랙](docs/plan/THREE_TRACKS.ko.md) · [블루프린트](site/blueprint/index.ko.html) · [10년 검증 가능성](docs/feasibility/FEASIBILITY.ko.md) · [관문별 결과](progress/GATES.md) · [주간 기록](weekly/2026-W49/LOG.ko.md)
 
-[논문 II 초안](papers/II/paper_II.pdf) · [한국어 요약](papers/II/summary.ko.md) · [압축판의 다른 논증](skeleton/evidence/compact_routes.md) · [Reduction 줄별 범위](skeleton/evidence/reduction_coverage.md) · [루빈스타인 해설과의 차이](skeleton/evidence/rubinstein_divergences.md) · [Lib 문헌 대조표](progress/lib_matching.md)
+[논문 II 초안](papers/II/paper_II.pdf) · [한국어 요약](papers/II/summary.ko.md) · [커널 수락의 의미](docs/kernel/KERNEL_FOR_HUMANS.ko.md) · [압축판의 다른 논증](skeleton/evidence/compact_routes.md) · [Reduction 줄별 범위](skeleton/evidence/reduction_coverage.md) · [루빈스타인 해설과의 차이](skeleton/evidence/rubinstein_divergences.md) · [Lib 문헌 대조표](progress/lib_matching.md)
 
 | 지표 | 측정값 |
 |---|---|

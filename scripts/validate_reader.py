@@ -56,6 +56,9 @@ def registered_external_checker(root, registry=None, pins=None):
     known = {s for s in strings(registry) if s.startswith(("http://", "https://"))}
     from blueprint import source_links
     known.update(source_links(root))
+    kernel_sources = read("docs/kernel/source_ranges.json")
+    known.update(kernel_sources["ranges"])
+    known.update(kernel_sources["toolchain_ranges"])
     weekly_files = read("targets/G/cited_files.json")["files"]
     known.update(read(registry["crosswalk_evidence_urls"])["urls"])
     lean = next(s for s in registry["sources"] if s["id"] == "lean-repository")

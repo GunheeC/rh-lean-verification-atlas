@@ -46,7 +46,7 @@ img{display:block;max-width:100%;height:auto;margin:1rem auto}.diagram{max-width
 .this-week{border:1px solid var(--line);padding:0 1.25rem;margin:1.25rem 0}.this-week h2{margin:1rem 0}.search-state,small{color:var(--muted);font-size:.89rem}#results{padding-left:1.4rem}#results li{margin:.7em 0}
 footer{border-top:1px solid var(--line);font-size:.85rem;padding:1rem 5%;color:var(--muted)}details{margin:.6rem 0}
 @media(max-width:42rem){h1{font-size:2.1rem}main{margin-top:1.35rem}.bar{gap:.25rem .8rem}nav{font-size:.82rem;gap:.25rem .8rem}th,td{padding:.4rem}.scroll table{min-width:28rem}}
-@media print{header,footer,form{display:none}main{width:100%;max-width:none;margin:0}.scroll,.display,.diagram{overflow:visible}.diagram svg{min-width:0}}
+@media print{header,footer,form{display:none}.kernel-guide h2{break-before:page;break-after:avoid}.kernel-guide h2:first-of-type{break-before:auto}main{width:100%;max-width:none;margin:0}.scroll,.display,.diagram{overflow:visible}.diagram svg{min-width:0}}
 """
 SEARCH = """
 const catalog = JSON.parse(document.getElementById('catalog').textContent);
@@ -406,6 +406,8 @@ class Edition:
         if src==Path('lookup/declarations.md'):
             first=body.index('</h1>')+5
             body=body[:first]+'<p><a href="search.html">Search all pinned declarations by name or unit</a></p>'+body[first:]
+        if src.parent == Path("docs/kernel") and src.name.startswith("KERNEL_FOR_HUMANS"):
+            body = '<article class="kernel-guide">' + body + '</article>'
         return page_layout(self.pages[src], title, body, lang='ko' if src.name.endswith('.ko.md') or 'ko' in src.parts else 'en', math='class="math' in body)
 
     def build(self):
@@ -417,7 +419,7 @@ class Edition:
             raise ValueError(f"Generate the {len(missing)} missing unit pages with scripts/unit_pages.py first.")
         selected=set()
         for pattern in ('*.md','units/*.md','tracks/*/*.md','dashboard/*.md','questions/*.md','notes/README.md',
-                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','skeleton/evidence/*.md','skeleton/FIELDS.md','papers/II/*.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','docs/plan/*.md','docs/feasibility/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
+                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','skeleton/evidence/*.md','skeleton/FIELDS.md','papers/II/*.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','docs/plan/*.md','docs/kernel/*.md','docs/feasibility/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
             selected.update(p.relative_to(self.root) for p in self.root.glob(pattern))
         for folder in ("weekly", "targets", "questions/weekly"):
             selected.update(p.relative_to(self.root) for p in (self.root/folder).rglob("*.md")

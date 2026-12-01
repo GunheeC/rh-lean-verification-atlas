@@ -8,7 +8,7 @@ AI cross-reviewed; not a claim that RH is proved
 
 [Weekly packet · draft](weekly/2026-W49/PACKET.md) · [Packet calendar and PDFs](weekly/README.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
 
-[Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [Compact proof routes](skeleton/evidence/compact_routes.md) · [Reduction line coverage](skeleton/evidence/reduction_coverage.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
+[Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [What kernel acceptance means](docs/kernel/KERNEL_FOR_HUMANS.md) · [Compact proof routes](skeleton/evidence/compact_routes.md) · [Reduction line coverage](skeleton/evidence/reduction_coverage.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
 
 | Indicator | Evidence |
 |---|---|

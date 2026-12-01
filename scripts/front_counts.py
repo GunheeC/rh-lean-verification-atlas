@@ -198,11 +198,13 @@ def weekly_indicators(root, ko):
     if packet_link[1] != index_path:
         links.insert(1, ("주별 패킷과 PDF" if ko else "Packet calendar and PDFs", index_path))
     resources = ([("논문 II 초안", "papers/II/paper_II.pdf"), ("한국어 요약", "papers/II/summary.ko.md"),
+                  ("커널 수락의 의미", "docs/kernel/KERNEL_FOR_HUMANS.ko.md"),
                   ("압축판의 다른 논증", "skeleton/evidence/compact_routes.md"),
                   ("Reduction 줄별 범위", "skeleton/evidence/reduction_coverage.md"),
                   ("루빈스타인 해설과의 차이", "skeleton/evidence/rubinstein_divergences.md"),
                   ("Lib 문헌 대조표", "progress/lib_matching.md")] if ko else
                  [("Paper II draft", "papers/II/paper_II.pdf"), ("Korean summary", "papers/II/summary.ko.md"),
+                  ("What kernel acceptance means", "docs/kernel/KERNEL_FOR_HUMANS.md"),
                   ("Compact proof routes", "skeleton/evidence/compact_routes.md"),
                   ("Reduction line coverage", "skeleton/evidence/reduction_coverage.md"),
                   ("Rubinstein comparison", "skeleton/evidence/rubinstein_divergences.md"),
