@@ -1,0 +1,69 @@
+{
+  "id": "RH.2.C",
+  "title": "Theorem C. A lower bound for long integral forms",
+  "title_ko": "정리 C. 긴 정수적 형식의 하계",
+  "statement_md": "Let d be the target dimension, H the main amount, b the weight and y a complex-linearly independent family of n target forms with n ≥ (1−4/b²)d. Suppose the logarithmic index is at most δ and the absolute Gram determinant of the untwisted lifts is at most exp(c) at every conjugate. Then d·(H−3fa(log b)⁴) ≤ c+2δ.",
+  "statement_md_ko": "표적 차원을 d, 주항을 H, 가중치를 b라 하자. 복소 선형독립인 n개의 표적 형식 y가 n ≥ (1−4/b²)d를 만족한다고 하자. 로그 지표가 δ 이하이고 비틀지 않은 올림의 그람 행렬식의 절댓값이 모든 켤레에서 exp(c) 이하이면 d·(H−3fa(log b)⁴) ≤ c+2δ이다.",
+  "proof_md": null,
+  "children": [
+    "RH.2.T"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.Data.integral_forms_long",
+        "path": "grh/src/New/Determinant/Twist/LongForms.lean",
+        "line_start": 214,
+        "line_end": 217,
+        "end_column": 78,
+        "statement_sha256": "5e15c0921f347f5604b6bf253f17d863c654eb7faa46f25c78c2ff5686ee8fb2"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "Data.integral_forms_long",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 63,
+        "line_end": 64,
+        "end_column": 12,
+        "statement_sha256": "9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: identify an O lower bound with these dimension, index and covolume hypotheses."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "edition_notes_md": "G applies the twisted lattice inequality after completing y to a basis (`New.Data.integral_forms_long`, grh/src/New/Determinant/Twist/LongForms.lean:209–221,239–242). G-compact uses rowDim, mainHeight and logB·budget; its independence, index and squared covolume hypotheses are section variables (`Data.integral_forms_long`, grh-compact/src/New/Endgame/LongForms.lean:13–14,34,63–68).",
+  "edition_notes_md_ko": "G는 y를 기저로 연장한 뒤 비튼 격자 부등식을 적용한다(`New.Data.integral_forms_long`, grh/src/New/Determinant/Twist/LongForms.lean:209–221,239–242). G-compact는 rowDim, mainHeight, logB·budget을 쓰며 독립성, 지표 및 제곱 여체적의 가정은 절의 변수이다(`Data.integral_forms_long`, grh-compact/src/New/Endgame/LongForms.lean:13–14,34,63–68)."
+}

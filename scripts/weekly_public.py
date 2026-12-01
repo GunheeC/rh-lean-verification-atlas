@@ -22,7 +22,8 @@ def evidence_notice(path, historical):
     if name in {"README.ko.md", "README.ko.html", "docs/ko/README.md", "docs/ko/index.html",
                 "docs/ko/STATUS.md", "docs/ko/STATUS.html", "docs/ko/OVERVIEW.md", "docs/ko/OVERVIEW.html"}:
         return PROGRAMME_NOTICE_KO
-    if path.parts[0] in {"weekly", "targets"} or name.startswith("questions/weekly"):
+    if (path.parts[0] in {"weekly", "targets", "blueprint", "skeleton"} or name.startswith(("questions/weekly",
+            "docs/plan/", "docs/feasibility/", "progress/GATES.", "progress/kernel/"))):
         return None
     return historical
 
@@ -88,8 +89,8 @@ def dashboard_table(g):
 
 
 def week_index(root, metas, ko=False):
-    headings = (["주간 (미국 중부)", "상태", "패킷", "인쇄본", "소유자 기록지", "주간 보고"]
-                if ko else ["Week (US Central)", "Status", "Packet", "Print", "Owner’s form", "Weekly report"])
+    headings = (["주간 (미국 중부)", "상태", "패킷", "인쇄본", "소유자 기록지", "기계 검사", "주간 기록", "주간 보고"]
+                if ko else ["Week (US Central)", "Status", "Packet", "Print", "Owner’s form", "Machine", "Weekly log", "Weekly report"])
     rows = [headings, ["---"] * len(headings)]
     for week, meta in sorted(metas.items()):
         monday = date.fromisocalendar(int(week[:4]), int(week[-2:]), 1)
@@ -99,6 +100,10 @@ def week_index(root, metas, ko=False):
         title = heading.split(" · ", 1)[-1].replace("|", "\\|")
         report = "REPORT.ko.md" if ko else "REPORT.md"
         result = (f"[{week}]({week}/{report})" if meta["status"] == "recorded" else "—")
+        log = "LOG.ko.md" if ko else "LOG.md"
+        def optional_link(filename, label):
+            return f"[{label}]({week}/{filename})" if (root/"weekly"/week/filename).is_file() else "—"
         rows.append([f"{week} · {monday:%m-%d}–{sunday:%m-%d}", meta["status"], f"[{title}]({week}/{name})",
-                     f"[PDF]({week}/packet.pdf)", f"[{week}]({week}/VERDICTS.md)", result])
+                     f"[PDF]({week}/packet.pdf)", f"[{week}]({week}/VERDICTS.md)", optional_link("MACHINE.md", "M0/M1/M2"),
+                     optional_link(log, week), result])
     return "\n".join("| " + " | ".join(row) + " |" for row in rows)

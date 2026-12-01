@@ -28,6 +28,8 @@ STEP = UNIT + r"-S[1-9][0-9]*"
 RECORD = re.compile(rf"(\d{{4}}-\d{{2}}-\d{{2}})_({UNIT})_gunhee-cho_([1-9][0-9]*)\.yaml")
 FIELDS = ("week", "target", "target_commit", "estimated_hours", "status", "units", "steps",
           "packet_sha256", "edition_sha256")
+TIMED_HEADER = "| Step ID | Verdict | time_minutes | Notes |"
+LEGACY_HEADER = "| Step ID | Verdict | Notes |"
 
 
 def digest(data):
@@ -157,8 +159,8 @@ def stamp(folder, meta):
 def blank_form(meta):
     lines = [f"# {meta['week']} · Owner verdicts", "", f"target: G {PIN}",
              f"edition: {meta['edition_sha256']}", "source:", "total time spent:", "AI assistance used:",
-             f"attestation: {ATTESTATION}", "", "| Step ID | Verdict | Notes |", "|---|---|---|"]
-    lines.extend(f"| {s['id']} |  |  |" for s in meta["steps"])
+             "attestation:", "", TIMED_HEADER, "|---|---|---|---|"]
+    lines.extend(f"| {s['id']} |  |  |  |" for s in meta["steps"])
     return "\n".join(lines) + "\n"
 
 
@@ -169,10 +171,15 @@ def finalize_packet(folder, meta):
     form = folder / "VERDICTS.md"
     if form.exists():
         old = read_json(folder / "meta.json")
-        require(form.read_bytes() == blank_form(old).encode() or
-                (old["edition_sha256"] == meta["edition_sha256"] and old["status"] == meta["status"]),
-                "Owner form has edits; preserve that submission before revising the packet")
-        if form.read_bytes() != blank_form(old).encode():
+        raw = form.read_bytes()
+        previous = blank_form(old)
+        # Only the exact untouched previous template may be upgraded automatically.
+        legacy = previous.replace("attestation:\n", f"attestation: {ATTESTATION}\n").replace(
+            TIMED_HEADER, LEGACY_HEADER).replace("|---|---|---|---|", "|---|---|---|").replace(
+            " |  |  |  |\n", " |  |  |\n")
+        if raw not in (previous.encode(), legacy.encode()):
+            require(old["edition_sha256"] == meta["edition_sha256"] and old["status"] == meta["status"],
+                    "Owner form has edits; preserve that submission before revising the packet")
             return meta
     write_atomic(folder / "meta.json", json_text(meta).encode())
     write_atomic(form, blank_form(meta).encode())
@@ -197,6 +204,9 @@ def get_metas(root):
     for folder in sorted(weekly.iterdir()):
         if folder.is_dir() and folder.name[:1].isdigit():
             meta = current_meta(folder)
+            if meta["status"] in {"released", "verdicts-received", "recorded"}:
+                from weekly_machine import machine_record
+                machine_record(folder, meta)
             step_ids = {s["id"] for s in meta["steps"]}
             require(not ids.intersection(step_ids), f"{folder.name}: reused step IDs in multiple live packets")
             ids.update(step_ids)
@@ -204,7 +214,7 @@ def get_metas(root):
     return found
 
 
-def parse_form(raw, meta, filled):
+def parse_form(raw, meta, filled, *, allow_legacy=False):
     # Strip only the Markdown table's one optional padding space. Embedded punctuation,
     # Markdown escapes, Unicode, and all substantive text are retained in the receipt.
     text = raw.decode()
@@ -216,15 +226,28 @@ def parse_form(raw, meta, filled):
         fields[key] = matches[0]
     require(fields["target"] == f"G {PIN}" and fields["edition"] == meta["edition_sha256"],
             "Owner form identifies a superseded edition")
+    headers = [line for line in lines if line in (TIMED_HEADER, LEGACY_HEADER)]
+    timed = headers == [TIMED_HEADER]
+    require(timed or (allow_legacy and headers == [LEGACY_HEADER]), "Expected a verdict table with time_minutes")
+    divider = "|---|---|---|---|" if timed else "|---|---|---|"
+    require(lines.count(divider) == 1, "Malformed verdict table")
     rows = {}
     for line in lines:
-        if not line.startswith("|") or line in ("| Step ID | Verdict | Notes |", "|---|---|---|"):
+        if not line.startswith("|") or line == headers[0] or line == divider:
             continue
         m = re.fullmatch(r"\| *(" + STEP + r") *\| *([a-z-]*) *\|(.*)\|", line)
         require(m and m[1] not in rows, "Malformed or duplicate verdict row")
-        notes = m[3].removeprefix(" ").removesuffix(" ")
         require(m[2] in VERDICTS or (not filled and not m[2]), f"{m[1]}: unknown or blank verdict")
-        rows[m[1]] = {"verdict": m[2], "notes": notes}
+        rest = m[3]
+        row = {"verdict": m[2]}
+        if timed:
+            value, sep, rest = rest.partition("|")
+            value = value.strip()
+            require(sep and (re.fullmatch("[0-9]+", value) or (not filled and not value)),
+                    f"{m[1]}: enter time_minutes as whole nonnegative minutes")
+            row["time_minutes"] = int(value) if value else None
+        row["notes"] = rest.removeprefix(" ").removesuffix(" ")
+        rows[m[1]] = row
     require(list(rows) == [s["id"] for s in meta["steps"]], "Supply each packet step once, in order")
     if filled:
         require(fields["total time spent"].strip() and fields["attestation"].strip(), "Missing time or attestation")
@@ -251,8 +274,8 @@ def parse_provenance(source, proof):
         iso_date(proof["date"])
 
 
-def record_body(meta, unit, raw, proof):
-    fields, rows = parse_form(raw, meta, True)
+def record_body(meta, unit, raw, proof, *, allow_legacy=False):
+    fields, rows = parse_form(raw, meta, True, allow_legacy=allow_legacy)
     parse_provenance(fields["source"], proof)
     steps = [s for s in meta["steps"] if s["id"].rsplit("-S", 1)[0] == unit]
     require(steps, "Unit outside packet")
@@ -284,7 +307,8 @@ def load_records(root, metas):
             ed = read_json(evidence(folder, r["edition_sha256"], ".json"))
             validate_meta(ed, r["week"])
             raw = evidence(folder, r["form_sha256"], ".md").read_bytes()
-            require(r == record_body(ed, r["unit"], raw, r["provenance"]),
+            expected = record_body(ed, r["unit"], raw, r["provenance"], allow_legacy=True)
+            require(fingerprint(r) == fingerprint(expected),
                     "Record differs from its edition or the owner's verbatim form")
             if r["provenance"]["kind"] == "owner-commit":
                 from weekly_provenance import owner_commit
@@ -425,7 +449,10 @@ def validate(root=ROOT):
         for week, meta in metas.items():
             folder = root / "weekly" / week
             raw = (folder / "VERDICTS.md").read_bytes()
-            parse_form(raw, meta, meta["status"] == "recorded")
+            recorded = meta["status"] == "recorded"
+            parse_form(raw, meta, recorded, allow_legacy=recorded)
+            if meta["status"] in {"draft", "reviewed"}:
+                require(raw == blank_form(meta).encode(), f"{week}: pre-release owner form must be blank")
             if meta["status"] == "recorded":
                 require(all((folder / name).is_file() for name in ("REPORT.md", "REPORT.ko.md")),
                         f"{week}: missing week-end report")

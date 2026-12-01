@@ -1,0 +1,115 @@
+{
+  "id": "RH.2.T",
+  "title": "A twist at each p-adic identification and the Gram determinant",
+  "title_ko": "각 p진 매장에 따른 꼬임과 그람 행렬식",
+  "statement_md": "Consider a twisted lattice with injective lifts. Complete an independent family y to a basis by n′ additional vectors z, and choose an allowed twist for every p-adic identification. Suppose y has covolume and index bounds c and δ. For every allowed local twist suppose nonzero scalars make the auxiliary lifts integral, and at every complex conjugate suppose the untwisted squared norms of the auxiliary vectors are at most exp(S). If the inverse squared scalar norms and the untwisted-to-twisted volume ratios for the chosen twists have respective height bounds D and V, then 0 ≤ c+2δ+n′(S+D)+V.",
+  "statement_md_ko": "올림들이 단사인 비튼 격자를 잡는다. 독립족 y에 n′개 벡터 z를 보태 기저를 이루고 각 p진 동형마다 허용되는 꼬임을 고른다. y의 여체적과 지표 경계가 c와 δ라고 하자. 허용되는 각 국소 꼬임에서 0이 아닌 꼬임별 스칼라를 곱한 보조 벡터의 올림이 정수적이고, 모든 복소 켤레에서 비틀지 않은 보조 벡터의 노름 제곱은 exp(S) 이하라고 하자. 선택한 꼬임에서 스칼라 노름 제곱의 역수와 비틀지 않은 체적을 비튼 체적으로 나눈 비의 높이 경계가 각각 D와 V이면 0 ≤ c+2δ+n′(S+D)+V이다.",
+  "proof_md": null,
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.TwistedLattice",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 109,
+        "line_end": 109,
+        "end_column": 77,
+        "statement_sha256": "2ae2ee6bdade1d38b4aa39dc0eb0f966f6be40f356d4d1910d11742ccd4f4c3a"
+      },
+      {
+        "declaration": "New.TwistedLattice.covolume_add_index_nonneg",
+        "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
+        "line_start": 477,
+        "line_end": 488,
+        "end_column": 58,
+        "statement_sha256": "a6f2b7ad4dba388b3bbb5b8030b264a35a2e6916c573476b9e1b96446bdacaba"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "one_determinant",
+        "path": "grh-compact/src/New/Heights/OneDeterminant.lean",
+        "line_start": 129,
+        "line_end": 136,
+        "end_column": 105,
+        "statement_sha256": "eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7",
+        "role": "Related determinant estimate in the compact argument."
+      },
+      {
+        "declaration": "Data.heightLe_volume_rows",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 39,
+        "line_end": 40,
+        "end_column": 96,
+        "statement_sha256": "d31d33259638299e055d9ef0f6cec2882ee53b44fcc2f0a59f26ada6bb8b4592",
+        "role": "Height bound for twisted/untwisted volume ratios."
+      },
+      {
+        "declaration": "Data.heightLe_volume_ratio_sq",
+        "path": "grh-compact/src/New/Endgame/LongForms.lean",
+        "line_start": 19,
+        "line_end": 20,
+        "end_column": 105,
+        "statement_sha256": "2db0e6ad40f0e263ab54cdc2e67a2a728d1126e6781db95a2effd6e6d577eefd",
+        "role": "Height bound for the inverse squared volume ratios."
+      },
+      {
+        "declaration": "exists_isFitFamily",
+        "path": "grh-compact/src/New/Selmer/FitTwistsExist.lean",
+        "line_start": 24,
+        "line_end": 24,
+        "end_column": 68,
+        "statement_sha256": "e8f50130b591b63a8b4d053e58ebb3929f0ba9798412a2ce310ce6e509d9d871",
+        "role": "Existence of the local twists used by the compact argument."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: O units P049 and Z5.1 discuss a Gram determinant. A matched statement with the same twist, integrality and height hypotheses has not been located."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "edition_notes_md": "G packages the hypotheses in `New.TwistedLattice`; `New.TwistedLattice.covolume_add_index_nonneg` calls the three bounds b_short, b_denom and b_volume (grh/src/New/Reduction/Lattices/TwistedLattice.lean:109–134,477–489).\n\nG-compact selects a fit family of twists (`exists_isFitFamily`, grh-compact/src/New/Selmer/FitTwistsExist.lean:24). Its determinant estimate bounds the height of squared twisted-to-untwisted volume ratios (`one_determinant`, grh-compact/src/New/Heights/OneDeterminant.lean:129–136); Theorem C uses ratio bounds in both directions (`Data.heightLe_volume_ratio_sq`, `Data.heightLe_volume_rows` and `Data.integral_forms_long`, grh-compact/src/New/Endgame/LongForms.lean:19–20,39–40,63–69).",
+  "edition_notes_md_ko": "G의 구조 `New.TwistedLattice`가 격자의 조건을 담고, `New.TwistedLattice.covolume_add_index_nonneg`는 세 경계를 b_short, b_denom, b_volume으로 쓴다(grh/src/New/Reduction/Lattices/TwistedLattice.lean:109–134,477–489).\n\nG-compact는 조건에 맞는 꼬임족을 택한다(`exists_isFitFamily`, grh-compact/src/New/Selmer/FitTwistsExist.lean:24). 행렬식 경계는 비튼 체적을 비틀지 않은 체적으로 나눈 비의 제곱에 높이 상계를 준다(`one_determinant`, grh-compact/src/New/Heights/OneDeterminant.lean:129–136). 정리 C는 두 방향의 체적비 경계를 쓴다(`Data.heightLe_volume_ratio_sq`, `Data.heightLe_volume_rows`, `Data.integral_forms_long`, grh-compact/src/New/Endgame/LongForms.lean:19–20,39–40,63–69)."
+}

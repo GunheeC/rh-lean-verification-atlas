@@ -1,0 +1,32 @@
+name: Verify skeleton anchors against pinned Lean source
+'on': [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pinned-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Check out the readable and compact source editions
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: lsernau/grh-lean
+          ref: 72fead102f663d5c7a407964a13dc0cf9d977207
+          path: pinned/g
+          persist-credentials: false
+      - name: Check out the cited historical source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: leanprover-community/riemann-hypothesis
+          ref: 40e56bab026552e089d7afcfeff08d2defb9c005
+          path: pinned/o
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /src/Main.lean
+          persist-credentials: false
+      - run: python scripts/skeleton_check.py --g pinned/g --o pinned/o

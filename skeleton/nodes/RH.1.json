@@ -1,0 +1,171 @@
+{
+  "id": "RH.1",
+  "title": "From one-sided prime bounds to a zero-free half-plane",
+  "title_ko": "소수합의 한쪽 경계에서 반평면 비소멸로",
+  "statement_md": "Fix β > 1/2, a positive modulus q divisible by 8, and a residue class d₀ coprime to q with d₀ ≡ 7 modulo 8. Suppose that for each prime d in that class the weighted prime remainder satisfies R(d,q,x) ≤ x^(β−1) for all sufficiently large x, with the threshold allowed to depend on d. Then L(ρ,ψ) ≠ 0 for every character ψ modulo q and every ρ ≠ 1 with Re(ρ) > β.\n\nFor q a positive multiple of 18480 and prime d ≡ q/2−1 modulo q, the one-sided estimate needed here is R(d,q,y) ≤ y^(−1/2+ε) eventually for each ε > 0. For any original modulus N, applying the criterion at q = 18480N with 1/2 < β < Re(ρ) gives nonvanishing away from 1 after change of level. At ρ = 1 nonprincipal characters require a separate nonvanishing input.",
+  "statement_md_ko": "β > 1/2, 8의 양의 배수 q, q와 서로소이고 8로 나눈 나머지가 7인 잉여류 d₀를 고정한다. 이 잉여류의 각 소수 d마다 충분히 큰 x에서 가중 소수합 나머지가 R(d,q,x) ≤ x^(β−1)을 만족한다고 하자. 시작점은 d에 따라 달라도 된다. 그러면 법 q의 모든 지표 ψ와 Re(ρ) > β인 모든 ρ ≠ 1에 대해 L(ρ,ψ) ≠ 0이다.\n\nq가 18480의 양의 배수이고 소수 d가 q/2−1과 법 q에서 합동이면, 여기서 필요한 한쪽 경계는 모든 ε > 0에 대해 결국 R(d,q,y) ≤ y^(−1/2+ε)이라는 것이다. 원래 법을 N이라 할 때 q = 18480N과 1/2 < β < Re(ρ)에 기준을 적용하고 법을 되돌리면 1 이외의 점에서 비소멸을 얻는다. ρ = 1에서는 비주지표에 대한 별도의 비소멸 정리를 사용한다.",
+  "proof_md": null,
+  "children": [
+    "RH.2"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.LFunction_ne_zero_of_primeRemainder_le",
+        "path": "grh/src/New/Reduction/Zeros/Criterion.lean",
+        "line_start": 37,
+        "line_end": 42,
+        "end_column": 25,
+        "statement_sha256": "3ca52a15f07afd7448b3df682e9a48390a6bcfd2dde67a1ddd412a759bd4d026"
+      },
+      {
+        "declaration": "New.isPolar_primeRemainder",
+        "path": "grh/src/New/Reduction/Zeros/PrimeError.lean",
+        "line_start": 414,
+        "line_end": 418,
+        "end_column": 28,
+        "statement_sha256": "eb00367e4c34c6c471cc88ca5995cf2c03ae13548a6882721f82990cf9c9aedd"
+      },
+      {
+        "declaration": "New.eventually_abs_primeRemainder_le",
+        "path": "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+        "line_start": 217,
+        "line_end": 218,
+        "end_column": 69,
+        "statement_sha256": "9d655c1b33c7f80b2ec2736001f09d1b00973c21f7ff3098081555b0f8afc105"
+      },
+      {
+        "declaration": "New.eventually_primeRemainder_le_rpow",
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "line_start": 200,
+        "line_end": 202,
+        "end_column": 74,
+        "statement_sha256": "2765b636a74fe290d02ba6309854f0ae5629e1217b66b681c1297cc6fa0cef90"
+      },
+      {
+        "declaration": "New.grh",
+        "path": "grh/src/New/Reduction/OneSidedBound.lean",
+        "line_start": 239,
+        "line_end": 239,
+        "end_column": 47,
+        "statement_sha256": "cd768eedcacfafcbf0cd0b5a3d21c04c6dd6a98935ac1dd05496e40aacb87aa5"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "entireL_ne_zero_of_primeError_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 28,
+        "line_end": 30,
+        "end_column": 101,
+        "statement_sha256": "a2fbe1e9535c3c051853ab5c1adc36f7785235ee9657969e0187a86de017fe54",
+        "role": "Criterion for the regularized entire L-function."
+      },
+      {
+        "declaration": "isPolar_primeError",
+        "path": "grh-compact/src/New/Endgame/PrimeError.lean",
+        "line_start": 69,
+        "line_end": 71,
+        "end_column": 34,
+        "statement_sha256": "3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91"
+      },
+      {
+        "declaration": "IsPolar.exists_window_sub_mul_le",
+        "path": "grh-compact/src/New/Endgame/OneSidedCriterion.lean",
+        "line_start": 73,
+        "line_end": 75,
+        "end_column": 61,
+        "statement_sha256": "415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3",
+        "role": "Alternative second-cutoff input: a localized long-window estimate."
+      },
+      {
+        "declaration": "eventually_primeError_le_rpow",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 149,
+        "line_end": 150,
+        "end_column": 76,
+        "statement_sha256": "ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a"
+      },
+      {
+        "declaration": "New.grh",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 174,
+        "line_end": 174,
+        "end_column": 49,
+        "statement_sha256": "5aa358ee1a2ca20624bb61e54a938e6f52ffae48defd33694bb064da85094690"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: O units P009–P023 document a route through everyCharacter, host and window hypotheses. A counterpart to this particular one-sided criterion and its second-cutoff input remains to be identified."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "edition_notes_md": "In G the criterion is `New.LFunction_ne_zero_of_primeRemainder_le` (grh/src/New/Reduction/Zeros/Criterion.lean:37–42). For Re(s) > 0 away from 1 the residues of the remainder transform are the orders of the regularized L-functions minus those of their quadratic twists, summed over characters and divided by φ(q)s(1−s). The transform is regular at 1 (`New.isPolar_primeRemainder`, grh/src/New/Reduction/Zeros/PrimeError.lean:408–418).\n\nG uses the main inequality and a prime number theorem at the second cutoff. For odd prime d coprime to positive q, |R(d,q,y)| ≤ 1/(log y)^B eventually for every natural B (`New.eventually_abs_primeRemainder_le`, grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:36,217–218). The one-sided bound, nonprincipal case at 1 and change of level are in `New.eventually_primeRemainder_le_rpow` and `New.grh` (grh/src/New/Reduction/OneSidedBound.lean:200–202,239–267).\n\nG-compact instead selects a second cutoff in a long window. Its criterion concerns the regularized entire L-function (`IsPolar.exists_window_sub_mul_le` and `entireL_ne_zero_of_primeError_le`, grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30,73–75).",
+  "edition_notes_md_ko": "G의 기준은 `New.LFunction_ne_zero_of_primeRemainder_le`(grh/src/New/Reduction/Zeros/Criterion.lean:37–42)이다. Re(s) > 0, s ≠ 1에서 나머지의 변환은 정칙화한 L 함수와 이차 꼬임의 차수 차를 지표들에 대해 더하고 φ(q)s(1−s)로 나눈 유수를 갖는다. s = 1에서는 정칙이다(`New.isPolar_primeRemainder`, grh/src/New/Reduction/Zeros/PrimeError.lean:408–418).\n\nG는 주부등식과 두 번째 절단점에서의 소수 정리를 사용한다. 홀수 소수 d와 서로소인 양의 q에 대해 각 자연수 B마다 결국 |R(d,q,y)| ≤ 1/(log y)^B이다(`New.eventually_abs_primeRemainder_le`, grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:36,217–218). 한쪽 경계, 1에서의 비주지표 처리 및 법 변경은 `New.eventually_primeRemainder_le_rpow`, `New.grh`(grh/src/New/Reduction/OneSidedBound.lean:200–202,239–267)에 있다.\n\nG-compact는 두 번째 절단점을 긴 구간에서 택하며, 그 기준은 정칙화된 전해석 L 함수에 관한 것이다(`IsPolar.exists_window_sub_mul_le`, `entireL_ne_zero_of_primeError_le`, grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30,73–75)."
+}

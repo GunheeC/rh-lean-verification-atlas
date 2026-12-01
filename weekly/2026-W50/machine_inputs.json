@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "week": "2026-W50",
+  "import_module": "Main",
+  "declarations": [
+    {
+      "reason": "S3–S9: the one-sided criterion proved in this unit.",
+      "names": [
+        "New.LFunction_ne_zero_of_primeRemainder_le"
+      ],
+      "module": "New.Reduction.Zeros.Criterion"
+    },
+    {
+      "reason": "S1–S2, S5: the four definitions and two interfaces for the prime remainder.",
+      "names": [
+        "New.lambdaKResidueClass",
+        "New.lambdaKSum",
+        "New.logDerivMean",
+        "New.primeRemainder",
+        "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean",
+        "New.isPolar_primeRemainder"
+      ],
+      "module": "New.Reduction.Zeros.PrimeError"
+    },
+    {
+      "reason": "S1, S5, S8–S9: quadratic character, twist and entire function.",
+      "names": [
+        "New.chiK",
+        "New.quadTwist",
+        "New.entireL"
+      ],
+      "module": "Lib.General.NumberTheory.ImaginaryQuadraticField"
+    },
+    {
+      "reason": "S1–S2, S5–S9: evaluate the twist, interpret polar data, count zeros and exclude the right half-plane.",
+      "names": [
+        "New.quadTwist_apply",
+        "New.IsPolar",
+        "New.entireL_ne_zero",
+        "New.analyticOrderAt_entireL_ne_top",
+        "New.analyticOrderNatAt_entireL_eq_zero_iff"
+      ],
+      "module": "Lib.Analytic.EntireLFunction"
+    },
+    {
+      "reason": "S4: the zero-density input and existence of one twist for the whole height window.",
+      "names": [
+        "New.zero_density_quadTwist",
+        "New.exists_entireL_quadTwist_ne_zero"
+      ],
+      "module": "Lib.Analytic.QuadraticTwist"
+    },
+    {
+      "reason": "S7: Landau’s implication from the growth and residue hypotheses.",
+      "names": [
+        "New.IsPolar.landau"
+      ],
+      "module": "Lib.Analytic.Landau"
+    },
+    {
+      "reason": "Place in proof: connection of the criterion to the later half-plane theorem.",
+      "names": [
+        "New.grh"
+      ],
+      "module": "New.Reduction.OneSidedBound"
+    },
+    {
+      "reason": "S1–S9: named Mathlib objects, character nonvanishing, update away from the pole and the finite sum of zero orders.",
+      "names": [
+        "ArithmeticFunction.vonMangoldt.residueClass",
+        "DirichletCharacter.LFunctionTrivChar₁",
+        "DirichletCharacter.LFunction",
+        "DirichletCharacter.LFunction_ne_zero_of_one_le_re",
+        "analyticOrderNatAt",
+        "Function.update_of_ne",
+        "Finset.sum_eq_zero_iff",
+        "ZMod.natCast_eq_natCast_iff",
+        "ZMod.isUnit_iff_coprime",
+        "Nat.ModEq.of_dvd",
+        "Nat.ModEq.gcd_eq",
+        "Finset.sum_eq_zero",
+        "Real.tendsto_exp_atTop",
+        "Real.exp_mul",
+        "Finset.mem_univ",
+        "le_rfl",
+        "Complex.ofReal_re",
+        "right_ne_zero_of_mul"
+      ]
+    },
+    {
+      "reason": "S1–S4: the logarithmic derivative, Dirichlet series and explicit hypotheses in the two source headers.",
+      "names": [
+        "logDeriv",
+        "LSeries",
+        "Fact",
+        "NeZero",
+        "Nat.Primes"
+      ]
+    }
+  ],
+  "additional_inputs": [
+    {
+      "reason": "S2: inputs within the two deferred prime-error proofs (PrimeError.lean:263–315, 414–end).",
+      "names": [
+        "New.chiK_eq_legendreSym",
+        "New.quadTwist_ne_one",
+        "New.LSeriesHasSum_mul_vonMangoldt",
+        "New.integral_primeRemainder",
+        "New.abs_primeRemainder_exp_le",
+        "New.analyticAt_logDerivMean_of_one_le_re",
+        "New.ofReal_re_logDerivMean_one",
+        "New.tendsto_logDerivMean_residue",
+        "New.analyticAt_entireL"
+      ]
+    },
+    {
+      "reason": "S4: internal inputs of the zero-density and good-prime lemmas (QuadraticTwist.lean:732–end).",
+      "names": [
+        "New.exists_isPrimitive_changeLevel_eq",
+        "New.IsBadPrime",
+        "New.IsPrimeWithTwistZero",
+        "New.IsPrimeWithTwistZero.prime",
+        "New.IsPrimeWithTwistZero.exists_zero",
+        "New.IsPrimeWithTwistZero.mk",
+        "New.exists_card_zero_quadTwist_le",
+        "New.prod_euler_factor_ne_zero"
+      ]
+    },
+    {
+      "reason": "S7: internal analytic inputs of Landau.lean:217–end.",
+      "names": [
+        "New.exists_measure_laplace_eq",
+        "New.tendsto_sub_mul_of_continuousAt",
+        "New.eventuallyEq_of_eq_far_right",
+        "New.exists_Ioi_subset_integrableExpSet"
+      ]
+    },
+    {
+      "reason": "Place in proof: the half-plane theorem invokes the eventual remainder bound in OneSidedBound.lean:255–267.",
+      "names": [
+        "DirichletLNonvanishingRightOfHalf",
+        "New.eventually_primeRemainder_le_rpow"
+      ]
+    }
+  ],
+  "routine_modules": {
+    "Init": "Kernel primitives, logical elimination, arithmetic, coercions and compiler-generated terms from Lean Init.",
+    "Std": "Standard-library implementations and instances used in elaborated arithmetic and finite constructions.",
+    "Lean": "Lean proof-producing elaboration and decision procedures; project declarations in their output are checked separately.",
+    "Batteries": "Pinned supporting library for tactics, data types and instances used by Mathlib."
+  },
+  "packet_statements": [
+    "New.LFunction_ne_zero_of_primeRemainder_le",
+    "New.isPolar_primeRemainder"
+  ]
+}

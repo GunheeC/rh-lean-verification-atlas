@@ -1,0 +1,71 @@
+{
+  "id": "RH.2",
+  "title": "The main inequality",
+  "title_ko": "주부등식",
+  "statement_md": "For admissible data, write m for the number of lifts in the chain, f for the number of infinite places, a for the long order, b for the weight and R for the signed total remainder. Then m·R ≤ f·a·(log b)⁵. Here the total remainder is the sum, over the designated places, of the prime sums minus their main terms.",
+  "statement_md_ko": "허용 자료에서 사슬을 이루는 올림의 수를 m, 무한 자리의 수를 f, 긴 차수를 a, 가중치를 b라 하자. 지정된 자리마다 소수합에서 주항을 뺀 뒤 합한 부호 있는 총나머지 R은 m·R ≤ f·a·(log b)⁵를 만족한다.",
+  "proof_md": null,
+  "children": [
+    "RH.2.A",
+    "RH.2.B",
+    "RH.2.C"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.star_inequality",
+        "path": "grh/src/New/Reduction/MainInequality.lean",
+        "line_start": 87,
+        "line_end": 88,
+        "end_column": 53,
+        "statement_sha256": "4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "star_inequality",
+        "path": "grh-compact/src/New/Main.lean",
+        "line_start": 121,
+        "line_end": 121,
+        "end_column": 84,
+        "statement_sha256": "672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c"
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: no O declaration identified with this admissible-data remainder and error term."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "edition_notes_md": "The parameters are described with `New.Data.span_short_integralRamified_eq_top` (grh/src/New/Reduction/ShortAndEnough.lean:241–254). G calls the remainder `New.Data.totalRemainder` (grh/src/New/Reduction/PrimeSums.lean:73). Its `New.star_inequality` combines the short forms, their spanning dimension and the lower bound for long forms (grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). In G-compact, `star_inequality` reads m·remainder ≤ (log b)²·budget, with budget = f·a·(log b)³ (grh-compact/src/New/Main.lean:117–121).",
+  "edition_notes_md_ko": "매개변수의 뜻은 `New.Data.span_short_integralRamified_eq_top`(grh/src/New/Reduction/ShortAndEnough.lean:241–254)에 설명되어 있다. G에서 나머지는 `New.Data.totalRemainder`(grh/src/New/Reduction/PrimeSums.lean:73)이다. G의 `New.star_inequality`는 짧은 형식, 이들이 생성하는 공간의 차원, 긴 형식의 하계를 결합한다(grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). G-compact의 `star_inequality`는 m·remainder ≤ (log b)²·budget이며 budget = f·a·(log b)³이다(grh-compact/src/New/Main.lean:117–121)."
+}

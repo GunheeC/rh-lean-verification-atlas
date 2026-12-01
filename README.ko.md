@@ -2,6 +2,28 @@
 
 대상 G 주간 검증 · 대상 O 역사 판본
 
+<!-- weekly:indicators:start -->
+
+## 이번 주 · 2026-W49
+
+[이번 주 패킷 · draft](weekly/2026-W49/PACKET.ko.md) · [세 트랙](docs/plan/THREE_TRACKS.ko.md) · [블루프린트](site/blueprint/index.ko.html) · [10년 검증 가능성](docs/feasibility/FEASIBILITY.ko.md) · [관문별 결과](progress/GATES.md) · [주간 기록](weekly/2026-W49/LOG.ko.md)
+
+| 지표 | 측정값 |
+|---|---|
+| 골격 노드 (전체 / 진술만 / 초안 / 사람 판정) | 7 / 7 / 0 / 0 |
+| 사람 시간 (주간 / 누적) | 0 / 0 |
+| 판정 노드당 중앙 시간 | 자료 부족 |
+| 최근 4주 판정자 / 전공자 | 0 / 0 |
+| Lib 대조 / 추정 | 0 / 300 |
+| 예상 완료 연도 | 자료 부족 |
+| O | 40e56bab · 175,187파일 · 물리 17,374,215줄 |
+| G | 72fead10 · 803파일 · 물리 477,124줄 · 코드 299,902줄 |
+| G-compact | 72fead10 · 794파일 · 물리 112,827줄 · 코드 76,149줄 |
+| 2026-W49 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W50 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+
+<!-- weekly:indicators:end -->
+
 <!-- weekly:programme:start -->
 
 ## 주간 검증 프로그램

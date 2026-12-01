@@ -1,0 +1,196 @@
+{
+  "id": "RH.0",
+  "title": "The five public theorems",
+  "title_ko": "다섯 공개 정리",
+  "statement_md": "Every zero of the Riemann zeta function other than 1 and the negative even integers has real part 1/2. This assertion occurs twice among the five conclusions, once as the Riemann hypothesis and once with the quantifiers written out.\n\nFor every positive modulus N, every complex Dirichlet character χ modulo N and every complex s, if Re(s) > 1/2 and either χ is nonprincipal or s ≠ 1, then L(s,χ) ≠ 0. For every such character, any zero in 0 < Re(s) < 1 has Re(s) = 1/2. The last conclusion specializes this strip assertion to primitive characters.",
+  "statement_md_ko": "리만 제타 함수의 영점 s가 1과 음의 짝수들을 제외한 점이면 Re(s) = 1/2이다. 다섯 결론 중 두 개가 이 명제를 각각 리만 가설의 이름과 양화 조건을 풀어 쓴 형태로 나타낸다.\n\n양의 정수 N, 법 N의 복소 디리클레 지표 χ, 복소수 s를 잡는다. Re(s) > 1/2이고 χ가 주지표가 아니거나 s ≠ 1이면 L(s,χ) ≠ 0이다. 또 0 < Re(s) < 1에 있는 모든 영점은 Re(s) = 1/2를 만족한다. 마지막 결론은 이 띠에 관한 진술을 원시 지표로 제한한다.",
+  "proof_md": null,
+  "children": [
+    "RH.1"
+  ],
+  "alt_proofs": [],
+  "anchors": {
+    "O": [
+      {
+        "declaration": "riemannHypothesis",
+        "path": "src/Main.lean",
+        "line_start": 4,
+        "line_end": 4,
+        "end_column": 45,
+        "statement_sha256": "1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33"
+      },
+      {
+        "declaration": "riemannZeta_eq_zero_re",
+        "path": "src/Main.lean",
+        "line_start": 6,
+        "line_end": 6,
+        "end_column": 55,
+        "statement_sha256": "a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280"
+      },
+      {
+        "declaration": "LFunction_ne_zero_of_half_lt_re",
+        "path": "src/Main.lean",
+        "line_start": 8,
+        "line_end": 8,
+        "end_column": 75,
+        "statement_sha256": "2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re",
+        "path": "src/Main.lean",
+        "line_start": 10,
+        "line_end": 10,
+        "end_column": 52,
+        "statement_sha256": "e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+        "path": "src/Main.lean",
+        "line_start": 12,
+        "line_end": 12,
+        "end_column": 76,
+        "statement_sha256": "8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7"
+      }
+    ],
+    "G": [
+      {
+        "declaration": "riemannHypothesis",
+        "path": "grh/src/Main.lean",
+        "line_start": 5,
+        "line_end": 5,
+        "end_column": 45,
+        "statement_sha256": "1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33"
+      },
+      {
+        "declaration": "riemannZeta_eq_zero_re",
+        "path": "grh/src/Main.lean",
+        "line_start": 8,
+        "line_end": 8,
+        "end_column": 55,
+        "statement_sha256": "a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280"
+      },
+      {
+        "declaration": "LFunction_ne_zero_of_half_lt_re",
+        "path": "grh/src/Main.lean",
+        "line_start": 13,
+        "line_end": 13,
+        "end_column": 75,
+        "statement_sha256": "2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re",
+        "path": "grh/src/Main.lean",
+        "line_start": 17,
+        "line_end": 17,
+        "end_column": 52,
+        "statement_sha256": "e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+        "path": "grh/src/Main.lean",
+        "line_start": 21,
+        "line_end": 21,
+        "end_column": 76,
+        "statement_sha256": "8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "riemannHypothesis",
+        "path": "grh-compact/src/Main.lean",
+        "line_start": 4,
+        "line_end": 4,
+        "end_column": 45,
+        "statement_sha256": "1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33"
+      },
+      {
+        "declaration": "riemannZeta_eq_zero_re",
+        "path": "grh-compact/src/Main.lean",
+        "line_start": 6,
+        "line_end": 6,
+        "end_column": 55,
+        "statement_sha256": "a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280"
+      },
+      {
+        "declaration": "LFunction_ne_zero_of_half_lt_re",
+        "path": "grh-compact/src/Main.lean",
+        "line_start": 8,
+        "line_end": 8,
+        "end_column": 75,
+        "statement_sha256": "2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re",
+        "path": "grh-compact/src/Main.lean",
+        "line_start": 10,
+        "line_end": 10,
+        "end_column": 52,
+        "statement_sha256": "e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c"
+      },
+      {
+        "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+        "path": "grh-compact/src/Main.lean",
+        "line_start": 12,
+        "line_end": 12,
+        "end_column": 76,
+        "statement_sha256": "8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7"
+      }
+    ]
+  },
+  "anchor_todos": {},
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md_ko",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ],
+  "status": "statement-only",
+  "edition_notes_md": "In G the first two exports, `riemannHypothesis` and `riemannZeta_eq_zero_re` (grh/src/Main.lean:5,8), use `RiemannHypothesis` (pinned Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185–186) and `RiemannZetaZerosOnLine` (grh/src/Statements.lean:3–4).\n\nThe remaining exports are `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re` and `LFunction_eq_zero_re_of_isPrimitive` (grh/src/Main.lean:13,17,21–22). Their predicates are `DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine` and `PrimitiveDirichletLZerosOnLine` (grh/src/Statements.lean:6–16). The two reflection implications take half-plane nonvanishing as input (`New.zeros_on_line` and `New.zeta_zeros_on_line`, grh/src/New/Main.lean:21–28,47).",
+  "edition_notes_md_ko": "G의 첫 두 공개 정리 `riemannHypothesis`, `riemannZeta_eq_zero_re`(grh/src/Main.lean:5,8)는 `RiemannHypothesis`(고정된 Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185–186)와 `RiemannZetaZerosOnLine`(grh/src/Statements.lean:3–4)을 쓴다.\n\n나머지는 `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re`, `LFunction_eq_zero_re_of_isPrimitive`(grh/src/Main.lean:13,17,21–22)이다. 세 술어의 정의는 `DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine`, `PrimitiveDirichletLZerosOnLine`(grh/src/Statements.lean:6–16)이다. 두 반사 정리의 가정은 반평면 비소멸이다(`New.zeros_on_line`, `New.zeta_zeros_on_line`, grh/src/New/Main.lean:21–28,47)."
+}

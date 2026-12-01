@@ -7,9 +7,9 @@ from unittest.mock import patch
 
 from record_verdicts import record
 from signoff_records import load_records as legacy_records
-from weekly_records import (PIN, blank_form, counters, current_meta, finalize_packet,
-                            json_text, read_json, step_states,
-                            validate)
+from weekly_records import (LEGACY_HEADER, PIN, TIMED_HEADER, blank_form, counters, current_meta,
+                            digest, evidence, finalize_packet, json_text, parse_form, read_json,
+                            record_body, step_states, validate)
 
 
 class PacketTest(unittest.TestCase):
@@ -37,14 +37,26 @@ class PacketTest(unittest.TestCase):
         for lang in ("PACKET.md", "PACKET.ko.md"):
             (self.folder / lang).write_text(self.packet)
         self.meta = finalize_packet(self.folder, self.meta)
+        # These packets and signatures are fictitious. Machine evidence has its own tests.
+        release_guard = patch("weekly_machine.machine_record")
+        self.machine_receipt = release_guard.start()
+        self.addCleanup(release_guard.stop)
+        self.install_machine()
+
+    def install_machine(self):
+        synthetic = {"target_commit": PIN, "edition_sha256": self.meta["edition_sha256"], "machine": "passed",
+                     "m0": {"status": "passed"}, "m1": {"status": "passed", "date": "2000-01-02"}}
+        self.machine_receipt.return_value = synthetic
+        (self.folder / "machine.json").write_text(json_text(synthetic))
 
     def fill(self, values=("checked-correct", "checked-correct"), source=True):
         text = blank_form(self.meta).replace("total time spent:", "total time spent: fixture one hour")
         text = text.replace("AI assistance used:", "AI assistance used: none")
+        text = text.replace("\nattestation:\n", "\nattestation: Fictitious test attestation.\n")
         if source:
             text = text.replace("source:", "source: transcribed from the owner's message of 2000-01-04")
-        for sid, v in zip([self.sid, self.other], values):
-            text = text.replace(f"| {sid} |  |  |", f"| {sid} | {v} | α,  β:  test-only. |")
+        for sid, v, minutes in zip([self.sid, self.other], values, [15, 45]):
+            text = text.replace(f"| {sid} |  |  |  |", f"| {sid} | {v} | {minutes} | α,  β:  test-only. |")
         self.form.write_text(text)
 
     def intake(self):
@@ -79,6 +91,75 @@ class PacketTest(unittest.TestCase):
         (self.folder / "PACKET.ko.md").write_text(self.packet + "\nchanged")
         with self.assertRaisesRegex(ValueError, "superseded"):
             current_meta(self.folder)
+
+    def test_drafts_cannot_carry_reader_entries(self):
+        self.meta = finalize_packet(self.folder, dict(self.meta, status="draft"))
+        self.assertEqual(validate(self.root), [])
+        raw = self.form.read_text()
+        for old, new in (("attestation:\n", "attestation: fixture\n"),
+                         (f"| {self.sid} |  |  |  |", f"| {self.sid} |  | 0 |  |")):
+            self.form.write_text(raw.replace(old, new))
+            self.assertIn("must be blank", validate(self.root)[0])
+            with self.assertRaisesRegex(ValueError, "released"):
+                self.intake()
+
+    def test_release_guard_precedes_intake_of_filled_form(self):
+        self.fill()
+        self.machine_receipt.side_effect = ValueError("fixture M1 pending")
+        with self.assertRaisesRegex(ValueError, "M1 pending"):
+            self.intake()
+        self.machine_receipt.assert_called_once_with(self.folder.resolve(), self.meta)
+        self.assertFalse(list(self.directory.glob("*.yaml")))
+        self.assertFalse((self.folder / "evidence").exists())
+
+    def test_chat_message_must_follow_m1_for_this_edition(self):
+        self.fill()
+        self.form.write_text(self.form.read_text().replace("2000-01-04", "2000-01-01"))
+        with self.assertRaisesRegex(ValueError, "predates"):
+            self.intake()
+        self.assertFalse(list(self.directory.glob("*.yaml")))
+
+    def test_minutes_must_be_entered_and_preserved(self):
+        self.fill()
+        original = self.form.read_text()
+        for value in ("", "-1", "1.5", "1h", "true"):
+            self.form.write_text(original.replace(" | 15 |", f" | {value} |"))
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "time_minutes"):
+                self.intake()
+        self.form.write_text(original.replace(" | 15 |", " | 0 |"))
+        name, _ = self.intake()
+        stored = read_json(self.directory / name)
+        self.assertEqual(stored["rows"][self.sid]["time_minutes"], 0)
+        self.assertIn("| checked-correct | 0 |", (self.folder / "REPORT.md").read_text())
+        stored["rows"][self.sid]["time_minutes"] = False
+        (self.directory / name).write_text(json_text(stored))
+        self.assertTrue(validate(self.root))
+
+    def test_old_receipts_replay_without_invented_minutes(self):
+        self.fill()
+        legacy = self.form.read_text().replace(TIMED_HEADER, LEGACY_HEADER).replace(
+            "|---|---|---|---|", "|---|---|---|").replace(" | 15 |", " |").replace(" | 45 |", " |")
+        self.form.write_text(legacy)
+        with self.assertRaisesRegex(ValueError, "time_minutes"):
+            self.intake()
+        raw = legacy.encode()
+        fields, _ = parse_form(raw, self.meta, True, allow_legacy=True)
+        proof = dict(kind="chat", source=fields["source"], date="2000-01-04")
+        path = evidence(self.folder, digest(raw), ".md")
+        path.parent.mkdir()
+        path.write_bytes(raw)
+        evidence(self.folder, self.meta["edition_sha256"], ".json").write_text(json_text(self.meta))
+        for unit in self.meta["units"]:
+            body = record_body(self.meta, unit, raw, proof, allow_legacy=True)
+            name = f"2000-01-04_{unit}_gunhee-cho_1.yaml"
+            (self.directory / name).write_text(json_text(body))
+            self.assertTrue(all("time_minutes" not in row for row in body["rows"].values()))
+        (self.folder / "meta.json").write_text(json_text(dict(self.meta, status="recorded")))
+        archived = {p: p.read_bytes() for p in self.directory.iterdir()}
+        self.assertEqual(len(self.intake()), len(archived))
+        self.assertEqual(archived, {p: p.read_bytes() for p in self.directory.iterdir()})
+        self.assertIn("| checked-correct | — |", (self.folder / "REPORT.md").read_text())
+        self.assertEqual(validate(self.root), [])
 
     def test_union_one_reader_and_idempotent_retry(self):
         self.fill()
@@ -145,6 +226,7 @@ class PacketTest(unittest.TestCase):
         p = self.folder / "PACKET.ko.md"
         p.write_text(p.read_text().replace("fictitious text.", "revised fictitious text.", 1))
         self.meta = finalize_packet(self.folder, dict(self.meta, status="released"))
+        self.install_machine()
         self.assertEqual(step_states(self.root), {self.sid: "awaiting human check", self.other: "disputed"})
         self.fill()
         self.intake()
@@ -177,7 +259,17 @@ class PacketTest(unittest.TestCase):
         g("commit", "-m", "only time field changed")
         with self.assertRaisesRegex(ValueError, "another author"):
             record(self.root, self.week, g("rev-parse", "HEAD"))
-        self.form.write_text(self.form.read_text().replace("α,  β:  test-only.", "owner fixture note"))
+        self.form.write_text(self.form.read_text().replace("α,  β:  test-only.", "owner fixture note")
+                             .replace("Fictitious test attestation.", "Owner test fixture attestation.")
+                             .replace("AI assistance used: none", "AI assistance used: none (fixture)"))
+        (self.folder / "meta.json").write_text(json_text(dict(self.meta, status="draft")))
+        g("add", "weekly")
+        g("commit", "-m", "owner form on unreleased fixture edition")
+        too_early = g("rev-parse", "HEAD")
+        (self.folder / "meta.json").write_text(json_text(self.meta))
+        with self.assertRaisesRegex(ValueError, "precedes packet release"):
+            record(self.root, self.week, too_early)
+        self.form.write_text(self.form.read_text().replace("owner fixture note", "owner final fixture note"))
         g("add", "weekly")
         g("commit", "-m", "owner final fixture")
         submission = g("rev-parse", "HEAD")

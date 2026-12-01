@@ -2,6 +2,7 @@
 """Regenerate the entry-page census and the two status tables from the step records."""
 import argparse
 from collections import Counter
+import json
 from pathlib import Path
 import posixpath
 import re
@@ -169,6 +170,38 @@ def reading_orders(root, units):
     return path, text
 
 
+def weekly_indicators(root, ko):
+    from feasibility import indicator_rows
+    latest = json.loads((root / "progress/indicators.json").read_bytes())["weeks"][-1]
+    plan = "docs/plan/THREE_TRACKS"
+    feasibility = "docs/feasibility/FEASIBILITY"
+    lang = ".ko.md" if ko else ".md"
+    landing = "site/blueprint/index" + (".ko.html" if ko else ".html")
+    week = latest["week"]
+    log = f"weekly/{week}/LOG{lang}"
+    heading = "이번 주" if ko else "This week"
+    packet = f"weekly/{week}/PACKET{lang}"
+    meta_path = root / "weekly" / week / "meta.json"
+    if meta_path.is_file():
+        status = json.loads(meta_path.read_bytes())["status"]
+        packet_link = (f"이번 주 패킷 · {status}" if ko else f"Weekly packet · {status}", packet)
+    else:
+        packet_link = ("패킷 목록" if ko else "Packet index", "weekly/README"+lang)
+    links = ([("세 트랙", plan+lang), ("블루프린트", landing), ("10년 검증 가능성", feasibility+lang),
+              ("관문별 결과", "progress/GATES.md"), ("주간 기록", log)] if ko else
+             [("Three tracks", plan+lang), ("Blueprint", landing), ("Ten-year feasibility", feasibility+lang),
+              ("Gate results", "progress/GATES.md"), ("Weekly log", log)])
+    if not (root / log).is_file():
+        links = [(name, path) for name, path in links if path != log]
+    links.insert(0, packet_link)
+    lines = ["<!-- weekly:indicators:start -->", "", f"## {heading} · {week}", "",
+             " · ".join(f"[{label}]({path})" for label, path in links), "",
+             "| 지표 | 측정값 |" if ko else "| Indicator | Evidence |", "|---|---|"]
+    for label, value in indicator_rows(latest, language="ko" if ko else "en"):
+        lines.append("| " + " | ".join(str(x).replace("|", r"\|") for x in (label, value)) + " |")
+    return "\n".join(lines + ["", "<!-- weekly:indicators:end -->"])
+
+
 def documents(root):
     units = [read(p) for p in (root/"units").glob("*.yaml") if not p.name.endswith(".steps.yaml")]
     grades = Counter(u["grade"] for u in units)
@@ -187,7 +220,9 @@ def documents(root):
     for name in ["README.md", "README.ko.md"]:
         file = root/name
         ko = name.endswith(".ko.md")
-        result[file] = update_programme(entry(file.read_text(), data["all"], grades, ko), programme(g, ko))
+        current = update_programme(entry(file.read_text(), data["all"], grades, ko), programme(g, ko))
+        result[file] = replace_once(current, r"<!-- weekly:indicators:start -->.*?<!-- weekly:indicators:end -->",
+                                    weekly_indicators(root, ko), re.S)
     result[root/"docs/ko/README.md"] = mirror(result[root/"README.ko.md"])
     for name in ["STATUS.md", "docs/ko/STATUS.md"]:
         path = root/name

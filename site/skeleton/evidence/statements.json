@@ -1,0 +1,396 @@
+{
+  "pins": {
+    "G": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "O": "40e56bab026552e089d7afcfeff08d2defb9c005"
+  },
+  "files": {
+    "grh-compact/src/Main.lean": {
+      "git_blob": "a5d8389131c985a0b54ce5b0e778ee5c8126a997",
+      "sha256": "e831c518e29e2f1bc06965cda6fed7a8ea77740915c64fdbb96639126ff1c013",
+      "declarations": [
+        {
+          "line_start": 4,
+          "line_end": 4,
+          "end_column": 45,
+          "declaration": "riemannHypothesis",
+          "statement": "theorem riemannHypothesis : RiemannHypothesis"
+        },
+        {
+          "line_start": 6,
+          "line_end": 6,
+          "end_column": 55,
+          "declaration": "riemannZeta_eq_zero_re",
+          "statement": "theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine"
+        },
+        {
+          "line_start": 8,
+          "line_end": 8,
+          "end_column": 75,
+          "declaration": "LFunction_ne_zero_of_half_lt_re",
+          "statement": "theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf"
+        },
+        {
+          "line_start": 10,
+          "line_end": 10,
+          "end_column": 52,
+          "declaration": "LFunction_eq_zero_re",
+          "statement": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine"
+        },
+        {
+          "line_start": 12,
+          "line_end": 12,
+          "end_column": 76,
+          "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+          "statement": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine"
+        }
+      ]
+    },
+    "grh-compact/src/New/Endgame/LongForms.lean": {
+      "git_blob": "9eff36cf003ac398fbd24361e80e95a03d0b0e05",
+      "sha256": "4e40251f0b3ffa1dc4d2f90cbb212d9dc0ed5f6fdf8a0d21d49f157cce04005c",
+      "declarations": [
+        {
+          "line_start": 19,
+          "line_end": 20,
+          "end_column": 105,
+          "declaration": "Data.heightLe_volume_ratio_sq",
+          "statement": "lemma Data.heightLe_volume_ratio_sq {θ} (o : D.IsFitFamily θ) : HeightLe (2 * D.rowDim *\n  (2 * (D.logB * D.budget) - D.mainHeight)) fun ι ↦ D.𝔷 (1 : D.MFoldTwist) ^ 2 / D.𝔷 (θ ι) ^ 2"
+        },
+        {
+          "line_start": 39,
+          "line_end": 40,
+          "end_column": 96,
+          "declaration": "Data.heightLe_volume_rows",
+          "statement": "lemma Data.heightLe_volume_rows {θ} (o : D.IsFitFamily θ) :\n    HeightLe (V + 2 * δ + D.rowDim * D.b) fun ι ↦ D.𝔷 (θ ι) / D.𝔷 (1 : D.MFoldTwist)"
+        },
+        {
+          "line_start": 63,
+          "line_end": 64,
+          "end_column": 12,
+          "declaration": "Data.integral_forms_long",
+          "statement": "lemma Data.integral_forms_long : D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) ≤\n  V + 2 * δ"
+        }
+      ]
+    },
+    "grh-compact/src/New/Endgame/OneSidedCriterion.lean": {
+      "git_blob": "93f9a2f5e8cde2438a3cbf030ba823c9613d0ba3",
+      "sha256": "a36c9c112b0455f6e4d16a3b2c115cd33e2860b9bba5543082b91c0364ccb502",
+      "declarations": [
+        {
+          "line_start": 28,
+          "line_end": 30,
+          "end_column": 101,
+          "declaration": "entireL_ne_zero_of_primeError_le",
+          "statement": "lemma entireL_ne_zero_of_primeError_le {M} [NeZero M] {a : ZMod M} {β} (hβ : 1 / 2 < β)\n  (ha : IsUnit a) (h : ∀ d : Primes, d = a → (d.1 % 8 = 7 ∧ M.Coprime d) ∧ ∀ᶠ x in atTop, primeError\n  d M x ≤ x ^ (β - 1)) ρ (hρ : β < ρ.re) (χ : DirichletCharacter ℂ M) : entireL χ ρ ≠ 0"
+        },
+        {
+          "line_start": 73,
+          "line_end": 75,
+          "end_column": 61,
+          "declaration": "IsPolar.exists_window_sub_mul_le",
+          "statement": "lemma IsPolar.exists_window_sub_mul_le {E r E' r'} (h : IsPolar E r) (h' :\n  IsPolar E' r') : ∀ᶠ t in atTop, ∀ X ∈ Icc 0\n  t.exp, ∃ u ∈ Icc t (t ^ 2), E u - X * E' u ≤ (-t).exp"
+        }
+      ]
+    },
+    "grh-compact/src/New/Endgame/PrimeError.lean": {
+      "git_blob": "63eb3d79d95ad815878e623b96f237240058c8e2",
+      "sha256": "2c82bf09ecc6ab9810f456a8e6ab15c79460c19d31c33abec2612d8667240ec5",
+      "declarations": [
+        {
+          "line_start": 69,
+          "line_end": 71,
+          "end_column": 34,
+          "declaration": "isPolar_primeError",
+          "statement": "lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦\n    (∑ ξ, (analyticOrderNatAt (@entireL M _ ξ) s - analyticOrderNatAt (entireL (quadTwist ξ d))\n  s : ℂ)) / φ M / (s * (1 - s))"
+        }
+      ]
+    },
+    "grh-compact/src/New/Endgame/ShortAndEnough.lean": {
+      "git_blob": "b99eea0689be372d84362c58272b705e104b6a3a",
+      "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3",
+      "declarations": [
+        {
+          "line_start": 138,
+          "line_end": 141,
+          "end_column": 96,
+          "declaration": "Data.short_forms",
+          "statement": "lemma Data.short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆\n  D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight\n  - D.m * D.remainder + D.logB * D.budget)) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈\n  Set.image2 (B ·) t D.integralRamified) → D.IndexLe y (#t * finrank ℂ D.Column * D.budget)"
+        },
+        {
+          "line_start": 173,
+          "line_end": 175,
+          "end_column": 61,
+          "declaration": "Data.enough_forms",
+          "statement": "lemma Data.enough_forms : 0 < finrank ℂ D.Column ∧ 0 < D.rowDim ∧\n  ∃ t, #t * finrank ℂ D.Column ≤ 5 * D.rowDim * log (1 + D.b ^ 2) ∧ (1 - 4 / D.b ^ 2) * D.rowDim ≤\n  finrank ℂ ↥(⨆ s ∈ t, (D.projectedPoincare s).range)"
+        }
+      ]
+    },
+    "grh-compact/src/New/Heights/OneDeterminant.lean": {
+      "git_blob": "329f004f845b9e2becc896419c8594e82dfef0a6",
+      "sha256": "f639f87dd549954a36f7723b31c108b4dae9e0106dbd0b7969f0c14c78b386b7",
+      "declarations": [
+        {
+          "line_start": 129,
+          "line_end": 136,
+          "end_column": 105,
+          "declaration": "one_determinant",
+          "statement": "lemma one_determinant {θ : _ → Θ} {H : Θ → Type} [∀ ϑ, NormedAddCommGroup (H ϑ)] [∀ ϑ,\n  InnerProductSpace ℂ (H ϑ)] (u : ∀ ϑ, W →ₗ[ℂ] H ϑ) {o} (hu : (⇑(u o)).Injective) [Fintype S] {x :\n  S → W} (i : LinearIndependent ℂ x) (hk : finrank ℂ W = card S) {α δ g} (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ\n  (gram ℂ (u o ∘ x)).det‖ ≤ Real.exp α) {γ : _ → ℂ} (γ0 : ∀ ι, γ ι ≠ 0) (hγ : HeightLe g fun ι ↦ (‖γ\n  ι‖ ^ 2 :)⁻¹) {e : ℕ → ℝ} (he : ∀ U, ∑ l ∈ U, e l ≤ δ) (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) →\n  Set (H (θ ι))) (k : ℕ) (w : ∀ ι j, ∀ x ∈ Λ ι (j.comp (starRingEnd ℂ)), ∀ y ∈ Λ ι j, ‖j ⟪x, y⟫_ℂ‖ ≤\n  1) (l : ∀ ι j, ∃ m, Real.exp (-e ι.1) * ‖j (γ ι)‖ ^ k ≤ ‖j (det m)‖ ∧ ∀ i, ∑ l, m i l • u _ (x\n  l) ∈ Λ ι j) : HeightLe (α + 2 * δ + k * g) fun ι ↦ (u (θ ι)).normDet ^ 2 / (u o).normDet ^ 2"
+        }
+      ]
+    },
+    "grh-compact/src/New/Main.lean": {
+      "git_blob": "198ed5bf26aa294898931e0649bc2b88f1389f65",
+      "sha256": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e",
+      "declarations": [
+        {
+          "line_start": 121,
+          "line_end": 121,
+          "end_column": 84,
+          "declaration": "star_inequality",
+          "statement": "lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget"
+        },
+        {
+          "line_start": 149,
+          "line_end": 150,
+          "end_column": 76,
+          "declaration": "eventually_primeError_le_rpow",
+          "statement": "lemma eventually_primeError_le_rpow (P : Parameters) {ε : ℝ} (h : 0 < ε / 6 ∧ ε < 1 / 100) :\n    ∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1)"
+        },
+        {
+          "line_start": 174,
+          "line_end": 174,
+          "end_column": 49,
+          "declaration": "New.grh",
+          "statement": "lemma New.grh : DirichletLNonvanishingRightOfHalf"
+        }
+      ]
+    },
+    "grh-compact/src/New/Selmer/FitTwistsExist.lean": {
+      "git_blob": "da769eba595af2f883eed9b82dbd322a521aea14",
+      "sha256": "8eb6bdec7a061ab94554f1a7522349353611744b4dd1d438eb9b8cc6ea73c79f",
+      "declarations": [
+        {
+          "line_start": 24,
+          "line_end": 24,
+          "end_column": 68,
+          "declaration": "exists_isFitFamily",
+          "statement": "lemma exists_isFitFamily {P} (D : Data P) : ∃ θ, D.IsFitFamily θ"
+        }
+      ]
+    },
+    "grh/src/Main.lean": {
+      "git_blob": "1adf4187a938510363cdb0dde0a6d628ff39c600",
+      "sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d",
+      "declarations": [
+        {
+          "line_start": 5,
+          "line_end": 5,
+          "end_column": 45,
+          "declaration": "riemannHypothesis",
+          "statement": "theorem riemannHypothesis : RiemannHypothesis"
+        },
+        {
+          "line_start": 8,
+          "line_end": 8,
+          "end_column": 55,
+          "declaration": "riemannZeta_eq_zero_re",
+          "statement": "theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine"
+        },
+        {
+          "line_start": 13,
+          "line_end": 13,
+          "end_column": 75,
+          "declaration": "LFunction_ne_zero_of_half_lt_re",
+          "statement": "theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf"
+        },
+        {
+          "line_start": 17,
+          "line_end": 17,
+          "end_column": 52,
+          "declaration": "LFunction_eq_zero_re",
+          "statement": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine"
+        },
+        {
+          "line_start": 21,
+          "line_end": 21,
+          "end_column": 76,
+          "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+          "statement": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine"
+        }
+      ]
+    },
+    "grh/src/New/Determinant/Twist/LongForms.lean": {
+      "git_blob": "bc473640e088d1977bf33b0aa377d60540f4e66c",
+      "sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+      "declarations": [
+        {
+          "line_start": 214,
+          "line_end": 217,
+          "end_column": 78,
+          "declaration": "New.Data.integral_forms_long",
+          "statement": "theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}\n    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)\n    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :\n    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/Lattices/TwistedLattice.lean": {
+      "git_blob": "c6eacd876cd9b12bf9ded06150eedbdda966435b",
+      "sha256": "e29e767efc94541aaba544515fd71cf85d0b95ce93f10242e91d74876e08416a",
+      "declarations": [
+        {
+          "line_start": 109,
+          "line_end": 109,
+          "end_column": 77,
+          "declaration": "New.TwistedLattice",
+          "statement": "structure TwistedLattice (V T : Type) [AddCommGroup V] [Module ℂ V] [One T]"
+        },
+        {
+          "line_start": 477,
+          "line_end": 488,
+          "end_column": 58,
+          "declaration": "New.TwistedLattice.covolume_add_index_nonneg",
+          "statement": "theorem covolume_add_index_nonneg {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}\n    (h_inj : ∀ ξ : T, Function.Injective (L.lift ξ))\n    (h_indep : LinearIndependent ℂ (Sum.elim y z)) (h_card : finrank ℂ V = n + n')\n    {θ : PrimePadicIso → T} (hθ : ∀ ι : PrimePadicIso, L.IsAllowed ι.prime (θ ι))\n    {c δ b_volume b_short b_denom : ℝ} (hc : L.CovolumeLe y c) (hδ : L.IndexLe y δ)\n    {γ : T → ℂ} (hγ_ne : ∀ ξ : T, γ ξ ≠ 0)\n    (hz_int : ∀ (i : Fin n') (ι : PrimePadicIso) (ξ : T), L.IsAllowed ι.prime ξ →\n      γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι)\n    (hz_short : ∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp b_short)\n    (hγ : HeightLe b_denom fun ι : PrimePadicIso ↦ ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹)\n    (hZ : HeightLe b_volume fun ι : PrimePadicIso ↦ L.volume 1 / L.volume (θ ι)) :\n    0 ≤ c + 2 * δ + n' * (b_short + b_denom) + b_volume"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/MainInequality.lean": {
+      "git_blob": "97f83ab52b2feb420e952a2722b4cef454b9e579",
+      "sha256": "521a8a669cc7f6d35b74ffe1e1bbec432c9012285a927b01e7047c4c161ea452",
+      "declarations": [
+        {
+          "line_start": 87,
+          "line_end": 88,
+          "end_column": 53,
+          "declaration": "New.star_inequality",
+          "statement": "theorem star_inequality {P : Parameters} (D : Data P) :\n    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/OneSidedBound.lean": {
+      "git_blob": "99e5240de112527b739068b692e5007720d310c1",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+      "declarations": [
+        {
+          "line_start": 200,
+          "line_end": 202,
+          "end_column": 74,
+          "declaration": "New.eventually_primeRemainder_le_rpow",
+          "statement": "theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}\n    [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε)"
+        },
+        {
+          "line_start": 239,
+          "line_end": 239,
+          "end_column": 47,
+          "declaration": "New.grh",
+          "statement": "theorem grh : DirichletLNonvanishingRightOfHalf"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/ShortAndEnough.lean": {
+      "git_blob": "5cdf6a9a61c20ad5f69e7bd8109d307027833383",
+      "sha256": "d80420854c84f3916c4f580e1b374f53c5e898e2eb46b3f3fa27b714d606c59c",
+      "declarations": [
+        {
+          "line_start": 254,
+          "line_end": 257,
+          "end_column": 83,
+          "declaration": "New.Data.span_short_integralRamified_eq_top",
+          "statement": "theorem span_short_integralRamified_eq_top :\n    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),\n      (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤\n        exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)} = ⊤"
+        },
+        {
+          "line_start": 373,
+          "line_end": 375,
+          "end_column": 90,
+          "declaration": "New.Data.indexLe_normalizedPoincare",
+          "statement": "theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.targetForms}\n    (hy : ∀ i : Fin n, ∃ s ∈ t, y i ∈ D.normalizedPoincare s '' D.integralRamified) :\n    D.targetLattice.IndexLe y (#t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit))"
+        },
+        {
+          "line_start": 448,
+          "line_end": 452,
+          "end_column": 102,
+          "declaration": "New.Data.enough_forms",
+          "statement": "theorem enough_forms :\n    0 < D.targetDim ∧\n    ∃ t : Finset D.chosenGL,\n      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧\n      (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range)"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/Zeros/Criterion.lean": {
+      "git_blob": "5c06362a50e044d491423fb3d830bae6a50c0075",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6",
+      "declarations": [
+        {
+          "line_start": 37,
+          "line_end": 42,
+          "end_column": 25,
+          "declaration": "New.LFunction_ne_zero_of_primeRemainder_le",
+          "statement": "theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}\n    (hd₀_mod : d₀ % 8 = 7) (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)\n    (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →\n      ∀ᶠ x : ℝ in atTop, primeRemainder d q₀ x ≤ x ^ (β - 1))\n    (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β < ρ.re) :\n    ψ.LFunction ρ ≠ 0"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/Zeros/PrimeError.lean": {
+      "git_blob": "e37208a4e0d8567d47b9c4e38439790ebc3b979c",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a",
+      "declarations": [
+        {
+          "line_start": 414,
+          "line_end": 418,
+          "end_column": 28,
+          "declaration": "New.isPolar_primeRemainder",
+          "statement": "lemma isPolar_primeRemainder (hd : d % 8 = 7) (h_cop : q.Coprime d) :\n    IsPolar (fun v : ℝ ↦ primeRemainder d q (Real.exp v)) fun s : ℂ ↦\n      (∑ ψ : DirichletCharacter ℂ q,\n        (analyticOrderNatAt (entireL ψ) s - analyticOrderNatAt (entireL (quadTwist ψ d)) s : ℂ)) /\n        φ q / (s * (1 - s))"
+        }
+      ]
+    },
+    "grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean": {
+      "git_blob": "6618aced1c8dea8422627ee688fc323a005ba96c",
+      "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703",
+      "declarations": [
+        {
+          "line_start": 217,
+          "line_end": 218,
+          "end_column": 69,
+          "declaration": "New.eventually_abs_primeRemainder_le",
+          "statement": "theorem eventually_abs_primeRemainder_le (hd : d ≠ 2) (h_cop : q.Coprime d) (B : ℕ) :\n    ∀ᶠ y : ℝ in atTop, |primeRemainder d q y| ≤ 1 / y.log ^ B"
+        }
+      ]
+    },
+    "src/Main.lean": {
+      "git_blob": "dbd5db70bc11b35f18fa5751216ab335321e7bfc",
+      "sha256": "017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939",
+      "declarations": [
+        {
+          "line_start": 4,
+          "line_end": 4,
+          "end_column": 45,
+          "declaration": "riemannHypothesis",
+          "statement": "theorem riemannHypothesis : RiemannHypothesis"
+        },
+        {
+          "line_start": 6,
+          "line_end": 6,
+          "end_column": 55,
+          "declaration": "riemannZeta_eq_zero_re",
+          "statement": "theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine"
+        },
+        {
+          "line_start": 8,
+          "line_end": 8,
+          "end_column": 75,
+          "declaration": "LFunction_ne_zero_of_half_lt_re",
+          "statement": "theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf"
+        },
+        {
+          "line_start": 10,
+          "line_end": 10,
+          "end_column": 52,
+          "declaration": "LFunction_eq_zero_re",
+          "statement": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine"
+        },
+        {
+          "line_start": 12,
+          "line_end": 12,
+          "end_column": 76,
+          "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+          "statement": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weekly mathematical blueprint · RH verification atlas</title><link rel="stylesheet" href="../atlas.css"></head><body><header><div class="bar"><a class="brand" href="../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../index.html">Home</a> <a href="../STATUS.html">Status</a> <a href="../MAP.html">Map</a> <a href="../dashboard/index.html">Tracks</a> <a href="../lookup/search.html">Search declarations</a></nav></div></header><main><h1>Weekly mathematical blueprint</h1><p><a href="index.ko.html">한국어</a></p>
+<p>Read each mathematical statement alongside its edition-specific Lean anchors. Each paragraph identifies its author.</p>
+<p><a href="../skeleton/evidence/index.html">Source and verdict records</a> · <a href="../skeleton/legacy_map.json">Legacy unit and step map</a></p>
+<nav aria-label="Nodes"><a href="#RH.0">RH.0</a> · <a href="#RH.1">RH.1</a> · <a href="#RH.2">RH.2</a> · <a href="#RH.2.A">RH.2.A</a> · <a href="#RH.2.B">RH.2.B</a> · <a href="#RH.2.C">RH.2.C</a> · <a href="#RH.2.T">RH.2.T</a></nav>
+<section id="RH.0"><h2>RH.0 · The five public theorems</h2><p>statement-only</p>
+<h3>Statement</h3>
+<p>Every zero of the Riemann zeta function other than 1 and the negative even integers has real part 1/2. This assertion occurs twice among the five conclusions, once as the Riemann hypothesis and once with the quantifiers written out.</p><small>1 · ai · OpenAI Codex</small>
+<p>For every positive modulus N, every complex Dirichlet character χ modulo N and every complex s, if Re(s) &gt; 1/2 and either χ is nonprincipal or s ≠ 1, then L(s,χ) ≠ 0. For every such character, any zero in 0 &lt; Re(s) &lt; 1 has Re(s) = 1/2. The last conclusion specializes this strip assertion to primitive characters.</p><small>2 · ai · OpenAI Codex</small>
+<h3>Proof</h3>
+<p>Awaiting a written proof.</p>
+<h3>Edition comparisons and sources</h3>
+<p>In G the first two exports, <code>riemannHypothesis</code> and <code>riemannZeta_eq_zero_re</code> (grh/src/Main.lean:5,8), use <code>RiemannHypothesis</code> (pinned Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185–186) and <code>RiemannZetaZerosOnLine</code> (grh/src/Statements.lean:3–4).</p><small>1 · ai · OpenAI Codex</small>
+<p>The remaining exports are <code>LFunction_ne_zero_of_half_lt_re</code>, <code>LFunction_eq_zero_re</code> and <code>LFunction_eq_zero_re_of_isPrimitive</code> (grh/src/Main.lean:13,17,21–22). Their predicates are <code>DirichletLNonvanishingRightOfHalf</code>, <code>DirichletLZerosOnLine</code> and <code>PrimitiveDirichletLZerosOnLine</code> (grh/src/Statements.lean:6–16). The two reflection implications take half-plane nonvanishing as input (<code>New.zeros_on_line</code> and <code>New.zeta_zeros_on_line</code>, grh/src/New/Main.lean:21–28,47).</p><small>2 · ai · OpenAI Codex</small>
+<p>Inputs · <a href="#RH.1">RH.1</a></p>
+<h3>Edition anchors</h3>
+<h4>O</h4>
+<ul>
+<li><code>riemannHypothesis</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L4">src/Main.lean:4–4</a><br><small>SHA-256 <code>1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33</code></small></li>
+<li><code>riemannZeta_eq_zero_re</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L6">src/Main.lean:6–6</a><br><small>SHA-256 <code>a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280</code></small></li>
+<li><code>LFunction_ne_zero_of_half_lt_re</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L8">src/Main.lean:8–8</a><br><small>SHA-256 <code>2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7</code></small></li>
+<li><code>LFunction_eq_zero_re</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L10">src/Main.lean:10–10</a><br><small>SHA-256 <code>e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c</code></small></li>
+<li><code>LFunction_eq_zero_re_of_isPrimitive</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L12">src/Main.lean:12–12</a><br><small>SHA-256 <code>8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7</code></small></li>
+</ul>
+<h4>G</h4>
+<ul>
+<li><code>riemannHypothesis</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L5">grh/src/Main.lean:5–5</a><br><small>SHA-256 <code>1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33</code></small></li>
+<li><code>riemannZeta_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L8">grh/src/Main.lean:8–8</a><br><small>SHA-256 <code>a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280</code></small></li>
+<li><code>LFunction_ne_zero_of_half_lt_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L13">grh/src/Main.lean:13–13</a><br><small>SHA-256 <code>2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7</code></small></li>
+<li><code>LFunction_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L17">grh/src/Main.lean:17–17</a><br><small>SHA-256 <code>e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c</code></small></li>
+<li><code>LFunction_eq_zero_re_of_isPrimitive</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L21">grh/src/Main.lean:21–21</a><br><small>SHA-256 <code>8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>riemannHypothesis</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4">grh-compact/src/Main.lean:4–4</a><br><small>SHA-256 <code>1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33</code></small></li>
+<li><code>riemannZeta_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L6">grh-compact/src/Main.lean:6–6</a><br><small>SHA-256 <code>a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280</code></small></li>
+<li><code>LFunction_ne_zero_of_half_lt_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L8">grh-compact/src/Main.lean:8–8</a><br><small>SHA-256 <code>2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7</code></small></li>
+<li><code>LFunction_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L10">grh-compact/src/Main.lean:10–10</a><br><small>SHA-256 <code>e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c</code></small></li>
+<li><code>LFunction_eq_zero_re_of_isPrimitive</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L12">grh-compact/src/Main.lean:12–12</a><br><small>SHA-256 <code>8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7</code></small></li>
+</ul>
+<p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
+</section>
+<section id="RH.1"><h2>RH.1 · From one-sided prime bounds to a zero-free half-plane</h2><p>statement-only</p>
+<h3>Statement</h3>
+<p>Fix β &gt; 1/2, a positive modulus q divisible by 8, and a residue class d₀ coprime to q with d₀ ≡ 7 modulo 8. Suppose that for each prime d in that class the weighted prime remainder satisfies R(d,q,x) ≤ x^(β−1) for all sufficiently large x, with the threshold allowed to depend on d. Then L(ρ,ψ) ≠ 0 for every character ψ modulo q and every ρ ≠ 1 with Re(ρ) &gt; β.</p><small>1 · ai · OpenAI Codex</small>
+<p>For q a positive multiple of 18480 and prime d ≡ q/2−1 modulo q, the one-sided estimate needed here is R(d,q,y) ≤ y^(−1/2+ε) eventually for each ε &gt; 0. For any original modulus N, applying the criterion at q = 18480N with 1/2 &lt; β &lt; Re(ρ) gives nonvanishing away from 1 after change of level. At ρ = 1 nonprincipal characters require a separate nonvanishing input.</p><small>2 · ai · OpenAI Codex</small>
+<h3>Proof</h3>
+<p>Awaiting a written proof.</p>
+<h3>Edition comparisons and sources</h3>
+<p>In G the criterion is <code>New.LFunction_ne_zero_of_primeRemainder_le</code> (grh/src/New/Reduction/Zeros/Criterion.lean:37–42). For Re(s) &gt; 0 away from 1 the residues of the remainder transform are the orders of the regularized L-functions minus those of their quadratic twists, summed over characters and divided by φ(q)s(1−s). The transform is regular at 1 (<code>New.isPolar_primeRemainder</code>, grh/src/New/Reduction/Zeros/PrimeError.lean:408–418).</p><small>1 · ai · OpenAI Codex</small>
+<p>G uses the main inequality and a prime number theorem at the second cutoff. For odd prime d coprime to positive q, |R(d,q,y)| ≤ 1/(log y)^B eventually for every natural B (<code>New.eventually_abs_primeRemainder_le</code>, grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:36,217–218). The one-sided bound, nonprincipal case at 1 and change of level are in <code>New.eventually_primeRemainder_le_rpow</code> and <code>New.grh</code> (grh/src/New/Reduction/OneSidedBound.lean:200–202,239–267).</p><small>2 · ai · OpenAI Codex</small>
+<p>G-compact instead selects a second cutoff in a long window. Its criterion concerns the regularized entire L-function (<code>IsPolar.exists_window_sub_mul_le</code> and <code>entireL_ne_zero_of_primeError_le</code>, grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30,73–75).</p><small>3 · ai · OpenAI Codex</small>
+<p>Inputs · <a href="#RH.2">RH.2</a></p>
+<h3>Edition anchors</h3>
+<h4>O</h4>
+<p>TODO: O units P009–P023 document a route through everyCharacter, host and window hypotheses. A counterpart to this particular one-sided criterion and its second-cutoff input remains to be identified.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.LFunction_ne_zero_of_primeRemainder_le</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L42">grh/src/New/Reduction/Zeros/Criterion.lean:37–42</a><br><small>SHA-256 <code>3ca52a15f07afd7448b3df682e9a48390a6bcfd2dde67a1ddd412a759bd4d026</code></small></li>
+<li><code>New.isPolar_primeRemainder</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L414-L418">grh/src/New/Reduction/Zeros/PrimeError.lean:414–418</a><br><small>SHA-256 <code>eb00367e4c34c6c471cc88ca5995cf2c03ae13548a6882721f82990cf9c9aedd</code></small></li>
+<li><code>New.eventually_abs_primeRemainder_le</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L217-L218">grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:217–218</a><br><small>SHA-256 <code>9d655c1b33c7f80b2ec2736001f09d1b00973c21f7ff3098081555b0f8afc105</code></small></li>
+<li><code>New.eventually_primeRemainder_le_rpow</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L202">grh/src/New/Reduction/OneSidedBound.lean:200–202</a><br><small>SHA-256 <code>2765b636a74fe290d02ba6309854f0ae5629e1217b66b681c1297cc6fa0cef90</code></small></li>
+<li><code>New.grh</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239">grh/src/New/Reduction/OneSidedBound.lean:239–239</a><br><small>SHA-256 <code>cd768eedcacfafcbf0cd0b5a3d21c04c6dd6a98935ac1dd05496e40aacb87aa5</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>entireL_ne_zero_of_primeError_le</code> · Criterion for the regularized entire L-function. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L30">grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30</a><br><small>SHA-256 <code>a2fbe1e9535c3c051853ab5c1adc36f7785235ee9657969e0187a86de017fe54</code></small></li>
+<li><code>isPolar_primeError</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71">grh-compact/src/New/Endgame/PrimeError.lean:69–71</a><br><small>SHA-256 <code>3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91</code></small></li>
+<li><code>IsPolar.exists_window_sub_mul_le</code> · Alternative second-cutoff input: a localized long-window estimate. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L75">grh-compact/src/New/Endgame/OneSidedCriterion.lean:73–75</a><br><small>SHA-256 <code>415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3</code></small></li>
+<li><code>eventually_primeError_le_rpow</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">grh-compact/src/New/Main.lean:149–150</a><br><small>SHA-256 <code>ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a</code></small></li>
+<li><code>New.grh</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174">grh-compact/src/New/Main.lean:174–174</a><br><small>SHA-256 <code>5aa358ee1a2ca20624bb61e54a938e6f52ffae48defd33694bb064da85094690</code></small></li>
+</ul>
+<p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
+</section>
+<section id="RH.2"><h2>RH.2 · The main inequality</h2><p>statement-only</p>
+<h3>Statement</h3>
+<p>For admissible data, write m for the number of lifts in the chain, f for the number of infinite places, a for the long order, b for the weight and R for the signed total remainder. Then m·R ≤ f·a·(log b)⁵. Here the total remainder is the sum, over the designated places, of the prime sums minus their main terms.</p><small>1 · ai · OpenAI Codex</small>
+<h3>Proof</h3>
+<p>Awaiting a written proof.</p>
+<h3>Edition comparisons and sources</h3>
+<p>The parameters are described with <code>New.Data.span_short_integralRamified_eq_top</code> (grh/src/New/Reduction/ShortAndEnough.lean:241–254). G calls the remainder <code>New.Data.totalRemainder</code> (grh/src/New/Reduction/PrimeSums.lean:73). Its <code>New.star_inequality</code> combines the short forms, their spanning dimension and the lower bound for long forms (grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). In G-compact, <code>star_inequality</code> reads m·remainder ≤ (log b)²·budget, with budget = f·a·(log b)³ (grh-compact/src/New/Main.lean:117–121).</p><small>1 · ai · OpenAI Codex</small>
+<p>Inputs · <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.B">RH.2.B</a>, <a href="#RH.2.C">RH.2.C</a></p>
+<h3>Edition anchors</h3>
+<h4>O</h4>
+<p>TODO: no O declaration identified with this admissible-data remainder and error term.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.star_inequality</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a><br><small>SHA-256 <code>4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>star_inequality</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121">grh-compact/src/New/Main.lean:121–121</a><br><small>SHA-256 <code>672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c</code></small></li>
+</ul>
+<p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
+</section>
+<section id="RH.2.A"><h2>RH.2.A · Theorem A. Short integral forms and their index</h2><p>statement-only</p>
+<h3>Statement</h3>
+<p>Write H for the main amount, R for the total remainder and b for the weight. Integral ramified source forms whose untwisted lifts under every translated normalized Poincaré map have squared norm at most exp(H−mR+fa(log b)⁴) at every complex automorphism span the source. For any finite set t of translates, if every member of a finite target family comes from an integral source form under one of these translates, its logarithmic index is at most 2|t|·dim(source)·fa(log b)³.</p><small>1 · ai · OpenAI Codex</small>
+<h3>Proof</h3>
+<p>Awaiting a written proof.</p>
+<h3>Edition comparisons and sources</h3>
+<p>G separates the spanning and index statements (<code>New.Data.span_short_integralRamified_eq_top</code> and <code>New.Data.indexLe_normalizedPoincare</code>, grh/src/New/Reduction/ShortAndEnough.lean:254–257,373–375). Its <code>New.Data.errorUnit</code> equals f·a·(log b)³ (grh/src/New/Reduction/Data/AdmissibleData.lean:255). G-compact chooses a positive rational scaling of the projected Poincaré maps and gives both the short spanning family and the index bound |t|·dim(columns)·budget for that scaling (<code>Data.short_forms</code>, grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141).</p><small>1 · ai · OpenAI Codex</small>
+<h3>Edition anchors</h3>
+<h4>O</h4>
+<p>TODO: O has lattice-index estimates, but no match for these projected maps, integrality conditions and bounds is established.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.Data.span_short_integralRamified_eq_top</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257">grh/src/New/Reduction/ShortAndEnough.lean:254–257</a><br><small>SHA-256 <code>af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e</code></small></li>
+<li><code>New.Data.indexLe_normalizedPoincare</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375">grh/src/New/Reduction/ShortAndEnough.lean:373–375</a><br><small>SHA-256 <code>32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.short_forms</code> · Both spanning and index bounds in one statement, with a different normalization. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141</a><br><small>SHA-256 <code>a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f</code></small></li>
+</ul>
+<p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
+</section>
+<section id="RH.2.B"><h2>RH.2.B · Theorem B. A few translates nearly span</h2><p>statement-only</p>
+<h3>Statement</h3>
+<p>The target dimension d is positive. For weight b there exists a finite set t of translates such that |t|·dim(source) ≤ 5d·log(1+2b²), while the sum of the images of the corresponding Poincaré maps has dimension at least (1−4/b²)d.</p><small>1 · ai · OpenAI Codex</small>
+<h3>Proof</h3>
+<p>Awaiting a written proof.</p>
+<h3>Edition comparisons and sources</h3>
+<p>G gives the stated logarithmic factor in <code>New.Data.enough_forms</code> (grh/src/New/Reduction/ShortAndEnough.lean:448–452). G-compact gives the stronger count 5d·log(1+b²) and also asserts that the column dimension is positive (<code>Data.enough_forms</code>, grh-compact/src/New/Endgame/ShortAndEnough.lean:173–175).</p><small>1 · ai · OpenAI Codex</small>
+<h3>Edition anchors</h3>
+<h4>O</h4>
+<p>TODO: no O counterpart identified with both the translate count and this lower bound on the spanned dimension.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.Data.enough_forms</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452">grh/src/New/Reduction/ShortAndEnough.lean:448–452</a><br><small>SHA-256 <code>37430fd019b6056e385ca87b1f66a5249232e50e64ec78116ece6bd4e5f0b05d</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.enough_forms</code> · Spanning fraction shared; cardinality constant differs. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173-L175">grh-compact/src/New/Endgame/ShortAndEnough.lean:173–175</a><br><small>SHA-256 <code>5d41a9569f8658ebaa6c3fe57279d33eb3651635464a920b35df53721bd6a755</code></small></li>
+</ul>
+<p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
+</section>
+<section id="RH.2.C"><h2>RH.2.C · Theorem C. A lower bound for long integral forms</h2><p>statement-only</p>
+<h3>Statement</h3>
+<p>Let d be the target dimension, H the main amount, b the weight and y a complex-linearly independent family of n target forms with n ≥ (1−4/b²)d. Suppose the logarithmic index is at most δ and the absolute Gram determinant of the untwisted lifts is at most exp(c) at every conjugate. Then d·(H−3fa(log b)⁴) ≤ c+2δ.</p><small>1 · ai · OpenAI Codex</small>
+<h3>Proof</h3>
+<p>Awaiting a written proof.</p>
+<h3>Edition comparisons and sources</h3>
+<p>G applies the twisted lattice inequality after completing y to a basis (<code>New.Data.integral_forms_long</code>, grh/src/New/Determinant/Twist/LongForms.lean:209–221,239–242). G-compact uses rowDim, mainHeight and logB·budget; its independence, index and squared covolume hypotheses are section variables (<code>Data.integral_forms_long</code>, grh-compact/src/New/Endgame/LongForms.lean:13–14,34,63–68).</p><small>1 · ai · OpenAI Codex</small>
+<p>Inputs · <a href="#RH.2.T">RH.2.T</a></p>
+<h3>Edition anchors</h3>
+<h4>O</h4>
+<p>TODO: identify an O lower bound with these dimension, index and covolume hypotheses.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217">grh/src/New/Determinant/Twist/LongForms.lean:214–217</a><br><small>SHA-256 <code>5e15c0921f347f5604b6bf253f17d863c654eb7faa46f25c78c2ff5686ee8fb2</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small></li>
+</ul>
+<p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
+</section>
+<section id="RH.2.T"><h2>RH.2.T · A twist at each p-adic identification and the Gram determinant</h2><p>statement-only</p>
+<h3>Statement</h3>
+<p>Consider a twisted lattice with injective lifts. Complete an independent family y to a basis by n′ additional vectors z, and choose an allowed twist for every p-adic identification. Suppose y has covolume and index bounds c and δ. For every allowed local twist suppose nonzero scalars make the auxiliary lifts integral, and at every complex conjugate suppose the untwisted squared norms of the auxiliary vectors are at most exp(S). If the inverse squared scalar norms and the untwisted-to-twisted volume ratios for the chosen twists have respective height bounds D and V, then 0 ≤ c+2δ+n′(S+D)+V.</p><small>1 · ai · OpenAI Codex</small>
+<h3>Proof</h3>
+<p>Awaiting a written proof.</p>
+<h3>Edition comparisons and sources</h3>
+<p>G packages the hypotheses in <code>New.TwistedLattice</code>; <code>New.TwistedLattice.covolume_add_index_nonneg</code> calls the three bounds b_short, b_denom and b_volume (grh/src/New/Reduction/Lattices/TwistedLattice.lean:109–134,477–489).</p><small>1 · ai · OpenAI Codex</small>
+<p>G-compact selects a fit family of twists (<code>exists_isFitFamily</code>, grh-compact/src/New/Selmer/FitTwistsExist.lean:24). Its determinant estimate bounds the height of squared twisted-to-untwisted volume ratios (<code>one_determinant</code>, grh-compact/src/New/Heights/OneDeterminant.lean:129–136); Theorem C uses ratio bounds in both directions (<code>Data.heightLe_volume_ratio_sq</code>, <code>Data.heightLe_volume_rows</code> and <code>Data.integral_forms_long</code>, grh-compact/src/New/Endgame/LongForms.lean:19–20,39–40,63–69).</p><small>2 · ai · OpenAI Codex</small>
+<h3>Edition anchors</h3>
+<h4>O</h4>
+<p>TODO: O units P049 and Z5.1 discuss a Gram determinant. A matched statement with the same twist, integrality and height hypotheses has not been located.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.TwistedLattice</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L109">grh/src/New/Reduction/Lattices/TwistedLattice.lean:109–109</a><br><small>SHA-256 <code>2ae2ee6bdade1d38b4aa39dc0eb0f966f6be40f356d4d1910d11742ccd4f4c3a</code></small></li>
+<li><code>New.TwistedLattice.covolume_add_index_nonneg</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L477-L488">grh/src/New/Reduction/Lattices/TwistedLattice.lean:477–488</a><br><small>SHA-256 <code>a6f2b7ad4dba388b3bbb5b8030b264a35a2e6916c573476b9e1b96446bdacaba</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>one_determinant</code> · Related determinant estimate in the compact argument. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136">grh-compact/src/New/Heights/OneDeterminant.lean:129–136</a><br><small>SHA-256 <code>eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7</code></small></li>
+<li><code>Data.heightLe_volume_rows</code> · Height bound for twisted/untwisted volume ratios. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L39-L40">grh-compact/src/New/Endgame/LongForms.lean:39–40</a><br><small>SHA-256 <code>d31d33259638299e055d9ef0f6cec2882ee53b44fcc2f0a59f26ada6bb8b4592</code></small></li>
+<li><code>Data.heightLe_volume_ratio_sq</code> · Height bound for the inverse squared volume ratios. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L19-L20">grh-compact/src/New/Endgame/LongForms.lean:19–20</a><br><small>SHA-256 <code>2db0e6ad40f0e263ab54cdc2e67a2a728d1126e6781db95a2effd6e6d577eefd</code></small></li>
+<li><code>exists_isFitFamily</code> · Existence of the local twists used by the compact argument. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L24">grh-compact/src/New/Selmer/FitTwistsExist.lean:24–24</a><br><small>SHA-256 <code>e8f50130b591b63a8b4d053e58ebb3929f0ba9798412a2ce310ce6e509d9d871</code></small></li>
+</ul>
+<p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
+</section></main><footer><a href="../help.html">Using the local edition</a></footer></body></html>

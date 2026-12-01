@@ -1,0 +1,52 @@
+name: Weekly machine source integrity
+'on':
+  push:
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Fetch the fixed readable edition
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=https://github.com/lsernau/grh-lean.git
+          pin=72fead102f663d5c7a407964a13dc0cf9d977207
+          git init --quiet "$RUNNER_TEMP/grh"
+          git -C "$RUNNER_TEMP/grh" fetch --no-tags --depth=1 "$repo" "$pin"
+          git -C "$RUNNER_TEMP/grh" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/grh" rev-parse HEAD)" = "$pin"
+          if ! git ls-remote --exit-code --heads "$repo" refs/heads/main | cut -f1 > "$RUNNER_TEMP/upstream-main"; then
+            : > "$RUNNER_TEMP/upstream-main"
+          fi
+      - name: Check every weekly edition
+        shell: bash
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/cited-files"
+          observation=()
+          if [[ -s "$RUNNER_TEMP/upstream-main" ]]; then
+            observation=(--upstream-main "$(cat "$RUNNER_TEMP/upstream-main")")
+          fi
+          for meta in weekly/*/meta.json; do
+            week="$(basename "$(dirname "$meta")")"
+            python scripts/machine_m0.py "$week" --list-hosted-sources > "$RUNNER_TEMP/cited.tsv"
+            while IFS=$'\t' read -r path url; do
+              if [[ ! -f "$cache/$path" ]]; then
+                mkdir -p "$(dirname "$cache/$path")"
+                curl --proto '=https' --fail --show-error --silent --retry 2 "$url" -o "$cache/$path"
+              fi
+            done < "$RUNNER_TEMP/cited.tsv"
+            python scripts/machine_m0.py "$week" --checkout "$RUNNER_TEMP/grh" \
+              --source-cache "$cache" "${observation[@]}"
+          done

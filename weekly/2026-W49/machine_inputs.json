@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "week": "2026-W49",
+  "import_module": "Main",
+  "declarations": [
+    {
+      "reason": "S6: five public exports in the solution environment. S7 compares identical names in Challenge as statement stubs by source only; its sorry bodies are not solution proofs.",
+      "names": [
+        "riemannHypothesis",
+        "riemannZeta_eq_zero_re",
+        "LFunction_ne_zero_of_half_lt_re",
+        "LFunction_eq_zero_re",
+        "LFunction_eq_zero_re_of_isPrimitive"
+      ],
+      "module": "Main"
+    },
+    {
+      "reason": "S1, S3–S4: statement definitions used by the exports.",
+      "names": [
+        "RiemannZetaZerosOnLine",
+        "DirichletLNonvanishingRightOfHalf",
+        "DirichletLZerosOnLine",
+        "PrimitiveDirichletLZerosOnLine"
+      ],
+      "module": "Statements"
+    },
+    {
+      "reason": "S8–S13: the two conditional reflection proofs.",
+      "names": [
+        "New.zeros_on_line",
+        "New.zeta_zeros_on_line"
+      ],
+      "module": "New.Main"
+    },
+    {
+      "reason": "S3, S6: half-plane assumption whose proof is deferred to W53.",
+      "names": [
+        "New.grh"
+      ],
+      "module": "New.Reduction.OneSidedBound"
+    },
+    {
+      "reason": "S5, S9: primitive induction, finite Euler factors, parity and reflection for an induced character.",
+      "names": [
+        "New.exists_isPrimitive_changeLevel_eq",
+        "New.prod_euler_factor_ne_zero",
+        "New.gammaFactor_changeLevel",
+        "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero"
+      ],
+      "module": "Lib.Analytic.ZeroSymmetry"
+    },
+    {
+      "reason": "S1–S5, S9–S14: selected Mathlib definitions and theorem headers in the two-pin comparison.",
+      "names": [
+        "RiemannHypothesis",
+        "riemannZeta",
+        "completedRiemannZeta",
+        "differentiableAt_riemannZeta",
+        "analyticOn_riemannZeta",
+        "zeta_eq_tsum_one_div_nat_add_one_cpow",
+        "riemannZeta_residue_one",
+        "riemannZeta_zero",
+        "riemannZeta_neg_two_mul_nat_add_one",
+        "riemannZeta_def_of_ne_zero",
+        "completedRiemannZeta_one_sub"
+      ],
+      "module": "Mathlib.NumberTheory.LSeries.RiemannZeta"
+    },
+    {
+      "reason": "S1–S5, S9–S14: selected Mathlib definitions and theorem headers in the two-pin comparison.",
+      "names": [
+        "riemannZeta_one",
+        "riemannZeta_one_ne_zero"
+      ],
+      "module": "Mathlib.NumberTheory.Harmonic.ZetaAsymp"
+    },
+    {
+      "reason": "S1–S5, S9–S14: selected Mathlib definitions and theorem headers in the two-pin comparison.",
+      "names": [
+        "ZMod.LFunction"
+      ],
+      "module": "Mathlib.NumberTheory.LSeries.ZMod"
+    },
+    {
+      "reason": "S1–S5, S9–S14: selected Mathlib definitions and theorem headers in the two-pin comparison.",
+      "names": [
+        "DirichletCharacter.LFunction",
+        "DirichletCharacter.LFunction_modOne_eq",
+        "DirichletCharacter.LFunction_eq_LSeries",
+        "DirichletCharacter.differentiableAt_LFunction",
+        "DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta",
+        "DirichletCharacter.LFunctionTrivChar_residue_one",
+        "DirichletCharacter.LFunction_changeLevel",
+        "DirichletCharacter.gammaFactor",
+        "DirichletCharacter.completedLFunction",
+        "DirichletCharacter.LFunction_eq_completed_div_gammaFactor",
+        "DirichletCharacter.IsPrimitive.completedLFunction_one_sub"
+      ],
+      "module": "Mathlib.NumberTheory.LSeries.DirichletContinuation"
+    },
+    {
+      "reason": "S1–S5, S9–S14: selected Mathlib definitions and theorem headers in the two-pin comparison.",
+      "names": [
+        "DirichletCharacter.conductorSet",
+        "DirichletCharacter.conductor",
+        "DirichletCharacter.IsPrimitive"
+      ],
+      "module": "Mathlib.NumberTheory.DirichletCharacter.Basic"
+    },
+    {
+      "reason": "S1–S5, S9–S14: selected Mathlib definitions and theorem headers in the two-pin comparison.",
+      "names": [
+        "Complex.Gammaℝ",
+        "Complex.Gammaℝ_eq_zero_iff",
+        "Complex.Gammaℝ_ne_zero_of_re_pos"
+      ],
+      "module": "Mathlib.Analysis.SpecialFunctions.Gamma.Deligne"
+    },
+    {
+      "reason": "S8–S14: additional explicitly named library operations in the reflection, comparison and its stated limits.",
+      "names": [
+        "AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq",
+        "isConnected_compl_singleton_of_one_lt_rank",
+        "DirichletCharacter.differentiable_LFunction",
+        "DirichletCharacter.LFunction_ne_zero_of_one_le_re",
+        "HurwitzZeta.hurwitzZetaEven",
+        "Complex.Gamma",
+        "DirichletCharacter.changeLevel",
+        "Complex.sub_re",
+        "Complex.one_re",
+        "le_rfl",
+        "Or.resolve_left",
+        "zero_div"
+      ]
+    },
+    {
+      "reason": "S7, S14: the three permitted axioms and the active or shared names in the proof-text comparison. The O-only spelling if_true is compared as source text.",
+      "names": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ite_true",
+        "congrFun"
+      ]
+    }
+  ],
+  "additional_inputs": [
+    {
+      "reason": "Proof of the deferred New.grh, OneSidedBound.lean:255–267: the eventual prime bound and one-sided criterion on the remainder.",
+      "names": [
+        "New.eventually_primeRemainder_le_rpow",
+        "New.LFunction_ne_zero_of_primeRemainder_le",
+        "New.primeRemainder"
+      ]
+    }
+  ],
+  "routine_modules": {
+    "Init": "Kernel primitives, logical elimination, arithmetic, coercions and compiler-generated terms from Lean Init.",
+    "Std": "Standard-library implementations and instances used in elaborated arithmetic and finite constructions.",
+    "Lean": "Lean proof-producing elaboration and decision procedures; project declarations in their output are checked separately.",
+    "Batteries": "Pinned supporting library for tactics, data types and instances used by Mathlib."
+  },
+  "packet_statements": [
+    "riemannHypothesis",
+    "riemannZeta_eq_zero_re",
+    "LFunction_ne_zero_of_half_lt_re",
+    "LFunction_eq_zero_re",
+    "LFunction_eq_zero_re_of_isPrimitive",
+    "New.zeros_on_line",
+    "New.zeta_zeros_on_line"
+  ]
+}

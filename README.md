@@ -2,6 +2,28 @@
 
 AI cross-reviewed; not a claim that RH is proved
 
+<!-- weekly:indicators:start -->
+
+## This week · 2026-W49
+
+[Weekly packet · draft](weekly/2026-W49/PACKET.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
+
+| Indicator | Evidence |
+|---|---|
+| Nodes (total / statement only / drafted / judged) | 7 / 7 / 0 / 0 |
+| Logged human hours (week / cumulative) | 0 / 0 |
+| Median hours per judged node | insufficient data |
+| Active judges / specialists (4 weeks) | 0 / 0 |
+| Matched / estimated Lib units | 0 / 300 |
+| Projected finish year | insufficient data |
+| O | 40e56bab · 175,187 files · 17,374,215 physical lines |
+| G | 72fead10 · 803 files · 477,124 physical lines · 299,902 code lines |
+| G-compact | 72fead10 · 794 files · 112,827 physical lines · 76,149 code lines |
+| 2026-W49 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W50 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+
+<!-- weekly:indicators:end -->
+
 <!-- weekly:programme:start -->
 
 ## Weekly verification programme

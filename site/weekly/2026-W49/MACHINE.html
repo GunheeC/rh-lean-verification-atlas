@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-W49 · Machine stage · RH verification atlas</title><link rel="stylesheet" href="../../atlas.css"></head><body><header><div class="bar"><a class="brand" href="../../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../../index.html">Home</a> <a href="../../STATUS.html">Status</a> <a href="../../MAP.html">Map</a> <a href="../../dashboard/index.html">Tracks</a> <a href="../../lookup/search.html">Search declarations</a></nav></div></header><main><h1 id="2026-w49--machine-stage">2026-W49 · Machine stage</h1>
+<p>Target G <code>72fead102f663d5c7a407964a13dc0cf9d977207</code> · Packet edition <code>e61e0962e319e8a3d39d751305a243e684725b5daddd4f869d8a9cf3fbe1ecbf</code>.</p>
+<p><strong>Weekly gate</strong> · not-run (awaiting completion of the owner&#x27;s pinned G build).</p>
+<p><a href="machine.json">Machine evidence</a> · <a href="meta.json">Packet metadata</a></p>
+<h2 id="m0--source-integrity">M0 · Source integrity</h2>
+<p>Passed at 2026-12-01T09:12:37Z. The checkout matched the target commit. All 60 cited range instances and the four top files matched the pin.</p>
+<div class="scroll"><table>
+<thead><tr><th>Pinned file</th><th>SHA-256</th></tr></thead>
+<tbody><tr><td><code>grh/Challenge.lean</code></td><td><code>b729a3ccbc3290cf9d9356d8dd8009ad19b5bad10bb50d5a4711ff3d5133b055</code></td></tr>
+<tr><td><code>grh/comparator.json</code></td><td><code>af227d4d6a09bd1449d297a745a7a28d1ecd22ecf85ec62deb2825bd0f164304</code></td></tr>
+<tr><td><code>grh/src/Main.lean</code></td><td><code>40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d</code></td></tr>
+<tr><td><code>grh/src/Statements.lean</code></td><td><code>79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf</code></td></tr>
+</tbody></table></div>
+<p>Upstream main · local tracking ref; freshness unknown. Observed commit: <code>72fead102f663d5c7a407964a13dc0cf9d977207</code>.</p>
+<p>To repeat M0 from the atlas, supply the pinned local source repositories.</p>
+<pre><code>python3.11 scripts/machine_m0.py 2026-W49 --checkout G_CHECKOUT --mathlib MATHLIB_GIT --original O_ARCHIVE</code></pre>
+<p>Add <code>--record</code> to record a new observation.</p>
+<h2 id="m1--declarations-and-kernel-replay">M1 · Declarations and kernel replay</h2>
+<p><a href="machine_inputs.json">Declaration and input inventory</a> · <a href="M1_TYPES.html">Lean type output</a></p>
+<p>After the owner&#x27;s pinned build finishes, run the offline weekly M1 command.</p>
+<pre><code>python3.11 scripts/machine_m1.py 2026-W49 --checkout G_CHECKOUT</code></pre>
+<p>Not run · awaiting completion of the owner&#x27;s pinned G build.</p>
+<h2 id="m2--monthly-whole-development-check">M2 · Monthly whole-development check</h2>
+<p>Not run · no monthly Linux/bubblewrap run recorded by this date. Snapshot at the weekly M0 check (2026-12-01T09:12:37Z).</p>
+<p>The monthly check uses a clean target build with pinned dependencies on Linux and sandboxed kernel replay. <a href="../../targets/G/machine_checks.html">Build history and reported upstream revision</a> · <a href="../../PROGRESS.html">Current programme counters</a></p>
+<p><a href="kernel.json">Weekly K1/K2 evidence</a> · <a href="../../targets/G/checks/KERNEL_ARENA.html">Kernel Arena proposal</a></p></main><footer><a href="../../help.html">Using the local edition</a></footer></body></html>

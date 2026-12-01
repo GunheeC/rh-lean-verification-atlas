@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Weekly target G machine evidence",
+  "description": "The weekly gate passes only with verified M0 and M1 receipts for this exact edition. Stage-specific transcript and inventory comparisons are executed by scripts/weekly_machine.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "week", "target_commit", "edition_sha256", "machine", "m0", "m1", "m2"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "week": {"type": "string", "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])$"},
+    "target_commit": {"const": "72fead102f663d5c7a407964a13dc0cf9d977207"},
+    "edition_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "machine": {"type": "string", "pattern": "^(passed|failed|not-run \\(.+\\))$"},
+    "m0": {
+      "type": "object", "required": ["status", "checked_at"],
+      "properties": {"status": {"enum": ["passed","failed","not-run"]}, "checked_at": {"type":["string","null"],"format":"date-time"}},
+      "allOf": [
+        {"if":{"properties":{"status":{"const":"passed"}}},"then":{"required":["target_commit","edition_sha256","checkout_head","top_files","ranges","range_count","upstream_main"]}},
+        {"if":{"properties":{"status":{"const":"failed"}}},"then":{"required":["error"]}},
+        {"if":{"properties":{"status":{"const":"not-run"}}},"then":{"required":["reason"],"properties":{"checked_at":{"type":"null"}}}}
+      ]
+    },
+    "m2": {
+      "description": "Latest monthly result completed by the dated M0 check. Monthly checks are independent of the weekly release gate.",
+      "type": "object", "required": ["as_of", "status", "date"], "additionalProperties": false,
+      "properties": {
+        "as_of": {"type":["string","null"],"format":"date-time"},
+        "status": {"enum":["passed","failed","not-run"]},
+        "date": {"type":["string","null"],"format":"date"},
+        "reason": {"type":"string","minLength":1},
+        "receipt": {"type":"string","pattern":"^[0-9]{8}T[0-9]{12}Z\\.json$"}
+      },
+      "if":{"properties":{"status":{"const":"not-run"}}},
+      "then":{"required":["reason"],"properties":{"date":{"type":"null"}}},
+      "else":{"required":["receipt"],"properties":{"date":{"type":"string"}}}
+    },
+    "m1": {
+      "type": "object", "required": ["status", "date"],
+      "properties": {"status": {"enum": ["passed","failed","not-run"]}, "date": {"type":["string","null"],"format":"date"}},
+      "allOf": [
+        {"if":{"properties":{"status":{"const":"passed"}}},"then":{"required":["scope_sha256","toolchain","host","declarations","modules","commands"]}},
+        {"if":{"properties":{"status":{"const":"failed"}}},"then":{"required":["error"]}},
+        {"if":{"properties":{"status":{"const":"not-run"}}},"then":{"required":["reason"],"properties":{"date":{"type":"null"}}}}
+      ]
+    }
+  },
+  "allOf": [
+    {"if":{"properties":{"machine":{"const":"passed"}}},"then":{"properties":{"m0":{"properties":{"status":{"const":"passed"}}},"m1":{"properties":{"status":{"const":"passed"}}}}}}
+  ]
+}

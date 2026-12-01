@@ -4,7 +4,7 @@ import re
 import subprocess
 
 from signoff_yaml import pairs
-from weekly_records import digest, iso_date, require, validate_meta
+from weekly_records import TIMED_HEADER, digest, iso_date, require, validate_meta
 
 
 def git(root, *args):
@@ -40,20 +40,30 @@ def owner_commit(root, folder, commit, raw, meta):
     parent = parents.split()[0]
     prev = git(root, "show", f"{parent}:{path}")
     require(prev != raw, "The owner commit did not edit the form")
-    old_rows = [x.strip() for x in prev.decode().splitlines() if re.match(r"\|\s*G-\d{3}-S\d+\s*\|", x)]
-    new_rows = [x.strip() for x in raw.decode().splitlines() if re.match(r"\|\s*G-\d{3}-S\d+\s*\|", x)]
-    # An owner can submit across several commits. If the final change is only in a
-    # declaration field, require the earlier nonblank rows to originate from the owner.
+    # The owner may complete the form over several commits. Check the author of
+    # every row and, for timed forms, the declarations supplied by the reader.
+    form_lines = raw.decode().splitlines()
+    reader_lines = {line for line in form_lines if re.match(r"\|\s*G-\d{3}-S\d+\s*\|", line)}
+    if TIMED_HEADER in form_lines:
+        require(committed["status"] in {"released", "verdicts-received", "recorded"},
+                "The owner form-edit commit precedes packet release")
+        machine = json.loads(git(root, "show", f"{commit}:{where}/machine.json"), object_pairs_hook=pairs)
+        require(machine["target_commit"] == meta["target_commit"] and machine["edition_sha256"] == meta["edition_sha256"]
+                and machine["machine"] == machine["m0"]["status"] == machine["m1"]["status"] == "passed"
+                and iso_date(machine["m1"]["date"]) <= iso_date(day[:10]),
+                "The owner form-edit commit requires an earlier passing M1 for the same edition")
+        reader_lines.update(line for line in form_lines if line.startswith(
+            ("total time spent:", "AI assistance used:", "attestation:")))
     blamed = git(root, "blame", "--line-porcelain", commit, "--", path).decode()
     chunk = []
     for line in blamed.splitlines():
         if line.startswith("\t"):
             content = line[1:]
-            if content.strip() in new_rows and content.strip() in old_rows:
+            if content in reader_lines:
                 sources = [s.partition(" ")[2] for s in chunk if s.startswith("author-mail ")]
                 names = [s.partition(" ")[2] for s in chunk if s.startswith("author ")]
                 require(sources and names and authorized(names[-1], sources[-1].strip("<>")),
-                        "A filled verdict row originates from another author")
+                        "A filled verdict row or owner declaration originates from another author")
             chunk = []
         else:
             chunk.append(line)

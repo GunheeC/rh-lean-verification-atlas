@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Render the live mathematical skeleton in both reading languages."""
+import argparse
+from html import escape
+import json
+import re
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def anchor_url(targets, edition, anchor):
+    pin = targets["G" if edition == "G-compact" else edition]
+    start, end = anchor["line_start"], anchor["line_end"]
+    return (f'{pin["repository"]}/blob/{pin["commit"]}/{quote(anchor["path"])}'
+            f'#L{start}' + (f'-L{end}' if end != start else ''))
+
+
+def source_links(root):
+    targets = read(root / "targets/targets.json")["targets"]
+    return {anchor_url(targets, ed, a) for path in (root / "skeleton/nodes").glob("*.json")
+            for ed, anchors in read(path)["anchors"].items() for a in anchors or []}
+
+
+def render(edition):
+    from build_site import page_layout
+    root = edition.root
+    targets = read(root / "targets/targets.json")["targets"]
+    nodes = [read(path) for path in sorted((root / "skeleton/nodes").glob("*.json"), key=lambda p: p.stem)]
+    if not nodes:
+        raise ValueError("No skeleton nodes to render")
+    output = {}
+    for ko in (False, True):
+        title = "주간 수학 블루프린트" if ko else "Weekly mathematical blueprint"
+        path = Path("blueprint", "index.ko.html" if ko else "index.html")
+        other = "index.html" if ko else "index.ko.html"
+        body = [f'<h1>{title}</h1><p><a href="{other}">' + ('English' if ko else '한국어') + '</a></p>']
+        body.append('<p>' + ('노드의 수학적 진술과 판본별 Lean 대응을 따로 읽을 수 있다. 각 단락에는 작성자가 표시된다.'
+                              if ko else 'Read each mathematical statement alongside its edition-specific Lean anchors. Each paragraph identifies its author.') + '</p>')
+        reference = '출처와 판정 기록 방식' if ko else 'Source and verdict records'
+        legacy = '기존 단위·단계 대응표' if ko else 'Legacy unit and step map'
+        body.append(f'<p><a href="../skeleton/evidence/index.html">{reference}</a> · '
+                    f'<a href="../skeleton/legacy_map.json">{legacy}</a></p>')
+        def link(uid):
+            return f'<a href="#{escape(uid, quote=True)}">{escape(uid)}</a>'
+        body.append('<nav aria-label="Nodes">' + ' · '.join(link(n['id']) for n in nodes) + '</nav>')
+        for node in nodes:
+            uid = node["id"]
+            src = Path("skeleton/nodes", uid + ".json")
+            edition.pages[src] = path  # Resolve relative links written in node Markdown.
+            name = node["title_ko" if ko else "title"]
+            status_labels = {"statement-only": "진술 초안", "drafted": "증명 초안", "judged": "사람 판정 기록"}
+            status = status_labels[node["status"]] if ko else node["status"]
+            body.append(f'<section id="{escape(uid)}"><h2>{escape(uid)} · {escape(name)}</h2><p>{escape(status)}</p>')
+            for field, label in [('statement_md', '진술' if ko else 'Statement'), ('proof_md', '증명' if ko else 'Proof'),
+                                 ('edition_notes_md', '판본 대조와 출처' if ko else 'Edition comparisons and sources')]:
+                key = field + '_ko' if ko and node.get(field + '_ko') else field
+                if field == 'edition_notes_md' and not node.get(key):
+                    continue
+                body.append(f'<h3>{label}</h3>')
+                if not node.get(key):
+                    body.append('<p>' + ('증명 초안을 기다리고 있다.' if ko else 'Awaiting a written proof.') + '</p>')
+                    continue
+                authors = {p["paragraph"]: p for p in node["provenance"] if p["field"] == key}
+                for number, paragraph in enumerate(re.split(r"\n\s*\n", node[key].strip()), 1):
+                    p = authors[number]
+                    body.append(f'<p>{edition.inline(src, paragraph)}</p><small>{number} · {escape(p["kind"])} · {escape(p["author"])}</small>')
+            for key, label in [('children', '하위 노드' if ko else 'Inputs'), ('alt_proofs', '다른 증명' if ko else 'Alternative proofs')]:
+                if node[key]:
+                    body.append(f'<p>{label} · ' + ', '.join(link(i) for i in node[key]) + '</p>')
+            body.append('<h3>' + ('판본별 Lean 대응' if ko else 'Edition anchors') + '</h3>')
+            for ed, anchors in node["anchors"].items():
+                body.append(f'<h4>{escape(ed)}</h4>')
+                if anchors is None:
+                    body.append(f'<p>{escape(node["anchor_todos"][ed])}</p>')
+                    continue
+                body.append('<ul>')
+                for a in anchors:
+                    url = escape(anchor_url(targets, ed, a), quote=True)
+                    loc = f'{a["path"]}:{a["line_start"]}–{a["line_end"]}'
+                    role = f' · {escape(a["role"])}' if a.get("role") else ''
+                    body.append(f'<li><code>{escape(a["declaration"])}</code>{role} · <a href="{url}">{escape(loc)}</a>'
+                                f'<br><small>SHA-256 <code>{escape(a["statement_sha256"])}</code></small></li>')
+                body.append('</ul>')
+            math_count, anchor_count = len(node['math_verdicts']), len(node['anchor_verdicts'])
+            body.append(f'<p>수학 판정 {math_count}건 · 판본 대응 판정 {anchor_count}건</p>' if ko else
+                        f'<p>Mathematical verdicts: {math_count} · Edition-anchor verdicts: {anchor_count}</p>')
+            for scope in ("math_verdicts", "anchor_verdicts"):
+                for row in node[scope]:
+                    label = row.get("edition", "수학" if ko else "Mathematics")
+                    body.append(f'<p>{escape(label)} · {escape(row["date"])} · {escape(row["judge"])} · '
+                                f'{escape(row["verdict"])} · <code>{escape(row["owner_commit"])}</code></p>')
+            body.append('</section>')
+            del edition.pages[src]
+        html = '\n'.join(body)
+        output[path] = page_layout(path, title, html, lang='ko' if ko else 'en', math='class="math' in html).encode()
+    return output
+
+
+def main():
+    from build_site import Edition
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    site = args.root / "site"
+    files = render(Edition(args.root))
+    for path, data in files.items():
+        dest = site / path
+        if dest.is_file() and dest.read_bytes() == data:
+            continue
+        if args.check:
+            parser.exit(1, f"Stale weekly blueprint: {path}\n")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+    print(f"{len(files)} blueprint pages {'checked' if args.check else 'rendered'}")
+
+
+if __name__ == "__main__":
+    main()

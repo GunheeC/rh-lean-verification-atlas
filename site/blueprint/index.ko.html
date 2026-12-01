@@ -1,0 +1,181 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주간 수학 블루프린트 · RH verification atlas</title><link rel="stylesheet" href="../atlas.css"></head><body><header><div class="bar"><a class="brand" href="../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../index.html">Home</a> <a href="../STATUS.html">Status</a> <a href="../MAP.html">Map</a> <a href="../dashboard/index.html">Tracks</a> <a href="../lookup/search.html">Search declarations</a></nav></div></header><main><h1>주간 수학 블루프린트</h1><p><a href="index.html">English</a></p>
+<p>노드의 수학적 진술과 판본별 Lean 대응을 따로 읽을 수 있다. 각 단락에는 작성자가 표시된다.</p>
+<p><a href="../skeleton/evidence/index.html">출처와 판정 기록 방식</a> · <a href="../skeleton/legacy_map.json">기존 단위·단계 대응표</a></p>
+<nav aria-label="Nodes"><a href="#RH.0">RH.0</a> · <a href="#RH.1">RH.1</a> · <a href="#RH.2">RH.2</a> · <a href="#RH.2.A">RH.2.A</a> · <a href="#RH.2.B">RH.2.B</a> · <a href="#RH.2.C">RH.2.C</a> · <a href="#RH.2.T">RH.2.T</a></nav>
+<section id="RH.0"><h2>RH.0 · 다섯 공개 정리</h2><p>진술 초안</p>
+<h3>진술</h3>
+<p>리만 제타 함수의 영점 s가 1과 음의 짝수들을 제외한 점이면 Re(s) = 1/2이다. 다섯 결론 중 두 개가 이 명제를 각각 리만 가설의 이름과 양화 조건을 풀어 쓴 형태로 나타낸다.</p><small>1 · ai · OpenAI Codex</small>
+<p>양의 정수 N, 법 N의 복소 디리클레 지표 χ, 복소수 s를 잡는다. Re(s) &gt; 1/2이고 χ가 주지표가 아니거나 s ≠ 1이면 L(s,χ) ≠ 0이다. 또 0 &lt; Re(s) &lt; 1에 있는 모든 영점은 Re(s) = 1/2를 만족한다. 마지막 결론은 이 띠에 관한 진술을 원시 지표로 제한한다.</p><small>2 · ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>증명 초안을 기다리고 있다.</p>
+<h3>판본 대조와 출처</h3>
+<p>G의 첫 두 공개 정리 <code>riemannHypothesis</code>, <code>riemannZeta_eq_zero_re</code>(grh/src/Main.lean:5,8)는 <code>RiemannHypothesis</code>(고정된 Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185–186)와 <code>RiemannZetaZerosOnLine</code>(grh/src/Statements.lean:3–4)을 쓴다.</p><small>1 · ai · OpenAI Codex</small>
+<p>나머지는 <code>LFunction_ne_zero_of_half_lt_re</code>, <code>LFunction_eq_zero_re</code>, <code>LFunction_eq_zero_re_of_isPrimitive</code>(grh/src/Main.lean:13,17,21–22)이다. 세 술어의 정의는 <code>DirichletLNonvanishingRightOfHalf</code>, <code>DirichletLZerosOnLine</code>, <code>PrimitiveDirichletLZerosOnLine</code>(grh/src/Statements.lean:6–16)이다. 두 반사 정리의 가정은 반평면 비소멸이다(<code>New.zeros_on_line</code>, <code>New.zeta_zeros_on_line</code>, grh/src/New/Main.lean:21–28,47).</p><small>2 · ai · OpenAI Codex</small>
+<p>하위 노드 · <a href="#RH.1">RH.1</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<ul>
+<li><code>riemannHypothesis</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L4">src/Main.lean:4–4</a><br><small>SHA-256 <code>1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33</code></small></li>
+<li><code>riemannZeta_eq_zero_re</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L6">src/Main.lean:6–6</a><br><small>SHA-256 <code>a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280</code></small></li>
+<li><code>LFunction_ne_zero_of_half_lt_re</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L8">src/Main.lean:8–8</a><br><small>SHA-256 <code>2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7</code></small></li>
+<li><code>LFunction_eq_zero_re</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L10">src/Main.lean:10–10</a><br><small>SHA-256 <code>e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c</code></small></li>
+<li><code>LFunction_eq_zero_re_of_isPrimitive</code> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean#L12">src/Main.lean:12–12</a><br><small>SHA-256 <code>8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7</code></small></li>
+</ul>
+<h4>G</h4>
+<ul>
+<li><code>riemannHypothesis</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L5">grh/src/Main.lean:5–5</a><br><small>SHA-256 <code>1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33</code></small></li>
+<li><code>riemannZeta_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L8">grh/src/Main.lean:8–8</a><br><small>SHA-256 <code>a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280</code></small></li>
+<li><code>LFunction_ne_zero_of_half_lt_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L13">grh/src/Main.lean:13–13</a><br><small>SHA-256 <code>2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7</code></small></li>
+<li><code>LFunction_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L17">grh/src/Main.lean:17–17</a><br><small>SHA-256 <code>e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c</code></small></li>
+<li><code>LFunction_eq_zero_re_of_isPrimitive</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L21">grh/src/Main.lean:21–21</a><br><small>SHA-256 <code>8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>riemannHypothesis</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4">grh-compact/src/Main.lean:4–4</a><br><small>SHA-256 <code>1527a6aa9b0567bdecadef77760aaf4a4a082d867de76b800865a7261ea32c33</code></small></li>
+<li><code>riemannZeta_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L6">grh-compact/src/Main.lean:6–6</a><br><small>SHA-256 <code>a48cc31aaecdac91192725bebc7131ba1d46a417c487fbdec898960040118280</code></small></li>
+<li><code>LFunction_ne_zero_of_half_lt_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L8">grh-compact/src/Main.lean:8–8</a><br><small>SHA-256 <code>2794402ed91f28638c13a1c8722ce31e1c097d73f04e8b929a8f209a446b19c7</code></small></li>
+<li><code>LFunction_eq_zero_re</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L10">grh-compact/src/Main.lean:10–10</a><br><small>SHA-256 <code>e02504de05e730b28a3fb45c2623293df0feed3beba1d60512a6a3988791a98c</code></small></li>
+<li><code>LFunction_eq_zero_re_of_isPrimitive</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L12">grh-compact/src/Main.lean:12–12</a><br><small>SHA-256 <code>8faa6391030a47cc0a28a1a9b7c5c673b496ac9c78ebc323d14de37c128eadc7</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.1"><h2>RH.1 · 소수합의 한쪽 경계에서 반평면 비소멸로</h2><p>진술 초안</p>
+<h3>진술</h3>
+<p>β &gt; 1/2, 8의 양의 배수 q, q와 서로소이고 8로 나눈 나머지가 7인 잉여류 d₀를 고정한다. 이 잉여류의 각 소수 d마다 충분히 큰 x에서 가중 소수합 나머지가 R(d,q,x) ≤ x^(β−1)을 만족한다고 하자. 시작점은 d에 따라 달라도 된다. 그러면 법 q의 모든 지표 ψ와 Re(ρ) &gt; β인 모든 ρ ≠ 1에 대해 L(ρ,ψ) ≠ 0이다.</p><small>1 · ai · OpenAI Codex</small>
+<p>q가 18480의 양의 배수이고 소수 d가 q/2−1과 법 q에서 합동이면, 여기서 필요한 한쪽 경계는 모든 ε &gt; 0에 대해 결국 R(d,q,y) ≤ y^(−1/2+ε)이라는 것이다. 원래 법을 N이라 할 때 q = 18480N과 1/2 &lt; β &lt; Re(ρ)에 기준을 적용하고 법을 되돌리면 1 이외의 점에서 비소멸을 얻는다. ρ = 1에서는 비주지표에 대한 별도의 비소멸 정리를 사용한다.</p><small>2 · ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>증명 초안을 기다리고 있다.</p>
+<h3>판본 대조와 출처</h3>
+<p>G의 기준은 <code>New.LFunction_ne_zero_of_primeRemainder_le</code>(grh/src/New/Reduction/Zeros/Criterion.lean:37–42)이다. Re(s) &gt; 0, s ≠ 1에서 나머지의 변환은 정칙화한 L 함수와 이차 꼬임의 차수 차를 지표들에 대해 더하고 φ(q)s(1−s)로 나눈 유수를 갖는다. s = 1에서는 정칙이다(<code>New.isPolar_primeRemainder</code>, grh/src/New/Reduction/Zeros/PrimeError.lean:408–418).</p><small>1 · ai · OpenAI Codex</small>
+<p>G는 주부등식과 두 번째 절단점에서의 소수 정리를 사용한다. 홀수 소수 d와 서로소인 양의 q에 대해 각 자연수 B마다 결국 |R(d,q,y)| ≤ 1/(log y)^B이다(<code>New.eventually_abs_primeRemainder_le</code>, grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:36,217–218). 한쪽 경계, 1에서의 비주지표 처리 및 법 변경은 <code>New.eventually_primeRemainder_le_rpow</code>, <code>New.grh</code>(grh/src/New/Reduction/OneSidedBound.lean:200–202,239–267)에 있다.</p><small>2 · ai · OpenAI Codex</small>
+<p>G-compact는 두 번째 절단점을 긴 구간에서 택하며, 그 기준은 정칙화된 전해석 L 함수에 관한 것이다(<code>IsPolar.exists_window_sub_mul_le</code>, <code>entireL_ne_zero_of_primeError_le</code>, grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30,73–75).</p><small>3 · ai · OpenAI Codex</small>
+<p>하위 노드 · <a href="#RH.2">RH.2</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: O units P009–P023 document a route through everyCharacter, host and window hypotheses. A counterpart to this particular one-sided criterion and its second-cutoff input remains to be identified.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.LFunction_ne_zero_of_primeRemainder_le</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L42">grh/src/New/Reduction/Zeros/Criterion.lean:37–42</a><br><small>SHA-256 <code>3ca52a15f07afd7448b3df682e9a48390a6bcfd2dde67a1ddd412a759bd4d026</code></small></li>
+<li><code>New.isPolar_primeRemainder</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L414-L418">grh/src/New/Reduction/Zeros/PrimeError.lean:414–418</a><br><small>SHA-256 <code>eb00367e4c34c6c471cc88ca5995cf2c03ae13548a6882721f82990cf9c9aedd</code></small></li>
+<li><code>New.eventually_abs_primeRemainder_le</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L217-L218">grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean:217–218</a><br><small>SHA-256 <code>9d655c1b33c7f80b2ec2736001f09d1b00973c21f7ff3098081555b0f8afc105</code></small></li>
+<li><code>New.eventually_primeRemainder_le_rpow</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L202">grh/src/New/Reduction/OneSidedBound.lean:200–202</a><br><small>SHA-256 <code>2765b636a74fe290d02ba6309854f0ae5629e1217b66b681c1297cc6fa0cef90</code></small></li>
+<li><code>New.grh</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239">grh/src/New/Reduction/OneSidedBound.lean:239–239</a><br><small>SHA-256 <code>cd768eedcacfafcbf0cd0b5a3d21c04c6dd6a98935ac1dd05496e40aacb87aa5</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>entireL_ne_zero_of_primeError_le</code> · Criterion for the regularized entire L-function. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L30">grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30</a><br><small>SHA-256 <code>a2fbe1e9535c3c051853ab5c1adc36f7785235ee9657969e0187a86de017fe54</code></small></li>
+<li><code>isPolar_primeError</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L71">grh-compact/src/New/Endgame/PrimeError.lean:69–71</a><br><small>SHA-256 <code>3078f54d1ec6ed00021c8e61e63bb548a0a77a8a51ce0b38dd130736b2c80f91</code></small></li>
+<li><code>IsPolar.exists_window_sub_mul_le</code> · Alternative second-cutoff input: a localized long-window estimate. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L75">grh-compact/src/New/Endgame/OneSidedCriterion.lean:73–75</a><br><small>SHA-256 <code>415383a1140a262f5c265201f933935c08d4fabb86a9d676ec12998c90cbabf3</code></small></li>
+<li><code>eventually_primeError_le_rpow</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L150">grh-compact/src/New/Main.lean:149–150</a><br><small>SHA-256 <code>ff53c69371ad777969efe254edac04695989c240ca0fc1c8fec47a003f8f078a</code></small></li>
+<li><code>New.grh</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174">grh-compact/src/New/Main.lean:174–174</a><br><small>SHA-256 <code>5aa358ee1a2ca20624bb61e54a938e6f52ffae48defd33694bb064da85094690</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.2"><h2>RH.2 · 주부등식</h2><p>진술 초안</p>
+<h3>진술</h3>
+<p>허용 자료에서 사슬을 이루는 올림의 수를 m, 무한 자리의 수를 f, 긴 차수를 a, 가중치를 b라 하자. 지정된 자리마다 소수합에서 주항을 뺀 뒤 합한 부호 있는 총나머지 R은 m·R ≤ f·a·(log b)⁵를 만족한다.</p><small>1 · ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>증명 초안을 기다리고 있다.</p>
+<h3>판본 대조와 출처</h3>
+<p>매개변수의 뜻은 <code>New.Data.span_short_integralRamified_eq_top</code>(grh/src/New/Reduction/ShortAndEnough.lean:241–254)에 설명되어 있다. G에서 나머지는 <code>New.Data.totalRemainder</code>(grh/src/New/Reduction/PrimeSums.lean:73)이다. G의 <code>New.star_inequality</code>는 짧은 형식, 이들이 생성하는 공간의 차원, 긴 형식의 하계를 결합한다(grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). G-compact의 <code>star_inequality</code>는 m·remainder ≤ (log b)²·budget이며 budget = f·a·(log b)³이다(grh-compact/src/New/Main.lean:117–121).</p><small>1 · ai · OpenAI Codex</small>
+<p>하위 노드 · <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.B">RH.2.B</a>, <a href="#RH.2.C">RH.2.C</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: no O declaration identified with this admissible-data remainder and error term.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.star_inequality</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a><br><small>SHA-256 <code>4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>star_inequality</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121">grh-compact/src/New/Main.lean:121–121</a><br><small>SHA-256 <code>672d23fe7d34753539cca6f6c0629712aeaed236374c0eb3e774746e0201436c</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.2.A"><h2>RH.2.A · 정리 A. 짧은 정수적 형식과 지표</h2><p>진술 초안</p>
+<h3>진술</h3>
+<p>주항을 H, 총나머지를 R, 가중치를 b라 하자. 정규화된 푸앵카레 사상의 모든 평행이동에서, 비틀지 않은 올림의 노름 제곱이 모든 복소수체 자기동형에 대해 exp(H−mR+fa(log b)⁴) 이하인 정수적 분기 원천 형식들이 원천 공간을 생성한다. 유한한 평행이동 집합 t에 대해, 유한 표적족의 각 원소가 이들 중 하나에 의한 정수적 원천 형식의 상이면 그 족의 로그 지표는 2|t|·dim(원천)·fa(log b)³ 이하이다.</p><small>1 · ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>증명 초안을 기다리고 있다.</p>
+<h3>판본 대조와 출처</h3>
+<p>G에서 생성과 지표는 두 선언 <code>New.Data.span_short_integralRamified_eq_top</code>, <code>New.Data.indexLe_normalizedPoincare</code>(grh/src/New/Reduction/ShortAndEnough.lean:254–257,373–375)으로 나뉜다. <code>New.Data.errorUnit</code>은 f·a·(log b)³이다(grh/src/New/Reduction/Data/AdmissibleData.lean:255). G-compact는 사영된 푸앵카레 사상들에 곱할 양의 유리수를 택하고 그 정규화에서 짧은 생성족과 |t|·dim(열 공간)·budget의 지표 상계를 함께 준다(<code>Data.short_forms</code>, grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141).</p><small>1 · ai · OpenAI Codex</small>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: O has lattice-index estimates, but no match for these projected maps, integrality conditions and bounds is established.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.Data.span_short_integralRamified_eq_top</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257">grh/src/New/Reduction/ShortAndEnough.lean:254–257</a><br><small>SHA-256 <code>af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e</code></small></li>
+<li><code>New.Data.indexLe_normalizedPoincare</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375">grh/src/New/Reduction/ShortAndEnough.lean:373–375</a><br><small>SHA-256 <code>32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.short_forms</code> · Both spanning and index bounds in one statement, with a different normalization. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L141">grh-compact/src/New/Endgame/ShortAndEnough.lean:138–141</a><br><small>SHA-256 <code>a311ced225d990711cabcc4c5b0bb183e5201fe01e0a581d8bf3afc2c914514f</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.2.B"><h2>RH.2.B · 정리 B. 적은 수의 평행이동이 생성하는 부분공간</h2><p>진술 초안</p>
+<h3>진술</h3>
+<p>표적 차원 d는 양수이다. 가중치 b에 대해 |t|·dim(원천) ≤ 5d·log(1+2b²)이고 대응하는 푸앵카레 사상의 상들을 더한 공간의 차원이 (1−4/b²)d 이상인 유한 평행이동 집합 t가 존재한다.</p><small>1 · ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>증명 초안을 기다리고 있다.</p>
+<h3>판본 대조와 출처</h3>
+<p>G의 로그 인자는 <code>New.Data.enough_forms</code>(grh/src/New/Reduction/ShortAndEnough.lean:448–452)에 있다. G-compact는 더 작은 상계 5d·log(1+b²)와 열 공간 차원의 양성을 함께 명시한다(<code>Data.enough_forms</code>, grh-compact/src/New/Endgame/ShortAndEnough.lean:173–175).</p><small>1 · ai · OpenAI Codex</small>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: no O counterpart identified with both the translate count and this lower bound on the spanned dimension.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.Data.enough_forms</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452">grh/src/New/Reduction/ShortAndEnough.lean:448–452</a><br><small>SHA-256 <code>37430fd019b6056e385ca87b1f66a5249232e50e64ec78116ece6bd4e5f0b05d</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.enough_forms</code> · Spanning fraction shared; cardinality constant differs. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173-L175">grh-compact/src/New/Endgame/ShortAndEnough.lean:173–175</a><br><small>SHA-256 <code>5d41a9569f8658ebaa6c3fe57279d33eb3651635464a920b35df53721bd6a755</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.2.C"><h2>RH.2.C · 정리 C. 긴 정수적 형식의 하계</h2><p>진술 초안</p>
+<h3>진술</h3>
+<p>표적 차원을 d, 주항을 H, 가중치를 b라 하자. 복소 선형독립인 n개의 표적 형식 y가 n ≥ (1−4/b²)d를 만족한다고 하자. 로그 지표가 δ 이하이고 비틀지 않은 올림의 그람 행렬식의 절댓값이 모든 켤레에서 exp(c) 이하이면 d·(H−3fa(log b)⁴) ≤ c+2δ이다.</p><small>1 · ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>증명 초안을 기다리고 있다.</p>
+<h3>판본 대조와 출처</h3>
+<p>G는 y를 기저로 연장한 뒤 비튼 격자 부등식을 적용한다(<code>New.Data.integral_forms_long</code>, grh/src/New/Determinant/Twist/LongForms.lean:209–221,239–242). G-compact는 rowDim, mainHeight, logB·budget을 쓰며 독립성, 지표 및 제곱 여체적의 가정은 절의 변수이다(<code>Data.integral_forms_long</code>, grh-compact/src/New/Endgame/LongForms.lean:13–14,34,63–68).</p><small>1 · ai · OpenAI Codex</small>
+<p>하위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: identify an O lower bound with these dimension, index and covolume hypotheses.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217">grh/src/New/Determinant/Twist/LongForms.lean:214–217</a><br><small>SHA-256 <code>5e15c0921f347f5604b6bf253f17d863c654eb7faa46f25c78c2ff5686ee8fb2</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section>
+<section id="RH.2.T"><h2>RH.2.T · 각 p진 매장에 따른 꼬임과 그람 행렬식</h2><p>진술 초안</p>
+<h3>진술</h3>
+<p>올림들이 단사인 비튼 격자를 잡는다. 독립족 y에 n′개 벡터 z를 보태 기저를 이루고 각 p진 동형마다 허용되는 꼬임을 고른다. y의 여체적과 지표 경계가 c와 δ라고 하자. 허용되는 각 국소 꼬임에서 0이 아닌 꼬임별 스칼라를 곱한 보조 벡터의 올림이 정수적이고, 모든 복소 켤레에서 비틀지 않은 보조 벡터의 노름 제곱은 exp(S) 이하라고 하자. 선택한 꼬임에서 스칼라 노름 제곱의 역수와 비틀지 않은 체적을 비튼 체적으로 나눈 비의 높이 경계가 각각 D와 V이면 0 ≤ c+2δ+n′(S+D)+V이다.</p><small>1 · ai · OpenAI Codex</small>
+<h3>증명</h3>
+<p>증명 초안을 기다리고 있다.</p>
+<h3>판본 대조와 출처</h3>
+<p>G의 구조 <code>New.TwistedLattice</code>가 격자의 조건을 담고, <code>New.TwistedLattice.covolume_add_index_nonneg</code>는 세 경계를 b_short, b_denom, b_volume으로 쓴다(grh/src/New/Reduction/Lattices/TwistedLattice.lean:109–134,477–489).</p><small>1 · ai · OpenAI Codex</small>
+<p>G-compact는 조건에 맞는 꼬임족을 택한다(<code>exists_isFitFamily</code>, grh-compact/src/New/Selmer/FitTwistsExist.lean:24). 행렬식 경계는 비튼 체적을 비틀지 않은 체적으로 나눈 비의 제곱에 높이 상계를 준다(<code>one_determinant</code>, grh-compact/src/New/Heights/OneDeterminant.lean:129–136). 정리 C는 두 방향의 체적비 경계를 쓴다(<code>Data.heightLe_volume_ratio_sq</code>, <code>Data.heightLe_volume_rows</code>, <code>Data.integral_forms_long</code>, grh-compact/src/New/Endgame/LongForms.lean:19–20,39–40,63–69).</p><small>2 · ai · OpenAI Codex</small>
+<h3>판본별 Lean 대응</h3>
+<h4>O</h4>
+<p>TODO: O units P049 and Z5.1 discuss a Gram determinant. A matched statement with the same twist, integrality and height hypotheses has not been located.</p>
+<h4>G</h4>
+<ul>
+<li><code>New.TwistedLattice</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L109">grh/src/New/Reduction/Lattices/TwistedLattice.lean:109–109</a><br><small>SHA-256 <code>2ae2ee6bdade1d38b4aa39dc0eb0f966f6be40f356d4d1910d11742ccd4f4c3a</code></small></li>
+<li><code>New.TwistedLattice.covolume_add_index_nonneg</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L477-L488">grh/src/New/Reduction/Lattices/TwistedLattice.lean:477–488</a><br><small>SHA-256 <code>a6f2b7ad4dba388b3bbb5b8030b264a35a2e6916c573476b9e1b96446bdacaba</code></small></li>
+</ul>
+<h4>G-compact</h4>
+<ul>
+<li><code>one_determinant</code> · Related determinant estimate in the compact argument. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L129-L136">grh-compact/src/New/Heights/OneDeterminant.lean:129–136</a><br><small>SHA-256 <code>eca49250423eb41761460116a2d07e9323a9650d98e338700b356898fa3ae3a7</code></small></li>
+<li><code>Data.heightLe_volume_rows</code> · Height bound for twisted/untwisted volume ratios. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L39-L40">grh-compact/src/New/Endgame/LongForms.lean:39–40</a><br><small>SHA-256 <code>d31d33259638299e055d9ef0f6cec2882ee53b44fcc2f0a59f26ada6bb8b4592</code></small></li>
+<li><code>Data.heightLe_volume_ratio_sq</code> · Height bound for the inverse squared volume ratios. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L19-L20">grh-compact/src/New/Endgame/LongForms.lean:19–20</a><br><small>SHA-256 <code>2db0e6ad40f0e263ab54cdc2e67a2a728d1126e6781db95a2effd6e6d577eefd</code></small></li>
+<li><code>exists_isFitFamily</code> · Existence of the local twists used by the compact argument. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L24">grh-compact/src/New/Selmer/FitTwistsExist.lean:24–24</a><br><small>SHA-256 <code>e8f50130b591b63a8b4d053e58ebb3929f0ba9798412a2ce310ce6e509d9d871</code></small></li>
+</ul>
+<p>수학 판정 0건 · 판본 대응 판정 0건</p>
+</section></main><footer><a href="../help.html">Using the local edition</a></footer></body></html>

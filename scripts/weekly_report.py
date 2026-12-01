@@ -30,10 +30,11 @@ def write_reports(root, week, metas, records, resolutions):
         lines.extend(f"| {title[l]} | {pre[k]} | {post[k]} |" for k, title in labels.items())
         for name, r in here:
             lines.extend(["", f"## {r['unit']} · {r['date']}", "", f"[{name}](../../signoffs/records/{name})", "",
-                          "| 단계 | 소유자 판정 | 비고 | 현재 상태 |" if ko else "| Step | Owner verdict | Notes | Current state |",
-                          "|---|---|---|---|"])
+                          "| 단계 | 소유자 판정 | 기록 시간(분) | 비고 | 현재 상태 |" if ko else
+                          "| Step | Owner verdict | Logged minutes | Notes | Current state |", "|---|---|---:|---|---|"])
             for sid, row in r["rows"].items():
-                lines.append(f"| {sid} | {row['verdict']} | {safe_text(row['notes'])} | {states.get(sid, 'superseded')} |")
+                minutes = row.get("time_minutes", "—")
+                lines.append(f"| {sid} | {row['verdict']} | {minutes} | {safe_text(row['notes'])} | {states.get(sid, 'superseded')} |")
         lines.extend(["", "## 제기된 질문" if ko else "## Questions raised", ""])
         if questions:
             lines.extend(f"- [{p.stem}](../../questions/weekly/{p.name})" for p in questions)

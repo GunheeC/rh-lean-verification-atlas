@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Weekly owner verdict receipt (timed form)",
+  "description": "Each receipt reproduces one unit of an archived, edition-bound owner form. Historical three-column forms retain their original receipts and have no per-step time.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "target_commit", "unit", "week", "reader", "date", "provenance", "edition_sha256", "form_sha256", "step_sha256", "rows", "attestation", "total_time_spent", "ai_assistance_used"],
+  "properties": {
+    "target": {"const": "G"},
+    "target_commit": {"const": "72fead102f663d5c7a407964a13dc0cf9d977207"},
+    "unit": {"type": "string", "pattern": "^G-[0-9]{3}$"},
+    "week": {"type": "string", "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])$"},
+    "reader": {"const": {"name": "Gunhee Cho", "affiliation": "Texas State University; TranscendQ", "level": "faculty", "maintainer": true}},
+    "date": {"$ref": "#/$defs/date"},
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "commit", "date"],
+          "additionalProperties": false,
+          "properties": {"kind": {"const": "owner-commit"}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "date": {"$ref": "#/$defs/date"}}
+        },
+        {
+          "type": "object",
+          "required": ["kind", "source", "date"],
+          "additionalProperties": false,
+          "properties": {"kind": {"const": "chat"}, "source": {"type": "string", "pattern": "^transcribed from the owner's message of [0-9]{4}-[0-9]{2}-[0-9]{2}$"}, "date": {"$ref": "#/$defs/date"}}
+        }
+      ]
+    },
+    "edition_sha256": {"$ref": "#/$defs/sha"},
+    "form_sha256": {"$ref": "#/$defs/sha"},
+    "step_sha256": {
+      "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/step"}, "additionalProperties": {"$ref": "#/$defs/sha"}
+    },
+    "rows": {
+      "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/step"}, "additionalProperties": {"$ref": "#/$defs/row"}
+    },
+    "attestation": {"$ref": "#/$defs/nonblank"},
+    "total_time_spent": {"$ref": "#/$defs/nonblank"},
+    "ai_assistance_used": {"$ref": "#/$defs/nonblank"}
+  },
+  "$defs": {
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "step": {"type": "string", "pattern": "^G-[0-9]{3}-S[1-9][0-9]*$"},
+    "nonblank": {"type": "string", "pattern": "\\S"},
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "time_minutes", "notes"],
+      "properties": {
+        "verdict": {"enum": ["checked-correct", "correct-with-reservation", "gap-found", "error-found", "could-not-follow", "not-attempted"]},
+        "time_minutes": {"type": "integer", "minimum": 0, "description": "Elapsed human minutes explicitly entered by the owner for this step."},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

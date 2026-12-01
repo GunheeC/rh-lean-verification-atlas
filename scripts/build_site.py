@@ -24,7 +24,7 @@ CSS = """
 :root{color-scheme:light;--ink:#182e35;--muted:#485d64;--line:#cbd5d3;--link:#005d69;--paper:#fdfdf9}
 *{box-sizing:border-box}html{background:var(--paper);color:var(--ink)}
 body{margin:0;font:17px/1.62 'STIX Two Text',Georgia,serif}
-header,footer,nav,th,.notice,label,.search-state,small{font-family:'Source Sans 3',system-ui,sans-serif}
+header,footer,nav,th,.notice,label,.this-week{border:1px solid var(--line);padding:0 1.25rem;margin:1.25rem 0}.this-week h2{margin:1rem 0}.search-state,small{font-family:'Source Sans 3',system-ui,sans-serif}
 header{background:#14383d;color:white;border-bottom:4px solid #c89b58}
 .bar{max-width:78rem;margin:auto;padding:.8rem 5%;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 2rem}
 .brand{font:600 1.15rem/1.45 'STIX Two Text',Georgia,serif;color:white}
@@ -43,7 +43,7 @@ code,pre{font: .85em/1.5 'IBM Plex Mono',ui-monospace,monospace}code{overflow-wr
 pre{padding:1em;background:#eef1ed;overflow:auto}pre code{font-size:1em;padding:0}.math{overflow-wrap:anywhere}.display{overflow:auto;margin:1em 0}
 img{display:block;max-width:100%;height:auto;margin:1rem auto}.diagram{max-width:100%;overflow:auto;border:1px solid var(--line);background:#fff}.diagram svg{display:block;width:100%;min-width:42rem;height:auto}.diagram rect{fill:#edf4ef;stroke:#678483}.diagram text{font:14px system-ui,sans-serif;fill:#172e34}
 .search-input{display:block;width:min(100%,47rem);font:inherit;padding:.65rem .8rem;border:1px solid #738d89;border-radius:4px;background:white;margin:.3rem 0 .8rem}
-.search-state,small{color:var(--muted);font-size:.89rem}#results{padding-left:1.4rem}#results li{margin:.7em 0}
+.this-week{border:1px solid var(--line);padding:0 1.25rem;margin:1.25rem 0}.this-week h2{margin:1rem 0}.search-state,small{color:var(--muted);font-size:.89rem}#results{padding-left:1.4rem}#results li{margin:.7em 0}
 footer{border-top:1px solid var(--line);font-size:.85rem;padding:1rem 5%;color:var(--muted)}details{margin:.6rem 0}
 @media(max-width:42rem){h1{font-size:2.1rem}main{margin-top:1.35rem}.bar{gap:.25rem .8rem}nav{font-size:.82rem;gap:.25rem .8rem}th,td{padding:.4rem}.scroll table{min-width:28rem}}
 @media print{header,footer,form{display:none}main{width:100%;max-width:none;margin:0}.scroll,.display,.diagram{overflow:visible}.diagram svg{min-width:0}}
@@ -248,8 +248,8 @@ class Edition:
         target = (self.root / src.parent / unquote(parts.path)).resolve()
         local = target.relative_to(self.root)
         if local.parts and local.parts[0] in {".git", "site"}:
-            if local == Path("site/index.html"):
-                return relative(Path("index.html"), self.pages[src])
+            if local.as_posix() in {"site/index.html", "site/blueprint/index.html", "site/blueprint/index.ko.html"}:
+                return relative(local.relative_to("site"), self.pages[src])
             raise ValueError(f"Unexpected target in {src}: {url}")
         if target.is_dir():
             index = local / "README.md"
@@ -322,6 +322,10 @@ class Edition:
                 continue
             if line == evidence_notice(src, NOTICE):
                 out.append('<p class="notice">'+escape(line)+'</p>')
+            elif line == "<!-- weekly:indicators:start -->":
+                out.append('<aside class="this-week">')
+            elif line == "<!-- weekly:indicators:end -->":
+                out.append('</aside>')
             elif line.startswith("<!-- weekly:") or (src.parts[0] == "weekly" and line.startswith("<!--")):
                 continue
             elif (match:=HEADING.match(line)):
@@ -412,7 +416,7 @@ class Edition:
             raise ValueError(f"Generate the {len(missing)} missing unit pages with scripts/unit_pages.py first.")
         selected=set()
         for pattern in ('*.md','units/*.md','tracks/*/*.md','dashboard/*.md','questions/*.md','notes/README.md',
-                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
+                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','skeleton/evidence/README.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','docs/plan/*.md','docs/feasibility/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
             selected.update(p.relative_to(self.root) for p in self.root.glob(pattern))
         for folder in ("weekly", "targets", "questions/weekly"):
             selected.update(p.relative_to(self.root) for p in (self.root/folder).rglob("*.md")
@@ -420,6 +424,8 @@ class Edition:
         self.pages={p:output_name(p) for p in sorted(selected)}
         for src, dest in self.pages.items():
             self.files[dest]=self.markdown(src).encode()
+        from blueprint import render as render_blueprint
+        self.files.update(render_blueprint(self))
         self.files[Path('lookup/search.html')]=self.search(records).encode()
         self.files[Path('atlas.css')]=CSS.strip().encode()+b'\n'
         help_body='<h1>Using the local edition</h1><p class="notice">'+NOTICE+'</p><p>Open <code>site/index.html</code> with a browser. The reading pages, diagrams, declaration search, page images and linked local evidence are available from disk. Formula typesetting uses a pinned MathJax release when the browser can reach its CDN. Offline, the original TeX remains readable.</p><h2>Rebuild</h2><p>From the atlas directory, run <code>python3 scripts/build_site.py</code>. Use <code>python3 scripts/build_site.py --check</code> to check that the edition matches the source files. The builder uses the Python standard library.</p>'

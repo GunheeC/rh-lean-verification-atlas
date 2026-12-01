@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "declaration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_column": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Exclusive zero-based UTF-8 byte offset on the last line."
+        },
+        "statement_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 of raw source bytes from the start of line_start through end_column on line_end (exclusive). Newlines on intermediate lines are included. The range ends before whitespace introducing := or where. Section variables and include directives remain in the cited file context."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "declaration",
+        "path",
+        "line_start",
+        "line_end",
+        "end_column",
+        "statement_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "math_verdict": {
+      "type": "object",
+      "properties": {
+        "judge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "verdict": {
+          "enum": [
+            "verified",
+            "gap",
+            "deferred"
+          ]
+        },
+        "time_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "owner_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "weekly_receipt": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}/G-[0-9]{3}-S[1-9][0-9]*$"
+        }
+      },
+      "required": [
+        "judge",
+        "date",
+        "verdict",
+        "time_minutes",
+        "owner_commit"
+      ],
+      "additionalProperties": false
+    },
+    "anchor_verdict": {
+      "type": "object",
+      "properties": {
+        "judge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "verdict": {
+          "enum": [
+            "verified",
+            "gap",
+            "deferred"
+          ]
+        },
+        "time_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "owner_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "weekly_receipt": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}/G-[0-9]{3}-S[1-9][0-9]*$"
+        },
+        "edition": {
+          "enum": [
+            "O",
+            "G",
+            "G-compact"
+          ]
+        }
+      },
+      "required": [
+        "judge",
+        "date",
+        "verdict",
+        "time_minutes",
+        "owner_commit",
+        "edition"
+      ],
+      "additionalProperties": false
+    },
+    "paragraph": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "enum": [
+            "statement_md",
+            "statement_md_ko",
+            "proof_md",
+            "proof_md_ko",
+            "edition_notes_md",
+            "edition_notes_md_ko"
+          ]
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "ai"
+          ]
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "field",
+        "paragraph",
+        "kind",
+        "author"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^RH\\.[0-9]+(?:\\.(?:[A-Z]+|[0-9]+))*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title_ko": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement_md": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement_md_ko": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proof_md": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "proof_md_ko": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^RH\\.[0-9]+(?:\\.(?:[A-Z]+|[0-9]+))*$"
+      },
+      "uniqueItems": true
+    },
+    "alt_proofs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^RH\\.[0-9]+(?:\\.(?:[A-Z]+|[0-9]+))*$"
+      },
+      "uniqueItems": true
+    },
+    "anchors": {
+      "type": "object",
+      "properties": {
+        "O": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/anchor"
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "G": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/anchor"
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "G-compact": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/anchor"
+              },
+              "minItems": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "O",
+        "G",
+        "G-compact"
+      ],
+      "additionalProperties": false
+    },
+    "anchor_todos": {
+      "type": "object",
+      "properties": {
+        "O": {
+          "type": "string",
+          "minLength": 1
+        },
+        "G": {
+          "type": "string",
+          "minLength": 1
+        },
+        "G-compact": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "math_verdicts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/math_verdict"
+      }
+    },
+    "anchor_verdicts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/anchor_verdict"
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/paragraph"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "enum": [
+        "statement-only",
+        "drafted",
+        "judged"
+      ]
+    },
+    "edition_notes_md": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Edition-specific source citations, terminology and differences. Excluded from the mathematical verdict subject."
+    },
+    "edition_notes_md_ko": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Edition-specific source citations, terminology and differences. Excluded from the mathematical verdict subject."
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "title_ko",
+    "statement_md",
+    "statement_md_ko",
+    "children",
+    "alt_proofs",
+    "anchors",
+    "anchor_todos",
+    "math_verdicts",
+    "anchor_verdicts",
+    "provenance",
+    "status"
+  ],
+  "additionalProperties": false
+}
