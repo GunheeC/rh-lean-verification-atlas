@@ -76,6 +76,13 @@
       "sha256": "6813c98ba4f2072b5fe66a0e6dc206f040cd091ea8932707aa9eed1ce2dff91b",
       "declarations": [
         {
+          "line_start": 147,
+          "line_end": 149,
+          "end_column": 88,
+          "declaration": "zero_density_quadTwist",
+          "statement": "lemma zero_density_quadTwist (hη : 0 < η) (y : ℝ) : (fun x : ℕ ↦ (#{d ∈ Ioc 0 x |\n    ∃ _ : Fact d.Prime, d % 8 = 7 ∧ N.Coprime d ∧ ∃ s, 1 / 2 + 9 * η ≤ re s ∧ |im s| ≤ y ∧\n    entireL (quadTwist ξ d) s = 0} : ℝ)) =O[atTop] fun x ↦ (x : ℝ) ^ (1 - η / 2)"
+        },
+        {
           "line_start": 193,
           "line_end": 196,
           "end_column": 19,
@@ -1270,6 +1277,14 @@
           "end_column": 25,
           "declaration": "New.LFunction_ne_zero_of_primeRemainder_le",
           "statement": "theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}\n    (hd₀_mod : d₀ % 8 = 7) (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)\n    (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →\n      ∀ᶠ x : ℝ in atTop, primeRemainder d q₀ x ≤ x ^ (β - 1))\n    (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β < ρ.re) :\n    ψ.LFunction ρ ≠ 0"
+        }
+      ],
+      "proof_spans": [
+        {
+          "declaration": "New.LFunction_ne_zero_of_primeRemainder_le",
+          "line_start": 65,
+          "line_end": 91,
+          "text": "  -- `x (1 - x) ≥ 0` for `0 ≤ x ≤ 1`, and there is no zero at `x ≥ 1`.\n  have h_nonneg (x : ℝ) (hx : β < x) : 0 ≤ (r x).re := by\n    have h_real : r x = (n x / φ q₀ / (x * (1 - x)) : ℝ) := by simpa using hr x hx (by simp)\n    rw [h_real, ofReal_re]\n    obtain hx_le | hx_ge : x ≤ 1 ∨ 1 ≤ x := le_total x 1\n    · have h_denom : 0 ≤ x * (1 - x) := mul_nonneg (by linarith) (sub_nonneg.2 hx_le)\n      positivity\n    · have hn : n x = 0 := Finset.sum_eq_zero fun χ _ ↦\n        (analyticOrderNatAt_entireL_eq_zero_iff χ x).2 (entireL_ne_zero χ hx_ge)\n      simp [hn]\n  have h_exp : ∀ᶠ v : ℝ in atTop, primeRemainder d q₀ v.exp ≤ Real.exp ((β - 1) * v) := by\n    filter_upwards [tendsto_exp_atTop.eventually (h_bound d (h_mod d hd))] with v hv\n    rwa [mul_comm, exp_mul]\n  have h_landau : r ρ = 0 := h_polar.landau (by linarith) h_nonneg h_exp hρ_re\n  have hρ_ne_zero : ρ ≠ 0 := ne_zero_of_re_pos (by linarith)\n  rw [hr ρ hρ_re le_rfl] at h_landau\n  have h_count : n ρ = 0 := by\n    simpa [hρ_ne_zero, sub_ne_zero.2 hρ_ne.symm, NeZero.ne] using h_landau\n  have h_entire : entireL ψ ρ ≠ 0 := (analyticOrderNatAt_entireL_eq_zero_iff ψ ρ).1\n    (Finset.sum_eq_zero_iff.1 h_count ψ (Finset.mem_univ ψ))\n  -- Away from `s = 1`, `entireL ψ` is `L(s, ψ)` or `(s - 1) L(s, ψ)`.\n  rw [entireL] at h_entire\n  split_ifs at h_entire with hψ\n  · subst hψ\n    rw [DirichletCharacter.LFunctionTrivChar₁, Function.update_of_ne hρ_ne] at h_entire\n    exact right_ne_zero_of_mul h_entire\n  · exact h_entire\n"
         }
       ]
     },

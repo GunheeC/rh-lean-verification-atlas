@@ -1,0 +1,60 @@
+{
+  "id": "RH.1.4.2.4",
+  "title": "Packing a specified tuple into the data structure",
+  "title_ko": "주어진 허용 튜플과 자료 구조의 성분 일치",
+  "statement_md": "Fix P as in RH.1.4.2. Take natural x,n,m,r,s,b,N, real W, a finite set T of infinite places of P.E(s), a pair of naturals (p₀,p₁), and algebraic integers α in P.K and β in P.E(s). Assume the tuple satisfies New.Parameters.IsAdmissibleData (grh/src/New/Reduction/Data/Existence.lean:552–588), and assume the nine large-scale conditions of RH.1.4.2.3 at (n,log x,W).\n\nThen there is D in Data P with first cutoff x, second cutoff ⌊exp W⌋, scale b, ranks m,r, exponent s, and exactly the specified T, (p₀,p₁), α,N,β. This is New.Data.HasFields (grh/src/New/Reduction/Data/Existence.lean:593–616). Moreover W−1≤D.logX₁ and W⁶≤D.logB≤W⁶+1, where the two log fields are the natural logarithms of the second cutoff and b.",
+  "statement_md_ko": "허용 조건과 큰 척도 조건을 만족하는 특정 튜플이 주어지면 모든 지정 성분을 보존하는 자료 D와 두 로그 추정이 존재한다는 진술이다.",
+  "proof_md": "TODO: verify the uniqueness steps for m,r,s,b, the floor and logarithm bounds, and the transfer of each arithmetic and field component to the same D. The equalities for T and β compare objects whose types depend on the exponent s. See New.Parameters.IsAdmissibleData.exists_hasFields (grh/src/New/Reduction/Data/Existence.lean:734–794).",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.IsAdmissibleData.exists_hasFields",
+        "line_start": 734,
+        "line_end": 740,
+        "end_column": 44,
+        "statement_sha256": "f671c9e0ed8d104b8e6a480b33edbcd54818b8254f8baec6f3c69772fa38134f"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a historical O declaration with these hypotheses and conclusion.",
+    "G-compact": "TODO: identify a G-compact theorem preserving these specified fields, including the integer second cutoff; its exists_data uses real cutoffs."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "open",
+  "parent": "RH.1.4.2",
+  "machine_computation": true,
+  "lib_inputs": [],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

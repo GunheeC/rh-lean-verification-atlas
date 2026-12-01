@@ -1,0 +1,99 @@
+{
+  "id": "RH.1.1.1.1",
+  "title": "Counting primes with a zero in a quadratic twist family",
+  "title_ko": "이차 꼬임에서 영점을 갖는 소수의 개수",
+  "parent": "RH.1.1.1",
+  "fields": [
+    "analytic NT"
+  ],
+  "statement_md": "Fix an integer N ≥ 1, real numbers δ > 0 and H, and a residue class a modulo N. Assume that every prime d in a satisfies d ≡ 7 modulo 8 and gcd(N,d) = 1. Put σ = 1/2 + 9δ. For each positive integer X count the primes d ≤ X in a for which there exist a Dirichlet character ξ modulo N and a complex number s with Re s ≥ σ, |Im s| ≤ H and L(s,ξ(·/d)) = 0. Here (·/d) is the Legendre symbol, and ξ(·/d) denotes the product character modulo Nd. Each such prime is counted once. The count is O(X^(1−δ/2)) as X tends to infinity through the integers, with the fixed parameters allowed in the constant and threshold.",
+  "statement_md_ko": "N, δ>0, 높이 H와 조건을 만족하는 잉여류를 고정하면, Re s ≥ 1/2+9δ, |Im s| ≤ H에서 어떤 지표의 이차 꼬임이 영점을 갖게 하는 소수 d ≤ X는 O(X^(1−δ/2))개다.",
+  "proof_md": "For a primitive character ψ of conductor M, consider primes d ≡ 7 modulo 8 coprime to M with Md ≤ T². A zero of the twist in the stated region forces its theta tail integral J to exceed T^(2δ) for sufficiently large T. Here J integrates the sum of the absolute values of the theta series for the twist and its Möbius-weighted coefficients over u > 1/T against du/u. G obtains the lower bound by three-lines interpolation. Quadratic reciprocity rewrites each twisting coefficient as a Jacobi symbol in d. A smoothed mean-square estimate and Cauchy–Schwarz give a total tail bound O(T^(2+δ)). Positivity and division by T^(2δ) therefore bound the number of exceptional primes for ψ by O(T^(2−δ)).\n\nFor arbitrary ξ modulo N choose its inducing primitive character ψ with conductor M dividing N. The extra Euler factors are nonzero at any candidate s because Re s > 0, so a zero for the twist of ξ gives one for the twist of ψ. Set T² = NX. For d ≤ X one has Md ≤ T². The bad primes lie in the union of the exceptional sets over the finitely many ξ, and T^(2−δ) = (NX)^(1−δ/2). Summing the bounds gives the stated estimate. The interpolation and mean-square bounds are substantial inputs proved within the project.",
+  "edition_notes_md": "G defines the counted set by `New.IsPrimeWithTwistZero` and `New.IsBadPrime` (grh/src/Lib/Analytic/QuadraticTwist.lean:668–672,724–725). In the same file the interpolation, mean square, integrated mean and primitive count are `New.eventually_rpow_lt_thetaTailIntegral` (275–279), `New.sum_sq_thetaSeries_jacobiSym_le` (536–539), `New.sum_thetaTailIntegral_le` (615–618) and `New.exists_card_zero_quadTwist_le` (679–683). Its `New.zero_density_quadTwist` (732–735) combines them; the interpolation uses explicit exponents at 254–266. The compact `zero_density_quadTwist` (grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:147–149) fixes one character and tests the regularized entireL while counting primes satisfying the two arithmetic conditions. The twists are nonprincipal here, so their ordinary and regularized values agree. Its `exists_entireL_quadTwist_ne_zero` (193–206) takes a finite union and restricts to the class.\n\nThe G module names Heath-Brown and Jutila. Both entries in grh/REFERENCES.md (62 and 159) report “work found, no place given”. A matching printed theorem or proof remains unverified.",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "declaration": "New.zero_density_quadTwist",
+        "path": "grh/src/Lib/Analytic/QuadraticTwist.lean",
+        "line_start": 732,
+        "line_end": 735,
+        "end_column": 46,
+        "statement_sha256": "d7a34a1047f615392fd8e33daf0382e2c3bd61939ec0bf2896f7458bf4dc9a97"
+      }
+    ],
+    "G-compact": [
+      {
+        "declaration": "zero_density_quadTwist",
+        "path": "grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+        "line_start": 147,
+        "line_end": 149,
+        "end_column": 88,
+        "statement_sha256": "a84a9681d1f9fcf4c4d43ca8d00a03f9b11ab893586ece8dba23f456ba3ae7da",
+        "role": "Per-character estimate. The finite union and restriction to the class occur in the compact selection proof."
+      }
+    ]
+  },
+  "anchor_todos": {
+    "O": "TODO: locate a historical declaration with this fixed-modulus count and these quantifiers."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "drafted",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.zero_density_quadTwist",
+    "New.eventually_rpow_lt_thetaTailIntegral",
+    "New.sum_sq_thetaSeries_jacobiSym_le",
+    "New.sum_thetaTailIntegral_le",
+    "New.exists_card_zero_quadTwist_le",
+    "New.exists_isPrimitive_changeLevel_eq",
+    "New.prod_euler_factor_ne_zero",
+    "New.quadTwist_ne_one"
+  ],
+  "leaf": {
+    "kind": "project-proof",
+    "reference": "project proof; literature correspondence unverified",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L732-L735"
+  },
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "edition_notes_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

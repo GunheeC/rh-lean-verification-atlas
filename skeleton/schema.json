@@ -33,6 +33,31 @@
         "role": {
           "type": "string",
           "minLength": 1
+        },
+        "proof_span": {
+          "type": "object",
+          "description": "Optional reading location inside the declaration proof. The signature range and hash above still identify the enclosing theorem.",
+          "properties": {
+            "line_start": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "line_end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "description": "Digest of the complete inclusive physical lines, including their line endings."
+            }
+          },
+          "required": [
+            "line_start",
+            "line_end",
+            "sha256"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -321,6 +346,7 @@
       "enum": [
         "statement-only",
         "drafted",
+        "open",
         "judged"
       ]
     },
@@ -374,7 +400,8 @@
           "enum": [
             "mathlib",
             "literature-backed",
-            "elementary"
+            "elementary",
+            "project-proof"
           ]
         },
         "reference": {

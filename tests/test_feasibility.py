@@ -57,6 +57,12 @@ class SnapshotTests(unittest.TestCase):
     def take(self, judgments=None):
         return f.summarize(self.day, self.nodes, self.events, judgments or {}, self.inputs)
 
+    def test_open_boundary_with_explanatory_prose_is_counted_separately(self):
+        self.nodes['RH.1'].update(status='open', proof_md='Description of the outstanding obligation.')
+        counts = self.take()['nodes']
+        self.assertEqual((counts['drafted'], counts['open'], counts['judged']), (0, 1, 0))
+        self.assertEqual(counts['total'], counts['statement_only'] + counts['open'])
+
     def test_calendar_boundaries_null_and_source(self):
         for key, day, mins in [('old', '2029-11-18', 60), ('eight', '2029-11-19', 120),
                                ('four', '2029-12-17', 30), ('earlier', '2029-12-16', 20),

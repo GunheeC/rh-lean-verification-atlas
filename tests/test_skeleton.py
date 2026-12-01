@@ -30,6 +30,36 @@ class SkeletonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "paragraph provenance"):
             sk.check_nodes(sk.ROOT, nodes)
 
+    def test_control_character_in_formula_is_rejected(self):
+        nodes = sk.load_nodes()
+        nodes["RH.0"]["statement_md"] += "\x08eta"
+        with self.assertRaisesRegex(ValueError, "control character"):
+            sk.check_nodes(sk.ROOT, nodes)
+
+    def test_open_boundary_requires_a_todo_and_cannot_claim_a_leaf(self):
+        nodes = sk.load_nodes()
+        node = next(n for n in nodes.values() if n.get("leaf"))
+        node["status"] = "open"
+        node["proof_md"] += " TODO: hand derivation."
+        with self.assertRaisesRegex(ValueError, "open boundary"):
+            sk.check_nodes(sk.ROOT, nodes)
+        del node["leaf"]
+        sk.check_nodes(sk.ROOT, nodes)
+        for field in sk.MATH_FIELDS:
+            if node.get(field):
+                node[field] = node[field].replace("TODO", "Draft")
+        with self.assertRaisesRegex(ValueError, "open boundary"):
+            sk.check_nodes(sk.ROOT, nodes)
+
+    def test_internal_span_binds_proof_bytes_independently_of_signature(self):
+        nodes = sk.load_nodes()
+        node = nodes["RH.1.1.3"]
+        anchor = next(a for a in node["anchors"]["G"] if a.get("proof_span"))
+        self.assertEqual((anchor["proof_span"]["line_start"], anchor["proof_span"]["line_end"]), (65, 91))
+        anchor["proof_span"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "proof span coverage or SHA-256"):
+            sk.source_evidence(sk.ROOT, nodes)
+
     def test_alternate_proof_cycle(self):
         nodes = sk.load_nodes()
         nodes["RH.0"]["alt_proofs"].append("RH.0")

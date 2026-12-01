@@ -1,0 +1,68 @@
+{
+  "id": "RH.1.4.2.2",
+  "title": "A sparse set of infinite places at the required density",
+  "title_ko": "필요한 밀도의 희소 무한 자리 집합",
+  "statement_md": "Fix the parameters P=(q₀,d) of RH.1.4.2. Let m,r,s,n be natural numbers and y,W real. Assume y≥2, n>0, exp(y/2)≤m, r≤3 exp(5y), 2^s=m^22, s≤32y, W≤exp(y/2), 2^s≤W^n, 10⁶y≤W, (5184y)^n≤W and 7776yn·2^n≤W. Write l₀=3^(⌊log₃ s⌋+4), t=3l₀·2^s and q₁=q₀t. In the group of infinite places of the field P.E(s), identified with the units modulo q₁, there is a finite set T of class −1 modulo q₀ with t≤|T|W⁶.\n\nFor every prime ℓ≤(r+1−m)·5r (natural subtraction), and integers 0<i<j<l₀, there are no σ,τ,ρ in T, even with repetitions, whose two ratios τ/σ and ρ/σ equal signed powers of ℓ of exponents i and j respectively modulo the largest divisor of q₁ coprime to ℓ. The two signs are chosen independently. See New.Parameters.IsSparse (grh/src/New/Reduction/Data/AdmissibleData.lean:58–62).",
+  "statement_md_ko": "명시된 순위·척도 조건에서 밀도 하한과 모든 해당 소수에 대한 희소 조건을 함께 만족하는 무한 자리 집합 T가 존재한다는 원문 진술이다.",
+  "proof_md": "The Behrend input has a precise modular conclusion. For natural n,H,L,o with L>0 and (LH)^n≤o, New.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80–85) gives a set S of integers in [0,o) with |S|≥H^n/(nH²) (Lean takes the quotient to be zero if its denominator vanishes). Whenever e₁,e₂,e₃ belong to S and a,b are positive integers with a+b≤L, the congruence (a+b)e₂≡ae₁+be₃ modulo o forces e₁=e₂=e₃.\n\nTODO: derive the modular conclusion from the digit construction, transfer it to the placed exponents for both ℓ=2 and odd ℓ, and prove the stated density after choosing H. The intermediate place bounds are New.Parameters.exists_large_isSparse and New.Parameters.exists_isSparse (grh/src/New/Reduction/Data/Existence.lean:167–172,244–250).",
+  "children": [],
+  "alt_proofs": [],
+  "anchors": {
+    "O": null,
+    "G": [
+      {
+        "path": "grh/src/New/Reduction/Data/Existence.lean",
+        "declaration": "New.Parameters.exists_isSparse_of_ranks",
+        "line_start": 488,
+        "line_end": 494,
+        "end_column": 44,
+        "statement_sha256": "fe18fa346b30de2a9830fbfae964c788f2a55f6a8de76218c5dbd45750470825"
+      }
+    ],
+    "G-compact": null
+  },
+  "anchor_todos": {
+    "O": "TODO: identify a historical O declaration with these hypotheses and conclusion.",
+    "G-compact": "TODO: identify the rank-dependent sparse-place statement in G-compact; its group-theoretic exists_three_term_free (grh-compact/src/New/Data/DataExist.lean:20–23) supplies a related ingredient."
+  },
+  "math_verdicts": [],
+  "anchor_verdicts": [],
+  "status": "open",
+  "parent": "RH.1.4.2",
+  "machine_computation": true,
+  "lib_inputs": [
+    "New.two_pow_le_of_pow_eq_one"
+  ],
+  "provenance": [
+    {
+      "field": "statement_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 1,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "proof_md",
+      "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    }
+  ]
+}

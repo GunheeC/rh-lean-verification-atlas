@@ -12,7 +12,7 @@ AI cross-reviewed; not a claim that RH is proved
 
 | Indicator | Evidence |
 |---|---|
-| Nodes (total / statement only / drafted / judged) | 81 / 50 / 31 / 0 |
+| Nodes (total / statement only / drafted / open / judged) | 86 / 50 / 31 / 5 / 0 |
 | Logged human hours (week / cumulative) | 0 / 0 |
 | Median hours per judged node | insufficient data |
 | Active judges / specialists (4 weeks) | 0 / 0 |

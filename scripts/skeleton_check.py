@@ -169,7 +169,8 @@ def check_nodes(root, nodes):
             require(parent and "machine_computation" in node and "lib_inputs" in node,
                     f"{key}: missing reduction scope or computation flag")
             require(node.get("proof_md") and node["anchors"]["G"], f"{key}: missing reduction proof or readable source")
-            require(bool(node["children"]) != bool(node.get("leaf")), f"{key}: identify the terminal input or its children")
+            if node["status"] != "open":
+                require(bool(node["children"]) != bool(node.get("leaf")), f"{key}: identify the terminal input or its children")
         if re.fullmatch(r"RH\.2\.[ABCT]\.\d+(?:\.\d+)*", key):
             require(parent and node.get("fields") and node["anchors"]["G"], f"{key}: missing map parent, expertise or anchor")
         expected = []
@@ -177,6 +178,7 @@ def check_nodes(root, nodes):
             value = node.get(field)
             if value is not None:
                 require(value.strip(), f"{key}: empty {field}")
+                require(not re.search(r"[\x00-\x08\x0b-\x1f\x7f]", value), f"{key}: control character in {field}")
                 expected.extend((field, i) for i, _ in enumerate(re.split(r"\n\s*\n", value.strip()), start=1))
         actual = [(p["field"], p["paragraph"]) for p in node["provenance"]]
         require(Counter(actual) == Counter(expected), f"{key}: incomplete or duplicate paragraph provenance")
@@ -193,8 +195,14 @@ def check_nodes(root, nodes):
         latest = node["math_verdicts"][-1:]
         days = [v["date"] for v in node["math_verdicts"]]
         require(days == sorted(days), f"{key}: mathematical verdicts must be chronological")
-        status = "judged" if latest and latest[0]["verdict"] == "verified" else (
-            "drafted" if node.get("proof_md") or node.get("proof_md_ko") else "statement-only")
+        if latest and latest[0]["verdict"] == "verified":
+            status = "judged"
+        elif node["status"] == "open":
+            require(not node.get("leaf") and any("TODO" in (node.get(f) or "") for f in MATH_FIELDS),
+                    f"{key}: open boundary needs an explicit TODO and cannot claim a completed leaf")
+            status = "open"
+        else:
+            status = "drafted" if node.get("proof_md") or node.get("proof_md_ko") else "statement-only"
         require(status == node["status"], f"{key}: incorrect node status")
 
 
@@ -289,6 +297,7 @@ def source_evidence(root, nodes, g=None, o=None, refresh=False):
         if not refresh or directory is None:
             require(cached["pins"][key] == rev, f"Evidence belongs to a different {ed} revision")
         used = {}
+        spans = {}
         for node in nodes.values():
             for anchor in node["anchors"][ed] or []:
                 path = anchor["path"]
@@ -296,15 +305,42 @@ def source_evidence(root, nodes, g=None, o=None, refresh=False):
                         f"Invalid {ed} source path {path}")
                 entries = used.setdefault(path, {})
                 previous = entries.setdefault(anchor["line_start"], anchor)
-                require(all(previous[k] == v for k, v in anchor.items() if k != "role"), f"{path}: conflicting anchors")
+                require(all(previous[k] == v for k, v in anchor.items() if k not in {"role", "proof_span"}),
+                        f"{path}: conflicting anchors")
+                if "proof_span" in anchor:
+                    span = anchor["proof_span"]
+                    span_key = (anchor["declaration"], span["line_start"], span["line_end"])
+                    prev = spans.setdefault(path, {}).setdefault(span_key, span["sha256"])
+                    require(span["line_start"] > anchor["line_end"] and span["line_start"] <= span["line_end"]
+                            and prev == span["sha256"], f"{path}: invalid or conflicting proof span")
         for path, anchors in sorted(used.items()):
             if directory:
                 raw = read_blob(directory, rev, path, target.get("archive_blobs", {}))
                 blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
                 records = [extract(raw, a) for _, a in sorted(anchors.items())]
                 entry = {"git_blob": blob, "sha256": sha(raw), "declarations": records}
+                if path in spans:
+                    lines = raw.splitlines(keepends=True)
+                    header_ends = {a["declaration"]: a["line_end"] for a in anchors.values()}
+                    entry["proof_spans"] = []
+                    for name, start, end in sorted(spans[path]):
+                        # Supported spans are in indented proof bodies; a new top-level
+                        # command between the header and the last cited line ends that body.
+                        body = lines[header_ends[name]:end]
+                        require(end <= len(lines) and all(not line.strip() or line.startswith((b" ", b"\t"))
+                                                         for line in body), f"{path}: span outside its declaration proof")
+                        entry["proof_spans"].append({"declaration": name, "line_start": start, "line_end": end,
+                                                     "text": b"".join(lines[start-1:end]).decode("utf-8")})
             else:
                 entry = cached["files"][path]
+            proof_hashes = {}
+            for s in entry.get("proof_spans", []):
+                span_key = (s["declaration"], s["line_start"], s["line_end"])
+                require(span_key not in proof_hashes and
+                        len(s["text"].splitlines()) == s["line_end"] - s["line_start"] + 1,
+                        f"{path}: duplicate or incomplete proof span")
+                proof_hashes[span_key] = sha(s["text"].encode())
+            require(proof_hashes == spans.get(path, {}), f"{path}: proof span coverage or SHA-256 differs")
             require(re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]) and
                     re.fullmatch(r"[a-f0-9]{40}", entry["git_blob"]), f"{path}: invalid whole-file digest")
             url = f"{target['repository']}/blob/{rev}/{path}"
@@ -365,6 +401,11 @@ def leaf_evidence(root, nodes, g=None, mathlib=None, refresh=False):
             scope = "Mathlib/" if kind == "mathlib" else "grh/src/"
             require(path.startswith(scope) and path.endswith(".lean") and ".." not in PurePosixPath(path).parts,
                     f"{node['id']}: invalid leaf source path")
+        if kind == "project-proof":
+            require(any(path == anchor["path"] and fragment ==
+                        (f'L{anchor["line_start"]}' + (f'-L{anchor["line_end"]}' if anchor["line_end"] != anchor["line_start"] else ''))
+                        for anchor in node["anchors"]["G"] or []),
+                    f"{node['id']}: project proof needs its G declaration permalink")
         if file_url not in files:
             if directory:
                 data = read_blob(directory, revision, path, {})

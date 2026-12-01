@@ -14,9 +14,10 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def anchor_url(targets, edition, anchor):
+def anchor_url(targets, edition, anchor, span=None):
     pin = targets["G" if edition == "G-compact" else edition]
-    start, end = anchor["line_start"], anchor["line_end"]
+    span = span or anchor
+    start, end = span["line_start"], span["line_end"]
     return (f'{pin["repository"]}/blob/{pin["commit"]}/{quote(anchor["path"])}'
             f'#L{start}' + (f'-L{end}' if end != start else ''))
 
@@ -26,6 +27,9 @@ def source_links(root):
     nodes = [read(path) for path in (root / "skeleton/nodes").glob("*.json")]
     anchors = {anchor_url(targets, ed, a) for node in nodes
                for ed, entries in node["anchors"].items() for a in entries or []}
+    anchors.update(anchor_url(targets, ed, a, a["proof_span"])
+                   for node in nodes for ed, entries in node["anchors"].items()
+                   for a in entries or [] if a.get("proof_span"))
     return anchors | {n["leaf"]["url"] for n in nodes if n.get("leaf") and n["leaf"]["url"]}
 
 
@@ -67,12 +71,14 @@ def render(edition):
             src = Path("skeleton/nodes", uid + ".json")
             edition.pages[src] = path  # Resolve relative links written in node Markdown.
             name = node["title_ko" if ko else "title"]
-            status_labels = {"statement-only": "진술 초안", "drafted": "증명 초안", "judged": "사람 판정 기록"}
+            status_labels = {"statement-only": "진술 초안", "drafted": "증명 초안", "open": "미해결 증명 경계 (open)", "judged": "사람 판정 기록"}
             status = status_labels[node["status"]] if ko else node["status"]
             body.append(f'<section id="{escape(uid)}"><h2>{escape(uid)} · {escape(name)}</h2><p>{escape(status)}</p>')
             for field, label in [('statement_md', '진술' if ko else 'Statement'), ('proof_md', '증명' if ko else 'Proof'),
                                  ('edition_notes_md', '판본 대조와 출처' if ko else 'Edition comparisons and sources')]:
                 key = field + '_ko' if ko and node.get(field + '_ko') else field
+                if field == 'proof_md' and node['status'] == 'open':
+                    label = '열린 손증명 과제' if ko else 'Open obligations for the hand proof'
                 if field == 'edition_notes_md' and not node.get(key):
                     continue
                 body.append(f'<h3>{label}</h3>')
@@ -92,9 +98,14 @@ def render(edition):
             if node.get('leaf'):
                 leaf = node['leaf']
                 ref = escape(leaf['reference'])
+                kind = leaf['kind']
+                if kind == 'project-proof':
+                    kind = '프로젝트 자체 증명 · 문헌 대응 미확인' if ko else 'Project proof · literature correspondence unverified'
+                    if leaf['reference'] == 'project proof; literature correspondence unverified':
+                        ref = '고정 원문' if ko else 'Pinned source'
                 if leaf.get('url'):
                     ref = f'<a href="{escape(leaf["url"], quote=True)}">{ref}</a>'
-                body.append(f'<p>{escape(leaf["kind"])} · {ref}</p>')
+                body.append(f'<p>{escape(kind)} · {ref}</p>')
             for key, label in [('children', '하위 노드' if ko else 'Inputs'), ('alt_proofs', '다른 증명' if ko else 'Alternative proofs')]:
                 if node[key]:
                     body.append(f'<p>{label} · ' + ', '.join(link(i) for i in node[key]) + '</p>')
@@ -109,8 +120,19 @@ def render(edition):
                     url = escape(anchor_url(targets, ed, a), quote=True)
                     loc = f'{a["path"]}:{a["line_start"]}–{a["line_end"]}'
                     role = f' · {escape(a["role"])}' if a.get("role") else ''
-                    body.append(f'<li><code>{escape(a["declaration"])}</code>{role} · <a href="{url}">{escape(loc)}</a>'
-                                f'<br><small>SHA-256 <code>{escape(a["statement_sha256"])}</code></small></li>')
+                    hashes = f'SHA-256 <code>{escape(a["statement_sha256"])}</code>'
+                    if a.get('proof_span'):
+                        span = a['proof_span']
+                        body_url = escape(anchor_url(targets, ed, a, span), quote=True)
+                        body_loc = f'{a["path"]}:{span["line_start"]}–{span["line_end"]}'
+                        details = (f'<a href="{body_url}">{escape(body_loc)}</a> · {("선언부" if ko else "signature")} '
+                                   f'<a href="{url}">{escape(loc)}</a>')
+                        hashes = (f'{("증명 구간" if ko else "Proof span")} SHA-256 <code>{escape(span["sha256"])}</code>'
+                                  f'<br>{("선언부" if ko else "Signature")} {hashes}')
+                    else:
+                        details = f'<a href="{url}">{escape(loc)}</a>'
+                    body.append(f'<li><code>{escape(a["declaration"])}</code>{role} · {details}'
+                                f'<br><small>{hashes}</small></li>')
                 body.append('</ul>')
             math_count, anchor_count = len(node['math_verdicts']), len(node['anchor_verdicts'])
             body.append(f'<p>수학 판정 {math_count}건 · 판본 대응 판정 {anchor_count}건</p>' if ko else

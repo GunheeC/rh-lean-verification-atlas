@@ -9,7 +9,7 @@
   "statement_md": "Let β>1/2 and q>0. For every character χ modulo q write mχ(s) for the zero order of Eχ at s, and n(s)=Σχ mχ(s). Write Eχ for the entire regularization of the Dirichlet L-function of χ: for the principal character remove the pole by multiplying by s−1 and taking the analytic value at 1; otherwise use L(s,χ). Where the twists have zero order, the residue is n(s)/(φ(q)s(1−s)) away from 0 and 1. On the real ray t>β it has nonnegative real part if all twists are nonvanishing there. If it vanishes at ρ≠1 with Re ρ>β and all twists are nonvanishing at ρ, then every Eχ(ρ) is nonzero. The residue at 1 is zero by the removable value of the prime-error transform.",
   "statement_md_ko": "꼬인 항이 사라지면 남은 차수는 음이 아닌 정수이므로, 유수 0이 모든 정칙화 L 함수의 비소멸을 준다.",
   "proof_md": "RH.1.1.3.1 gives ordinary nonvanishing on Re s≥1, away from the pole of the principal L-function. At 1 the principal regularization equals the product of 1−1/p over primes p dividing q, which is nonzero because each factor is positive. Away from 1 its extra factor s−1 is nonzero. Thus each Eχ is nonzero on Re s≥1 and none is identically zero. Locally Eχ is a nonvanishing factor times a power of s−ρ, and mχ is the nonnegative integer exponent. For β<t<1, φ(q)t(1−t)>0. For t>1 the numerator is zero, and at t=1 the residue has already been set to zero by removability. This proves the sign. At a complex ρ as in the statement, φ(q)ρ(1−ρ)≠0. Its zero residue forces the sum n(ρ) to vanish, so every nonnegative mχ(ρ) is zero. The local factorization then gives the claimed nonvanishing.",
-  "edition_notes_md": "The two Lib anchors specify the input on the closed right half-plane and the zero-order convention; G uses the sign and the finite sum in Criterion.lean:65–91. G: `New.LFunction_ne_zero_of_primeRemainder_le` (grh/src/New/Reduction/Zeros/Criterion.lean:37–42), `New.entireL_ne_zero` (grh/src/Lib/Analytic/EntireLFunction.lean:131–131), `New.analyticOrderNatAt_entireL_eq_zero_iff` (grh/src/Lib/Analytic/EntireLFunction.lean:172–173). G-compact: `entireL_ne_zero_of_primeError_le` (grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30). The real sign and zero-order argument occur within the compact criterion.",
+  "edition_notes_md": "The internal argument in `New.LFunction_ne_zero_of_primeRemainder_le` (grh/src/New/Reduction/Zeros/Criterion.lean:65–91) uses the sign on the real ray, applies the Landau criterion and recovers nonvanishing from the finite sum of zero orders. The signature hash identifies the enclosing declaration. The analytic inputs are `New.entireL_ne_zero` (grh/src/Lib/Analytic/EntireLFunction.lean:131) and `New.analyticOrderNatAt_entireL_eq_zero_iff` (same file, lines 172–173). G-compact contains the corresponding argument within `entireL_ne_zero_of_primeError_le` (grh-compact/src/New/Endgame/OneSidedCriterion.lean:28–30).",
   "children": [
     "RH.1.1.3.1"
   ],
@@ -23,7 +23,13 @@
         "line_start": 37,
         "line_end": 42,
         "end_column": 25,
-        "statement_sha256": "3ca52a15f07afd7448b3df682e9a48390a6bcfd2dde67a1ddd412a759bd4d026"
+        "statement_sha256": "3ca52a15f07afd7448b3df682e9a48390a6bcfd2dde67a1ddd412a759bd4d026",
+        "role": "internal step of the proof",
+        "proof_span": {
+          "line_start": 65,
+          "line_end": 91,
+          "sha256": "6f0810e9964b9abce634a9742c6308c5d83bd6697e0dcabc1113fafd472e2f9c"
+        }
       },
       {
         "declaration": "New.entireL_ne_zero",

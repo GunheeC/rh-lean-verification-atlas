@@ -154,7 +154,9 @@ def summarize(day, nodes, events, judgment, inputs, aliases=None):
     current = {node_id: timing for node_id, timing in judgment.items() if node_id in nodes}
     node_minutes = [logged[k]['minutes'] for k in current.values()
                     if k is not None and k in logged and logged[k]['minutes'] is not None]
-    drafted = sum(bool(n.get('proof_md') or n.get('proof_md_ko')) for i, n in nodes.items() if i not in current)
+    unjudged = [n for i, n in nodes.items() if i not in current]
+    open_nodes = sum(n.get('status') == 'open' for n in unjudged)
+    drafted = sum(bool(n.get('proof_md') or n.get('proof_md_ko')) for n in unjudged if n.get('status') != 'open')
     profiles = {}
     names = {}
     for p in owner_declarations(inputs['judge_profiles'], as_of):
@@ -196,8 +198,8 @@ def summarize(day, nodes, events, judgment, inputs, aliases=None):
     judge_hours = {j: {'week': hours(r['week_minutes']), 'cumulative': hours(r['cumulative_minutes'])}
                    for j, r in sorted(by_judge.items())}
     return {'week': week_of(day), 'as_of': as_of,
-            'nodes': {'total': len(nodes), 'statement_only': len(nodes) - len(current) - drafted,
-                      'drafted': drafted, 'judged': len(current), 'timed_judged': len(node_minutes)},
+            'nodes': {'total': len(nodes), 'statement_only': len(unjudged) - drafted - open_nodes,
+                      'drafted': drafted, 'open': open_nodes, 'judged': len(current), 'timed_judged': len(node_minutes)},
             'human_hours': {'week': hours(sum(r['week_minutes'] for r in by_judge.values())),
                             'cumulative': hours(sum(r['cumulative_minutes'] for r in by_judge.values())),
                             'by_judge': judge_hours},
@@ -258,14 +260,15 @@ def machine_evidence(root, metas, as_of):
 
 def indicator_rows(snapshot, language='en'):
     ko = language == 'ko'
-    n, h = snapshot['nodes'], snapshot['human_hours']
+    n = {'open': 0, **snapshot['nodes']}  # Older snapshots predate the open-boundary status.
+    h = snapshot['human_hours']
     a, lib, f = snapshot['active_judges_last_4_weeks'], snapshot['lib'], snapshot['projection']
     med = snapshot['median_hours_per_judged_node']
     no_data = '자료 부족' if ko else INSUFFICIENT
     by = ', '.join(f"{j} {v['week']:g}/{v['cumulative']:g}" for j, v in h['by_judge'].items())
     rows = [
-        ('골격 노드 (전체 / 진술만 / 초안 / 사람 판정)' if ko else 'Nodes (total / statement only / drafted / judged)',
-         ' / '.join(str(n[k]) for k in ('total', 'statement_only', 'drafted', 'judged'))),
+        ('골격 노드 (전체 / 진술만 / 초안 / 미해결 / 사람 판정)' if ko else 'Nodes (total / statement only / drafted / open / judged)',
+         ' / '.join(str(n[k]) for k in ('total', 'statement_only', 'drafted', 'open', 'judged'))),
         ('사람 시간 (주간 / 누적)' if ko else 'Logged human hours (week / cumulative)',
          f"{h['week']:g} / {h['cumulative']:g}" + (f' ({by})' if by else '')),
         ('판정 노드당 중앙 시간' if ko else 'Median hours per judged node', no_data if med is None else f'{med:g}'),

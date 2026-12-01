@@ -2,8 +2,8 @@
   "id": "RH.0",
   "title": "The five public theorems",
   "title_ko": "다섯 공개 정리",
-  "statement_md": "Every zero of the Riemann zeta function other than 1 and the negative even integers has real part 1/2. This assertion occurs twice among the five conclusions, once as the Riemann hypothesis and once with the quantifiers written out.\n\nFor every positive modulus N, every complex Dirichlet character χ modulo N and every complex s, if Re(s) > 1/2 and either χ is nonprincipal or s ≠ 1, then L(s,χ) ≠ 0. For every such character, any zero in 0 < Re(s) < 1 has Re(s) = 1/2. The last conclusion specializes this strip assertion to primitive characters.",
-  "statement_md_ko": "리만 제타 함수의 영점 s가 1과 음의 짝수들을 제외한 점이면 Re(s) = 1/2이다. 다섯 결론 중 두 개가 이 명제를 각각 리만 가설의 이름과 양화 조건을 풀어 쓴 형태로 나타낸다.\n\n양의 정수 N, 법 N의 복소 디리클레 지표 χ, 복소수 s를 잡는다. Re(s) > 1/2이고 χ가 주지표가 아니거나 s ≠ 1이면 L(s,χ) ≠ 0이다. 또 0 < Re(s) < 1에 있는 모든 영점은 Re(s) = 1/2를 만족한다. 마지막 결론은 이 띠에 관한 진술을 원시 지표로 제한한다.",
+  "statement_md": "**Conditional reading.** The statements below report what the pinned Lean declarations assert. The deduction in G depends on the main inequality for given data (RH.2, `New.star_inequality`, grh/src/New/Reduction/MainInequality.lean:87–88) and the open construction of those data (RH.1.4.2, `New.eventually_exists_data_scales`, grh/src/New/Reduction/OneSidedBound.lean:74–76). The separate axiom check on the pinned build is still pending.\n\nEvery zero of the Riemann zeta function other than 1 and the negative even integers has real part 1/2. This assertion occurs twice among the five conclusions, once as the Riemann hypothesis and once with the quantifiers written out.\n\nFor every positive modulus N, every complex Dirichlet character χ modulo N and every complex s, if Re(s) > 1/2 and either χ is nonprincipal or s ≠ 1, then L(s,χ) ≠ 0. For every such character, any zero in 0 < Re(s) < 1 has Re(s) = 1/2. The last conclusion specializes this strip assertion to primitive characters.",
+  "statement_md_ko": "**조건부로 읽을 진술.** 아래에는 고정한 Lean 선언이 주장하는 내용을 적었다. G가 결론을 끌어내려면 주어진 자료의 주부등식(RH.2, `New.star_inequality`, grh/src/New/Reduction/MainInequality.lean:87–88)과 그 자료의 존재(RH.1.4.2, `New.eventually_exists_data_scales`, grh/src/New/Reduction/OneSidedBound.lean:74–76)가 필요하다. 자료 구성의 손증명은 열려 있고, 고정한 빌드의 공리 검사도 대기 중이다.\n\n리만 제타 함수의 영점 s가 1과 음의 짝수들을 제외한 점이면 Re(s) = 1/2이다. 다섯 결론 중 두 개가 이 명제를 각각 리만 가설의 이름과 양화 조건을 풀어 쓴 형태로 나타낸다.\n\n양의 정수 N, 법 N의 복소 디리클레 지표 χ, 복소수 s를 잡는다. Re(s) > 1/2이고 χ가 주지표가 아니거나 s ≠ 1이면 L(s,χ) ≠ 0이다. 또 0 < Re(s) < 1에 있는 모든 영점은 Re(s) = 1/2를 만족한다. 마지막 결론은 이 띠에 관한 진술을 원시 지표로 제한한다.",
   "proof_md": null,
   "children": [
     "RH.1"
@@ -154,6 +154,12 @@
       "author": "OpenAI Codex"
     },
     {
+      "field": "statement_md",
+      "paragraph": 3,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
       "field": "statement_md_ko",
       "paragraph": 1,
       "kind": "ai",
@@ -162,6 +168,12 @@
     {
       "field": "statement_md_ko",
       "paragraph": 2,
+      "kind": "ai",
+      "author": "OpenAI Codex"
+    },
+    {
+      "field": "statement_md_ko",
+      "paragraph": 3,
       "kind": "ai",
       "author": "OpenAI Codex"
     },
