@@ -419,7 +419,7 @@ class Edition:
             raise ValueError(f"Generate the {len(missing)} missing unit pages with scripts/unit_pages.py first.")
         selected=set()
         for pattern in ('*.md','units/*.md','tracks/*/*.md','dashboard/*.md','questions/*.md','notes/README.md',
-                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','skeleton/evidence/*.md','skeleton/FIELDS.md','papers/II/*.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','docs/plan/*.md','docs/kernel/*.md','docs/feasibility/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
+                        'notes/*/README.md','notes/formal/procedures.md','notes/units/*.md','lookup/*.md','crosswalk/*.md','sources/*.md','skeleton/evidence/*.md','skeleton/FIELDS.md','papers/II/*.md','progress/*.md','signoffs/examples/*.md','signoffs/*.md','docs/*.md','docs/plan/*.md','tools/kh2/*.md','docs/kernel/*.md','docs/feasibility/*.md','pillars/*.md','docs/ko/*.md','docs/ko/pillars/*.md','docs/ko/signoffs/*.md','reviews/*.md'):
             selected.update(p.relative_to(self.root) for p in self.root.glob(pattern))
         for folder in ("weekly", "targets", "questions/weekly"):
             selected.update(p.relative_to(self.root) for p in (self.root/folder).rglob("*.md")

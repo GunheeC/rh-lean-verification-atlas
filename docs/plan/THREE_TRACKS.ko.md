@@ -38,3 +38,5 @@
 | 목 | 제출된 판정을 기록하고 영·한 주간 기록과 날짜별 근거에 따른 지표를 갱신한다. |
 
 [주간 지표](../../progress/indicators.json)와 [관문별 현황](../../progress/GATES.md)에서 현재 실측 결과를 확인할 수 있다.
+
+**provenance: ai** · [커널 수락의 의미](../kernel/KERNEL_FOR_HUMANS.ko.md)와 [선언별 계산 계측 설계](../../tools/kh2/DESIGN.md)에서 검사기의 보장과 향후 계측 방법을 읽을 수 있다.

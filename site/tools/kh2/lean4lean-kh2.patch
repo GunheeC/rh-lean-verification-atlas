@@ -1,0 +1,486 @@
+diff --git a/Lean4Lean/Replay.lean b/Lean4Lean/Replay.lean
+index b54da436f3ca80c719b6b071163c841bcf33a10b..8bfd0cbc3c64ad429e443dc87071c8d835838473 100644
+--- a/Lean4Lean/Replay.lean
++++ b/Lean4Lean/Replay.lean
+@@ -1,9 +1,12 @@
+ /-
+ Copyright (c) 2023 Scott Morrison. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
++SPDX-License-Identifier: Apache-2.0
+ Authors: Scott Morrison
++Modified 2026-12-01 by OpenAI Codex for the RH verification atlas: KH2 replay frames.
+ -/
+ import Lean.CoreM
++import Lean.Data.Json
+ import Lean.Util.FoldConsts
+ import Lean4Lean.Environment
+
+@@ -126,14 +129,36 @@ def throwKernelException (ex : Exception) : M α := do
+     Lean.throwKernelException ex
+
+
++/-- Emit a single escaped record. An unavailable telemetry sink must not alter the checker verdict. -/
++private def kh2Frame (tag : String) (fields : List (String × Json)) : IO Unit := do
++  try
++    IO.eprintln (tag ++ " " ++ (Json.mkObj fields).compress)
++  catch _ =>
++    pure ()
++
++/-- A mutual declaration is one checker admission. Keep all member names in order. -/
++private def kh2DeclFrame (d : Declaration) (event : String) : IO Unit := do
++  let (kind, names) : String × List Name := match d with
++    | .axiomDecl v => ("axiom", [v.name])
++    | .thmDecl v => ("theorem", [v.name])
++    | .defnDecl v => ("definition", [v.name])
++    | .opaqueDecl v => ("opaque", [v.name])
++    | .quotDecl => ("quotient", [])
++    | .mutualDefnDecl vs => ("mutual", vs.map (·.name))
++    | .inductDecl _ _ vs _ => ("inductive", vs.map (·.name))
++  kh2Frame "KH2DECL" [("event", toJson event), ("kind", toJson kind),
++    ("names", toJson (names.map toString))]
++
+ /-- Add a declaration, possibly throwing a `KernelException`. -/
+ def addDecl (d : Declaration) : M Unit := do
+   if (← read).verbose then
+     println! "adding {d.name}"
++  kh2DeclFrame d "begin"
+   let t1 ← IO.monoMsNow
+   match Lean4Lean.addDecl (← get).env d true (fuel := (← read).fuel) with
+   | .ok env =>
+     let t2 ← IO.monoMsNow
++    kh2DeclFrame d "accepted"
+     if t2 - t1 > 1000 then
+       if (← read).compare then
+         let t3 ← match (← get).env.addDecl {} d with
+@@ -148,6 +173,7 @@ def addDecl (d : Declaration) : M Unit := do
+         println! "{(← get).env.header.mainModule}:{d.name}: lean4lean took {t2 - t1}"
+     modify fun s => { s with env, numAdded := s.numAdded + 1 }
+   | .error ex =>
++    kh2DeclFrame d "rejected"
+     throwKernelException ex
+
+ deriving instance BEq for ConstantVal
+@@ -315,11 +341,15 @@ unsafe def replayFromImports (module : Name) (verbose := false) (compare := fals
+ unsafe def replayFromFresh (module : Name)
+     (verbose := false) (compare := false) (decl : Option Name := none)
+     (fuel : Lean4Lean.FuelConfig := {}) : IO Nat := do
+-  Lean.withImportModules #[module] {} (trustLevel := 0) fun env => do
++  kh2Frame "KH2SESSION" [("event", toJson "begin"), ("module", toJson module.toString)]
++  let n ← Lean.withImportModules #[module] {} (trustLevel := 0) fun env => do
+     let ctx := { newConstants := env.constants.map₁, verbose, compare, checkQuot := false, fuel }
+     -- `stage₁ := false` is very important here: while a declaration is being added
+     -- the environment is also held by the replay state, so the map is shared and `stage₁ := true`
+     -- would lead to quadratic performance.
+     Prod.fst <$> replay ctx (.empty module (stage₁ := false)) decl
++  kh2Frame "KH2SESSION" [("event", toJson "complete"), ("module", toJson module.toString),
++    ("admissions", toJson n)]
++  pure n
+
+ end Lean4Lean.Replay
+diff --git a/Lean4Lean/TypeChecker.lean b/Lean4Lean/TypeChecker.lean
+index 47f32ee6ff9db8b5dba41d30544903f94512e5d5..8d36a892ef9f3c52e3cb2b30a8bd2a96362bbb42 100644
+--- a/Lean4Lean/TypeChecker.lean
++++ b/Lean4Lean/TypeChecker.lean
+@@ -1,3 +1,8 @@
++/-
++SPDX-License-Identifier: Apache-2.0
++Modified 2026-12-01 for the RH Lean verification atlas (provenance: ai).
++KH2 draft: add per-run computation counters and bounded defeq input measurements.
++-/
+ import Lean4Lean.Declaration
+ import Lean4Lean.Level
+ import Lean4Lean.Quot
+@@ -13,6 +18,20 @@ open Kernel
+
+ abbrev InferCache := ExprMap Expr
+
++structure TypeChecker.KH2Counters where
++  deltaSteps : Nat := 0
++  whnfCoreCalls : Nat := 0
++  whnfBetaZetaSteps : Nat := 0
++  iotaSteps : Nat := 0
++  quotSteps : Nat := 0
++  projSteps : Nat := 0
++  natSteps : Nat := 0
++  defeqCalls : Nat := 0
++  defeqLhsNodes : Nat := 0
++  defeqRhsNodes : Nat := 0
++  defeqMaxSideNodes : Nat := 0
++  defeqClippedSides : Nat := 0
++
+ structure TypeChecker.State where
+   ngen : NameGenerator := { namePrefix := `_kernel_fresh, idx := 0 }
+   inferTypeI : InferCache := {}
+@@ -22,6 +41,7 @@ structure TypeChecker.State where
+   eqvManager : EquivManager := {}
+   failure : Std.HashSet (Expr × Expr) := {}
+   unfold : ExprMap Expr := {}
++  kh2 : TypeChecker.KH2Counters := {}
+
+ structure TypeChecker.Context where
+   env : Environment
+@@ -35,10 +55,47 @@ namespace TypeChecker
+
+ abbrev M := ReaderT Context <| StateT State <| Except Exception
+
++private def bumpKH2 (update : KH2Counters → KH2Counters) : M Unit :=
++  modify fun st => { st with kh2 := update st.kh2 }
++
++private def kh2RunLine (c : KH2Counters) : String :=
++  let fields := [c.deltaSteps, c.whnfCoreCalls, c.whnfBetaZetaSteps, c.iotaSteps,
++    c.quotSteps, c.projSteps, c.natSteps, c.defeqCalls, c.defeqLhsNodes,
++    c.defeqRhsNodes, c.defeqMaxSideNodes, c.defeqClippedSides]
++  "KH2RUN," ++ String.intercalate "," (fields.map toString)
++
++/-- Counts syntax-tree occurrences, including repetitions of a shared subterm.
++    The boolean is true exactly when at least one additional node is unvisited. -/
++private def kh2ExprSize (e : Expr) : Nat × Bool := visit 255 [e] 0 where
++  visit : Nat → List Expr → Nat → Nat × Bool
++    | 0, work, count => (count, !work.isEmpty)
++    | _ + 1, [], count => (count, false)
++    | fuel + 1, x :: rest, count =>
++      let next := match x with
++        | .app fn arg => fn :: arg :: rest
++        | .lam _ dom body _ | .forallE _ dom body _ => dom :: body :: rest
++        | .letE _ type value body _ => type :: value :: body :: rest
++        | .mdata _ body | .proj _ _ body => body :: rest
++        | _ => rest
++      visit fuel next (count + 1)
++
++private def countKH2DefEq (t s : Expr) : M Unit :=
++  let (lhs, lhsClipped) := kh2ExprSize t
++  let (rhs, rhsClipped) := kh2ExprSize s
++  bumpKH2 fun c => { c with
++    defeqCalls := c.defeqCalls + 1
++    defeqLhsNodes := c.defeqLhsNodes + lhs
++    defeqRhsNodes := c.defeqRhsNodes + rhs
++    defeqMaxSideNodes := max c.defeqMaxSideNodes (max lhs rhs)
++    defeqClippedSides := c.defeqClippedSides +
++      (if lhsClipped then 1 else 0) + (if rhsClipped then 1 else 0) }
++
+ def M.run (env : Environment) (safety : DefinitionSafety := .safe)
+     (lctx : LocalContext := {}) (lparams : List Name := []) (fuel : FuelConfig := {})
+     (x : M α) : Except Exception α :=
+-  x { env, safety, lctx, lparams, fuel } |>.run' {}
++  match (x { env, safety, lctx, lparams, fuel }).run {} with
++  | .ok (value, st) => dbgTrace (kh2RunLine st.kh2) fun _ => .ok value
++  | .error err => .error err
+
+ def M.runTermElab (m : M α) (safety := DefinitionSafety.safe) : Elab.Term.TermElabM α := do
+   ofExceptKernelException <| m.run (env := (← getEnv).toKernelEnv)
+@@ -367,8 +424,10 @@ def reduceRecursor (e : Expr) : RecM (Option Expr) := do
+   let env ← getEnv
+   if env.quotInit then
+     if let some r ← quotReduceRec e whnf then
++      bumpKH2 fun c => { c with quotSteps := c.quotSteps + 1 }
+       return r
+   if let some r ← inductiveReduceRec env e whnf inferType isDefEq then
++    bumpKH2 fun c => { c with iotaSteps := c.iotaSteps + 1 }
+     return r
+   return none
+
+@@ -376,6 +435,7 @@ def reduceRecursor (e : Expr) : RecM (Option Expr) := do
+ and to itself if it is a lambda variable. -/
+ def whnfFVar (e : Expr) (cheapProj : Bool) : RecM Expr := do
+   if let some (.ldecl (value := v) ..) := (← getLCtx).find? e.fvarId! then
++    bumpKH2 fun c => { c with whnfBetaZetaSteps := c.whnfBetaZetaSteps + 1 }
+     return ← whnfCore v cheapProj
+   return e
+
+@@ -388,7 +448,10 @@ def reduceProjCore (idx : Nat) (struct : Expr) : RecM (Option Expr) := do
+   let .const mkC _ := mk | return none
+   let env ← getEnv
+   let .ctorInfo mkInfo ← env.get mkC | return none
+-  return args[mkInfo.numParams + idx]?
++  let field := args[mkInfo.numParams + idx]?
++  if field.isSome then
++    bumpKH2 fun c => { c with projSteps := c.projSteps + 1 }
++  return field
+
+ /-- Reduces a projection of `struct` at index `idx` (when `struct` is reducible to a constructor
+ application). -/
+@@ -402,6 +465,7 @@ def isLetFVar (lctx : LocalContext) (fvar : FVarId) : Bool :=
+
+ @[inherit_doc whnfCore]
+ def whnfCore' (e : Expr) (cheapProj := false) : RecM Expr := do
++  bumpKH2 fun c => { c with whnfCoreCalls := c.whnfCoreCalls + 1 }
+   match e with
+   | .bvar .. | .sort .. | .mvar .. | .forallE .. | .const .. | .lam .. | .lit .. => return e
+   | .mdata _ e => return ← whnfCore' e cheapProj
+@@ -426,6 +490,7 @@ def whnfCore' (e : Expr) (cheapProj := false) : RecM Expr := do
+     if let .lam _ _ body _ := f then
+       let rec loop m (f : Expr) : RecM Expr :=
+         let rec cont := do
++          bumpKH2 fun c => { c with whnfBetaZetaSteps := c.whnfBetaZetaSteps + m }
+           let r := f.instantiateRange (rargs.size - m) rargs.size rargs
+           let r := r.mkAppRevRange 0 (rargs.size - m) rargs
+           save <|← whnfCore r cheapProj
+@@ -446,6 +511,7 @@ def whnfCore' (e : Expr) (cheapProj := false) : RecM Expr := do
+       -- if the head reduced to a partial recursor application
+       save <|← whnfCore r cheapProj
+   | .letE _ _ val body _ =>
++    bumpKH2 fun c => { c with whnfBetaZetaSteps := c.whnfBetaZetaSteps + 1 }
+     save <|← whnfCore (body.instantiate1 val) cheapProj
+   | .proj _ idx s =>
+     if let some m ← reduceProj idx s cheapProj then
+@@ -473,6 +539,8 @@ def unfoldDefinitionCore (e : Expr) : RecM (Option Expr) := do
+   let .const _ ls := e | return none
+   let env ← getEnv
+   let some d := isDelta env e | return none
++  -- Each remaining branch returns a body, including lookup in the instantiation cache.
++  bumpKH2 fun c => { c with deltaSteps := c.deltaSteps + 1 }
+   unless 0 < ls.length do return some (instantiateDeltaValue d ls)
+   if let some r := (← get).unfold[e]? then return some r
+   let r := instantiateDeltaValue d ls
+@@ -504,6 +572,7 @@ def reduceBinNatOp (f : Nat → Nat → Nat) (a b : Expr)
+   pre v1 v2
+   let r := f v1 v2
+   post r
++  bumpKH2 fun c => { c with natSteps := c.natSteps + 1 }
+   return some <| .lit <| .natVal r
+
+ /-- Reduces the application `f a b` to a boolean expression if `a` and `b` can be reduced to Nat
+@@ -513,6 +582,7 @@ Note: `f` should have an (efficient) external implementation. -/
+ def reduceBinNatPred (f : Nat → Nat → Bool) (a b : Expr) : RecM (Option Expr) := do
+   let some v1 := rawNatLitExt? (← whnf a) | return none
+   let some v2 := rawNatLitExt? (← whnf b) | return none
++  bumpKH2 fun c => { c with natSteps := c.natSteps + 1 }
+   return toExpr <| f v1 v2
+
+ /-- Reduces `e` to a literal if possible, where the unary operation `Nat.succ` and the binary
+@@ -527,6 +597,7 @@ def reduceNat (e : Expr) : RecM (Option Expr) := do
+     if f == .const ``Nat.succ [] then
+       let some v := rawNatLitExt? (← whnf e.appArg!) | return none
+       checkNatResult (v + 1)
++      bumpKH2 fun c => { c with natSteps := c.natSteps + 1 }
+       return some <| .lit <| .natVal <| v + 1
+   else if nargs == 2 then
+     let .app (.app (.const f _) a) b := e | return none
+@@ -620,9 +691,9 @@ returning `.false` where these disagree. Two lambdas or two for-alls are handed
+ constants, two free variables, two applications and two projections — are deferred. -/
+ def quickIsDefEq (t s : Expr) (useHash := false) : RecM LBool := do
+   -- optimization for terms that are already α-equivalent or were previously checked
+-  if ← modifyGet fun (.mk a1 a2 a3 a4 a5 a6 a7 (eqvManager := m)) =>
++  if ← modifyGet fun (.mk a1 a2 a3 a4 a5 a6 a7 (eqvManager := m) (kh2 := counts)) =>
+     let (b, m) := m.isEquiv useHash t s
+-    (b, .mk a1 a2 a3 a4 a5 a6 a7 (eqvManager := m))
++    (b, .mk a1 a2 a3 a4 a5 a6 a7 (eqvManager := m) (kh2 := counts))
+   then return .true
+   match t, s with
+   | .lam .., .lam .. => toLBoolM <| isDefEqLambda t s
+@@ -864,6 +935,7 @@ def isDefEqUnitLike (t s : Expr) : RecM Bool := do
+
+ @[inherit_doc isDefEqCore]
+ def isDefEqCore' (t s : Expr) : RecM Bool := do
++  countKH2DefEq t s
+   let r ← quickIsDefEq t s (useHash := true)
+   if r != .undef then return r == .true
+
+diff --git a/tools/kh2_csv.py b/tools/kh2_csv.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8fa70531622a30a01acb6694982cee64db3d44b5
+--- /dev/null
++++ b/tools/kh2_csv.py
+@@ -0,0 +1,202 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: Apache-2.0
++# Added 2026-12-01 by OpenAI Codex for the RH verification atlas, under
++# the Apache License, Version 2.0, as described in the repository LICENSE.
++"""Collect KH2 stderr frames during one serial lean4lean --fresh replay (Python 3.10+)."""
++import argparse
++import csv
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++COUNTERS = (
++    "delta_steps", "whnf_core_calls", "whnf_beta_zeta_steps", "iota_steps", "quot_steps",
++    "proj_steps", "nat_steps", "defeq_calls", "defeq_lhs_nodes", "defeq_rhs_nodes",
++    "defeq_max_side_nodes", "defeq_clipped_sides",
++)
++COLS = ("record", "module", "kind", "names_json", "status", "runs", *COUNTERS, "checker_exit")
++CAP = 255
++
++
++class TraceError(ValueError):
++    """An inconsistent or incomplete observation."""
++
++
++def require(predicate, message):
++    if not predicate:
++        raise TraceError(message)
++
++
++def counter_values(payload):
++    fields = payload.split(b",")
++    require(len(fields) == len(COUNTERS) and all(s.isdigit() for s in fields),
++            "expected twelve unsigned decimal counters")
++    values = list(map(int, fields))
++    calls, lhs, rhs, maximum, clipped = values[7:]
++    if not calls:
++        require(lhs == rhs == maximum == clipped == 0, "sizes without a defeq call")
++    else:
++        require(1 <= maximum <= CAP and calls - 1 + maximum <= max(lhs, rhs), "invalid maximum side size")
++        require(calls <= lhs <= calls * maximum and calls <= rhs <= calls * maximum,
++                "side totals incompatible with call count and maximum")
++        require(clipped <= 2 * calls and (clipped == 0 or maximum == CAP)
++                and clipped <= (lhs - calls) // (CAP - 1) + (rhs - calls) // (CAP - 1),
++                "incompatible clipped-side count")
++    return values
++
++
++class Collector:
++    def __init__(self, module, writer):
++        self.module = module
++        self.writer = writer
++        self.started = self.complete = self.rejected = False
++        self.accepted = 0
++        self.active = None
++        self.runs = 0
++        self.values = []
++
++    def write_decl(self, status, measured=False):
++        kind, names = self.active
++        self.writer.writerow({
++            "record": "declaration", "module": self.module, "kind": kind,
++            "names_json": json.dumps(names, ensure_ascii=True, separators=(",", ":")),
++            "status": status, "runs": self.runs if measured else "",
++            **(dict(zip(COUNTERS, self.values)) if measured else {}),
++        })
++        self.active = None
++
++    def session(self, obj):
++        require(isinstance(obj, dict) and obj.get("module") == self.module, "wrong session module")
++        if obj.get("event") == "begin":
++            require(not self.started and set(obj) == {"module", "event"}, "invalid session begin")
++            self.started = True
++        else:
++            require(set(obj) == {"module", "event", "admissions"} and obj["event"] == "complete"
++                    and type(obj["admissions"]) is int, "invalid session completion")
++            require(self.started and not self.complete and not self.rejected and self.active is None,
++                    "misplaced session completion")
++            require(self.accepted == obj["admissions"] and self.accepted > 0,
++                    "session admission count does not match declaration frames")
++            self.complete = True
++
++    def declaration(self, obj):
++        require(isinstance(obj, dict) and set(obj) == {"event", "kind", "names"}, "bad declaration frame")
++        event, kind, names = obj["event"], obj["kind"], obj["names"]
++        require(isinstance(names, list) and all(isinstance(n, str) and n for n in names),
++                "invalid declaration names")
++        require((kind == "quotient" and not names)
++                or (kind in ("inductive", "mutual") and bool(names))
++                or (kind in ("definition", "axiom", "theorem", "opaque") and len(names) == 1),
++                "invalid declaration kind or number of names")
++        require(self.started and not self.complete and not self.rejected, "declaration outside session")
++        if event == "begin":
++            require(self.active is None, "nested declaration begin")
++            self.active = kind, names
++            self.runs, self.values = 0, [0] * len(COUNTERS)
++            return
++        require(self.active == (kind, names), "declaration end does not match its begin")
++        if event == "accepted":
++            require(self.runs or kind in ("quotient", "inductive", "mutual"),
++                    "accepted ordinary declaration missing its checker run")
++            self.write_decl("accepted" if self.runs else "accepted-no-run-observed", bool(self.runs))
++            self.accepted += 1
++        elif event == "rejected":
++            self.write_decl("rejected-incomplete")
++            self.rejected = True
++        else:
++            raise TraceError("unknown declaration event")
++
++    def consume(self, line):
++        require(line.endswith(b"\n"), "truncated KH2 record")
++        data = line.rstrip(b"\r\n")
++        if data.startswith(b"KH2SESSION "):
++            self.session(json.loads(data[len(b"KH2SESSION "):]))
++        elif data.startswith(b"KH2DECL "):
++            self.declaration(json.loads(data[len(b"KH2DECL "):]))
++        elif data.startswith(b"KH2RUN,"):
++            require(self.active is not None, "checker counters outside declaration")
++            for i, value in enumerate(counter_values(data[len(b"KH2RUN,"):])):
++                if COUNTERS[i] == "defeq_max_side_nodes":
++                    self.values[i] = max(self.values[i], value)
++                else:
++                    self.values[i] += value
++            self.runs += 1
++        else:
++            raise TraceError("unrecognized KH2 record")
++
++    def finish(self, rc, error):
++        if self.active:
++            self.write_decl("incomplete")
++        if error:
++            status = "invalid-telemetry"
++        elif rc == 0 and self.complete:
++            status = "complete"
++        elif rc != 0 and self.rejected:
++            status = "checker-rejected"
++        else:
++            status = "incomplete"
++        self.writer.writerow({"record": "run", "module": self.module, "status": status, "checker_exit": rc})
++        if status in ("incomplete", "invalid-telemetry"):
++            print(f"KH2 collector: {status}: {error or 'missing consistent completion or rejection'}",
++                  file=sys.stderr)
++        # Preserve normal child exits and use the standard shell code for a signal.
++        if rc != 0:
++            return rc if rc > 0 else 128 - rc
++        return 0 if status == "complete" else 65
++
++
++def collect(args, output):
++    writer = csv.DictWriter(output, fieldnames=COLS)
++    writer.writeheader()
++    collector = Collector(args.module, writer)
++    argv = [str(args.checker.resolve()), "--fresh"]
++    if args.config:
++        argv.append("--config=" + str(args.config.resolve()))
++    argv.append(args.module)
++    try:
++        process = subprocess.Popen(argv, stderr=subprocess.PIPE)
++    except OSError as exc:
++        writer.writerow({"record": "run", "module": args.module, "status": "launch-error"})
++        print(f"KH2 collector: {exc}", file=sys.stderr)
++        return 127
++    error = None
++    with process:
++        try:
++            with process.stderr as events:
++                for line in events:
++                    if line.startswith(b"KH2"):
++                        if error is None:
++                            try:
++                                collector.consume(line)
++                            except ValueError as exc:
++                                error = str(exc)
++                    else:
++                        sys.stderr.buffer.write(line)
++        except BaseException:
++            process.kill()
++            process.wait()
++            raise
++        rc = process.wait()
++    return collector.finish(rc, error)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--checker", required=True, type=Path, help="path to the patched lean4lean executable")
++    parser.add_argument("--module", required=True, help="one existing module accepted by --fresh")
++    parser.add_argument("--output", required=True, type=Path, help="new UTF-8 CSV file (must not exist)")
++    parser.add_argument("--config", type=Path, help="existing upstream fuel configuration for replay parity")
++    opts = parser.parse_args()
++    if not opts.module or opts.module.startswith("-"):
++        parser.error("expected one module name, not an option")
++    try:
++        with opts.output.open("x", newline="", encoding="utf-8") as output:
++            return collect(opts, output)
++    except OSError as exc:
++        print(f"KH2 collector: {exc}", file=sys.stderr)
++        return 74
++
++
++if __name__ == "__main__":
++    sys.exit(main())

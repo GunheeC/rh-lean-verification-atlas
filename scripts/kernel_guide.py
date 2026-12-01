@@ -69,20 +69,9 @@ def toolchain_ranges(root, urls, toolchain, saved):
     return results
 
 
-def verify(root, checkout=None, refresh=False, toolchain=None):
-    dest = root / REGISTER
-    urls, tool_urls = set(), set()
-    for filename in DOCS:
-        text = (dest.parent / filename).read_text()
-        urls.update(guide_links(text))
-        tool_urls.update(re.findall(r"\]\((https://github\.com/leanprover/lean4/blob/[^\s)]*)\)", text))
-    if not urls:
-        raise ValueError('The guide needs pinned kernel source ranges')
-    if refresh and not checkout:
-        raise ValueError('Refreshing the register requires local pinned source')
-    saved = {} if refresh else json.loads(dest.read_bytes())
-    cached_files = saved.get('files', {})
-    cached_ranges = saved.get('ranges', {})
+def source_ranges(urls, checkout, saved, files_key, ranges_key):
+    cached_files = saved.get(files_key, {})
+    cached_ranges = saved.get(ranges_key, {})
     files, ranges, blobs = {}, {}, {}
     for url in sorted(urls):
         path, first, last = cite(url)
@@ -99,7 +88,25 @@ def verify(root, checkout=None, refresh=False, toolchain=None):
                        if checkout else cached_ranges[url])
         if not re.fullmatch('[0-9a-f]{64}', ranges[url]):
             raise ValueError(f'{url}: invalid source digest')
-    register = dict(provenance='ai', commit=PIN, files=files, ranges=ranges,
+    return files, ranges
+
+
+def verify(root, checkout=None, refresh=False, toolchain=None):
+    dest = root / REGISTER
+    urls, tool_urls = set(), set()
+    for filename in DOCS:
+        text = (dest.parent / filename).read_text()
+        urls.update(guide_links(text))
+        tool_urls.update(re.findall(r"\]\((https://github\.com/leanprover/lean4/blob/[^\s)]*)\)", text))
+    if not urls:
+        raise ValueError('The guide needs pinned kernel source ranges')
+    if refresh and not checkout:
+        raise ValueError('Refreshing the register requires local pinned source')
+    saved = {} if refresh else json.loads(dest.read_bytes())
+    files,ranges = source_ranges(urls, checkout, saved, 'files', 'ranges')
+    design = (root / 'tools/kh2/DESIGN.md').read_text()
+    kh2_files,kh2_ranges = source_ranges(set(LINKS.findall(design)), checkout, saved, 'kh2_files', 'kh2_ranges')
+    register = dict(kh2_files=kh2_files, kh2_ranges=kh2_ranges, provenance='ai', commit=PIN, files=files, ranges=ranges,
                     toolchain_ranges=toolchain_ranges(root, tool_urls, toolchain, saved.get('toolchain_ranges', {})))
     if refresh:
         dest.write_text(json.dumps(register,ensure_ascii=False,indent=2)+'\n')

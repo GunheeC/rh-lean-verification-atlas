@@ -25,6 +25,9 @@ if [[ -n "${ATLAS_O_CHECKOUT:-}" ]]; then
   ATLAS_O_CHECKOUT="$(cd "$ATLAS_O_CHECKOUT" && pwd -P)"
   source_args+=(--o "$ATLAS_O_CHECKOUT")
 fi
+if [[ -n "${ATLAS_KERNEL_CHECKOUT:-}" ]]; then
+  ATLAS_KERNEL_CHECKOUT="$(cd "$ATLAS_KERNEL_CHECKOUT" && pwd -P)"
+fi
 verify() (
   cd "$1"
   echo "Checking skeleton, indicators, blueprint, weekly receipts and packet hashes"
@@ -36,6 +39,7 @@ verify() (
   "$py" scripts/compact_routes.py --check
   if [[ -n "${ATLAS_KERNEL_CHECKOUT:-}" ]]; then
     "$py" scripts/kernel_guide.py --lean4lean "$ATLAS_KERNEL_CHECKOUT"
+    "$py" scripts/kh2_patch_check.py --lean4lean "$ATLAS_KERNEL_CHECKOUT"
   else
     "$py" scripts/kernel_guide.py
   fi

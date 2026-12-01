@@ -38,3 +38,5 @@ The longer-term kernel projects are K3, a streaming checker that can run within 
 | Thursday | Record submitted judgments, publish both weekly logs, and refresh indicators from dated evidence. |
 
 The current [weekly indicators](../../progress/indicators.json) and [milestones](../../progress/GATES.md) report what has been measured.
+
+**provenance: ai** · Read [What kernel acceptance means](../kernel/KERNEL_FOR_HUMANS.md) and the [per-declaration instrumentation design](../../tools/kh2/DESIGN.md) for the scope of the checking evidence and the planned measurement.

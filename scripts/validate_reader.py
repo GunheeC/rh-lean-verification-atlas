@@ -59,6 +59,7 @@ def registered_external_checker(root, registry=None, pins=None):
     kernel_sources = read("docs/kernel/source_ranges.json")
     known.update(kernel_sources["ranges"])
     known.update(kernel_sources["toolchain_ranges"])
+    known.update(kernel_sources["kh2_ranges"])
     weekly_files = read("targets/G/cited_files.json")["files"]
     known.update(read(registry["crosswalk_evidence_urls"])["urls"])
     lean = next(s for s in registry["sources"] if s["id"] == "lean-repository")
@@ -145,7 +146,8 @@ def check(root, units, registry, pins, banner):
         content = FENCES.sub("", body)
         prose = INLINE.sub("", content)
         archival = rel.parts[0] == "archive"
-        multilingual_record = (rel.name.endswith(".ko.md") or (rel.parts[0] == "weekly" and
+        multilingual_record = (rel.as_posix() == "skeleton/evidence/compact_routes.md" or
+                               rel.name.endswith(".ko.md") or (rel.parts[0] == "weekly" and
                                (rel.name in {"VERDICTS.md", "REPORT.md", "README.md"} or "evidence" in rel.parts))
                                or rel.parts[:2] == ("questions", "weekly"))
         if not archival and rel.as_posix() not in korean and not multilingual_record:
