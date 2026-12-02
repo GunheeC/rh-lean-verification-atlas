@@ -1,10 +1,10 @@
 # What would support a ten-year human verification?
 
-**On 1 December 2026 the evidence is insufficient.** The atlas will publish measured hours, completed judgments and unmet criteria each week. It will make a public feasibility claim only after G2 passes. Until then the public status is “measuring”. [Weekly observations](../../progress/indicators.json) · [Live criteria](../../progress/GATES.md) · [한국어](FEASIBILITY.ko.md)
+**On 2 December 2026 the evidence is insufficient.** The atlas will publish measured hours, completed judgments and unmet criteria each week. It will make a public feasibility claim only after G2 passes. Until then the public status is “measuring”. [provenance: ai] [Weekly observations](../../progress/indicators.json) · [Live criteria](../../progress/GATES.md) · [한국어](FEASIBILITY.ko.md)
 
 ## 1. Size of the task
 
-The planning census uses grh-lean at `72fead1`. Counts of Lean files and theorem/lemma declarations describe source size. Grouping them into human-readable arguments and assigning hours are planning assumptions.
+The 1 December 2026 baseline uses grh-lean at `72fead1`. Counts of Lean files and theorem/lemma declarations describe source size. The table preserves the original assumptions about grouping and hours for comparison with the measured KH1 partition below. [provenance: ai]
 
 | Work | Source census used by the draft | Assumed human workload |
 |---|---|---|
@@ -12,7 +12,11 @@ The planning census uses grh-lean at `72fead1`. Counts of Lean files and theorem
 | Lib literature checks | 495 files, 10,325 theorems/lemmas | Estimate 250–400 matches, central estimate 300, at 1–3 hours each. The upstream reference table covers 228 citations with varying levels of source identification. |
 | Second judgments | One third of New nodes | Budget the same time again for key nodes. |
 
-Rounded planning scenarios give **2,100 hours** (low), **5,900 hours** (central) and **12,500 hours** (high). The draft's declaration-count convention is unspecified. The simple count of lines starting with optional whitespace and `theorem` or `lemma` gives 7,093, 1,481 and 10,302 respectively. Attributes and visibility modifiers affect such counts. The draft's original figures remain identifiable above. Upstream citation counts also include second-hand locations and unchecked works. [Pinned reference inventory](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md)
+<!-- BEGIN KH1 measurement -->
+**KH1 measurement on 2026-12-02.** The five public proofs reach 6,938 source-named New theorems and 12,226 additional New declarations. The proposed partition gives 428 reading units. Of these, 428 contain 10–20 named theorems, 0 contain 1–9 and 0 contain helpers alone. A unit can own up to 232 helpers. Each includes measured dependency paths from a common statement to its members. The 2026-12-01 planning baseline assumed 500 New units. The remaining work formula now uses 428. The partition is an AI proposal. Its difficulty and human reading times remain unmeasured. [Grouping and witnesses](../../skeleton/proposed_grouping.json) · provenance: ai
+<!-- END KH1 measurement -->
+
+The 1 December staffing scenarios gave **2,100 hours** (low), **5,900 hours** (central) and **12,500 hours** (high). The draft's declaration-count convention is unspecified. The simple count of lines starting with optional whitespace and `theorem` or `lemma` gives 7,093, 1,481 and 10,302 respectively. Attributes and visibility modifiers affect such counts. The draft's original figures remain identifiable above. Upstream citation counts also include second-hand locations and unchecked works. [provenance: ai] [Pinned reference inventory](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md)
 
 ## 2. Available human hours
 
@@ -25,7 +29,7 @@ Assume 46 working weeks per year for 10 years. These are staffing scenarios. Eac
 | Owner + 3 | 5,980 hours |
 | Owner + 5 | 8,740 hours |
 
-The low scenario fits with the owner + 1. The central scenario barely fits with + 3 and needs + 5 for a 30% margin. The draft calls for + 11 in the high scenario: + 8 cover the bare 12,500 hours, while + 11 cover 16,250 hours with the 30% margin. Congruences and UpperBound also require an estimated 2–3 specialists across Galois representations, p-adic Hodge theory and Shimura varieties.
+Under those original assumptions, the low scenario fits with the owner + 1. The central scenario barely fits with + 3 and needs + 5 for a 30% margin. The draft calls for + 11 in the high scenario: + 8 cover the bare 12,500 hours, while + 11 cover 16,250 hours with the 30% margin. Congruences and UpperBound also require an estimated 2–3 specialists across Galois representations, p-adic Hodge theory and Shimura varieties. [provenance: ai]
 
 <!-- BEGIN specialist counts -->
 **Specialists needed · provenance: ai.** The 44 second-layer nodes can each require several fields. Node counts by field are analytic NT 9, automorphic forms/theta lifts 20, Galois representations 5, p-adic Hodge 2, Shimura varieties 1, harmonic analysis/representation theory 13, lattices/geometry of numbers 18, algebra/linear algebra 13. Across Paper II's 139 public, reduction and boundary-input nodes, 116 have field tags: analytic NT 68, automorphic forms/theta lifts 13, Galois representations 0, p-adic Hodge 0, Shimura varieties 0, harmonic analysis/representation theory 2, lattices/geometry of numbers 30, algebra/linear algebra 53. The scopes overlap. [Field assignments](../../skeleton/FIELDS.md)
@@ -56,7 +60,7 @@ Specialist judges are scarce. A weakened local definition in Lib needs a definit
 
 Report total, statement-only, drafted and judged nodes. Publish actual human hours for the week and cumulatively by judge, separately from AI and machine time. Report the median hours per judged node once 10 timed judged nodes exist. Count active judges in the last 4 weeks and specialists among them. Record completed Lib matches against the estimated total, pinned edition sizes, and M0/M1/M2 status with per-checker results.
 
-1. Remaining hours = (estimated New nodes − judged nodes) × measured median hours per node × 1.33 + remaining Lib units × measured median hours per Lib unit. Use 500 and 300 as the respective central scope estimates.
+1. Remaining hours = (estimated New nodes − judged nodes) × measured median hours per node × 1.33 + remaining Lib units × measured median hours per Lib unit. Use the measured KH1 grouping count for New and the central estimate of 300 units for Lib. [provenance: ai]
 2. Weekly capacity = mean actual hours logged across the most recent 8 weeks. Include weeks with zero logged hours.
 3. Estimated years remaining = remaining hours ÷ (weekly capacity × 46). Add that duration to the observation date to obtain the projected finish. G2 applies its 30% margin to remaining work before converting to a date. The 1.33 factor specifically budgets a second judgment on one third of nodes.
 

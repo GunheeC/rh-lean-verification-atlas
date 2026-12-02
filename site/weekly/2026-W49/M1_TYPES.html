@@ -1,2 +1,154 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-W49 · Lean declaration types · RH verification atlas</title><link rel="stylesheet" href="../../atlas.css"></head><body><header><div class="bar"><a class="brand" href="../../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../../index.html">Home</a> <a href="../../STATUS.html">Status</a> <a href="../../MAP.html">Map</a> <a href="../../dashboard/index.html">Tracks</a> <a href="../../lookup/search.html">Search declarations</a></nav></div></header><main><h1 id="2026-w49--lean-declaration-types">2026-W49 · Lean declaration types</h1>
-<p>Awaiting the owner’s pinned build and weekly M1. Lean has not printed types for this packet edition.</p></main><footer><a href="../../help.html">Using the local edition</a></footer></body></html>
+<p>Lean printed these statements from the pinned solution environment. The weekly machine record also contains the fully explicit types and their SHA-256 digests.</p>
+<h2 id="packet-statements">Packet statements</h2>
+<h3 id="riemannhypothesis"><code>riemannHypothesis</code></h3>
+<pre><code>riemannHypothesis : RiemannHypothesis</code></pre>
+<h3 id="riemannzeta_eq_zero_re"><code>riemannZeta_eq_zero_re</code></h3>
+<pre><code>riemannZeta_eq_zero_re : RiemannZetaZerosOnLine</code></pre>
+<h3 id="lfunction_ne_zero_of_half_lt_re"><code>LFunction_ne_zero_of_half_lt_re</code></h3>
+<pre><code>LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf</code></pre>
+<h3 id="lfunction_eq_zero_re"><code>LFunction_eq_zero_re</code></h3>
+<pre><code>LFunction_eq_zero_re : DirichletLZerosOnLine</code></pre>
+<h3 id="lfunction_eq_zero_re_of_isprimitive"><code>LFunction_eq_zero_re_of_isPrimitive</code></h3>
+<pre><code>LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine</code></pre>
+<h3 id="newzeros_on_line"><code>New.zeros_on_line</code></h3>
+<pre><code>New.zeros_on_line : DirichletLNonvanishingRightOfHalf → DirichletLZerosOnLine</code></pre>
+<h3 id="newzeta_zeros_on_line"><code>New.zeta_zeros_on_line</code></h3>
+<pre><code>New.zeta_zeros_on_line : DirichletLNonvanishingRightOfHalf → RiemannZetaZerosOnLine</code></pre>
+<h2 id="other-inspected-declarations">Other inspected declarations</h2>
+<h3 id="riemannzetazerosonline"><code>RiemannZetaZerosOnLine</code></h3>
+<pre><code>RiemannZetaZerosOnLine : Prop</code></pre>
+<h3 id="dirichletlnonvanishingrightofhalf"><code>DirichletLNonvanishingRightOfHalf</code></h3>
+<pre><code>DirichletLNonvanishingRightOfHalf : Prop</code></pre>
+<h3 id="dirichletlzerosonline"><code>DirichletLZerosOnLine</code></h3>
+<pre><code>DirichletLZerosOnLine : Prop</code></pre>
+<h3 id="primitivedirichletlzerosonline"><code>PrimitiveDirichletLZerosOnLine</code></h3>
+<pre><code>PrimitiveDirichletLZerosOnLine : Prop</code></pre>
+<h3 id="newgrh"><code>New.grh</code></h3>
+<pre><code>New.grh : DirichletLNonvanishingRightOfHalf</code></pre>
+<h3 id="newexists_isprimitive_changelevel_eq"><code>New.exists_isPrimitive_changeLevel_eq</code></h3>
+<pre><code>New.exists_isPrimitive_changeLevel_eq : ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N),
+  ∃ M, ∃ (hM : M ∣ N), ∃ ψ, NeZero M ∧ ψ.IsPrimitive ∧ (DirichletCharacter.changeLevel hM) ψ = χ</code></pre>
+<h3 id="newprod_euler_factor_ne_zero"><code>New.prod_euler_factor_ne_zero</code></h3>
+<pre><code>New.prod_euler_factor_ne_zero : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) {M : ℕ} {s : ℂ}, s.re ≠ 0 → ∏ p ∈ M.primeFactors, (1 - χ ↑p * ↑p ^ (-s)) ≠ 0</code></pre>
+<h3 id="newgammafactor_changelevel"><code>New.gammaFactor_changeLevel</code></h3>
+<pre><code>New.gammaFactor_changeLevel : ∀ {M L : ℕ} (hM : M ∣ L) (ψ : DirichletCharacter ℂ M) (s : ℂ),
+  ((DirichletCharacter.changeLevel hM) ψ).gammaFactor s = ψ.gammaFactor s</code></pre>
+<h3 id="newgammafactor_eq_zero_or_lfunction_one_sub_eq_zero"><code>New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero</code></h3>
+<pre><code>New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  s.re ≠ 0 →
+    s ≠ 1 → DirichletCharacter.LFunction χ s = 0 → χ.gammaFactor s = 0 ∨ DirichletCharacter.LFunction χ⁻¹ (1 - s) = 0</code></pre>
+<h3 id="riemannhypothesis-1"><code>RiemannHypothesis</code></h3>
+<pre><code>RiemannHypothesis : Prop</code></pre>
+<h3 id="riemannzeta"><code>riemannZeta</code></h3>
+<pre><code>riemannZeta : ℂ → ℂ</code></pre>
+<h3 id="completedriemannzeta"><code>completedRiemannZeta</code></h3>
+<pre><code>completedRiemannZeta : ℂ → ℂ</code></pre>
+<h3 id="differentiableat_riemannzeta"><code>differentiableAt_riemannZeta</code></h3>
+<pre><code>differentiableAt_riemannZeta : ∀ {s : ℂ}, s ≠ 1 → DifferentiableAt ℂ riemannZeta s</code></pre>
+<h3 id="analyticon_riemannzeta"><code>analyticOn_riemannZeta</code></h3>
+<pre><code>analyticOn_riemannZeta : AnalyticOnNhd ℂ riemannZeta {1}ᶜ</code></pre>
+<h3 id="zeta_eq_tsum_one_div_nat_add_one_cpow"><code>zeta_eq_tsum_one_div_nat_add_one_cpow</code></h3>
+<pre><code>zeta_eq_tsum_one_div_nat_add_one_cpow : ∀ {s : ℂ}, 1 &lt; s.re → riemannZeta s = ∑&#x27; (n : ℕ), 1 / (↑n + 1) ^ s</code></pre>
+<h3 id="riemannzeta_residue_one"><code>riemannZeta_residue_one</code></h3>
+<pre><code>riemannZeta_residue_one : Filter.Tendsto (fun s =&gt; (s - 1) * riemannZeta s) (nhdsWithin 1 {1}ᶜ) (nhds 1)</code></pre>
+<h3 id="riemannzeta_zero"><code>riemannZeta_zero</code></h3>
+<pre><code>riemannZeta_zero : riemannZeta 0 = -1 / 2</code></pre>
+<h3 id="riemannzeta_neg_two_mul_nat_add_one"><code>riemannZeta_neg_two_mul_nat_add_one</code></h3>
+<pre><code>riemannZeta_neg_two_mul_nat_add_one : ∀ (n : ℕ), riemannZeta (-2 * (↑n + 1)) = 0</code></pre>
+<h3 id="riemannzeta_def_of_ne_zero"><code>riemannZeta_def_of_ne_zero</code></h3>
+<pre><code>riemannZeta_def_of_ne_zero : ∀ {s : ℂ}, s ≠ 0 → riemannZeta s = completedRiemannZeta s / s.Gammaℝ</code></pre>
+<h3 id="completedriemannzeta_one_sub"><code>completedRiemannZeta_one_sub</code></h3>
+<pre><code>completedRiemannZeta_one_sub : ∀ (s : ℂ), completedRiemannZeta (1 - s) = completedRiemannZeta s</code></pre>
+<h3 id="riemannzeta_one"><code>riemannZeta_one</code></h3>
+<pre><code>riemannZeta_one : riemannZeta 1 = (↑Real.eulerMascheroniConstant - Complex.log (4 * ↑Real.pi)) / 2</code></pre>
+<h3 id="riemannzeta_one_ne_zero"><code>riemannZeta_one_ne_zero</code></h3>
+<pre><code>riemannZeta_one_ne_zero : riemannZeta 1 ≠ 0</code></pre>
+<h3 id="zmodlfunction"><code>ZMod.LFunction</code></h3>
+<pre><code>ZMod.LFunction : {N : ℕ} → [NeZero N] → (ZMod N → ℂ) → ℂ → ℂ</code></pre>
+<h3 id="dirichletcharacterlfunction"><code>DirichletCharacter.LFunction</code></h3>
+<pre><code>DirichletCharacter.LFunction : {N : ℕ} → [NeZero N] → DirichletCharacter ℂ N → ℂ → ℂ</code></pre>
+<h3 id="dirichletcharacterlfunction_modone_eq"><code>DirichletCharacter.LFunction_modOne_eq</code></h3>
+<pre><code>DirichletCharacter.LFunction_modOne_eq : ∀ {χ : DirichletCharacter ℂ 1}, DirichletCharacter.LFunction χ = riemannZeta</code></pre>
+<h3 id="dirichletcharacterlfunction_eq_lseries"><code>DirichletCharacter.LFunction_eq_LSeries</code></h3>
+<pre><code>DirichletCharacter.LFunction_eq_LSeries : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ},
+  1 &lt; s.re → DirichletCharacter.LFunction χ s = LSeries (fun x =&gt; χ ↑x) s</code></pre>
+<h3 id="dirichletcharacterdifferentiableat_lfunction"><code>DirichletCharacter.differentiableAt_LFunction</code></h3>
+<pre><code>DirichletCharacter.differentiableAt_LFunction : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  s ≠ 1 ∨ χ ≠ 1 → DifferentiableAt ℂ (DirichletCharacter.LFunction χ) s</code></pre>
+<h3 id="dirichletcharacterlfunctiontrivchar_eq_mul_riemannzeta"><code>DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta</code></h3>
+<pre><code>DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta : ∀ {N : ℕ} [inst : NeZero N] {s : ℂ},
+  s ≠ 1 → DirichletCharacter.LFunctionTrivChar N s = (∏ p ∈ N.primeFactors, (1 - ↑p ^ (-s))) * riemannZeta s</code></pre>
+<h3 id="dirichletcharacterlfunctiontrivchar_residue_one"><code>DirichletCharacter.LFunctionTrivChar_residue_one</code></h3>
+<pre><code>DirichletCharacter.LFunctionTrivChar_residue_one : ∀ {N : ℕ} [inst : NeZero N],
+  Filter.Tendsto (fun s =&gt; (s - 1) * DirichletCharacter.LFunctionTrivChar N s) (nhdsWithin 1 {1}ᶜ)
+    (nhds (∏ p ∈ N.primeFactors, (1 - (↑p)⁻¹)))</code></pre>
+<h3 id="dirichletcharacterlfunction_changelevel"><code>DirichletCharacter.LFunction_changeLevel</code></h3>
+<pre><code>DirichletCharacter.LFunction_changeLevel : ∀ {M N : ℕ} [inst : NeZero M] [inst_1 : NeZero N] (hMN : M ∣ N) (χ : DirichletCharacter ℂ M) {s : ℂ},
+  χ ≠ 1 ∨ s ≠ 1 →
+    DirichletCharacter.LFunction ((DirichletCharacter.changeLevel hMN) χ) s =
+      DirichletCharacter.LFunction χ s * ∏ p ∈ N.primeFactors, (1 - χ ↑p * ↑p ^ (-s))</code></pre>
+<h3 id="dirichletcharactergammafactor"><code>DirichletCharacter.gammaFactor</code></h3>
+<pre><code>DirichletCharacter.gammaFactor : {N : ℕ} → DirichletCharacter ℂ N → ℂ → ℂ</code></pre>
+<h3 id="dirichletcharactercompletedlfunction"><code>DirichletCharacter.completedLFunction</code></h3>
+<pre><code>DirichletCharacter.completedLFunction : {N : ℕ} → [NeZero N] → DirichletCharacter ℂ N → ℂ → ℂ</code></pre>
+<h3 id="dirichletcharacterlfunction_eq_completed_div_gammafactor"><code>DirichletCharacter.LFunction_eq_completed_div_gammaFactor</code></h3>
+<pre><code>DirichletCharacter.LFunction_eq_completed_div_gammaFactor : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  s ≠ 0 ∨ N ≠ 1 → DirichletCharacter.LFunction χ s = DirichletCharacter.completedLFunction χ s / χ.gammaFactor s</code></pre>
+<h3 id="dirichletcharacterisprimitivecompletedlfunction_one_sub"><code>DirichletCharacter.IsPrimitive.completedLFunction_one_sub</code></h3>
+<pre><code>DirichletCharacter.IsPrimitive.completedLFunction_one_sub : ∀ {N : ℕ} [inst : NeZero N] {χ : DirichletCharacter ℂ N},
+  χ.IsPrimitive →
+    ∀ (s : ℂ),
+      DirichletCharacter.completedLFunction χ (1 - s) =
+        ↑N ^ (s - 1 / 2) * χ.rootNumber * DirichletCharacter.completedLFunction χ⁻¹ s</code></pre>
+<h3 id="dirichletcharacterconductorset"><code>DirichletCharacter.conductorSet</code></h3>
+<pre><code>DirichletCharacter.conductorSet : {R : Type u_1} → [inst : CommMonoidWithZero R] → {n : ℕ} → DirichletCharacter R n → Set ℕ</code></pre>
+<h3 id="dirichletcharacterconductor"><code>DirichletCharacter.conductor</code></h3>
+<pre><code>DirichletCharacter.conductor : {R : Type u_1} → [inst : CommMonoidWithZero R] → {n : ℕ} → DirichletCharacter R n → ℕ</code></pre>
+<h3 id="dirichletcharacterisprimitive"><code>DirichletCharacter.IsPrimitive</code></h3>
+<pre><code>DirichletCharacter.IsPrimitive : {R : Type u_1} → [inst : CommMonoidWithZero R] → {n : ℕ} → DirichletCharacter R n → Prop</code></pre>
+<h3 id="complexgammaℝ"><code>Complex.Gammaℝ</code></h3>
+<pre><code>Complex.Gammaℝ : ℂ → ℂ</code></pre>
+<h3 id="complexgammaℝ_eq_zero_iff"><code>Complex.Gammaℝ_eq_zero_iff</code></h3>
+<pre><code>Complex.Gammaℝ_eq_zero_iff : ∀ {s : ℂ}, s.Gammaℝ = 0 ↔ ∃ n, s = -(2 * ↑n)</code></pre>
+<h3 id="complexgammaℝ_ne_zero_of_re_pos"><code>Complex.Gammaℝ_ne_zero_of_re_pos</code></h3>
+<pre><code>Complex.Gammaℝ_ne_zero_of_re_pos : ∀ {s : ℂ}, 0 &lt; s.re → s.Gammaℝ ≠ 0</code></pre>
+<h3 id="analyticonnhdeqon_of_preconnected_of_eventuallyeq"><code>AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq</code></h3>
+<pre><code>AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {f g : E → F}
+  {U : Set E},
+  AnalyticOnNhd 𝕜 f U → AnalyticOnNhd 𝕜 g U → IsPreconnected U → ∀ {z₀ : E}, z₀ ∈ U → f =ᶠ[nhds z₀] g → Set.EqOn f g U</code></pre>
+<h3 id="isconnected_compl_singleton_of_one_lt_rank"><code>isConnected_compl_singleton_of_one_lt_rank</code></h3>
+<pre><code>isConnected_compl_singleton_of_one_lt_rank : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : _root_.Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul ℝ E], 1 &lt; Module.rank ℝ E → ∀ (x : E), IsConnected {x}ᶜ</code></pre>
+<h3 id="dirichletcharacterdifferentiable_lfunction"><code>DirichletCharacter.differentiable_LFunction</code></h3>
+<pre><code>DirichletCharacter.differentiable_LFunction : ∀ {N : ℕ} [inst : NeZero N] {χ : DirichletCharacter ℂ N}, χ ≠ 1 → Differentiable ℂ (DirichletCharacter.LFunction χ)</code></pre>
+<h3 id="dirichletcharacterlfunction_ne_zero_of_one_le_re"><code>DirichletCharacter.LFunction_ne_zero_of_one_le_re</code></h3>
+<pre><code>DirichletCharacter.LFunction_ne_zero_of_one_le_re : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) [inst : NeZero N] ⦃s : ℂ⦄,
+  χ ≠ 1 ∨ s ≠ 1 → 1 ≤ s.re → DirichletCharacter.LFunction χ s ≠ 0</code></pre>
+<h3 id="hurwitzzetahurwitzzetaeven"><code>HurwitzZeta.hurwitzZetaEven</code></h3>
+<pre><code>HurwitzZeta.hurwitzZetaEven : UnitAddCircle → ℂ → ℂ</code></pre>
+<h3 id="complexgamma"><code>Complex.Gamma</code></h3>
+<pre><code>Complex.Gamma : ℂ → ℂ</code></pre>
+<h3 id="dirichletcharacterchangelevel"><code>DirichletCharacter.changeLevel</code></h3>
+<pre><code>DirichletCharacter.changeLevel : {R : Type u_1} → [inst : CommMonoidWithZero R] → {n m : ℕ} → n ∣ m → DirichletCharacter R n →* DirichletCharacter R m</code></pre>
+<h3 id="complexsub_re"><code>Complex.sub_re</code></h3>
+<pre><code>Complex.sub_re : ∀ (z w : ℂ), (z - w).re = z.re - w.re</code></pre>
+<h3 id="complexone_re"><code>Complex.one_re</code></h3>
+<pre><code>Complex.one_re : Complex.re 1 = 1</code></pre>
+<h3 id="le_rfl"><code>le_rfl</code></h3>
+<pre><code>le_rfl : ∀ {α : Type u_1} [inst : Preorder α] {a : α}, a ≤ a</code></pre>
+<h3 id="orresolve_left"><code>Or.resolve_left</code></h3>
+<pre><code>Or.resolve_left : ∀ {a b : Prop}, a ∨ b → ¬a → b</code></pre>
+<h3 id="zero_div"><code>zero_div</code></h3>
+<pre><code>zero_div : ∀ {G₀ : Type u_2} [inst : GroupWithZero G₀] (a : G₀), 0 / a = 0</code></pre>
+<h3 id="propext"><code>propext</code></h3>
+<pre><code>propext : ∀ {a b : Prop}, (a ↔ b) → a = b</code></pre>
+<h3 id="classicalchoice"><code>Classical.choice</code></h3>
+<pre><code>Classical.choice : {α : Sort u} → Nonempty α → α</code></pre>
+<h3 id="quotsound"><code>Quot.sound</code></h3>
+<pre><code>Quot.sound : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Quot.mk r a = Quot.mk r b</code></pre>
+<h3 id="ite_true"><code>ite_true</code></h3>
+<pre><code>ite_true : ∀ {α : Sort u_1} {x : Decidable True} (a b : α), (if True then a else b) = a</code></pre>
+<h3 id="congrfun"><code>congrFun</code></h3>
+<pre><code>congrFun : ∀ {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x}, f = g → ∀ (a : α), f a = g a</code></pre></main><footer><a href="../../help.html">Using the local edition</a></footer></body></html>

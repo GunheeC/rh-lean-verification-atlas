@@ -49,7 +49,14 @@ verify() (
   else
     "$py" scripts/lib_matching.py --check
   fi
+  "$py" scripts/k1_measurements.py
+  "$py" scripts/proof_dag.py
+  "$py" scripts/group_proof_dag.py --check
+  "$py" scripts/definition_exposure.py --check
   "$py" scripts/kernel_week.py --check
+  if [[ -f targets/G/checks/K1.json ]]; then
+    "$py" scripts/k1_report.py --check
+  fi
   "$py" scripts/feasibility.py --check
   "$py" scripts/blueprint.py --check
   "$py" scripts/packet_from_nodes.py --check ${coverage_source[@]+"${coverage_source[@]}"}

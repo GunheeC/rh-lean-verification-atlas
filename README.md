@@ -6,7 +6,7 @@ AI cross-reviewed; not a claim that RH is proved
 
 ## This week · 2026-W49
 
-[Weekly packet · draft](weekly/2026-W49/PACKET.md) · [Packet calendar and PDFs](weekly/README.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
+[Weekly packet · released](weekly/2026-W49/PACKET.md) · [Packet calendar and PDFs](weekly/README.md) · [Three tracks](docs/plan/THREE_TRACKS.md) · [Blueprint](site/blueprint/index.html) · [Ten-year feasibility](docs/feasibility/FEASIBILITY.md) · [Gate results](progress/GATES.md) · [Weekly log](weekly/2026-W49/LOG.md)
 
 [Paper II draft](papers/II/paper_II.pdf) · [Korean summary](papers/II/summary.ko.md) · [What kernel acceptance means](docs/kernel/KERNEL_FOR_HUMANS.md) · [Compact proof routes](skeleton/evidence/compact_routes.md) · [Reduction line coverage](skeleton/evidence/reduction_coverage.md) · [Rubinstein comparison](skeleton/evidence/rubinstein_divergences.md) · [Lib matching table](progress/lib_matching.md)
 
@@ -18,15 +18,16 @@ AI cross-reviewed; not a claim that RH is proved
 | Active judges / specialists (4 weeks) | 0 / 0 |
 | Matched / estimated Lib units | 0 / 300 |
 | Projected finish year | insufficient data |
+| KH1 proposed units (all / 10–20 theorems / 1–9 theorems / helpers only) | 428 / 428 / 0 / 0 |
 | Compact-only comparison nodes within the total | 25 |
 | O | 40e56bab · 175,187 files · 17,374,215 physical lines |
 | G | 72fead10 · 803 files · 477,124 physical lines · 299,902 code lines |
 | G-compact | 72fead10 · 794 files · 112,827 physical lines · 76,149 code lines |
-| 2026-W49 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W50 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W51 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W52 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W53 machine checks | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W49 machine checks | M0 passed · M1 passed · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W50 machine checks | M0 passed · M1 passed · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W51 machine checks | M0 passed · M1 not-run · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W52 machine checks | M0 passed · M1 not-run · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W53 machine checks | M0 passed · M1 not-run · M2 not-run · K1 partial · K2 evidence-prepared |
 
 <!-- weekly:indicators:end -->
 

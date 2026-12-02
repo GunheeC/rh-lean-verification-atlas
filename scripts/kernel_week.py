@@ -1,13 +1,31 @@
 """Render the as-of K1 measurements and K2 proposal evidence for each packet."""
 import argparse
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
+from k1_measurements import RECEIPT, native_summary
 from machine_monthly import CHECKERS, blank_checker, monthly_records
 from weekly_machine import machine_record
 from weekly_records import ROOT, current_meta, digest, json_text, read_json, require, write_atomic
 
 PROPOSAL_DIR = "targets/G/checks/kernel_arena"
+
+
+def latest_k1(root, day, monthly):
+    candidates = []
+    for record in monthly:
+        observed = [r for r in record["checkers"] if r["status"] != "not-run"]
+        if record["date"] <= day and observed:
+            complete = all(r["status"] == "passed" for r in record["checkers"])
+            candidates.append({"status": "passed" if complete else "partial", "method": "monthly-sandbox",
+                               "measured_at": record["completed_at"], "checkers": record["checkers"]})
+    if (root / RECEIPT).is_file():
+        measured_day, native = native_summary(root)
+        if measured_day <= day:
+            candidates.append(native)
+    if candidates:
+        return max(candidates, key=lambda r: datetime.fromisoformat(r["measured_at"]))
+    return {"status": "not-run", "measured_at": None, "checkers": [blank_checker(name) for name in CHECKERS]}
 
 
 def weekly_kernel(folder, day):
@@ -17,9 +35,7 @@ def weekly_kernel(folder, day):
     if (folder / "machine.json").exists() or meta["status"] != "draft":
         machine_record(folder, meta)
     # Monthly K1 and the dated K2 proposal can exist before the packet M0.
-    rows = [r for r in monthly_records(root) if r["date"] <= day]
-    last = rows[-1] if rows else None
-    checkers = last["checkers"] if last else [blank_checker(name) for name in CHECKERS]
+    k1 = latest_k1(root, day, monthly_records(root))
     proposals = {}
     for path in sorted((root / PROPOSAL_DIR).glob("*.md")):
         require(date.fromisoformat(path.stem).isoformat() == path.stem, "Proposal filename must be its date")
@@ -31,7 +47,14 @@ def weekly_kernel(folder, day):
         k2.update(status="evidence-prepared", evidence=proposal_path, sha256=sha)
     existing = folder / "kernel.json"
     if existing.is_file():
-        previous = read_json(existing)["k2"]
+        previous_ledger = read_json(existing)
+        previous_k1 = previous_ledger["k1"]
+        if previous_k1.get("method") == "bounded-native":
+            source = root / RECEIPT
+            require(previous_k1.get("evidence") == RECEIPT.as_posix() and source.is_file()
+                    and digest(source.read_bytes()) == previous_k1["sha256"],
+                    "The dated K1 receipt bound to this packet has changed")
+        previous = previous_ledger["k2"]
         if previous.get("evidence") and previous["evidence"].startswith(PROPOSAL_DIR + "/"):
             require((previous["evidence"], previous["sha256"]) in proposals.values(),
                     "A published proposal revision changed; add a new dated revision")
@@ -48,8 +71,7 @@ def weekly_kernel(folder, day):
             k2.update(status="submitted-by-owner", submitted_at=note["submitted_at"],
                       submitted_proposal_sha256=note["proposal_sha256"], public_reference=note["public_reference"])
     return {"week": folder.name, "as_of": day, "target_commit": meta["target_commit"],
-            "k1": {"status": last["status"] if last else "not-run", "measured_at": last["completed_at"] if last else None,
-                   "checkers": checkers}, "k2": k2}
+            "k1": k1, "k2": k2}
 
 
 def main():

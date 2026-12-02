@@ -1,7 +1,7 @@
 # 2026-W50 · Owner verdicts
 
 target: G 72fead102f663d5c7a407964a13dc0cf9d977207
-edition: 4361ff7ab847f224d5e8bf256e2843a9112d463f016a4884ef0ed45418a73469
+edition: 33940b2a3bc0001417beb6689497871af14e4fce2b7f8ebd65ec83bef666e792
 source:
 total time spent:
 AI assistance used:

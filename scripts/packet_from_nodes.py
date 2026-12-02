@@ -86,6 +86,7 @@ def render(plan, steps, repository, ko):
              if ko else "Draft pending M1 before owner judging. The editorial reading budget is 3–4 hours. "
              "The Lean excerpts reproduce declaration headers from pinned G; M1 type output belongs in the "
              "[machine record](M1_TYPES.md).")
+    intro = plan.get("intro_" + language, intro)
     route = "대상 G 지도" if ko else "Target G map"
     out = ["# " + plan["week"] + " · " + get(plan, "title"), paragraphs(intro),
            paragraphs(get(plan, "scope") + f" [{route}](../../targets/G/MAP.md)"),

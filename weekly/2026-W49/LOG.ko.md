@@ -18,3 +18,9 @@
 ## 12월 1일 · 14라운드
 
 **provenance: ai** · 이번 환원 초안은 고정된 허용 데이터에서 출발해 두 번째 절단점의 소수정리 추정과 반사 단계까지 잇는다. 2층 지도에는 각 가지의 검토에 필요한 분야를 표시했다. [논문 II](../../papers/II/paper_II.pdf) · [두 쪽 한국어 요약](../../papers/II/summary.ko.md) · [해설 1·2부 대조](../../skeleton/evidence/rubinstein_divergences.md) · [분야별 지도](../../skeleton/FIELDS.md) · [Lib 문헌 대조표](../../progress/lib_matching.md)
+
+## 12월 2일 · 읽기 범위 측정과 판정 패킷 공개 준비
+
+**provenance: ai** · W49와 개정 W50은 소유자가 읽고 판정할 수 있는 상태다. W49 M1은 선언 64개를 조회하고 해당 모듈 22개를 재검사했다. W50은 선언 31개와 모듈 24개를 검사했다. 교체된 W50 구판의 42개 선언도 별도 기록으로 남겼다. 현행 두 양식의 21개 판정·시간 칸은 비어 있다. [W49 타입](M1_TYPES.md) · [W50 타입](../2026-W50/M1_TYPES.md) · [패킷 진술 대조표](../../targets/G/checks/M1_PACKET_COMPARISON.md)
+
+**provenance: ai** · 다섯 공개 정리에서 도달하는 New 상수 19,164개를 읽기 단위 428개로 묶었다. 단위마다 원문에 이름이 명시된 정리 10–20개가 들어간다. 단위당 읽기 시간은 아직 측정할 자료가 없다. K1 기록에서는 이번 빌드의 검사기별 입력·장비·메모리 한도·결과를 확인할 수 있다. [의존 그래프](../../progress/proof_dag/README.md) · [진술별 정의](../../skeleton/evidence/definition_exposure.md) · [10년 가능성 측정](../../docs/feasibility/FEASIBILITY.ko.md) · [K1](../../targets/G/checks/K1.md)

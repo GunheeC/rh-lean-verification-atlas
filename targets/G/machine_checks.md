@@ -1,4 +1,22 @@
-# Target G · independent machine-check attempt
+# Target G · machine checks
+
+## Owner build on 1 December 2026
+
+**provenance: ai** · The owner’s local build used G `72fead102f663d5c7a407964a13dc0cf9d977207`, Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Lake reported 9,852 jobs completed successfully. The timer reported 12,622.87 seconds wall time and 8,590,802,944 bytes maximum resident set size for the build. The setup then ran `lake env lean scripts/PrintAxioms.lean` and `lake env leanchecker Main`. Its stop-on-error script reached the completion marker at 12:08:27 UTC on 1 December. The SHA-256 of the original local log `G_setup_20261201T082536Z.log` is `2975379fa0fbcf5bd37a5d614e0f16aaf809b7af9736070e27400e45cb31262a`.
+
+**provenance: ai** · The five lines below are the axiom output from the setup log. The subsequent dated packet receipts contain the module-level replays and printed declaration types. [W49 machine record](../../weekly/2026-W49/MACHINE.md) · [W50 machine record](../../weekly/2026-W50/MACHINE.md)
+
+```text
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**provenance: ai** · The 2 December measurements follow the same readable G target. The dependency table records the constants reached from the five results. The definition inventory starts from the type of each anchored statement. [K1 checker measurements](checks/K1.md) · [Five-theorem dependency table](../../progress/proof_dag/README.md) · [Statement definitions](../../skeleton/evidence/definition_exposure.md) · [Proposed reading groups](../../skeleton/proposed_grouping.json)
+
+## Historical attempt on 26 November 2026
 
 **26 November 2026, 14:55 US Central (20:55 UTC).** The pinned Lean toolchain could not be downloaded on this host. The cache, build and axiom query therefore produced no independent result for the five theorems.
 

@@ -6,12 +6,13 @@ from math import ceil
 from pathlib import Path
 from statistics import median
 
+from group_proof_dag import GROUPING_DATE, summary_row
 from signoff_records import folded, require
 from weekly_records import (OWNER, ROOT, chat_date, complete_submissions, fingerprint, get_metas, iso_date,
                             json_text, load_records, read_json, write_atomic)
 
 BASELINE = '2026-12-01'
-NEW_ESTIMATE = 500
+BASELINE_NEW_ESTIMATE = 500
 LIB_ESTIMATE = 300
 INSUFFICIENT = 'insufficient data'
 TOP_LINKS = {'RH.0': ['RH.1'], 'RH.1': ['RH.2'], 'RH.2': ['RH.2.A', 'RH.2.B', 'RH.2.C'],
@@ -30,7 +31,7 @@ def hours(minutes):
     return round(minutes / 60, 6)
 
 
-def projection(day, judged, node_minutes, matched, lib_minutes, eight_week_minutes):
+def projection(day, judged, node_minutes, matched, lib_minutes, eight_week_minutes, new_total=BASELINE_NEW_ESTIMATE):
     """Use unrounded observations for both the nominal and the 30%-reserve forecasts."""
     missing = []
     if len(node_minutes) < 10:
@@ -44,7 +45,7 @@ def projection(day, judged, node_minutes, matched, lib_minutes, eight_week_minut
               'annual_working_weeks': 46, 'missing': missing}
     if missing:
         return result
-    remaining = (max(0, NEW_ESTIMATE - judged) * median(node_minutes) * 1.33
+    remaining = (max(0, new_total - judged) * median(node_minutes) * 1.33
                  + max(0, LIB_ESTIMATE - matched) * (median(lib_minutes) if lib_minutes else 0)) / 60
     years = remaining / (eight_week_minutes / 60 / 8 * 46)
     def finish_year(multiplier):
@@ -129,7 +130,23 @@ def owner_declarations(rows, as_of):
             yield row
 
 
-def summarize(day, nodes, events, judgment, inputs, aliases=None):
+def grouping_evidence(root, as_of):
+    """The dated baseline applies until the pinned five-statement graph has been measured."""
+    baseline = {'date': BASELINE, 'new_nodes': BASELINE_NEW_ESTIMATE}
+    if as_of < GROUPING_DATE:
+        return {'basis': 'planning assumption', 'date': BASELINE, 'groups': BASELINE_NEW_ESTIMATE,
+                'baseline': baseline}
+    proposal = read_json(root / 'skeleton/proposed_grouping.json')
+    target = read_json(root / 'targets/targets.json')['targets']['G']['commit']
+    require(proposal['date'] == GROUPING_DATE and proposal['target'] == target, 'KH1 grouping date or target mismatch')
+    counts = summary_row(proposal['groups'])
+    require(counts == proposal['summary'] and counts['groups'] > 0,
+            'KH1 grouping totals must match its nonempty proposal')
+    return {'basis': 'KH1 proposed grouping', 'date': proposal['date'], 'target': target,
+            'baseline': baseline, **counts}
+
+
+def summarize(day, nodes, events, judgment, inputs, aliases=None, grouping=None):
     """All input time receipts are validated on intake. Node links never multiply time."""
     as_of = day.isoformat()
     monday = day - timedelta(days=day.weekday())
@@ -194,7 +211,8 @@ def summarize(day, nodes, events, judgment, inputs, aliases=None):
     require(set(covered) <= set(inputs['reduction_files']), 'Unknown Reduction source file')
     complete = bool(covered) and set(covered) == set(inputs['reduction_files']) and all(
         ids and set(ids) <= current.keys() for ids in covered.values())
-    forecast = projection(day, len(current), node_minutes, len(matched), lib_costs, eight_week_minutes)
+    new_total = grouping['groups'] if grouping else BASELINE_NEW_ESTIMATE
+    forecast = projection(day, len(current), node_minutes, len(matched), lib_costs, eight_week_minutes, new_total)
     judge_hours = {j: {'week': hours(r['week_minutes']), 'cumulative': hours(r['cumulative_minutes'])}
                    for j, r in sorted(by_judge.items())}
     return {'week': week_of(day), 'as_of': as_of,
@@ -208,7 +226,8 @@ def summarize(day, nodes, events, judgment, inputs, aliases=None):
                                            'regular_nonowners': regular, 'regular_relevant_specialists': relevant},
             'lib': {'matched': len(matched), 'estimated_total': LIB_ESTIMATE,
                     'median_hours': hours(median(lib_costs)) if lib_costs else None},
-            'new_nodes_estimated_total': NEW_ESTIMATE, 'projection': forecast,
+            'new_nodes_estimated_total': new_total, 'projection': forecast,
+            **({'new_workload_basis': grouping} if grouping else {}),
             'gates': {'G1': {'top_three_layers': bool(top), 'ten_timed_judged_nodes': len(node_minutes) >= 10,
                              'twenty_lib_matches': len(matched) >= 20, 'measured_node_median': len(node_minutes) >= 10},
                       'G2': {'all_reduction_judged': complete, 'three_regular_nonowners': len(regular) >= 3,
@@ -218,11 +237,12 @@ def summarize(day, nodes, events, judgment, inputs, aliases=None):
 
 
 def machine_evidence(root, metas, as_of):
-    from kernel_week import weekly_kernel
+    from kernel_week import latest_k1, weekly_kernel
     from machine_monthly import monthly_records
     from weekly_machine import machine_record
     monthly = [r for r in monthly_records(root) if r['completed_at'][:10] <= as_of]
     last = monthly[-1] if monthly else None
+    k1 = latest_k1(root, as_of, monthly)
     out = {}
     for week, meta in sorted(metas.items()):
         folder = root / 'weekly' / week
@@ -251,9 +271,9 @@ def machine_evidence(root, metas, as_of):
                 require(k == weekly_kernel(folder, k['as_of']), f'{week}: stale K1/K2 ledger')
                 brief.update({'k1': k['k1'], 'k2': k['k2']})
         if last:
-            brief.update({'m2': last['status'], 'm2_date': last['date'],
-                          'k1': {'status': last['status'], 'measured_at': last['completed_at'],
-                                 'checkers': last['checkers']}})
+            brief.update({'m2': last['status'], 'm2_date': last['date']})
+        if k1['measured_at']:
+            brief['k1'] = k1
         out[week] = brief
     return out
 
@@ -276,6 +296,12 @@ def indicator_rows(snapshot, language='en'):
          f"{len(a['judges'])} / {len(a['specialists'])}"),
         ('Lib 대조 / 추정' if ko else 'Matched / estimated Lib units', f"{lib['matched']} / {lib['estimated_total']}"),
         ('예상 완료 연도' if ko else 'Projected finish year', no_data if f['year'] == INSUFFICIENT else str(f['year']))]
+    size = snapshot.get('new_workload_basis', {})
+    if size.get('basis') == 'KH1 proposed grouping':
+        rows.append(('KH1 제안 단위 (전체 / 정리 10–20개 / 정리 1–9개 / 보조 선언만)' if ko else
+                     'KH1 proposed units (all / 10–20 theorems / 1–9 theorems / helpers only)',
+                     ' / '.join(str(size[k]) for k in ('groups', 'groups_10_to_20', 'groups_1_to_9',
+                                                       'groups_helpers_only'))))
     if 'compact_comparison_nodes' in snapshot:
         rows.append(('전체에 포함된 압축판 비교 노드' if ko else 'Compact-only comparison nodes within the total',
                      str(snapshot['compact_comparison_nodes'])))
@@ -320,6 +346,14 @@ def gates_markdown(weeks):
     consecutive = sorted(y for y in late if y - 1 in late)
     trigger = (f"Public revision required for the December forecasts in {consecutive[-1]-1} and {consecutive[-1]}."
                if consecutive else 'No pair of consecutive December forecasts above 2036 has been recorded.')
+    size = s.get('new_workload_basis', {})
+    if size.get('basis') == 'KH1 proposed grouping':
+        denominator = (f"On {size['date']} the KH1 partition of the five public proofs supplied "
+                       f"{size['groups']:,} proposed New units, including {size['groups_1_to_9']:,} short units and "
+                       f"{size['groups_helpers_only']:,} helper-only units. The 2026-12-01 planning assumption was 500. "
+                       "[KH1 proposed grouping](../skeleton/proposed_grouping.json) · provenance: ai")
+    else:
+        denominator = 'The 2026-12-01 planning assumption was 500 New units.'
     lines.extend(['', '## Annual review', '', trigger, '',
                   'Each December uses the latest available December snapshot. An insufficient-data year does not qualify.',
                   '', '## Reading the measurements', '',
@@ -329,8 +363,9 @@ def gates_markdown(weeks):
                   'A step-to-node correspondence alone earns no mathematical judgement. Anchor decisions and AI work earn no judged nodes. '
                   'The median requires ten distinct timed nodes. The first timed, accepted reading per node supplies its sample. '
                   'The 1.33 multiplier prices repeated independent readings separately.', '',
+                  denominator, '',
                   'The latest four ISO weeks identify active judges. Regular status and specialties come from dated owner records. '
-                  'The forecast uses the central estimates of 500 New nodes and 300 Lib units, the measured Lib median, '
+                  'The forecast retains the estimate of 300 Lib units, the measured Lib median, '
                   'the mean logged hours over eight ISO weeks including zero weeks, and 46 working weeks per year. '
                   'G2 adds 30% to the remaining hours. The initial 0 hours are a sum over empty evidence.', '',
                   'G1 counts the presence of the seven named nodes, readable G anchors and the RH.0 → RH.1 → RH.2 → A/B/C and C → T links. A statement-only node has no proof draft. G2 requires a complete, owner-scoped map of every '
@@ -343,6 +378,29 @@ def gates_markdown(weeks):
                   'A scope entry maps each Reduction source file to its complete list of node IDs under files. '
                   'For reproducible edition sizes see [the source counts](../targets/README.md); the same counter applies to grh-compact/src.', ''])
     return '\n'.join(lines)
+
+
+def size_paragraph(size, korean):
+    groups = size['groups']
+    targets = size['source_theorems']
+    helpers = size['supplementary_declarations']
+    standard, short, other = (size[k] for k in ('groups_10_to_20', 'groups_1_to_9', 'groups_helpers_only'))
+    large = size['max_helpers_per_group']
+    link = '../../skeleton/proposed_grouping.json'
+    if korean:
+        return (f"**{size['date']} KH1 실측.** 다섯 공개 정리에서 도달한 New 선언 중 원문에서 이름을 확인한 정리·보조정리 "
+                f"{targets:,}개와 보조 선언 {helpers:,}개를 {groups:,}개 읽기 단위로 묶었다. 정리 10–20개를 "
+                f"담은 단위는 {standard:,}개, 1–9개는 {short:,}개, 보조 선언만 담은 단위는 {other:,}개다. "
+                f"한 단위의 보조 선언은 최대 {large:,}개다. 각 단위에는 공통 상위 정리에서 멤버까지의 실제 의존 간선이 있다. 2026-12-01의 중앙 가정은 "
+                f"New 500단위였다. 이제 남은 작업량 공식에는 {groups:,}를 넣는다. 분할은 AI 제안이며 "
+                f"단위별 난이도와 사람 시간은 미측정이다. [제안한 읽기 단위와 의존 간선]({link}) · provenance: ai")
+    return (f"**KH1 measurement on {size['date']}.** The five public proofs reach {targets:,} source-named "
+            f"New theorems and {helpers:,} additional New declarations. The proposed partition gives {groups:,} "
+            f"reading units. Of these, {standard:,} contain 10–20 named theorems, {short:,} contain 1–9 "
+            f"and {other:,} contain helpers alone. A unit can own up to {large:,} helpers. Each includes measured dependency paths from a common "
+            "statement to its members. The 2026-12-01 planning baseline assumed 500 New units. The remaining "
+            f"work formula now uses {groups:,}. The partition is an AI proposal. Its difficulty and human "
+            f"reading times remain unmeasured. [Grouping and witnesses]({link}) · provenance: ai")
 
 
 def update_series(previous, snapshot):
@@ -374,7 +432,8 @@ def update_indicators(root, as_of, check):
     metas = get_metas(root)
     events, aliases = weekly_events(root, metas, day.isoformat())
     nodes, judgments = skeleton_evidence(root, events, day, aliases)
-    snapshot = summarize(day, nodes, events, judgments, inputs, aliases)
+    grouping = grouping_evidence(root, day.isoformat())
+    snapshot = summarize(day, nodes, events, judgments, inputs, aliases, grouping)
     snapshot.update({'editions': measured_editions(root, inputs), 'machine': machine_evidence(root, metas, day.isoformat())})
     coverage = read_json(root / 'skeleton/evidence/reduction_coverage.json')
     require(coverage['target'] == snapshot['editions']['G']['commit'], 'Unexpected editorial coverage revision')
@@ -383,6 +442,13 @@ def update_indicators(root, as_of, check):
     weeks = update_series(previous, snapshot)
     files = {path: json_text({'schema_version': 1, 'weeks': weeks}),
              root / 'progress/GATES.md': gates_markdown(weeks)}
+    if grouping['basis'] == 'KH1 proposed grouping':
+        for name, korean in [('FEASIBILITY.md', False), ('FEASIBILITY.ko.md', True)]:
+            dest = root / 'docs/feasibility' / name
+            before, begin, body = dest.read_text().partition('<!-- BEGIN KH1 measurement -->')
+            _, end, after = body.partition('<!-- END KH1 measurement -->')
+            require(begin and end, f'Missing KH1 measurement markers in {dest.name}')
+            files[dest] = before + begin + '\n' + size_paragraph(grouping, korean) + '\n' + end + after
     for dest, content in files.items():
         if check:
             require(dest.exists() and dest.read_text() == content, f'Stale {dest.relative_to(root)}')

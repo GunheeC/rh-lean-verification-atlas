@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "provenance": "ai",
+  "date": "2026-12-02",
+  "completed_at": "2026-12-02T11:27:03.051717Z",
+  "target_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "host": {
+    "model": "Apple notebook model 18,2 (Pro)",
+    "architecture": "arm64",
+    "memory_bytes": 34359738368,
+    "os": "Darwin 27.2.0"
+  },
+  "rss_limit_bytes": 28000000000,
+  "sampling_interval_seconds": 0.05,
+  "export": {
+    "status": "completed",
+    "exit_code": 0,
+    "wall_seconds": 1500.086875,
+    "peak_rss_bytes": 14308409344,
+    "group_rss_sample_peak_bytes": 14307835904,
+    "cause": null,
+    "name": "export",
+    "command": [
+      "leanexport",
+      "Main"
+    ],
+    "time_l_exit": 1,
+    "time_l_wall_seconds": 1500.16,
+    "time_l_clockrate_denied": true,
+    "executable_sha256": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
+    "roots": [
+      "Main"
+    ],
+    "scope": "all-exportable-declarations",
+    "selected_constants": [],
+    "sha256": "4948bdba59839de17c2cff1375e20e1c28389ad1b1b04c62cc9ec2107462f353",
+    "size_bytes": 9136489469
+  },
+  "measurements": [
+    {
+      "status": "unavailable",
+      "exit_code": 2,
+      "wall_seconds": 0.124211,
+      "peak_rss_bytes": 55656448,
+      "group_rss_sample_peak_bytes": 17350656,
+      "cause": "Lake's secure wrapper requires Linux bwrap namespaces.",
+      "name": "lake-check",
+      "command": [
+        "lake",
+        "check",
+        "--from-export",
+        "Main.ndjson"
+      ],
+      "time_l_exit": 1,
+      "time_l_wall_seconds": 0.2,
+      "time_l_clockrate_denied": true,
+      "executable_sha256": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5"
+    },
+    {
+      "status": "passed",
+      "exit_code": 0,
+      "wall_seconds": 3975.335295,
+      "peak_rss_bytes": 10243489792,
+      "group_rss_sample_peak_bytes": 10236854272,
+      "cause": null,
+      "name": "leanchecker",
+      "command": [
+        "leanchecker",
+        "--silent",
+        "--from-export",
+        "Main.ndjson"
+      ],
+      "time_l_exit": 1,
+      "time_l_wall_seconds": 3975.42,
+      "time_l_clockrate_denied": true,
+      "executable_sha256": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c"
+    },
+    {
+      "name": "nanoda",
+      "command": [
+        "nanoda_bin",
+        "nanoda.json"
+      ],
+      "status": "incomplete",
+      "exit_code": null,
+      "cause": "The owner ended this timed run before a checker verdict. The control-session interrupt reaped the child without a wait4 receipt.",
+      "wall_seconds": 3036.439442,
+      "peak_rss_bytes": null,
+      "group_rss_sample_peak_bytes": null,
+      "observed_peak_rss_bytes": 7216758784,
+      "sampling_interval_seconds": 0.05,
+      "rss_samples": 15304,
+      "native_started_at": "2026-12-02T10:36:09.838988Z",
+      "rss_observation_started_at": "2026-12-02T11:13:13.553328Z",
+      "rss_observation_ended_at": "2026-12-02T11:26:46.278430Z",
+      "stopped_by": "owner-time-window",
+      "earlier_sparse_rss_observation": {
+        "observed_at": "2026-12-02T10:40:26Z",
+        "rounded_decimal_gigabytes": 8.87,
+        "decimal_places": 2,
+        "source": "Darwin proc_pidinfo, taskinfo resident size, recorded separately before the consecutive-sampling window"
+      },
+      "executable_sha256": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+      "prior_sparse_rss_observations": [
+        {
+          "observed_at": "2026-12-02T10:40:26Z",
+          "rounded_decimal_gigabytes": 8.87,
+          "decimal_places": 2,
+          "source": "Darwin proc_pidinfo, taskinfo resident size, recorded separately before the consecutive-sampling window"
+        },
+        {
+          "observed_at": "2026-12-02T11:00:07Z",
+          "rounded_decimal_gigabytes": 7.86,
+          "decimal_places": 2,
+          "source": "Separate task RSS sample reported by sample_k1.py before the consecutive-sampling window"
+        }
+      ]
+    },
+    {
+      "name": "lean4lean",
+      "command": [
+        "lean4lean",
+        "--import",
+        "Main.ndjson"
+      ],
+      "status": "not-run",
+      "cause": "월간 M2(Linux)에서 측정 예정",
+      "exit_code": null,
+      "wall_seconds": null,
+      "peak_rss_bytes": null
+    },
+    {
+      "name": "con-leche",
+      "command": [
+        "con-leche",
+        "Main.ndjson"
+      ],
+      "status": "not-run",
+      "cause": "월간 M2(Linux)에서 측정 예정",
+      "exit_code": null,
+      "wall_seconds": null,
+      "peak_rss_bytes": null
+    },
+    {
+      "name": "con-ron",
+      "command": [
+        "con-ron",
+        "Main.ndjson"
+      ],
+      "status": "not-run",
+      "cause": "월간 M2(Linux)에서 측정 예정",
+      "exit_code": null,
+      "wall_seconds": null,
+      "peak_rss_bytes": null
+    },
+    {
+      "name": "lake-check-paranoid",
+      "command": [
+        "lake",
+        "check",
+        "--paranoid",
+        "--from-export",
+        "Main.ndjson"
+      ],
+      "status": "not-run",
+      "cause": "Individual external checks deferred to monthly M2 on Linux.",
+      "exit_code": null,
+      "wall_seconds": null,
+      "peak_rss_bytes": null
+    }
+  ],
+  "status": "partial",
+  "stop_policy": {
+    "last_native_checker": "nanoda",
+    "owner_additional_wall_minutes": 20,
+    "latest_allowed_at": "2026-12-02T11:27:00+00:00",
+    "later_native_checks": "monthly Linux M2",
+    "nanoda_config_sha256": "09082b46eaca71f2e11266c499ff4a4846c3f0324bad34d0fe87ba1cde0bcfb8",
+    "scope_update": "Scope narrowed while nanoda was running."
+  }
+}

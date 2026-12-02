@@ -128,9 +128,14 @@ def render_types(week, scope, declarations):
     lines = [f"# {week} · Lean declaration types", "",
              "Lean printed these statements from the pinned solution environment. "
              "The weekly machine record also contains the fully explicit types and their SHA-256 digests.", ""]
-    for name in scope["packet_statements"]:
-        ty = by_name[name]["display_type"]
-        lines += [f"## `{name}`", "", "```lean", f"{name} : {ty}", "```", ""]
+    primary = scope["packet_statements"]
+    other = [r["name"] for r in declarations if r["name"] not in primary]
+    for title, names in (("Packet statements", primary), ("Other inspected declarations", other)):
+        if names:
+            lines += ["## " + title, ""]
+        for name in names:
+            ty = by_name[name]["display_type"]
+            lines += [f"### `{name}`", "", "```lean", f"{name} : {ty}", "```", ""]
     return "\n".join(lines)
 
 
@@ -191,6 +196,10 @@ def machine_host():
             model = m[1] if m else ""
         host = {"model": model or sysconfig.get_platform(), "architecture": platform.machine(),
                 "memory_bytes": os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")}
+    # Keep the public family and hardware revision while separating them from hostname-like tokens.
+    apple = re.fullmatch(r"MacBook(Pro|Air)([0-9]+,[0-9]+)", host["model"])
+    if apple:
+        host["model"] = f"Apple notebook model {apple[2]} ({apple[1]})"
     require(host["model"] not in ("", "unavailable") and host["memory_bytes"],
             "Hardware model or physical memory could not be measured")
     return host

@@ -6,13 +6,15 @@ Gunhee Cho plans to read one packet personally each week from 30 November 2026. 
 
 | Week (US Central) | Status | Packet unit → map topics | Packet | Print | Owner’s form | Machine | Weekly log | Weekly report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-W49 · 11-30–12-06 | draft | [G-001](../targets/G/MAP.md#g-001) | [What exactly do the five theorems say?](2026-W49/PACKET.md) | [EN PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.md) | — |
-| 2026-W50 · 12-07–12-13 | draft | G-013 → [G-002](../targets/G/MAP.md#g-002) | [From a one-sided prime bound to nonvanishing](2026-W50/PACKET.md) | [EN PDF](2026-W50/packet.pdf) · [KO PDF](2026-W50/packet.ko.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
+| 2026-W49 · 11-30–12-06 | released | [G-001](../targets/G/MAP.md#g-001) | [What exactly do the five theorems say?](2026-W49/PACKET.md) | [EN PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.md) | — |
+| 2026-W50 · 12-07–12-13 | released | G-013 → [G-002](../targets/G/MAP.md#g-002) | [From a one-sided prime bound to nonvanishing](2026-W50/PACKET.md) | [EN PDF](2026-W50/packet.pdf) · [KO PDF](2026-W50/packet.ko.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
 | 2026-W51 · 12-14–12-20 | draft | G-014 → [G-003](../targets/G/MAP.md#g-003), [G-004](../targets/G/MAP.md#g-004) | [The transform of the prime error and a pointwise cutoff estimate](2026-W51/PACKET.md) | [EN PDF](2026-W51/packet.pdf) · [KO PDF](2026-W51/packet.ko.pdf) | [2026-W51](2026-W51/VERDICTS.md) | [M0/M1/M2](2026-W51/MACHINE.md) | — | — |
 | 2026-W52 · 12-21–12-27 | draft | G-015 → [G-005](../targets/G/MAP.md#g-005), [G-008](../targets/G/MAP.md#g-008), [G-001](../targets/G/MAP.md#g-001) | [Real cutoffs, character induction and reflection](2026-W52/PACKET.md) | [EN PDF](2026-W52/packet.pdf) · [KO PDF](2026-W52/packet.ko.pdf) | [2026-W52](2026-W52/VERDICTS.md) | [M0/M1/M2](2026-W52/MACHINE.md) | — | — |
 | 2026-W53 · 12-28–01-03 | draft | G-016 → [G-006](../targets/G/MAP.md#g-006), [G-009](../targets/G/MAP.md#g-009), [G-010](../targets/G/MAP.md#g-010), [G-012](../targets/G/MAP.md#g-012) | [The main inequality for an admissible datum](2026-W53/PACKET.md) | [EN PDF](2026-W53/packet.pdf) · [KO PDF](2026-W53/packet.ko.pdf) | [2026-W53](2026-W53/VERDICTS.md) | [M0/M1/M2](2026-W53/MACHINE.md) | — | — |
 
 <!-- weekly:index:end -->
+
+The W49 PDF preserves its original draft cover. Use the status column and dated machine receipt above for its release state. The [statement comparison](../targets/G/checks/M1_PACKET_COMPARISON.md) connects the W49 and W50 packet steps with the exact types printed by Lean. *provenance: ai*
 
 ## Reading the earlier W50 edition
 

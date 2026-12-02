@@ -1,52 +1,95 @@
 {
   "week": "2026-W49",
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "target_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
   "k1": {
-    "status": "not-run",
-    "measured_at": null,
+    "status": "partial",
+    "measured_at": "2026-12-02T11:27:03.051717Z",
+    "method": "bounded-native",
+    "evidence": "targets/G/checks/K1.json",
+    "sha256": "3a69df74dce0f4599d518128abd5a12b96dfcf70890f9dd0a70cbe27157be984",
+    "rss_limit_bytes": 28000000000,
+    "export": {
+      "status": "completed",
+      "scope": "all-exportable-declarations",
+      "sha256": "4948bdba59839de17c2cff1375e20e1c28389ad1b1b04c62cc9ec2107462f353",
+      "size_bytes": 9136489469,
+      "wall_seconds": 1500.086875,
+      "peak_rss_bytes": 14308409344
+    },
     "checkers": [
       {
-        "checker": "leanchecker-paranoid",
-        "status": "not-run",
+        "checker": "lake-check",
+        "status": "unavailable",
+        "exit": 2,
+        "elapsed_seconds": 0.124211,
+        "peak_rss_bytes": 55656448,
+        "reason": "Lake's secure wrapper requires Linux bwrap namespaces."
+      },
+      {
+        "checker": "leanchecker",
+        "status": "passed",
+        "exit": 0,
+        "elapsed_seconds": 3975.335295,
+        "peak_rss_bytes": 10243489792,
+        "reason": null
+      },
+      {
+        "checker": "nanoda",
+        "status": "incomplete",
         "exit": null,
-        "elapsed_seconds": null,
-        "peak_rss_bytes": null
+        "elapsed_seconds": 3036.439442,
+        "peak_rss_bytes": null,
+        "reason": "The owner ended this timed run before a checker verdict. The control-session interrupt reaped the child without a wait4 receipt.",
+        "observed_peak_rss_bytes": 7216758784,
+        "rss_observation_started_at": "2026-12-02T11:13:13.553328Z",
+        "rss_observation_ended_at": "2026-12-02T11:26:46.278430Z",
+        "prior_sparse_rss_observations": [
+          {
+            "observed_at": "2026-12-02T10:40:26Z",
+            "rounded_decimal_gigabytes": 8.87,
+            "decimal_places": 2,
+            "source": "Darwin proc_pidinfo, taskinfo resident size, recorded separately before the consecutive-sampling window"
+          },
+          {
+            "observed_at": "2026-12-02T11:00:07Z",
+            "rounded_decimal_gigabytes": 7.86,
+            "decimal_places": 2,
+            "source": "Separate task RSS sample reported by sample_k1.py before the consecutive-sampling window"
+          }
+        ]
       },
       {
         "checker": "lean4lean",
         "status": "not-run",
         "exit": null,
         "elapsed_seconds": null,
-        "peak_rss_bytes": null
-      },
-      {
-        "checker": "nanoda_bin",
-        "status": "not-run",
-        "exit": null,
-        "elapsed_seconds": null,
-        "peak_rss_bytes": null
+        "peak_rss_bytes": null,
+        "reason": "월간 M2(Linux)에서 측정 예정"
       },
       {
         "checker": "con-leche",
         "status": "not-run",
         "exit": null,
         "elapsed_seconds": null,
-        "peak_rss_bytes": null
+        "peak_rss_bytes": null,
+        "reason": "월간 M2(Linux)에서 측정 예정"
       },
       {
         "checker": "con-ron",
         "status": "not-run",
         "exit": null,
         "elapsed_seconds": null,
-        "peak_rss_bytes": null
+        "peak_rss_bytes": null,
+        "reason": "월간 M2(Linux)에서 측정 예정"
       },
       {
-        "checker": "leanchecker",
+        "checker": "lake-check-paranoid",
         "status": "not-run",
         "exit": null,
         "elapsed_seconds": null,
-        "peak_rss_bytes": null
+        "peak_rss_bytes": null,
+        "reason": "Individual external checks deferred to monthly M2 on Linux."
       }
     ]
   },

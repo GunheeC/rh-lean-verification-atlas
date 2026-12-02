@@ -136,7 +136,8 @@ def render_machine(record):
               "", "Add `--record` to record a new observation."]
     lines.extend(["", "## M1 · Declarations and kernel replay", "",
                   "[Declaration and input inventory](machine_inputs.json) · [Lean type output](M1_TYPES.md)", "",
-                  "After the owner's pinned build finishes, run the offline weekly M1 command.", "",
+                  ("The command below inspects the locally built solution using the pinned toolchain." if m1["status"] != "not-run"
+                   else "After the owner's pinned build finishes, run the offline weekly M1 command."), "",
                   fenced(f"python3.11 scripts/machine_m1.py {record['week']} --checkout G_CHECKOUT"), ""])
     if m1["status"] == "not-run":
         lines.append("Not run · " + m1["reason"] + ".")
@@ -150,7 +151,10 @@ def render_machine(record):
                 lines.extend([field.title(), "", fenced(json_text(value) if isinstance(value, dict) else str(value)), ""])
         if m1["status"] == "passed":
             lines += [f"Declarations: {len(m1['declarations'])}. Modules replayed: {len(m1['modules'])}. "
-                      "[Types printed by Lean](M1_TYPES.md).", ""]
+                      "[Types printed by Lean](M1_TYPES.md).", "",
+                      "The replay used the Lean kernel shipped with this toolchain. The dated gate on this page "
+                      "and the [current release status](meta.json) accompany the packet’s original cover. "
+                      "Personal verdicts and reading times belong to the owner. *provenance: ai*", ""]
         for run in m1.get("commands", []):
             lines.extend(["### Command", "", fenced(str(run["command"])), "",
                           f"Exit {run['exit']} · {run['elapsed_seconds']} s.", ""])

@@ -1,6 +1,6 @@
 # 2026-W50 · From a one-sided prime bound to nonvanishing
 
-Draft pending M1 before owner judging. The editorial reading budget is 3–4 hours. The Lean excerpts reproduce declaration headers from pinned G; M1 type output belongs in the [machine record](M1_TYPES.md).
+The editorial reading budget is 3–4 hours. The excerpts reproduce declaration headers from pinned G. Before entering a verdict, consult the [dated weekly machine result](MACHINE.md) and [types printed by Lean](M1_TYPES.md).
 *provenance: ai*
 
 The five public theorems use the half-plane result RH.1. Inside it RH.1.1 turns an eventual upper bound for each admissible prime twist into nonvanishing to the right of β. Follow how one prime works for all the characters and how the sign of a residue rules out a zero. [Target G map](../../targets/G/MAP.md)
@@ -11,7 +11,7 @@ Pinned G source `72fead102f663d5c7a407964a13dc0cf9d977207` · Atlas skeleton rev
 
 ## Inputs and background
 
-Take the eventual bound in the criterion as a hypothesis. The project input RH.1.2 supplies the meromorphic transform and identifies its residues as a weighted difference of zero orders. Its derivation is the subject of W51. The zero-density and Landau inputs from Lib are stated at their points of use below. [Transform and residues](../../skeleton/nodes/RH.1.2.json)
+Take the eventual bound in the criterion as a hypothesis. The project input RH.1.2 supplies the meromorphic transform and identifies its residues as a weighted difference of zero orders. Its derivation is the subject of W51. The zero-density and Landau inputs from Lib are stated at their points of use below. [Transform and residues](../../skeleton/nodes/RH.1.2.json) The [input inventory](machine_inputs.json) lists direct project dependencies by name, and identifies routine toolchain modules. The [M1 receipt](machine.json) distinguishes type dependencies from proof dependencies for each declaration.
 *provenance: ai*
 
 <!-- step G-013-S1 -->

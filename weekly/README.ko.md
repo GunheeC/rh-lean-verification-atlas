@@ -6,13 +6,15 @@ Gunhee Cho는 2026년 11월 30일부터 매주 한 패킷씩 직접 읽고 수�
 
 | 주간 (미국 중부) | 상태 | 패킷 단위 → 지도 항목 | 패킷 | 인쇄본 | 소유자 기록지 | 기계 검사 | 주간 기록 | 주간 보고 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-W49 · 11-30–12-06 | draft | [G-001](../targets/G/MAP.md#g-001) | [다섯 정리는 정확히 무엇을 말하는가?](2026-W49/PACKET.ko.md) | [영어 PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.ko.md) | — |
-| 2026-W50 · 12-07–12-13 | draft | G-013 → [G-002](../targets/G/MAP.md#g-002) | [한쪽 소수합 경계에서 비소멸까지](2026-W50/PACKET.ko.md) | [영어 PDF](2026-W50/packet.pdf) · [한국어 PDF](2026-W50/packet.ko.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
+| 2026-W49 · 11-30–12-06 | released | [G-001](../targets/G/MAP.md#g-001) | [다섯 정리는 정확히 무엇을 말하는가?](2026-W49/PACKET.ko.md) | [영어 PDF](2026-W49/packet.pdf) | [2026-W49](2026-W49/VERDICTS.md) | [M0/M1/M2](2026-W49/MACHINE.md) | [2026-W49](2026-W49/LOG.ko.md) | — |
+| 2026-W50 · 12-07–12-13 | released | G-013 → [G-002](../targets/G/MAP.md#g-002) | [한쪽 소수합 경계에서 비소멸까지](2026-W50/PACKET.ko.md) | [영어 PDF](2026-W50/packet.pdf) · [한국어 PDF](2026-W50/packet.ko.pdf) | [2026-W50](2026-W50/VERDICTS.md) | [M0/M1/M2](2026-W50/MACHINE.md) | — | — |
 | 2026-W51 · 12-14–12-20 | draft | G-014 → [G-003](../targets/G/MAP.md#g-003), [G-004](../targets/G/MAP.md#g-004) | [소수 오차의 변환과 절단점의 점별 추정](2026-W51/PACKET.ko.md) | [영어 PDF](2026-W51/packet.pdf) · [한국어 PDF](2026-W51/packet.ko.pdf) | [2026-W51](2026-W51/VERDICTS.md) | [M0/M1/M2](2026-W51/MACHINE.md) | — | — |
 | 2026-W52 · 12-21–12-27 | draft | G-015 → [G-005](../targets/G/MAP.md#g-005), [G-008](../targets/G/MAP.md#g-008), [G-001](../targets/G/MAP.md#g-001) | [실수 절단점·문자의 유도·반사](2026-W52/PACKET.ko.md) | [영어 PDF](2026-W52/packet.pdf) · [한국어 PDF](2026-W52/packet.ko.pdf) | [2026-W52](2026-W52/VERDICTS.md) | [M0/M1/M2](2026-W52/MACHINE.md) | — | — |
 | 2026-W53 · 12-28–01-03 | draft | G-016 → [G-006](../targets/G/MAP.md#g-006), [G-009](../targets/G/MAP.md#g-009), [G-010](../targets/G/MAP.md#g-010), [G-012](../targets/G/MAP.md#g-012) | [허용 자료에 대한 주부등식](2026-W53/PACKET.ko.md) | [영어 PDF](2026-W53/packet.pdf) · [한국어 PDF](2026-W53/packet.ko.pdf) | [2026-W53](2026-W53/VERDICTS.md) | [M0/M1/M2](2026-W53/MACHINE.md) | — | — |
 
 <!-- weekly:index:end -->
+
+W49 PDF의 표지에는 초안을 배포했을 때의 문구가 남아 있다. 현재 판정 가능 여부는 위 표의 상태와 날짜가 적힌 기계 검사 기록에서 확인한다. [진술 대조표](../targets/G/checks/M1_PACKET_COMPARISON.md)에서 W49·W50 패킷 단계와 Lean이 출력한 타입의 대응을 볼 수 있다. *provenance: ai*
 
 ## 이전 W50 판본 읽기
 

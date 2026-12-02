@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K1 · Main export replay on Darwin · RH verification atlas</title><link rel="stylesheet" href="../../../atlas.css"></head><body><header><div class="bar"><a class="brand" href="../../../index.html">RH verification atlas</a><nav aria-label="Atlas navigation"><a href="../../../index.html">Home</a> <a href="../../../STATUS.html">Status</a> <a href="../../../MAP.html">Map</a> <a href="../../../dashboard/index.html">Tracks</a> <a href="../../../lookup/search.html">Search declarations</a></nav></div></header><main><h1 id="k1--main-export-replay-on-darwin">K1 · Main export replay on Darwin</h1>
+<p>Observation 2026-12-02 · provenance: ai</p>
+<p>The target is the readable G tree at <code>72fead102f663d5c7a407964a13dc0cf9d977207</code> with Mathlib <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code> and <code>leanprover/lean4:v4.35.0</code>. Its owner-built Main module supplies the native exporter. The host is Apple notebook model 18,2 (Pro), arm64, Darwin 27.2.0, with 34,359,738,368 bytes of RAM. [provenance: ai]</p>
+<h2 id="common-input">Common input</h2>
+<p>The pinned <code>leanexport Main</code> command wrote the exportable non-internal constants in the Main environment together with their dependencies. The completed NDJSON has <strong>9,136,489,469 bytes</strong>, SHA-256 <code>4948bdba59839de17c2cff1375e20e1c28389ad1b1b04c62cc9ec2107462f353</code>. Export preparation took 1500.087 wall seconds and peaked at 14,308,409,344 bytes RSS. The private run retained this input outside Git history. Each direct kernel received the same bytes. [provenance: ai]</p>
+<h2 id="measurements">Measurements</h2>
+<p>The native checker commands follow the pinned Lake arguments and run one at a time. The stop threshold is 28,000,000,000 bytes per process group. A resource-limit result records the project’s “exceeded 32 GB machine” label. The exit column gives the checker’s own process exit or negative signal number. An interrupted replay leaves acceptance undetermined. [provenance: ai]</p>
+<div class="scroll"><table>
+<thead><tr><th>Command</th><th>Result</th><th>Wall (s)</th><th>Lifetime peak RSS (bytes)</th><th>Observed peak RSS¹ (bytes)</th><th>Process exit</th></tr></thead>
+<tbody><tr><td><code>lake check --from-export Main.ndjson</code></td><td>unavailable</td><td>0.124</td><td>55,656,448</td><td>—</td><td>2</td></tr>
+<tr><td><code>leanchecker --silent --from-export Main.ndjson</code></td><td>passed</td><td>3975.335</td><td>10,243,489,792</td><td>—</td><td>0</td></tr>
+<tr><td><code>nanoda_bin nanoda.json</code></td><td>incomplete</td><td>3036.439</td><td>—</td><td>7,216,758,784</td><td>—</td></tr>
+<tr><td><code>lean4lean --import Main.ndjson</code></td><td>not-run</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><code>con-leche Main.ndjson</code></td><td>not-run</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><code>con-ron Main.ndjson</code></td><td>not-run</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><code>lake check --paranoid --from-export Main.ndjson</code></td><td>not-run</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>¹ The observed peak is the largest recorded RSS sample when lifetime process accounting is unavailable. It gives a lower bound on the lifetime peak. [provenance: ai]</p>
+<p>Nanoda used Lake’s four-thread configuration, the three standard permitted axioms, natural-number and string extensions, and the common Main file. Lake sets <code>unpermitted_axiom_hard_error</code> to false. [provenance: ai]</p>
+<p>The owner scheduled lean4lean, con-leche and con-ron for the monthly M2 run on Linux. Their blank measurements are deliberate. [provenance: ai]</p>
+<p>Nanoda’s elapsed time covers its run up to interruption. Its proof-checking outcome is undetermined. [provenance: ai]</p>
+<p>The recorded RSS observation window is 2026-12-02T11:13:13.553328Z through 2026-12-02T11:26:46.278430Z. The original supervisor did not return the child&#x27;s lifetime peak or exit status. [provenance: ai]</p>
+<p>An earlier spot observation at 2026-12-02T10:40:26Z recorded 8.87 GB (decimal, rounded). [provenance: ai]</p>
+<p><strong>lake-check</strong> — Lake&#x27;s secure wrapper requires Linux bwrap namespaces. [provenance: ai]</p>
+<p><strong>nanoda</strong> — The owner ended this timed run before a checker verdict. The control-session interrupt reaped the child without a wait4 receipt. [provenance: ai]</p>
+<p><strong>lean4lean</strong> — Scheduled for measurement during monthly M2 on Linux. [provenance: ai]</p>
+<p><strong>con-leche</strong> — Scheduled for measurement during monthly M2 on Linux. [provenance: ai]</p>
+<p><strong>con-ron</strong> — Scheduled for measurement during monthly M2 on Linux. [provenance: ai]</p>
+<p><strong>lake-check-paranoid</strong> — Individual external checks deferred to monthly M2 on Linux. [provenance: ai]</p>
+<p>Each standalone replay tests the saved bytes. Lake’s secure wrapper requires Linux namespaces and bubblewrap. Its isolation and its scan of axiom uses cover additional properties. Monthly M2 and the five public theorems’ axiom inventories have separate receipts. [provenance: ai]</p>
+<p>Every attempted command ran under <code>/usr/bin/time -l</code>. This host denied access to <code>kern.clockrate</code> while BSD time formatted its extended statistics. The table uses the child’s monotonic wall time and the Darwin kernel’s wait4 maximum resident set size in bytes when available. The receipt preserves BSD time’s outer wall measurement and exit code for runs where it completed. [provenance: ai]</p>
+<p>The watchdog sampled each process group every 0.05 seconds using Darwin libproc. It sent SIGKILL when total sampled resident memory exceeded the budget. The receipt gives the highest group sample separately. The tabulated process wall time includes up to one polling interval of latency. Each checker timing excludes input preparation and hashing. [provenance: ai]</p>
+<p>The round-14b export used the existing Main olean. Its preparation temporarily paused to give the weekly M1 checks more memory. Individual checker measurements started after M1 finished. [provenance: ai]</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Point the runner at the pinned checkout, the installed toolchain bin directory, and a fresh private directory with space for the export. W49 and W50 bind this dated receipt by SHA-256. Preserve the receipt and supply a new output path for later measurements. [provenance: ai]</p>
+<pre><code>python3 scripts/k1_macos.py --checkout /path/to/grh-lean --bin /path/to/pinned-toolchain/bin \
+  --work /path/to/private/run --output /path/to/private/K1.json --through-nanoda --nanoda-time-limit 3036
+python3 scripts/k1_report.py --check</code></pre>
+<p><a href="K1.json">Machine-readable receipt</a> · <a href="../../../scripts/k1_macos.py">macOS runner</a> · <a href="KERNEL_ARENA.html">Kernel Arena proposal</a></p>
+<p>The replay command uses the observed whole-run duration rounded to a second. On the original run, the owner set the additional 20-minute limit after Nanoda had already started. [provenance: ai]</p></main><footer><a href="../../../help.html">Using the local edition</a></footer></body></html>

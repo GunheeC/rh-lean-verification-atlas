@@ -6,7 +6,7 @@
 
 ## 이번 주 · 2026-W49
 
-[이번 주 패킷 · draft](../../weekly/2026-W49/PACKET.ko.md) · [주별 패킷과 PDF](../../weekly/README.ko.md) · [세 트랙](../plan/THREE_TRACKS.ko.md) · [블루프린트](../../site/blueprint/index.ko.html) · [10년 검증 가능성](../feasibility/FEASIBILITY.ko.md) · [관문별 결과](../../progress/GATES.md) · [주간 기록](../../weekly/2026-W49/LOG.ko.md)
+[이번 주 패킷 · released](../../weekly/2026-W49/PACKET.ko.md) · [주별 패킷과 PDF](../../weekly/README.ko.md) · [세 트랙](../plan/THREE_TRACKS.ko.md) · [블루프린트](../../site/blueprint/index.ko.html) · [10년 검증 가능성](../feasibility/FEASIBILITY.ko.md) · [관문별 결과](../../progress/GATES.md) · [주간 기록](../../weekly/2026-W49/LOG.ko.md)
 
 [논문 II 초안](../../papers/II/paper_II.pdf) · [한국어 요약](../../papers/II/summary.ko.md) · [커널 수락의 의미](../kernel/KERNEL_FOR_HUMANS.ko.md) · [압축판의 다른 논증](../../skeleton/evidence/compact_routes.md) · [Reduction 줄별 범위](../../skeleton/evidence/reduction_coverage.md) · [루빈스타인 해설과의 차이](../../skeleton/evidence/rubinstein_divergences.md) · [Lib 문헌 대조표](../../progress/lib_matching.md)
 
@@ -18,15 +18,16 @@
 | 최근 4주 판정자 / 전공자 | 0 / 0 |
 | Lib 대조 / 추정 | 0 / 300 |
 | 예상 완료 연도 | 자료 부족 |
+| KH1 제안 단위 (전체 / 정리 10–20개 / 정리 1–9개 / 보조 선언만) | 428 / 428 / 0 / 0 |
 | 전체에 포함된 압축판 비교 노드 | 25 |
 | O | 40e56bab · 175,187파일 · 물리 17,374,215줄 |
 | G | 72fead10 · 803파일 · 물리 477,124줄 · 코드 299,902줄 |
 | G-compact | 72fead10 · 794파일 · 물리 112,827줄 · 코드 76,149줄 |
-| 2026-W49 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W50 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W51 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W52 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
-| 2026-W53 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 not-run · K2 evidence-prepared |
+| 2026-W49 기계 검사 | M0 passed · M1 passed · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W50 기계 검사 | M0 passed · M1 passed · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W51 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W52 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 partial · K2 evidence-prepared |
+| 2026-W53 기계 검사 | M0 passed · M1 not-run · M2 not-run · K1 partial · K2 evidence-prepared |
 
 <!-- weekly:indicators:end -->
 

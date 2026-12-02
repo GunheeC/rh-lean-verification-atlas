@@ -1,6 +1,6 @@
 # Ten-year feasibility gates
 
-Evidence through 2026-12-01 (2026-W49).
+Evidence through 2026-12-02 (2026-W49).
 
 The programme is measuring feasibility. A ten-year claim requires G2 to pass.
 [Method and assumptions](../docs/feasibility/FEASIBILITY.md) · [Weekly measurements](indicators.json).
@@ -26,7 +26,9 @@ Each December uses the latest available December snapshot. An insufficient-data 
 
 A submitted weekly form contributes each timed step once. The latest form for the same judge, packet and unchanged step replaces its earlier time. A correction retains the first logged date. A new step edition or separately recorded reading can add hours. A step-to-node correspondence alone earns no mathematical judgement. Anchor decisions and AI work earn no judged nodes. The median requires ten distinct timed nodes. The first timed, accepted reading per node supplies its sample. The 1.33 multiplier prices repeated independent readings separately.
 
-The latest four ISO weeks identify active judges. Regular status and specialties come from dated owner records. The forecast uses the central estimates of 500 New nodes and 300 Lib units, the measured Lib median, the mean logged hours over eight ISO weeks including zero weeks, and 46 working weeks per year. G2 adds 30% to the remaining hours. The initial 0 hours are a sum over empty evidence.
+On 2026-12-02 the KH1 partition of the five public proofs supplied 428 proposed New units, including 0 short units and 0 helper-only units. The 2026-12-01 planning assumption was 500. [KH1 proposed grouping](../skeleton/proposed_grouping.json) · provenance: ai
+
+The latest four ISO weeks identify active judges. Regular status and specialties come from dated owner records. The forecast retains the estimate of 300 Lib units, the measured Lib median, the mean logged hours over eight ISO weeks including zero weeks, and 46 working weeks per year. G2 adds 30% to the remaining hours. The initial 0 hours are a sum over empty evidence.
 
 G1 counts the presence of the seven named nodes, readable G anchors and the RH.0 → RH.1 → RH.2 → A/B/C and C → T links. A statement-only node has no proof draft. G2 requires a complete, owner-scoped map of every pinned Reduction source file to judged nodes. AI outlines alone cannot satisfy that criterion.
 
