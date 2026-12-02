@@ -4,7 +4,7 @@
   "title_ko": "단사성과 체적의 비소멸",
   "statement_md": "In the finite-dimensional complex inner-product source of the twisted lattice, injectivity of the lift at ξ implies the volume at ξ is nonzero. This supplies the nonvanishing needed when dividing volumes.",
   "statement_md_ko": "비틀림 ξ에서 올림의 단사성이 그 체적의 비소멸을 준다.",
-  "proof_md": "The kernel of an injective lift is zero. By the imported LinearMap.normDet_eq_zero_iff_ker_ne_bot its norm determinant cannot vanish. Squaring preserves nonvanishing. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:363)",
+  "proof_md": "In the project lemma, injectivity gives zero kernel by Mathlib’s LinearMap.ker_eq_bot. Mathlib’s LinearMap.normDet_eq_zero_iff_ker_ne_bot then gives a nonzero norm determinant. Its square, viewed in ℂ, is the volume and remains nonzero. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353, 363–364. LinearMap.ker_eq_bot, Mathlib/Algebra/Module/Submodule/Ker.lean:198. LinearMap.normDet_eq_zero_iff_ker_ne_bot, Mathlib/Analysis/InnerProductSpace/NormDet.lean:111–112.)",
   "children": [],
   "alt_proofs": [
     "RH.3.24"
@@ -62,7 +62,7 @@
     "algebra/linear algebra",
     "lattices/geometry of numbers"
   ],
-  "proof_md_ko": "단사 올림의 핵은 영공간이다. 가져온 LinearMap.normDet_eq_zero_iff_ker_ne_bot에 의해 노름 행렬식은 0이 아니며 그 제곱 역시 0이 아니다. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:363)",
+  "proof_md_ko": "프로젝트 보조정리에서는 Mathlib의 LinearMap.ker_eq_bot로 단사인 올림의 핵이 영공간임을 얻는다. 이어 Mathlib의 LinearMap.normDet_eq_zero_iff_ker_ne_bot에 따라 노름 행렬식은 0이 아니다. 그 제곱을 복소수로 본 값이 체적이므로 체적도 0이 아니다. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353, 363–364. LinearMap.ker_eq_bot, Mathlib/Algebra/Module/Submodule/Ker.lean:198. LinearMap.normDet_eq_zero_iff_ker_ne_bot, Mathlib/Analysis/InnerProductSpace/NormDet.lean:111–112.)",
   "reading_ranges": [
     {
       "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
@@ -71,12 +71,17 @@
     }
   ],
   "leaf": {
-    "kind": "mathlib",
-    "reference": "LinearMap.normDet_eq_zero_iff_ker_ne_bot",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L111-L113"
+    "kind": "project-proof",
+    "reference": "New.TwistedLattice.volume_ne_zero (grh/src/New/Reduction/Lattices/TwistedLattice.lean:363–364). Mathlib inputs: LinearMap.normDet_eq_zero_iff_ker_ne_bot and LinearMap.ker_eq_bot.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L363"
   },
   "lib_inputs": [
-    "LinearMap.normDet_eq_zero_iff_ker_ne_bot (Mathlib/Analysis/InnerProductSpace/NormDet.lean:111)"
+    "LinearMap.normDet_eq_zero_iff_ker_ne_bot",
+    "LinearMap.ker_eq_bot"
   ],
-  "compact_route_relation": "variant"
+  "compact_route_relation": "variant",
+  "mathlib_input_sources": {
+    "LinearMap.normDet_eq_zero_iff_ker_ne_bot": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L111-L112",
+    "LinearMap.ker_eq_bot": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Submodule/Ker.lean#L198"
+  }
 }

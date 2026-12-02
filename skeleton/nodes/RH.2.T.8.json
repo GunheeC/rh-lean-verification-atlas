@@ -4,7 +4,7 @@
   "title_ko": "양의 작용소 행렬식으로 나타낸 체적",
   "statement_md": "For a twisted lattice with finite-dimensional complex inner-product source and a twist ξ with finite-dimensional lift space, its volume at ξ equals det(u* u), where u is the ξ-lift and u* is its adjoint.",
   "statement_md_ko": "해당 유한차원 가정에서 비틀린 체적은 올림 u가 정하는 u* u의 행렬식과 같다.",
-  "proof_md": "The volume definition squares the norm determinant of the lift. For finite-dimensional source and target, the imported identity LinearMap.normDet_sq identifies that square with the determinant of the adjoint composite. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:359)",
+  "proof_md": "The project defines the volume at ξ as the square of the lift’s norm determinant, viewed in ℂ. For finite-dimensional source and target, Mathlib’s LinearMap.normDet_sq identifies this square with the determinant of the adjoint composite. The project lemma applies this identity to the lift. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353–361. LinearMap.normDet_sq, Mathlib/Analysis/InnerProductSpace/NormDet.lean:294–295.)",
   "children": [],
   "alt_proofs": [
     "RH.3.23"
@@ -71,7 +71,7 @@
     "algebra/linear algebra",
     "lattices/geometry of numbers"
   ],
-  "proof_md_ko": "체적의 정의는 올림의 노름 행렬식을 제곱한다. 정의역과 공역이 유한 차원이므로 가져온 항등식 LinearMap.normDet_sq에 의해 이는 수반사상과 원래 사상을 합성한 행렬식이다. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:359)",
+  "proof_md_ko": "프로젝트는 ξ에서의 체적을 올림의 노름 행렬식을 제곱해 복소수로 본 값으로 정의한다. 정의역과 공역이 유한차원이면 Mathlib의 LinearMap.normDet_sq에 따라 이 값은 수반사상과 올림을 합성한 사상의 행렬식이다. 프로젝트 보조정리는 이 항등식을 올림에 적용한다. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353–361. LinearMap.normDet_sq, Mathlib/Analysis/InnerProductSpace/NormDet.lean:294–295.)",
   "reading_ranges": [
     {
       "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
@@ -80,12 +80,15 @@
     }
   ],
   "leaf": {
-    "kind": "mathlib",
-    "reference": "LinearMap.normDet_sq",
-    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L294-L295"
+    "kind": "project-proof",
+    "reference": "New.TwistedLattice.volume_eq_det_adjoint_comp (grh/src/New/Reduction/Lattices/TwistedLattice.lean:359–361). Mathlib input: LinearMap.normDet_sq (Mathlib/Analysis/InnerProductSpace/NormDet.lean:294–295).",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L359-L360"
   },
   "lib_inputs": [
-    "LinearMap.normDet_sq (Mathlib/Analysis/InnerProductSpace/NormDet.lean:294)"
+    "LinearMap.normDet_sq"
   ],
-  "compact_route_relation": "variant"
+  "compact_route_relation": "variant",
+  "mathlib_input_sources": {
+    "LinearMap.normDet_sq": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L294-L295"
+  }
 }

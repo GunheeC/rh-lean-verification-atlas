@@ -5,8 +5,8 @@
   "title_ko": "정수 크기와 소수 거듭제곱 랭크",
   "statement_md": "Write X=log x, X₁=log x₁ and L=log b. The positive integral scales satisfy 10¹²c ≤ log L, 100 log L ≤ X, 10⁶X ≤ X₁, 10⁶X₁ ≤ L and 6 log X₁ ≤ log L. The lift count m lies in [√x,2√x] and the target rank r in [x⁵,3x⁵].",
   "statement_md_ko": "X=log x, X₁=log x₁, L=log b라 쓰자. 양의 정수 크기들은 10¹²c ≤ log L, 100 log L ≤ X, 10⁶X ≤ X₁, 10⁶X₁ ≤ L, 6 log X₁ ≤ log L을 만족한다. 올림 횟수 m은 [√x,2√x], 목표 랭크 r은 [x⁵,3x⁵]에 있다.",
-  "proof_md": "Here c adds the vacuum bound, 2d+6, q₀, the absolute Chowla–Selberg constant and the sum over primitive q₀-th roots w of |log ‖Φ′_{q₀}(w)‖|. The record gives exp X=x, exp X₁=x₁, exp L=b and integers e,u≥0 with m=2^(e+1), s=22(e+1), r=3^(u+1). Thus 2^s=m²²; it also requires s≤32X and q₁x₁ ∣ b. To check admissibility one verifies these conditions for the proposed values.",
-  "proof_md_ko": "여기서 c는 진공 상계, 2d+6, q₀, Chowla–Selberg 상수의 절댓값, 그리고 원시 q₀차 단위근 w에 대한 |log ‖Φ′_{q₀}(w)‖|의 합을 더한 값이다. 기록에는 exp X=x, exp X₁=x₁, exp L=b와 함께 m=2^(e+1), s=22(e+1), r=3^(u+1)을 주는 음이 아닌 정수 e,u가 들어간다. 따라서 2^s=m²²이다. s≤32X와 q₁x₁ ∣ b도 요구한다. 제시된 수들이 허용되는지 판단하려면 이 조건들을 확인한다.",
+  "proof_md": "Here c adds the vacuum bound, 2d+6, q₀, the absolute Chowla–Selberg constant and the sum over primitive q₀-th roots w of |log ‖Φ′_{q₀}(w)‖|. The record gives exp X=x, exp X₁=x₁, exp L=b and integers e,u≥0 with m=2^(e+1), s=22(e+1), r=3^(u+1). Thus 2^s=m²²; it also requires s≤32X and q₁x₁ ∣ b. A constructor of New.Data must supply proofs of these field conditions.",
+  "proof_md_ko": "여기서 c는 진공 상계, 2d+6, q₀, Chowla–Selberg 상수의 절댓값, 그리고 원시 q₀차 단위근 w에 대한 |log ‖Φ′_{q₀}(w)‖|의 합을 더한 값이다. 기록에는 exp X=x, exp X₁=x₁, exp L=b와 함께 m=2^(e+1), s=22(e+1), r=3^(u+1)을 주는 음이 아닌 정수 e,u가 들어간다. 따라서 2^s=m²²이다. s≤32X와 q₁x₁ ∣ b도 요구한다. New.Data를 구성할 때 이 필드 조건들의 증명을 함께 제공한다.",
   "children": [],
   "alt_proofs": [],
   "anchors": {

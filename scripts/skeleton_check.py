@@ -146,10 +146,13 @@ def verify_verdict(root, node, field, verdict):
 
 
 def check_nodes(root, nodes):
+    for node_id, node in nodes.items():
+        for relation in ("children", "alt_proofs"):
+            for child in node[relation]:
+                require(child in nodes, f"{node_id}.{relation}: dangling reference to {child}")
     reached = set()
     active = set()
     def visit(node_id):
-        require(node_id in nodes, f"Unknown node {node_id}")
         require(node_id not in active, f"Skeleton cycle at {node_id}")
         if node_id in reached:
             return
@@ -404,11 +407,14 @@ def leaf_evidence(root, nodes, g=None, mathlib=None, refresh=False):
             mathlib = package
     saved = read_json(register) if register.exists() else {}
     files = {}
+    sources = []
     for node in nodes.values():
-        leaf = node.get("leaf")
-        if not leaf:
-            continue
-        kind, url = leaf["kind"], leaf["url"]
+        if node.get("leaf"):
+            sources.append((node, node["leaf"]["kind"], node["leaf"]["url"]))
+        for name, url in node.get("mathlib_input_sources", {}).items():
+            require(name in node.get("lib_inputs", []), f"{node['id']}: undeclared Mathlib input {name}")
+            sources.append((node, "mathlib", url))
+    for node, kind, url in sources:
         if kind == "elementary" and url is None:
             continue
         repo, revision, directory = target["repository"], target["commit"], g

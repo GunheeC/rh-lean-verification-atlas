@@ -385,6 +385,10 @@
       "type": "boolean",
       "description": "Source inspection flag for explicit computation; no kernel cost measurement is implied."
     },
+    "mathlib_input_sources": {
+      "type": "object",
+      "description": "Mathlib input declaration names mapped to pinned source permalinks. Keys must also occur in lib_inputs."
+    },
     "lib_inputs": {
       "type": "array",
       "items": {

@@ -11,8 +11,8 @@
 <details><summary>꼬임 (21)</summary><ul><li><a href="#RH.2.T.1">RH.2.T.1</a> · 유한 절단점이 있는 유리수 곱 공식</li><li><a href="#RH.2.T.2">RH.2.T.2</a> · 높이와 모든 복소 켤레의 비교</li><li><a href="#RH.2.T.3">RH.2.T.3</a> · 하나의 가분 조건의 여길이</li><li><a href="#RH.2.T.4">RH.2.T.4</a> · 국소 여길이에서 전역 로그 지표로</li><li><a href="#RH.2.T.5">RH.2.T.5</a> · 두 지표 예산의 결합</li><li><a href="#RH.2.T.6">RH.2.T.6</a> · 개별 켤레 노름에서 얻는 그람 상계</li><li><a href="#RH.2.T.7">RH.2.T.7</a> · 유계 열벡터로 유한족 확장</li><li><a href="#RH.2.T.8">RH.2.T.8</a> · 양의 작용소 행렬식으로 나타낸 체적</li><li><a href="#RH.2.T.9">RH.2.T.9</a> · 단사성과 체적의 비소멸</li><li><a href="#RH.2.T.10">RH.2.T.10</a> · 재척도한 그람 행렬식의 높이</li><li><a href="#RH.2.T.11">RH.2.T.11</a> · 추상 체적과 체인 행렬식의 동일시</li><li><a href="#RH.2.T.12">RH.2.T.12</a> · 행렬로 나타낸 여길이의 합성과 이동</li><li><a href="#RH.2.T.13">RH.2.T.13</a> · 스칼라 거듭제곱을 법으로 하는 자기준동형의 곱</li><li><a href="#RH.2.T.14">RH.2.T.14</a> · 스미스 인자와 생성원을 더할 때의 여길이</li><li><a href="#RH.2.T.15">RH.2.T.15</a> · 행렬식 나눗셈에서 모듈 길이로</li><li><a href="#RH.2.T.16">RH.2.T.16</a> · 국소 높이에 공통인 승수</li><li><a href="#RH.2.T.17">RH.2.T.17</a> · 상수 1의 높이 예산이 음수가 될 수 없는 이유</li><li><a href="#RH.2.T.18">RH.2.T.18</a> · 모든 허용 꼬임에 공통인 정수 행렬</li><li><a href="#RH.2.T.19">RH.2.T.19</a> · 비틀지 않은 그람 행렬식을 켤레로 보낼 때</li><li><a href="#RH.2.T.20">RH.2.T.20</a> · 두 국소 정수성 검사로 한 행렬식 억제</li><li><a href="#RH.2.T.21">RH.2.T.21</a> · 유한 합집합에 들어가는 족의 지표</li></ul></details>
 <section id="RH.0"><h2>RH.0 · 다섯 공개 정리</h2><p>진술 초안</p>
 <h3>진술</h3>
-<p><strong>조건부로 읽을 진술.</strong> 아래에는 고정한 Lean 선언이 주장하는 내용을 적었다. G가 결론을 끌어내려면 주어진 자료의 주부등식(RH.2, <code>New.star_inequality</code>, grh/src/New/Reduction/MainInequality.lean:87–88)과 그 자료의 존재(RH.1.4.2, <code>New.eventually_exists_data_scales</code>, grh/src/New/Reduction/OneSidedBound.lean:74–76)가 필요하다. 자료 구성은 명시한 입력까지 AI가 풀어 쓴 초안이다. 사람 판정과 고정한 빌드의 공리 검사는 각각 대기 중이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
-<p>리만 제타 함수의 영점 s가 1과 음의 짝수들을 제외한 점이면 Re(s) = 1/2이다. 다섯 결론 중 두 개가 이 명제를 각각 리만 가설의 이름과 양화 조건을 풀어 쓴 형태로 나타낸다.</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p><strong>조건부로 읽을 진술.</strong> G는 주어진 자료에 대한 주부등식(RH.2, <code>New.star_inequality</code>, grh/src/New/Reduction/MainInequality.lean:87–88)과 그 자료의 존재(RH.1.4.2, <code>New.eventually_exists_data_scales</code>, grh/src/New/Reduction/OneSidedBound.lean:74–76)를 결합한다. 존재 논증에는 사람이 아직 검토하지 않은 프로젝트 해석적 입력이 있다. RH.1.4.2.1은 고정된 법의 거듭제곱에 대한 지겔–발피시형 소수 구간 정리다. G는 뉴먼의 등고선 방법으로 이를 증명하며, 그 증명은 이 초안에서 풀어 쓰지 않았다. Montgomery와 Vaughan의 따름정리 11.19와의 대응은 미확인이다(<code>New.exists_prime_modEq_one_log_mem</code>, grh/src/Lib/Analytic/Primes.lean:22–25,386–391).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>ζ(s)=0이고 s≠1이며 s가 음의 짝수가 아니면 Re(s)=1/2이다. 1은 유수가 1인 단순극이다. Mathlib는 ζ를 모든 복소수에서 값이 있는 함수로 정의하며 <code>RiemannHypothesis</code>에서 극에 배정된 값을 명시적으로 제외한다(Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185–186,241–243, <code>riemannZeta_residue_one</code>). 다섯 결론 중 두 개는 이 진술을 각각 리만 가설이라는 이름과 양화 조건을 풀어 쓴 형태로 나타낸다(<code>riemannHypothesis</code>, <code>riemannZeta_eq_zero_re</code>, grh/src/Main.lean:4–8).</p><small>2 · provenance: ai · OpenAI Codex</small>
 <p>양의 정수 N, 법 N의 복소 디리클레 지표 χ, 복소수 s를 잡는다. Re(s) &gt; 1/2이고 χ가 주지표가 아니거나 s ≠ 1이면 L(s,χ) ≠ 0이다. 또 0 &lt; Re(s) &lt; 1에 있는 모든 영점은 Re(s) = 1/2를 만족한다. 마지막 결론은 이 띠에 관한 진술을 원시 지표로 제한한다.</p><small>3 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>증명 초안을 기다리고 있다.</p>
@@ -611,7 +611,7 @@
 <h3>진술</h3>
 <p>P와 0&lt;δ&lt;1/100을 고정하면 충분히 큰 각 자연수 x에 대해 순위와 두 절단점 부등식을 동시에 갖춘 자료 D가 존재한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>n을 먼저 고른 뒤 W→∞를 써서 법 M=q₀d와 지수 n+7의 모든 소수 구간이 한꺼번에 성립하는 문턱을 얻는다. 같은 x에서 허용 튜플의 존재와 임의 튜플을 담는 정리를 합친다. 탑 지수와 정수 절단점을 대입하면 b,m,r의 최소성이 보존된다. 마지막으로 z=x^(δ/12)≥2이면 z²−1≥z, x^δ+1≤2x^δ여서 필요한 약한 척도 범위가 따른다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>n을 먼저 고른 뒤 W→∞를 써서 법 M=q₀d와 지수 n+7의 모든 소수 구간이 한꺼번에 성립하는 문턱을 얻는다. 같은 x에서 허용 튜플의 존재와 임의 튜플을 담는 정리를 합친다. 탑 지수와 정수 절단점을 대입하면 b,m,r의 최소성이 보존된다. 마지막으로 z=x^(δ/12)≥2이면 z²−1≥z, x^δ+1≤2x^δ여서 필요한 약한 척도 범위가 따른다. 이 구성에서 깊은 해석적 단계인 RH.1.4.2.1은 사람이 아직 검토하지 않은 프로젝트 해석적 입력이다. G는 법 M의 거듭제곱에 필요한 지겔–발피시형 소수 구간 추정을 뉴먼의 등고선 방법으로 증명한다. 초안은 그 정리의 진술에서 멈춘다. Montgomery와 Vaughan의 따름정리 11.19와의 대응은 미확인이다(<code>New.exists_prime_modEq_one_log_mem</code>, grh/src/Lib/Analytic/Primes.lean:22–25,386–391).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
 <p>G specifies integer cutoffs and a tuple matching the supplied fields. The compact theorem uses real cutoff parameters and different scale bounds (exists_data, grh-compact/src/New/Data/DataExist.lean:49–51).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.1.4">RH.1.4</a></p>
@@ -656,7 +656,7 @@
 </section>
 <section id="RH.1.4.2.2"><h2>RH.1.4.2.2 · 필요한 밀도의 희소 무한 자리 집합</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>명시된 순위·척도 조건에서 밀도 하한과 모든 해당 소수에 대한 희소 조건을 함께 만족하는 무한 자리 집합 T가 존재한다는 원문 진술이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>RH.1.4.2의 P=(q₀,d), 자연수 m,r,s,n, 실수 y,W를 잡는다. y≥2, n&gt;0, exp(y/2)≤m, r≤3 exp(5y), 2ˢ=m²², s≤32y, W≤exp(y/2), 2ˢ≤Wⁿ, 10⁶y≤W, (5184y)ⁿ≤W, 7776yn·2ⁿ≤W를 가정한다. ℓ₀=3^(Nat.log 3 s+4), towerDeg(s)=3ℓ₀·2ˢ, q₁=q₀·towerDeg(s), t=5r라 쓴다(New.towerDeg_eq, grh/src/New/Reduction/Data/FieldsAndPlaces.lean:106–110, New.Data.t, grh/src/New/Reduction/Data/AdmissibleData.lean:203). 법 q₀에서 류가 −1인 무한 자리의 유한 집합 T가 존재하여 towerDeg(s)≤|T|W⁶이다. 소수 ℓ≤(r+1−m)t와 0&lt;i&lt;j&lt;ℓ₀에 대해, q₁의 ℓ와 서로소인 최대 약수를 법으로 τ/σ=±ℓⁱ와 ρ/σ=±ℓʲ를 동시에 만족하는 σ,τ,ρ∈T는 없다. 뺄셈은 자연수에서 하고 두 부호는 따로 고른다(New.Parameters.IsSparse, grh/src/New/Reduction/Data/AdmissibleData.lean:58–62).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>W&gt;1이고 W≤2ˢ이므로 s&gt;0이다. 따라서 ℓ₀≤81s≤2592y이며 5184,7776을 갖는 두 큰 척도 조건이 정육면체 크기와 개수 손실을 제어한다. 순위 곱의 엄격한 부등식까지 대입하면 하나의 T가 밀도와 희소성을 동시에 만족한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.1.4.2">RH.1.4.2</a></p>
@@ -677,12 +677,12 @@
 <h3>진술</h3>
 <p>양의 정수 가중치의 합이 L 이하일 때 모든 비상수 세 항 합동식을 피하는 지수 집합을 만든다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>nH²가 0이면 공집합이 충분하다. 아니면 자릿수 벡터를 제곱 길이별로 나눈 뒤 가장 큰 층을 택한다. 양변 각 자리의 가중합이 밑 LH보다 작아 올림이 없고 정수 합동식은 성분별 등식이 된다. 평균 벡터 v가 u,w와 같은 제곱 길이를 가지면 위 항등식에서 u=w=v이다. LH=1일 때는 {0}을 쓴다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>nH²가 0이면 공집합이 충분하다. 아니면 자릿수 벡터를 제곱 길이별로 나눈 뒤 가장 큰 층을 택한다. 양변 각 자리의 가중합이 밑 LH보다 작아 올림이 없고 정수 합동식은 성분별 등식이 된다. 평균 벡터 v가 u,w와 같은 제곱 길이를 가지면 위 항등식에서 u=w=v이다. LH=1일 때는 {0}을 쓴다. 프로젝트 원문 New.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80–85,89–103)는 큰 층과 자릿수 부호화의 단사성에 Mathlib의 Behrend.exists_large_sphere, Behrend.sphere, Behrend.map_injOn (Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean:246–247,111,163)를 쓴다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
 <p>The introduction of grh/src/New/Reduction/Data/Existence.lean:31–38 attributes the construction to Behrend-type work. The printed sources and the match of their hypotheses are unverified. The finite argument here is anchored to New.exists_three_term_free in that file at line 80.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.1.4.2.2">RH.1.4.2.2</a></p>
 <p>검토 분야 · analytic NT</p>
-<p>elementary · Digit, order, inequality or defining-field calculation in the sketch; New.exists_three_term_free</p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L80-L85">New.exists_three_term_free uses the Mathlib Behrend sphere and digit-map inputs. The convexity identity is New.eq_of_add_mul_eq_of_sum_sq_eq.</a></p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
 <p>TODO: identify the corresponding statement in the historical O edition.</p>
@@ -699,9 +699,9 @@
 </section>
 <section id="RH.1.4.2.2.2"><h2>RH.1.4.2.2.2 · 지정된 2의 거듭제곱 위수</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>RH.1.4.2의 매개변수 P=(q₀,d)와 자연수 s를 고정한다. 18480∣q₀에서 4∣q₀이고, q₀=2ᵛu에서 u가 홀수이면 v≥2이다. q₁의 적절한 2-거듭제곱 약수에서 g의 위수는 2ˢ이다. ℓ와 서로소인 약수로 내린 뒤 제곱하면 부호가 없어진다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>RH.1.4.2의 P=(q₀,d)와 자연수 s를 고정한다. q₀=2^ν·u에서 u를 홀수로 잡으면 18480∣q₀이므로 ν≥2이다. ℓ₀=3^(Nat.log 3 s+4), g=1+3ℓ₀q₀로 쓴다. 법 2^(s+ν)에서 g의 위수는 2ˢ이다. 소수 ℓ에 대해 자리의 비가 q₁의 ℓ와 서로소인 최대 약수에서 ±ℓⁱ이면, q₁의 ℓ와 서로소인 임의의 약수에서 그 비의 제곱은 ℓ^(2i)이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>4∣q₀이므로 v≥2이다. 거듭 제곱할 때 g−1의 2진 지수는 정확히 1씩 늘고 홀수 번 거듭제곱하면 보존된다. 따라서 g의 위수가 결정된다. 약수에 대한 자연 사상은 곱과 거듭제곱을 보존한다. 비의 등식에서는 분모를 없앤 뒤 g의 위수를 법으로 지수를 비교한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>2^(s+ν)는 q₁=q₀·3ℓ₀·2ˢ의 약수이며 c=3ℓ₀u는 홀수다. g=1+2^ν·c를 반복 제곱하면 각 단계에서 거듭제곱과 1의 차의 2진 지수가 정확히 1씩 늘고, 홀수 거듭제곱에서는 그대로다. 따라서 법 2^(s+ν)에서 위수는 2ˢ이다. ℓ와 서로소인 약수로 내린 뒤 제곱하면 부호가 사라진다. 지수 e₁,e₂,e₃와 자연수 가중치 α,β에 대해 (g^e₂/g^e₁)^(α+β)=(g^e₃/g^e₁)^β의 분모를 없애면 법 ord(g)에서 (α+β)e₂≡αe₁+βe₃이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.1.4.2.2">RH.1.4.2.2</a></p>
 <p>검토 분야 · analytic NT</p>
 <p><code>machine_computation: true</code> · 원문에서 식별한 계산. 커널 실측 대기.</p>
@@ -1052,7 +1052,7 @@
 <h3>진술</h3>
 <p>m,L,가중치, M,도체에 대한 제시된 범위에서 필요한 시작점이 허용 구간 안에 있으며 N의 로그 오차는 √L 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>log κ의 평균은 [0,L]에, log(M rd(E)/(2π))는 [19L,23L]에 속한다. 두 구간을 하한식에 대입하면 시작점이 [mL,24mL]에 들어간다. 거기서 N을 택하고 W≤√L 및 4∣q₂²를 사용한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>μ를 log κ의 평균, A=log(M·rd(E)/(2π))라 쓰면 0≤μ≤L이다. RH.2.D.2.8에서 1≤rd(E)≤q₁d≤exp L, exp(20L)≤M≤exp(22L), L≥7을 대입하면 19L≤A≤23L이다(New.Parameters.logLevelMin_mem_Icc, grh/src/New/Reduction/Data/AdmissibleData.lean:338–351). 따라서 시작점 mμ+(m−1)A−(15/2)L가 [mL,24mL]에 들어간다. 이 시작점에서 구간 가정을 적용하면 소수 N의 로그가 시작점 이상이고 초과분은 W≤√L이다. 4∣q₂²이므로 N≡1 mod 4에서 켤레곱 표현을 얻는다(New.Parameters.exists_prime_log_mem_Icc_mul_star_eq, grh/src/New/Reduction/Data/Existence.lean:513–529).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.1.4.2.5">RH.1.4.2.5</a></p>
 <p>검토 분야 · analytic NT</p>
 <p><code>machine_computation: true</code> · 원문에서 식별한 계산. 커널 실측 대기.</p>
@@ -1343,19 +1343,19 @@
 </section>
 <section id="RH.2"><h2>RH.2 · 주부등식</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>매개변수 P와 허용 자료 D : Data P를 고정한다. m은 올림 수, f는 무한 자리 수, a는 긴 차수, b는 가중치 척도, R은 이 자료의 부호 있는 총나머지다. 그러면 mR ≤ fa(log b)⁵이다. 필요한 절단점에서 이러한 D를 구성하는 것은 별도의 존재 단계다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:82–88</code>; <code>New.Data.totalRemainder</code>, <code>grh/src/New/Reduction/PrimeSums.lean:71–73</code>.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>매개변수 P와 자료 D : Data P를 고정한다. m은 올림 수, f는 무한 자리 수, a는 긴 차수, b는 가중치 척도, R은 이 자료의 부호 있는 총나머지다. 그러면 mR ≤ fa(log b)⁵이다. 필요한 절단점에서 이러한 D를 구성하는 것은 별도의 존재 단계다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:82–88</code>; <code>New.Data.totalRemainder</code>, <code>grh/src/New/Reduction/PrimeSums.lean:71–73</code>.) 존재 단계에서는 후보 값들의 튜플에 술어 <code>New.Parameters.IsAdmissibleData</code>를 적용한다. 이 술어와 척도 조건에서 지정된 필드들을 갖는 자료 D를 얻는다(<code>New.Parameters.IsAdmissibleData.exists_hasFields</code>, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>B에서 표적 차원 d의 (1−4/b²) 이상을 생성하는 소수의 평행이동을 고른다. A(a)가 주는 짧은 정수 원형식의 생성족을 평행이동한 상에서 n개 기저 벡터를 고른다. H를 주량, E=fa(log b)⁴, I=10 log(1+2b²) fa(log b)³이라 두자. 아다마르 부등식과 A(b)는 로그 제곱 공변부피의 상계 n(H−mR+E)와 지수의 상계 dI를 준다. C는 공변부피 항에 지수의 두 배를 더한 값이 d(H−3E) 이상임을 준다. n≤d, H+E≥0이므로 n·mR≤d(4E+2I)가 된다. 척도 조건으로 d/2≤n, d&gt;0, |2(4E+2I)|≤fa(log b)⁵를 얻고 n으로 나눈다. A·B·C는 이 단계에서 진술을 입력으로 받는다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–156</code>.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>B에서 표적 차원 d의 (1−4/b²) 이상을 생성하는 소수의 평행이동을 고른다. A(a)가 주는 짧은 정수 원형식의 생성족을 평행이동한 상에서 n개 기저 벡터를 고른다. H를 주량, E=fa(log b)⁴, I=10 log(1+2b²) fa(log b)³이라 두자. 아다마르 부등식과 A(b)는 로그 제곱 공변부피의 상계 n(H−mR+E)와 지수의 상계 dI를 준다. C는 공변부피 항에 지수의 두 배를 더한 값이 d(H−3E) 이상임을 준다. n≤d, H+E≥0이므로 n·mR≤d(4E+2I)가 된다. 척도 조건으로 d/2≤n, d&gt;0, |2(4E+2I)|≤fa(log b)⁵를 얻고 n으로 나눈다. P를 고정하면 이 정리의 유일한 인수는 D다. 증명은 프로젝트 안에서 증명한 A(a)·A(b)·B·C를 호출한다. 이 정리들의 완전한 사람용 증명 초안은 이번 검토 범위 밖이다(RH.2.A, RH.2.B, RH.2.C). (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–156</code>.)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
 <p>매개변수의 뜻은 <code>New.Data.span_short_integralRamified_eq_top</code>(grh/src/New/Reduction/ShortAndEnough.lean:241–254)에 설명되어 있다. G에서 나머지는 <code>New.Data.totalRemainder</code>(grh/src/New/Reduction/PrimeSums.lean:73)이다. G의 <code>New.star_inequality</code>는 짧은 형식, 이들이 생성하는 공간의 차원, 긴 형식의 하계를 결합한다(grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). G-compact의 <code>star_inequality</code>는 m·remainder ≤ (log b)²·budget이며 budget = f·a·(log b)³이다(grh-compact/src/New/Main.lean:117–121).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>검토 분야 · lattices/geometry of numbers, analytic NT, algebra/linear algebra</p>
 <p>하위 노드 · <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.B">RH.2.B</a>, <a href="#RH.2.C">RH.2.C</a>, <a href="#RH.2.D">RH.2.D</a>, <a href="#RH.2.T">RH.2.T</a>, <a href="#RH.2.1">RH.2.1</a>, <a href="#RH.2.2">RH.2.2</a>, <a href="#RH.2.3">RH.2.3</a>, <a href="#RH.2.4">RH.2.4</a>, <a href="#RH.2.5">RH.2.5</a>, <a href="#RH.2.6">RH.2.6</a>, <a href="#RH.2.7">RH.2.7</a>, <a href="#RH.2.8">RH.2.8</a>, <a href="#RH.2.9">RH.2.9</a>, <a href="#RH.2.10">RH.2.10</a>, <a href="#RH.2.11">RH.2.11</a>, <a href="#RH.2.12">RH.2.12</a>, <a href="#RH.2.13">RH.2.13</a>, <a href="#RH.2.14">RH.2.14</a>, <a href="#RH.2.15">RH.2.15</a>, <a href="#RH.2.16">RH.2.16</a>, <a href="#RH.2.17">RH.2.17</a>, <a href="#RH.2.18">RH.2.18</a></p>
 <h3>판본별 Lean 대응</h3>
 <h4>O</h4>
-<p>TODO: no O declaration identified with this admissible-data remainder and error term.</p>
+<p>TODO: no O declaration identified with this remainder for D and this error term.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.star_inequality</code> · G main inequality for a supplied admissible datum D. Its existence is a separate branch. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a><br><small>SHA-256 <code>4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362</code></small></li>
+<li><code>New.star_inequality</code> · G proves the inequality for each supplied datum D : Data P. A, B and C occur in its proof body. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a><br><small>SHA-256 <code>4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -1365,9 +1365,9 @@
 </section>
 <section id="RH.2.1"><h2>RH.2.1 · 평행이동한 상에서 독립족 고르기</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료 D에서 X는 분기 원공간, d는 표적 차원, b는 가중치 척도다. A(a)의 짧은 정수 벡터 집합 S가 X를 생성한다. B가 주는 유한 집합 t의 각 평행이동에 의한 S의 상들을 합치면 그 안에서 (1−4/b²)d ≤ n ≤ d인 독립 벡터 n개를 고를 수 있다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 X는 분기 원공간, d는 표적 차원, b는 가중치 척도다. A(a)의 짧은 정수 벡터 집합 S가 X를 생성한다. B가 주는 유한 집합 t의 각 평행이동에 의한 S의 상들을 합치면 그 안에서 (1−4/b²)d ≤ n ≤ d인 독립 벡터 n개를 고를 수 있다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>선형사상으로 보낸 S의 상이 생성하는 공간은 각 사상의 치역이다. 따라서 상들의 합집합이 생성하는 공간은 치역들의 합이다. 그 합집합에서 기저를 택하면 B의 차원 하계가 곧 기저의 크기에 대한 하계가 된다. 표적 공간 안에서 독립이므로 n ≤ d이다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>101행은 프로젝트 정리 A(a)를, 94행은 B를 호출한다. 두 정리의 완전한 사람용 증명 초안은 이번 검토 범위 밖이다. 선형사상으로 보낸 S의 상이 생성하는 공간은 각 사상의 치역이다. 따라서 상들의 합집합이 생성하는 공간은 치역들의 합이다. 그 합집합에서 기저를 택하면 B의 차원 하계가 곧 기저의 크기에 대한 하계가 된다. 표적 공간 안에서 독립이므로 n ≤ d이다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.2">RH.2</a></p>
 <p>검토 분야 · algebra/linear algebra</p>
 <p>하위 노드 · <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.B">RH.2.B</a></p>
@@ -1388,7 +1388,7 @@
 <h3>진술</h3>
 <p>자료 D를 고정하고 H를 주량, R을 총나머지, m을 올림 횟수라 하자. 무한 자리 수 f와 긴 차수 a에 대해 E=fa(log b)⁴, I=10 log(1+2b²)·fa(log b)³이다. 고른 n개 벡터의 로그 제곱 공변부피 상계는 n(H−mR+E), 지수 상계는 dI이다(d는 표적 차원). 이로부터 mR ≤ fa(log b)⁵를 얻는다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>각 켤레에서 아다마르 부등식을 쓰면 공변부피 상계가 나온다. 지수에는 A(b)와 B의 개수 상계를 쓴다. C를 적용하면 d(H−3E) ≤ n(H−mR+E)+2dI이다. H+E ≥ 0과 n ≤ d로부터 n·mR ≤ d(4E+2I)가 따른다. 척도 조건 4/b² ≤ 1/2로 0 &lt; d ≤ 2n이다. 오차의 절댓값을 취한 뒤 |2(4E+2I)| ≤ fa(log b)⁵를 대입하고 n으로 나눈다. R의 부호는 가정하지 않는다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>각 켤레에서 아다마르 부등식을 쓰면 공변부피 상계가 나온다. 지수에는 프로젝트 정리 A(b)(126행)와 B의 개수 상계(94행)를 쓴다. 이 두 정리와 C(134행)의 완전한 사람용 증명 초안은 이번 검토 범위 밖이다. C를 적용하면 d(H−3E) ≤ n(H−mR+E)+2dI이다. H+E ≥ 0과 n ≤ d로부터 n·mR ≤ d(4E+2I)가 따른다. 척도 조건 4/b² ≤ 1/2로 0 &lt; d ≤ 2n이다. 오차의 절댓값을 취한 뒤 |2(4E+2I)| ≤ fa(log b)⁵를 대입하고 n으로 나눈다. R의 부호는 가정하지 않는다. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.2">RH.2</a></p>
 <p>검토 분야 · algebra/linear algebra, lattices/geometry of numbers</p>
 <p>하위 노드 · <a href="#RH.2.1">RH.2.1</a>, <a href="#RH.2.8">RH.2.8</a>, <a href="#RH.2.11">RH.2.11</a>, <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.C">RH.2.C</a>, <a href="#RH.2.T">RH.2.T</a></p>
@@ -1676,7 +1676,7 @@
 <h3>진술</h3>
 <p>D에서 시소 항등식의 단위 u와 이득 계산의 양의 유리수 c를 고정한다. 선택한 유한군 원소 s에 대해 분기 원공간의 포함에 u⁻¹을 곱하고 goodPoincare(s)를 적용한 사상을 Qs라 쓰고 Bs=cQs라 하자. 주레벨 형식 공간에서 Bsφ는 B₁φ의 s-평행이동이다. 모든 σ∈Aut(ℂ)에서 Θ₁Bsφ의 제곱 노름은 Θ₁Qsφ의 것에 exp(2 log c)를 곱한 값이다. (<code>New.Data.seesawConst</code>, <code>grh/src/New/Reduction/ShortAndEnough.lean:167–238</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>좋은 부분으로의 사영이 중심적이어서 군 작용과 교환한다. 크기를 바꾼 포함 사상에 시소 항등식을 쓰면 u가 상쇄된다. 각 꼬임마다 하나의 사슬 자료로 모든 분기 형식에 대한 아래 사슬 항등식이 성립한다. 모든 p진 식별에서 정수적인 분기 원형식이 integralRamified에 속한다. σ는 유리수 c를 고정하고 그 제곱 절댓값은 exp(2 log c)이다. (<code>New.Data.seesawConst</code>, <code>grh/src/New/Reduction/ShortAndEnough.lean:167–238</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>좋은 부분으로의 사영이 중심적이어서 군 작용과 교환한다. RH.2.A.1은 프로젝트에서 증명한 <code>New.Data.seesaw_identity</code>(grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628)를 제공한다. 그 완전한 사람용 증명 초안은 이번 검토 범위 밖이다. 크기를 바꾼 포함 사상에 시소 항등식을 쓰면 u가 상쇄된다. 각 꼬임마다 하나의 사슬 자료로 모든 분기 형식에 대한 아래 사슬 항등식이 성립한다. 모든 p진 식별에서 정수적인 분기 원형식이 integralRamified에 속한다. σ는 유리수 c를 고정하고 그 제곱 절댓값은 exp(2 log c)이다. (<code>New.Data.seesawConst</code>, <code>grh/src/New/Reduction/ShortAndEnough.lean:167–238</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.2">RH.2</a></p>
 <p>검토 분야 · automorphic forms/theta lifts, harmonic analysis/representation theory</p>
 <p>하위 노드 · <a href="#RH.2.13">RH.2.13</a>, <a href="#RH.2.A.1">RH.2.A.1</a></p>
@@ -1802,7 +1802,7 @@
 </section>
 <section id="RH.2.A"><h2>RH.2.A · 정리 A. 짧은 정수적 형식과 지표</h2><p>진술 초안</p>
 <h3>진술</h3>
-<p>주항을 H, 총나머지를 R, 가중치를 b라 하자. 정규화된 푸앵카레 사상의 모든 평행이동에서, 비틀지 않은 올림의 노름 제곱이 모든 복소수체 자기동형에 대해 exp(H−mR+fa(log b)⁴) 이하인 정수적 분기 원천 형식들이 원천 공간을 생성한다. 유한한 평행이동 집합 t에 대해, 유한 표적족의 각 원소가 이들 중 하나에 의한 정수적 원천 형식의 상이면 그 족의 로그 지표는 2|t|·dim(원천)·fa(log b)³ 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D : Data P를 고정한다. 주항을 H, 총나머지를 R, 가중치를 b라 하자. 정규화된 푸앵카레 사상의 모든 평행이동에서, 비틀지 않은 올림의 노름 제곱이 모든 복소수체 자기동형에 대해 exp(H−mR+fa(log b)⁴) 이하인 정수적 분기 원천 형식들이 원천 공간을 생성한다. 유한한 평행이동 집합 t에 대해, 유한 표적족의 각 원소가 이들 중 하나에 의한 정수적 원천 형식의 상이면 그 족의 로그 지표는 2|t|·dim(원천)·fa(log b)³ 이하이다. 프로젝트에서 증명한 정리이며, 완전한 사람용 증명 초안은 이번 검토 범위 밖이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>증명 초안을 기다리고 있다.</p>
 <h3>판본 대조와 출처</h3>
@@ -1813,8 +1813,8 @@
 <p>TODO: O has lattice-index estimates, but no match for these projected maps, integrality conditions and bounds is established.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.span_short_integralRamified_eq_top</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257">grh/src/New/Reduction/ShortAndEnough.lean:254–257</a><br><small>SHA-256 <code>af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e</code></small></li>
-<li><code>New.Data.indexLe_normalizedPoincare</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375">grh/src/New/Reduction/ShortAndEnough.lean:373–375</a><br><small>SHA-256 <code>32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c</code></small></li>
+<li><code>New.Data.span_short_integralRamified_eq_top</code> · Project Theorem A(a) supplies the spanning set of short integral forms. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257">grh/src/New/Reduction/ShortAndEnough.lean:254–257</a><br><small>SHA-256 <code>af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e</code></small></li>
+<li><code>New.Data.indexLe_normalizedPoincare</code> · Project Theorem A(b) bounds the index of a family of translated integral forms. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375">grh/src/New/Reduction/ShortAndEnough.lean:373–375</a><br><small>SHA-256 <code>32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -1824,7 +1824,7 @@
 </section>
 <section id="RH.2.A.1"><h2>RH.2.A.1 · 분기 원천 형식의 시소 항등식</h2><p>진술 초안</p>
 <h3>진술</h3>
-<p>평가 자료마다 모든 비틀림에 공통인 0이 아닌 스칼라를 얻으며, 각 비틀림에서 합성 올림 자체의 비소멸은 주장하지 않는다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D : Data P, 평가 선형함수 t와 무한 자리의 점 g를 고정한다. 모든 꼬임 ϑ에 공통인 단위 c가 있다. 각 ϑ마다 유한 지지 사슬 자료 Ψ를 골라 모든 분기 원천 형식 φ에 대해 그 푸앵카레 상에 아래 사슬을 적용한 값이 합성 올림(ϑ, Ψ)을 φ에 적용한 값의 c배가 되게 할 수 있다. 단위 c는 정규화를 허용하며 양변의 값은 0일 수도 있다(<code>New.Data.seesaw_identity</code>, grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628). 프로젝트에서 증명한 정리이며, 완전한 사람용 증명 초안은 이번 검토 범위 밖이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>증명 초안을 기다리고 있다.</p>
 <p>상위 노드 · <a href="#RH.2.A">RH.2.A</a></p>
@@ -1834,7 +1834,7 @@
 <p>TODO: locate an original-edition declaration for the seesaw on ramified source forms statement.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.seesaw_identity</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L624-L628">grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628</a><br><small>SHA-256 <code>44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc</code></small></li>
+<li><code>New.Data.seesaw_identity</code> · The project seesaw theorem provides a common unit before the twist and form are chosen. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L624-L628">grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628</a><br><small>SHA-256 <code>44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -2056,7 +2056,7 @@
 </section>
 <section id="RH.2.B"><h2>RH.2.B · 정리 B. 적은 수의 평행이동이 생성하는 부분공간</h2><p>진술 초안</p>
 <h3>진술</h3>
-<p>표적 차원 d는 양수이다. 가중치 b에 대해 |t|·dim(원천) ≤ 5d·log(1+2b²)이고 대응하는 푸앵카레 사상의 상들을 더한 공간의 차원이 (1−4/b²)d 이상인 유한 평행이동 집합 t가 존재한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D : Data P를 고정한다. 표적 차원 d는 양수이다. 가중치 b에 대해 |t|·dim(원천) ≤ 5d·log(1+2b²)이고 대응하는 푸앵카레 사상의 상들을 더한 공간의 차원이 (1−4/b²)d 이상인 유한 평행이동 집합 t가 존재한다. 프로젝트에서 증명한 정리이며, 완전한 사람용 증명 초안은 이번 검토 범위 밖이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>증명 초안을 기다리고 있다.</p>
 <h3>판본 대조와 출처</h3>
@@ -2067,7 +2067,7 @@
 <p>TODO: no O counterpart identified with both the translate count and this lower bound on the spanned dimension.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.enough_forms</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452">grh/src/New/Reduction/ShortAndEnough.lean:448–452</a><br><small>SHA-256 <code>37430fd019b6056e385ca87b1f66a5249232e50e64ec78116ece6bd4e5f0b05d</code></small></li>
+<li><code>New.Data.enough_forms</code> · Project Theorem B gives a finite set of translates and a lower bound for their spanned dimension. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452">grh/src/New/Reduction/ShortAndEnough.lean:448–452</a><br><small>SHA-256 <code>37430fd019b6056e385ca87b1f66a5249232e50e64ec78116ece6bd4e5f0b05d</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -2315,7 +2315,7 @@
 </section>
 <section id="RH.2.C"><h2>RH.2.C · 정리 C. 긴 정수적 형식의 하계</h2><p>진술 초안</p>
 <h3>진술</h3>
-<p>표적 차원을 d, 주항을 H, 가중치를 b라 하자. 복소 선형독립인 n개의 표적 형식 y가 n ≥ (1−4/b²)d를 만족한다고 하자. 로그 지표가 δ 이하이고 비틀지 않은 올림의 그람 행렬식의 절댓값이 모든 켤레에서 exp(c) 이하이면 d·(H−3fa(log b)⁴) ≤ c+2δ이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D : Data P를 고정한다. 표적 차원을 d, 주항을 H, 가중치를 b라 하자. 복소 선형독립인 n개의 표적 형식 y가 n ≥ (1−4/b²)d를 만족한다고 하자. 로그 지표가 δ 이하이고 비틀지 않은 올림의 그람 행렬식의 절댓값이 모든 켤레에서 exp(c) 이하이면 d·(H−3fa(log b)⁴) ≤ c+2δ이다. 프로젝트에서 증명한 정리이며, 완전한 사람용 증명 초안은 이번 검토 범위 밖이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>증명 초안을 기다리고 있다.</p>
 <h3>판본 대조와 출처</h3>
@@ -2326,11 +2326,11 @@
 <p>TODO: identify an O lower bound with these dimension, index and covolume hypotheses.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217">grh/src/New/Determinant/Twist/LongForms.lean:214–217</a><br><small>SHA-256 <code>5e15c0921f347f5604b6bf253f17d863c654eb7faa46f25c78c2ff5686ee8fb2</code></small></li>
+<li><code>New.Data.integral_forms_long</code> · Project Theorem C compares the covolume and twice the index with the target lower bound. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217">grh/src/New/Determinant/Twist/LongForms.lean:214–217</a><br><small>SHA-256 <code>5e15c0921f347f5604b6bf253f17d863c654eb7faa46f25c78c2ff5686ee8fb2</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
-<li><code>Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small></li>
+<li><code>Data.integral_forms_long</code> · The compact edition supplies the lower bound in its own budget units. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small></li>
 </ul>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
@@ -2559,9 +2559,9 @@
 </ul>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
-<section id="RH.2.D"><h2>RH.2.D · 고정 매개변수의 허용 데이터</h2><p>증명 초안</p>
+<section id="RH.2.D"><h2>RH.2.D · 고정 매개변수 P에 대한 자료 D</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>매개변수 P를 고정한다. New.Data P의 원소 D에는 선택된 탑, 척도, 유한 집합과 그 사이의 조건이 들어 있다. 이 D가 주어지면 아래 다섯 묶음에서 체와 자리, 허용성 조건, 레벨 및 크기 추정을 차례로 읽을 수 있다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>매개변수 P를 고정한다. New.Data P의 원소 D에는 선택된 탑, 척도, 유한 집합과 그 사이의 조건이 들어 있다. 이 D가 주어지면 아래 다섯 묶음에서 체와 자리, 구조체의 필드 조건, 레벨 및 크기 추정을 차례로 읽을 수 있다. 존재 단계에서는 후보 값들의 튜플에 술어 <code>New.Parameters.IsAdmissibleData</code>를 적용한다. 이 술어와 척도 조건에서 지정된 필드들을 갖는 자료 D를 얻는다(<code>New.Parameters.IsAdmissibleData.exists_hasFields</code>, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>먼저 탑과 자리의 번호를 정하고(RH.2.D.1), D에 들어 있는 가정을 펼친다(RH.2.D.2). 이 가정으로 레벨과 꼬임을 구성하고(RH.2.D.3), 수치적 크기 부등식을 얻은 뒤(RH.2.D.4), 선택된 자리에서 로그 크기를 비교한다(RH.2.D.5). 필요한 점근 척도에서 이 조건을 동시에 만족하는 D의 존재는 RH.1.4.2에서 따로 다룬다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.2">RH.2</a></p>
@@ -2824,7 +2824,7 @@
 </ul>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
-<section id="RH.2.D.2"><h2>RH.2.D.2 · 환원에 쓰는 허용 데이터의 구성</h2><p>증명 초안</p>
+<section id="RH.2.D.2"><h2>RH.2.D.2 · 환원에 쓰는 자료 D의 구성</h2><p>증명 초안</p>
 <h3>진술</h3>
 <p>매개변수 P를 고정한다. P 위의 데이터 D는 정수 크기들, 두 랭크, 원분체의 층, 가중치를 붙인 자리들, 합동식과 노름 조건을 만족하는 세 소수를 한데 묶는다. D에 관한 명제는 이 기록을 통째로 가정한다. 충분히 큰 입력에 대해 이 데이터를 만드는 일은 별도의 존재 정리이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
@@ -2852,7 +2852,7 @@
 <h3>진술</h3>
 <p>X=log x, X₁=log x₁, L=log b라 쓰자. 양의 정수 크기들은 10¹²c ≤ log L, 100 log L ≤ X, 10⁶X ≤ X₁, 10⁶X₁ ≤ L, 6 log X₁ ≤ log L을 만족한다. 올림 횟수 m은 [√x,2√x], 목표 랭크 r은 [x⁵,3x⁵]에 있다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>여기서 c는 진공 상계, 2d+6, q₀, Chowla–Selberg 상수의 절댓값, 그리고 원시 q₀차 단위근 w에 대한 |log ‖Φ′_{q₀}(w)‖|의 합을 더한 값이다. 기록에는 exp X=x, exp X₁=x₁, exp L=b와 함께 m=2^(e+1), s=22(e+1), r=3^(u+1)을 주는 음이 아닌 정수 e,u가 들어간다. 따라서 2^s=m²²이다. s≤32X와 q₁x₁ ∣ b도 요구한다. 제시된 수들이 허용되는지 판단하려면 이 조건들을 확인한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>여기서 c는 진공 상계, 2d+6, q₀, Chowla–Selberg 상수의 절댓값, 그리고 원시 q₀차 단위근 w에 대한 |log ‖Φ′_{q₀}(w)‖|의 합을 더한 값이다. 기록에는 exp X=x, exp X₁=x₁, exp L=b와 함께 m=2^(e+1), s=22(e+1), r=3^(u+1)을 주는 음이 아닌 정수 e,u가 들어간다. 따라서 2^s=m²²이다. s≤32X와 q₁x₁ ∣ b도 요구한다. New.Data를 구성할 때 이 필드 조건들의 증명을 함께 제공한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.2.D.2">RH.2.D.2</a></p>
 <p>검토 분야 · analytic NT</p>
 <p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L77">Project declaration New.Data; see the local argument or defining data at the G anchors.</a></p>
@@ -3051,7 +3051,7 @@
 </section>
 <section id="RH.2.D.3"><h2>RH.2.D.3 · 리프트 열의 무게·레벨·지표</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>매개변수 P에 대한 허용 자료 D의 CM 체를 E, 리프트 수를 m, 간격을 Δ, 소수 레벨을 N이라 하자. 무한소점 v의 기본 무게 κ(v)와 리프트 무게 κⱼ(v)로 정수 매개변수 행과 log N의 짧은 구간을 기술한다. 무게가 0인 순분기 지표 θ를 택하면 j단계의 지표는 μⱼ⁰ θʲ이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>매개변수 P에 대한 자료 D의 CM 체를 E, 리프트 수를 m, 간격을 Δ, 소수 레벨을 N이라 하자. 무한소점 v의 기본 무게 κ(v)와 리프트 무게 κⱼ(v)로 정수 매개변수 행과 log N의 짧은 구간을 기술한다. 무게가 0인 순분기 지표 θ를 택하면 j단계의 지표는 μⱼ⁰ θʲ이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>무게의 이동량이 첨자에 선형이므로 행의 성분과 무게 로그의 변화를 함께 제한할 수 있다. 레벨 선택은 D의 가정이다. 기본 지표에 고정 지표의 j제곱을 곱한 뒤 θ의 j제곱을 곱한다. 지정된 소점에서 거듭제곱의 순분기 성분이 비자명하다는 조건은 θ에 따로 요구한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3076,7 +3076,7 @@
 </section>
 <section id="RH.2.D.3.1"><h2>RH.2.D.3.1 · 무게를 옮길 때 생기는 오차</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 a=xb, κ는 한 무한소점의 무게라 하자. a/x₁≤κ≤a/x=b이고 κ+x⁴²≤2b이다. 0≤i≤4m이면 κ+(i+1)Δ/2는 [κ,κ+x⁴²]에 속하며 로그는 log κ+1/x 이하이다. i=2j로 두면 0≤j≤2m에서 κⱼ의 상계를 얻는다. 모든 자연수 j에 대해 κ의 하계는 κⱼ의 하계이기도 하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 a=xb, κ는 한 무한소점의 무게라 하자. a/x₁≤κ≤a/x=b이고 κ+x⁴²≤2b이다. 0≤i≤4m이면 κ+(i+1)Δ/2는 [κ,κ+x⁴²]에 속하며 로그는 log κ+1/x 이하이다. i=2j로 두면 0≤j≤2m에서 κⱼ의 상계를 얻는다. 모든 자연수 j에 대해 κ의 하계는 κⱼ의 하계이기도 하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>지정 소점 집합에 속하는지로 나누면 두 끝값이 나온다. 척도 비교로 x⁴²≤b, (4m+1)Δ/2≤x⁴², x⁴²≤κ/x를 얻는다. 따라서 이동한 무게는 κ(1+1/x)≤κ exp(1/x) 이하이고 양수이므로 로그를 취할 수 있다. 하계에는 κⱼ−Δ/2=κ+jΔ를 쓴다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3102,7 +3102,7 @@
 </section>
 <section id="RH.2.D.3.2"><h2>RH.2.D.3.2 · 정수 매개변수 행의 경계</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료의 무한소점 v에서 짝수 출발 차원을 k=r+1−m이라 하자. 자연수 첨자 i가 i+1&lt;k를 만족하면 정수 행의 성분은 k/2−1−i이다. i+1≥k이면 j=i+2−k로 놓았을 때 성분은 Δ/2−κⱼ(v)이며 κⱼ(v)=κ(v)+(j+1/2)Δ이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D의 무한소점 v에서 짝수 출발 차원을 k=r+1−m이라 하자. 자연수 첨자 i가 i+1&lt;k를 만족하면 정수 행의 성분은 k/2−1−i이다. i+1≥k이면 j=i+2−k로 놓았을 때 성분은 Δ/2−κⱼ(v)이며 κⱼ(v)=κ(v)+(j+1/2)Δ이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>첫 구간은 정의 그대로다. 둘째 구간에서 i+1≥k이므로 자연수 뺄셈으로 i+2−k=(i+1−k)+1이다. 홀수 이동 첨자 2(i+1−k)+1에 대입하고 두 무게 공식을 전개하면 반간격을 뺀 값에 음의 부호가 붙는다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3126,7 +3126,7 @@
 </section>
 <section id="RH.2.D.3.3"><h2>RH.2.D.3.3 · 지정 구간 안의 소수 레벨</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 무한소점 수를 f, 보조소수의 곱을 M=p₀p₁, E의 근판별식을 R이라 하자. λ=m(Σᵥ log κ(v))/f+(m−1)log(MR/(2π))−(15/2)log b로 놓으면 m log b≤λ≤24m log b, λ≤log N≤λ+√(log b), m log b≤log N≤30m log b이며 N≡1 (mod q₁d)이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 무한소점 수를 f, 보조소수의 곱을 M=p₀p₁, E의 근판별식을 R이라 하자. λ=m(Σᵥ log κ(v))/f+(m−1)log(MR/(2π))−(15/2)log b로 놓으면 m log b≤λ≤24m log b, λ≤log N≤λ+√(log b), m log b≤log N≤30m log b이며 N≡1 (mod q₁d)이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>매개변수의 logLevelMin 부등식에 1≤κ(v)≤b, M의 범위와 차원·척도 조건을 넣는다. D가 주는 log N 구간에서 √(log b)≤6m log b를 쓰면 된다. 소수성은 D에서 오고 q₁d가 q₂²를 나누므로 합동식이 내려온다. 특히 N≥b¹⁰¹이다. 별도로 Ω=exp(c)·2π/R에서 c를 d의 Chowla–Selberg 상수라 하면 |c|+6≤log x와 x¹⁰≤R≤x¹²를 이용해 x⁻¹³≤Ω≤1을 얻는다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3154,7 +3154,7 @@
 </section>
 <section id="RH.2.D.3.4"><h2>RH.2.D.3.4 · 순분기 지표와 꼬임의 지지집합</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>CM 체 E 위 허용 자료에서 순분기 지표는 무한소 무게가 0인 U(1)의 보형 지표와 유한집합 Q 밖에서 자명한 잉여체 지표 ψ_w들로 이루어진다. Q와 그 켤레는 서로소인 집합이며 Q의 잉여체 크기의 곱은 MN과 서로소이다. 꼬임에는 Q의 모든 w에서 ψ_w≠1을 추가한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>CM 체 E 위 자료 D에서 순분기 지표는 무한소 무게가 0인 U(1)의 보형 지표와 유한집합 Q 밖에서 자명한 잉여체 지표 ψ_w들로 이루어진다. Q와 그 켤레는 서로소인 집합이며 Q의 잉여체 크기의 곱은 MN과 서로소이다. 꼬임에는 Q의 모든 w에서 ψ_w≠1을 추가한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>비자명성 조건을 잊으면 꼬임에서 순분기 지표를 얻는다. 항등 지표에서는 Q가 공집합이고 각 국소 성분이 자명하다. 따라서 노름 곱은 1이고 켤레에 대한 조건과 Q 위의 비자명성 조건은 공허하게 성립한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3180,7 +3180,7 @@
 </section>
 <section id="RH.2.D.3.5"><h2>RH.2.D.3.5 · 한 리프트에 쓰이는 지표의 무게 계산</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료와 자연수 j에 대해 χ₀는 무게 −κ₀의 초기 지표, χ_M은 순분기 성분이 ω인 무게 0의 레벨 지표, υ는 무게 1의 분할 지표라 하자. 간격 Δ에 대해 μⱼ⁰=χ₀(υ⁻Δχ_M)ʲ의 무게는 −κⱼ, 순분기 성분은 ωʲ이다. 국소 지표가 ψ인 순분기 지표 θ를 곱하면 무게는 같고 순분기 성분은 ωʲψ이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D와 자연수 j에 대해 χ₀는 무게 −κ₀의 초기 지표, χ_M은 순분기 성분이 ω인 무게 0의 레벨 지표, υ는 무게 1의 분할 지표라 하자. 간격 Δ에 대해 μⱼ⁰=χ₀(υ⁻Δχ_M)ʲ의 무게는 −κⱼ, 순분기 성분은 ωʲ이다. 국소 지표가 ψ인 순분기 지표 θ를 곱하면 무게는 같고 순분기 성분은 ωʲψ이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>υ⁻Δχ_M의 무게는 −Δ이고 순분기 성분은 ω이다. 지표의 곱에서 무게는 더하고 국소 지표는 곱한다. κⱼ=κ₀+jΔ이므로 j제곱 후 χ₀를 곱하면 된다. θ의 무게는 0이므로 곱 공식을 한 번 더 적용한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3206,7 +3206,7 @@
 </section>
 <section id="RH.2.D.3.6"><h2>RH.2.D.3.6 · 열의 거듭제곱이 꼬임으로 남는 조건</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 I는 1에서 m까지의 자연수 첨자이다. 순분기 지표 θ의 n제곱은 명시한 집합 Q를 그대로 쓰고 각 잉여체 지표를 n제곱한다. m중 꼬임에서는 Q의 모든 w와 I의 모든 n에 대해 ψ_wⁿ≠1을 요구하므로 θⁿ 역시 같은 Q 위의 꼬임이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 I는 1에서 m까지의 자연수 첨자이다. 순분기 지표 θ의 n제곱은 명시한 집합 Q를 그대로 쓰고 각 잉여체 지표를 n제곱한다. m중 꼬임에서는 Q의 모든 w와 I의 모든 n에 대해 ψ_wⁿ≠1을 요구하므로 θⁿ 역시 같은 Q 위의 꼬임이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>거듭제곱해도 무게는 0이고 1ⁿ=1이므로 Q 밖에서 자명하다. 서로소성과 켤레 조건은 Q에만 의존한다. 꼬임의 남은 조건은 m중 비자명성에서 바로 나온다. Q가 빈 항등 지표가 예이며 j번째 리프트에 θʲ를 넣으면 열의 지표를 얻는다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3231,9 +3231,9 @@
 </ul>
 <p>수학 판정 0건 · 판본 대응 판정 0건</p>
 </section>
-<section id="RH.2.D.4"><h2>RH.2.D.4 · 허용 자료의 크기 추정</h2><p>증명 초안</p>
+<section id="RH.2.D.4"><h2>RH.2.D.4 · 자료 D의 크기 추정</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료 D의 척도를 x,x₁,b, 리프트 수를 m, CM 체를 E=K(ζ_q₁), 무한소점 수를 f라 하자. x¹¹≤m²²≤f≤q₁≤x¹²가 체의 크기를 x로 제한하고, 두 보조소수의 곱 M은 b²⁰과 b²² 사이이다. 차수와 근판별식으로 뒤에서 등장하는 유수와 주기 인자를 제어한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D의 척도를 x,x₁,b, 리프트 수를 m, CM 체를 E=K(ζ_q₁), 무한소점 수를 f라 하자. x¹¹≤m²²≤f≤q₁≤x¹²가 체의 크기를 x로 제한하고, 두 보조소수의 곱 M은 b²⁰과 b²² 사이이다. 차수와 근판별식으로 뒤에서 등장하는 유수와 주기 인자를 제어한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>m의 구간을 제곱한 다음 탑 지수 s에 대한 2ˢ=m²²을 E의 차수 공식에 대입한다. 더 큰 척도 b로 무게와 소인자를 추정할 때에는 로그를 비교한 뒤 지수화한다. 아래 노드에 엄격한 끝점과 레벨·꼬임 파일에서 가져오는 상계를 구분했다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3259,7 +3259,7 @@
 </section>
 <section id="RH.2.D.4.1"><h2>RH.2.D.4.1 · 네 척도 부등식과 탑 지수</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 탑 지수를 s, 27s보다 큰 최소의 3 거듭제곱을 ℓ₀라 하자. x¹⁰⁰⁰⁰⁰⁰≤x₁, x₁¹⁰⁰⁰⁰⁰⁰≤b, (log x₁)⁶≤log b, (log b)¹⁰⁰≤x, x≤m²≤4x이고 x₁^(3ℓ₀²)≤√b이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D : Data P의 탑 지수를 s라 하자. 어떤 자연수 e에 대해 s = 22(e+1)이므로 이 자료에서는 s ≥ 22이다. s ≥ 1이면 ℓ₀ = New.l₀ s는 27s보다 큰 최소의 3 거듭제곱이다. 정의에서 s = 0일 때의 값은 81이다. (New.Data.exists_m_eq_two_pow, grh/src/New/Reduction/Data/AdmissibleData.lean:118. New.l₀, grh/src/New/Reduction/Data/FieldsAndPlaces.lean:89–90.) x¹⁰⁰⁰⁰⁰⁰≤x₁, x₁¹⁰⁰⁰⁰⁰⁰≤b, (log x₁)⁶≤log b, (log b)¹⁰⁰≤x, x≤m²≤4x이고 x₁^(3ℓ₀²)≤√b이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>로그 척도 부등식을 지수화하고 √x≤m≤2√x를 제곱한다. s=22(e+1)&gt;0이므로 ℓ₀≤81s이다. 마지막 식에 로그를 취하면 3ℓ₀² log x₁≤(log b)/2가 된다. s≤32 log x를 넣고 log x₁의 6제곱 상계와 척도 간격을 써서 3차식을 흡수한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3285,7 +3285,7 @@
 </section>
 <section id="RH.2.D.4.2"><h2>RH.2.D.4.2 · 차원·차수와 두 원분 모듈러스</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료의 탑 지수를 s, 27s보다 큰 최소의 3 거듭제곱을 ℓ₀, 고정 매개변수를 q₀,d, E의 무한소점 수를 f라 하자. r≤2k, m²²=2ˢ, m⁵⁹⁴≤2^ℓ₀, m²²≤f≤q₁≤x¹²이고 f는 짝수이다. 또 q₂=(q₀d)^(s+6)≤x^(33q₀d)이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D의 탑 지수를 s(구조체 필드 New.Data.exists_m_eq_two_pow로 s≥22, grh/src/New/Reduction/Data/AdmissibleData.lean:117–118), 27s보다 큰 최소의 3 거듭제곱을 ℓ₀, 고정 매개변수를 q₀,d, E의 무한소점 수를 f라 하자. r≤2k, m²²=2ˢ, m⁵⁹⁴≤2^ℓ₀, m²²≤f≤q₁≤x¹²이고 f는 짝수이다. 또 q₂=(q₀d)^(s+6)≤x^(33q₀d)이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>r+1=k+m과 100m≤k를 쓴다. m=2^(e+1), s=22(e+1)에서 탑 항등식을 27제곱하고 27s&lt;ℓ₀를 적용한다. f=towerDeg(s)φ(q₀)에서 탑 인자는 2ˢ의 배수이고 1≤φ(q₀)≤q₀이다. s&gt;0이므로 f는 짝수이다. 척도 비교로 q₁≤x¹²을 얻는다. q₂에는 q₀d≤exp(q₀d)와 s+6≤33 log x를 쓴다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3312,7 +3312,7 @@
 </section>
 <section id="RH.2.D.4.3"><h2>RH.2.D.4.3 · E의 유수에 대한 상계</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료의 CM 체 E의 무한소점 수를 f, 근판별식을 R이라 하자. 유수 h에 대해 log h≤x³⁰이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D의 CM 체 E의 무한소점 수를 f, 근판별식을 R이라 하자. 유수 h에 대해 log h≤x³⁰이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>프로젝트의 유수 부등식 h≤(2ⁿ |disc E|)^(n+1)에 n=[E:ℚ]=2f를 넣는다. 판별식의 절댓값은 R^(2f)이다. h&gt;0이므로 로그를 취하면 우변이 (2f+1)·2f·(log 2+log R)가 된다. f≤x¹²과 log R≤12 log x를 넣고 척도 부등식을 쓰면 x³⁰ 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3336,7 +3336,7 @@
 </section>
 <section id="RH.2.D.4.4"><h2>RH.2.D.4.4 · 비지정 소점 무게의 양쪽 여유</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에 대해 a=xb라 두면 지정 집합 밖의 무게는 x⁹⁹⁹≤a/x₁≤b/x⁹⁹⁹를 만족한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에 대해 a=xb라 두면 지정 집합 밖의 무게는 x⁹⁹⁹≤a/x₁≤b/x⁹⁹⁹를 만족한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>a/x₁=exp(log x+log b−log x₁)로 쓴다. log x&gt;0, 10⁶ log x≤log x₁, 10⁶ log x₁≤log b이므로 지수는 999 log x 이상이고 log b−999 log x 이하이다. 증가함수인 지수함수를 양쪽에 적용한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3359,7 +3359,7 @@
 </section>
 <section id="RH.2.D.4.5"><h2>RH.2.D.4.5 · 소수의 열린 구간과 두 로그 인자</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 M=p₀p₁, R=rootDisc(E), Ω=exp(c)·2π/R라 하자. c는 매개변수 d의 Chowla–Selberg 상수이다. 각 pᵢ는 b²보다 크고 N보다 작다. 또한 20 log b≤log(M/Ω)≤23 log b이고 |log(MR/(2π))|≤23 log b이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 M=p₀p₁, R=rootDisc(E), Ω=exp(c)·2π/R라 하자. c는 매개변수 d의 Chowla–Selberg 상수이다. 각 pᵢ는 b²보다 크고 N보다 작다. 또한 20 log b≤log(M/Ω)≤23 log b이고 |log(MR/(2π))|≤23 log b이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>b¹⁰≤pᵢ≤b¹¹과 N≥b¹⁰¹을 비교한다. 양수 조건과 x⁻¹³≤Ω≤1에서 b²⁰≤M/Ω≤b²²x¹³≤b²³을 얻는다. 별도로 b²⁰≤M≤b²²과 x¹⁰≤R≤x¹²에서 1≤MR/(2π)≤b²³을 얻는다. 로그가 음이 아니므로 절댓값을 없앨 수 있다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3386,7 +3386,7 @@
 </section>
 <section id="RH.2.D.5"><h2>RH.2.D.5 · 로그 상계와 하계로 수량 비교하기</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료 D를 고정한다. 실수 F의 상계 지수 l은 |F|≤exp(l), 하계 지수 l은 exp(l)≤F라는 뜻이다. F의 상계 지수가 u, G의 하계 지수가 v이고 u&lt;v이면 F&lt;G이다. D의 척도 가정 아래 이 논법을 체의 차수, 차원, 무게 간격과 레벨에 적용할 수 있다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D를 고정한다. 실수 F의 상계 지수 l은 |F|≤exp(l), 하계 지수 l은 exp(l)≤F라는 뜻이다. F의 상계 지수가 u, G의 하계 지수가 v이고 u&lt;v이면 F&lt;G이다. D의 척도 가정 아래 이 논법을 체의 차수, 차원, 무게 간격과 레벨에 적용할 수 있다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>F≤|F|≤exp(u)&lt;exp(v)≤G를 잇는다. 나머지 보조정리들은 식의 연산을 따라 상·하계 지수를 정한다. 곱의 지수는 더하고, 합의 상계에서는 지수의 최댓값에 여유 항을 붙인다. 마지막 지수 비교에는 자료에 명시된 척도 부등식이 필요하다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3412,7 +3412,7 @@
 </section>
 <section id="RH.2.D.5.1"><h2>RH.2.D.5.1 · 척도 가정·정확한 무게·합동식</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 C는 고정 매개변수 상계, q₀,d는 모듈러스와 소수, s는 탑 지수, q₁은 도체 인자라 하자. X=log x, Y=log x₁, B=log b로 쓰면 C≥max(64,q₀,d,φ(q₀)), 10¹²C≤log B, 100 log B≤X, 10⁶X≤Y, 10⁶Y≤B, 6 log Y≤log B이다. 각 무한소점의 자연수 무게 κ는 b 또는 a/x₁이며 a=xb이고 q₁이 κ를 나눈다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 C는 고정 매개변수 상계, q₀,d는 모듈러스와 소수, s는 탑 지수, q₁은 도체 인자라 하자. X=log x, Y=log x₁, B=log b로 쓰면 C≥max(64,q₀,d,φ(q₀)), 10¹²C≤log B, 100 log B≤X, 10⁶X≤Y, 10⁶Y≤B, 6 log Y≤log B이다. 각 무한소점의 자연수 무게 κ는 b 또는 a/x₁이며 a=xb이고 q₁이 κ를 나눈다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>C에서 q₀+2d+6 이외의 항은 음이 아니며 d&gt;64, φ(q₀)≤q₀이다. 다섯 척도 부등식은 D의 가정이다. q₁x₁∣b이므로 나눗셈이 정확하고 q₁ 인자가 남는다. 지정 소점 여부로 나누어 적용한다. 이동 무게를 전개하면 κⱼ=κ+jΔ+Δ/2이다. q₁d∣q₂²이므로 pᵢ≡1 (mod q₂²)에서 q₁d에 대한 합동식과 q₂²∣pᵢ−1을 얻는다. r=3^(e+1), m=2^(e′+1)이므로 r는 홀수, m은 짝수이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3491,7 +3491,7 @@
 </section>
 <section id="RH.2.D.5.4"><h2>RH.2.D.5.4 · 지수 비교에서 엄격한 순서를 얻는 조건</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료 D와 실수 F,G에 대해 |F|≤exp(l), exp(h)≤G, l&lt;h이면 F&lt;G이고 자연수의 실수상에도 성립한다. 상계는 그 이하인 음이 아닌 수로, 하계는 그 이상인 수로 옮길 수 있다. 특히 양수의 양방향 경계는 그 로그의 절댓값도 제어한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D와 실수 F,G에 대해 |F|≤exp(l), exp(h)≤G, l&lt;h이면 F&lt;G이고 자연수의 실수상에도 성립한다. 상계는 그 이하인 음이 아닌 수로, 하계는 그 이상인 수로 옮길 수 있다. 특히 양수의 양방향 경계는 그 로그의 절댓값도 제어한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>F≤|F| 뒤에 지수함수의 엄격한 단조성을 쓰고 ≤는 여기서 약화한다. 이 보조정리의 약한 결론에도 l&lt;h가 가정이다. 차에는 |F−G|≤|F|+|G|를 쓴다. exp(a)≤F≤exp(b)이면 |log F|≤max(b,−a)=y이다. b₀를 자료의 척도라 할 때 y=99 log b₀+(y−99 log b₀)라 쓰고 뒤 항에 t≤exp(t)를 적용한다. 별도로 log b₀와 log x₁의 지수는 각각 자신의 로그이다. s≤32 log x로부터 s≤log x₁도 얻는다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3518,7 +3518,7 @@
 </section>
 <section id="RH.2.D.5.5"><h2>RH.2.D.5.5 · 탑을 쓰기 전의 차원 부등식</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 k=r+1−m, t=5r라 하자. 척도 가정과 √x≤m≤2√x, x⁵≤r≤3x⁵에서 m≥10000, r+1=k+m, r/2≤k≤r를 얻는다. 지수 상·하계로 쓰면 exp(−2)x⁵≤k≤exp(3)x⁵, x⁵≤t≤exp(8)x⁵이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 k=r+1−m, t=5r라 하자. 척도 가정과 √x≤m≤2√x, x⁵≤r≤3x⁵에서 m≥10000, r+1=k+m, r/2≤k≤r를 얻는다. 지수 상·하계로 쓰면 exp(−2)x⁵≤k≤exp(3)x⁵, x⁵≤t≤exp(8)x⁵이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>척도 간격에 의해 √x가 10000보다 크고 2√x≤r/2이다. 따라서 k의 자연수 뺄셈은 정확하다. k=r+1−m에 1≤m≤r/2를 넣으면 r/2≤k≤r가 되고, t에는 t=5r를 대입한다. π에는 1≤π≤exp(4)를 쓰며 고정 상수 C는 척도 가정으로 log b 이하이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3544,7 +3544,7 @@
 </section>
 <section id="RH.2.D.5.6"><h2>RH.2.D.5.6 · 탑 차수·소수 곱·반간격의 크기</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료의 탑 지수를 s, 고정 상수를 C, 무한소점 수를 f라 하고 n(j)=k+j(t+1)라 두자. 탑 차수는 x¹¹ 이상, x¹¹(log b)^(1/5) 이하이다. f의 하계는 같고 상계에는 exp(C)가 더 곱해진다. 또 x^(11/2)≤n(m)≤exp(12)x^(11/2), b²⁰≤M≤b²², x⁴⁰≤Δ/2≤exp(25)x⁴⁰이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D의 탑 지수를 s, 고정 상수를 C, 무한소점 수를 f라 하고 n(j)=k+j(t+1)라 두자. 탑 차수는 x¹¹ 이상, x¹¹(log b)^(1/5) 이하이다. f의 하계는 같고 상계에는 exp(C)가 더 곱해진다. 또 x^(11/2)≤n(m)≤exp(12)x^(11/2), b²⁰≤M≤b²², x⁴⁰≤Δ/2≤exp(25)x⁴⁰이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>탑 차수를 3^(⌊log₃ s⌋+5)2ˢ로 쓴다. 2ˢ=m²²이며 3^⌊log₃ s⌋≤s+1이다. φ(q₀)≤C를 곱해 f의 상계를 얻고 부분집합의 원소 수도 제한한다. n(m)에는 차원 상계를 넣고, M에는 b¹⁰≤pᵢ≤b¹¹을 두 번 곱한다. Δ/2=r⁸이므로 r 경계를 8제곱하면 반간격의 범위와 Δ≤exp(27)x⁴⁰을 얻는다. a=xb, 지정 무게 b, 다른 무게 a/x₁의 정확한 지수는 각각 log b+log x, log b, log b+log x−log x₁이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3594,7 +3594,7 @@
 </section>
 <section id="RH.2.D.5.8"><h2>RH.2.D.5.8 · 차원의 홀짝과 반간격까지의 여유</h2><p>증명 초안</p>
 <h3>진술</h3>
-<p>허용 자료에서 k=r+1−m은 양의 짝수이고 100m≤k이다. t=5r는 홀수이고 r+6≤t이며, n(j)=k+j(t+1)는 단조증가(비감소)한다. Δ/2=r⁸에 대해 k+t+1≤Δ/2이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>자료 D에서 k=r+1−m은 양의 짝수이고 100m≤k이다. t=5r는 홀수이고 r+6≤t이며, n(j)=k+j(t+1)는 단조증가(비감소)한다. Δ/2=r⁸에 대해 k+t+1≤Δ/2이다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
 <p>100m의 상계 지수와 k의 하계 지수를 비교한다. 홀수 r와 짝수 m을 r+1=k+m에 넣으면 k는 짝수이고 5r는 홀수이다. t+1을 곱하고 k를 더하는 연산은 순서를 보존한다. r는 3의 양의 거듭제곱이므로 r≥3이며 r+6≤5r이다. 마지막으로 r⁸의 하계와 k+t+1의 상계 지수를 비교한다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>판본 대조와 출처</h3>
@@ -3812,10 +3812,10 @@
 <h3>진술</h3>
 <p>해당 유한차원 가정에서 비틀린 체적은 올림 u가 정하는 u* u의 행렬식과 같다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>체적의 정의는 올림의 노름 행렬식을 제곱한다. 정의역과 공역이 유한 차원이므로 가져온 항등식 LinearMap.normDet_sq에 의해 이는 수반사상과 원래 사상을 합성한 행렬식이다. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:359)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트는 ξ에서의 체적을 올림의 노름 행렬식을 제곱해 복소수로 본 값으로 정의한다. 정의역과 공역이 유한차원이면 Mathlib의 LinearMap.normDet_sq에 따라 이 값은 수반사상과 올림을 합성한 사상의 행렬식이다. 프로젝트 보조정리는 이 항등식을 올림에 적용한다. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353–361. LinearMap.normDet_sq, Mathlib/Analysis/InnerProductSpace/NormDet.lean:294–295.)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · algebra/linear algebra, lattices/geometry of numbers</p>
-<p>mathlib · <a href="https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L294-L295">LinearMap.normDet_sq</a></p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L359-L360">New.TwistedLattice.volume_eq_det_adjoint_comp (grh/src/New/Reduction/Lattices/TwistedLattice.lean:359–361). Mathlib input: LinearMap.normDet_sq (Mathlib/Analysis/InnerProductSpace/NormDet.lean:294–295).</a></p>
 <h3>다른 논증과 적용 범위</h3>
 <p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
 <ul>
@@ -3837,10 +3837,10 @@
 <h3>진술</h3>
 <p>비틀림 ξ에서 올림의 단사성이 그 체적의 비소멸을 준다.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>증명</h3>
-<p>단사 올림의 핵은 영공간이다. 가져온 LinearMap.normDet_eq_zero_iff_ker_ne_bot에 의해 노름 행렬식은 0이 아니며 그 제곱 역시 0이 아니다. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:363)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>프로젝트 보조정리에서는 Mathlib의 LinearMap.ker_eq_bot로 단사인 올림의 핵이 영공간임을 얻는다. 이어 Mathlib의 LinearMap.normDet_eq_zero_iff_ker_ne_bot에 따라 노름 행렬식은 0이 아니다. 그 제곱을 복소수로 본 값이 체적이므로 체적도 0이 아니다. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353, 363–364. LinearMap.ker_eq_bot, Mathlib/Algebra/Module/Submodule/Ker.lean:198. LinearMap.normDet_eq_zero_iff_ker_ne_bot, Mathlib/Analysis/InnerProductSpace/NormDet.lean:111–112.)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>상위 노드 · <a href="#RH.2.T">RH.2.T</a></p>
 <p>검토 분야 · algebra/linear algebra, lattices/geometry of numbers</p>
-<p>mathlib · <a href="https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L111-L113">LinearMap.normDet_eq_zero_iff_ker_ne_bot</a></p>
+<p>프로젝트 자체 증명 · 문헌 대응 미확인 · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L363">New.TwistedLattice.volume_ne_zero (grh/src/New/Reduction/Lattices/TwistedLattice.lean:363–364). Mathlib inputs: LinearMap.normDet_eq_zero_iff_ker_ne_bot and LinearMap.ker_eq_bot.</a></p>
 <h3>다른 논증과 적용 범위</h3>
 <p>다른 전개 · 이 G 노드에 직접 대응시킨 압축판 선언은 미확인이다. · provenance: ai</p>
 <ul>

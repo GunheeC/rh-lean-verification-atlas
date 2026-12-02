@@ -5,8 +5,8 @@
   "title_ko": "한 구면 위의 자릿수 벡터",
   "statement_md": "Given natural numbers n,H,L,o with L>0 and (LH)ⁿ≤o, there are at least Hⁿ/(nH²) exponents in [0,o) avoiding every nonconstant weighted three-term congruence of total weight at most L. Weights are positive integers; the size bound is a real quotient.",
   "statement_md_ko": "양의 정수 가중치의 합이 L 이하일 때 모든 비상수 세 항 합동식을 피하는 지수 집합을 만든다.",
-  "proof_md": "When nH²=0 the real quotient in the statement is zero and the empty set suffices. Otherwise partition the Hⁿ vectors with digits 0,…,H−1 by their squared length. There are at most n(H−1)²+1≤nH² possible values. Encode one largest layer in base LH. When LH=1, H=L=1, the sole zero vector gives the singleton {0} and two positive weights cannot have sum ≤1. Otherwise uniqueness of base expansion makes the encoding injective. Weighted digit sums have every digit <LH; both encoded sums lie below (LH)ⁿ≤o. A congruence is therefore equality coordinate by coordinate. For weights a,b>0 and (a+b)v=au+bw, expand (a+b)(a‖u‖²+b‖w‖²)−(a+b)²‖v‖²=ab‖u−w‖². Equal lengths give u=w=v.\n\nNew.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80) · New.eq_of_add_mul_eq_of_sum_sq_eq (grh/src/New/Reduction/Data/Existence.lean:59).",
-  "proof_md_ko": "nH²가 0이면 공집합이 충분하다. 아니면 자릿수 벡터를 제곱 길이별로 나눈 뒤 가장 큰 층을 택한다. 양변 각 자리의 가중합이 밑 LH보다 작아 올림이 없고 정수 합동식은 성분별 등식이 된다. 평균 벡터 v가 u,w와 같은 제곱 길이를 가지면 위 항등식에서 u=w=v이다. LH=1일 때는 {0}을 쓴다.",
+  "proof_md": "When nH²=0 the real quotient in the statement is zero and the empty set suffices. Otherwise partition the Hⁿ vectors with digits 0,…,H−1 by their squared length. There are at most n(H−1)²+1≤nH² possible values. Encode one largest layer in base LH. When LH=1, H=L=1, the sole zero vector gives the singleton {0} and two positive weights cannot have sum ≤1. Otherwise uniqueness of base expansion makes the encoding injective. Weighted digit sums have every digit <LH; both encoded sums lie below (LH)ⁿ≤o. A congruence is therefore equality coordinate by coordinate. For weights a,b>0 and (a+b)v=au+bw, expand (a+b)(a‖u‖²+b‖w‖²)−(a+b)²‖v‖²=ab‖u−w‖². Equal lengths give u=w=v.\n\nThe project proof selects the large layer and counts its distinct encodings with the Mathlib inputs Behrend.exists_large_sphere, Behrend.sphere, Behrend.map_injOn (Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean:246–247,111,163). New.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80–85,89–103) · New.eq_of_add_mul_eq_of_sum_sq_eq (grh/src/New/Reduction/Data/Existence.lean:59).",
+  "proof_md_ko": "nH²가 0이면 공집합이 충분하다. 아니면 자릿수 벡터를 제곱 길이별로 나눈 뒤 가장 큰 층을 택한다. 양변 각 자리의 가중합이 밑 LH보다 작아 올림이 없고 정수 합동식은 성분별 등식이 된다. 평균 벡터 v가 u,w와 같은 제곱 길이를 가지면 위 항등식에서 u=w=v이다. LH=1일 때는 {0}을 쓴다. 프로젝트 원문 New.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80–85,89–103)는 큰 층과 자릿수 부호화의 단사성에 Mathlib의 Behrend.exists_large_sphere, Behrend.sphere, Behrend.map_injOn (Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean:246–247,111,163)를 쓴다.",
   "children": [],
   "alt_proofs": [],
   "anchors": {
@@ -50,14 +50,18 @@
   "anchor_verdicts": [],
   "status": "drafted",
   "machine_computation": false,
-  "lib_inputs": [],
+  "lib_inputs": [
+    "Behrend.exists_large_sphere",
+    "Behrend.sphere",
+    "Behrend.map_injOn"
+  ],
   "fields": [
     "analytic NT"
   ],
   "leaf": {
-    "kind": "elementary",
-    "reference": "Digit, order, inequality or defining-field calculation in the sketch; New.exists_three_term_free",
-    "url": null
+    "kind": "project-proof",
+    "reference": "New.exists_three_term_free uses the Mathlib Behrend sphere and digit-map inputs. The convexity identity is New.eq_of_add_mul_eq_of_sum_sq_eq.",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L80-L85"
   },
   "reading_ranges": [
     {
@@ -109,5 +113,10 @@
       "author": "OpenAI Codex"
     }
   ],
-  "edition_notes_md": "The introduction of grh/src/New/Reduction/Data/Existence.lean:31–38 attributes the construction to Behrend-type work. The printed sources and the match of their hypotheses are unverified. The finite argument here is anchored to New.exists_three_term_free in that file at line 80."
+  "edition_notes_md": "The introduction of grh/src/New/Reduction/Data/Existence.lean:31–38 attributes the construction to Behrend-type work. The printed sources and the match of their hypotheses are unverified. The finite argument here is anchored to New.exists_three_term_free in that file at line 80.",
+  "mathlib_input_sources": {
+    "Behrend.exists_large_sphere": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean#L246-L247",
+    "Behrend.sphere": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean#L111",
+    "Behrend.map_injOn": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean#L163"
+  }
 }

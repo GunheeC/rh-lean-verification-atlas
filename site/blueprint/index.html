@@ -11,8 +11,8 @@
 <details><summary>Twist (21)</summary><ul><li><a href="#RH.2.T.1">RH.2.T.1</a> · The rational product formula with a finite cutoff</li><li><a href="#RH.2.T.2">RH.2.T.2</a> · Height versus every complex conjugate</li><li><a href="#RH.2.T.3">RH.2.T.3</a> · One divisibility condition costs one factor</li><li><a href="#RH.2.T.4">RH.2.T.4</a> · From local colengths to global logarithmic index</li><li><a href="#RH.2.T.5">RH.2.T.5</a> · Combining two index budgets</li><li><a href="#RH.2.T.6">RH.2.T.6</a> · Gram bound from individual conjugate norms</li><li><a href="#RH.2.T.7">RH.2.T.7</a> · Extending a family with bounded columns</li><li><a href="#RH.2.T.8">RH.2.T.8</a> · Volume as the determinant of a positive operator</li><li><a href="#RH.2.T.9">RH.2.T.9</a> · Injectivity excludes a zero volume</li><li><a href="#RH.2.T.10">RH.2.T.10</a> · Height of a scaled Gram determinant</li><li><a href="#RH.2.T.11">RH.2.T.11</a> · Identifying the abstract and concrete volumes</li><li><a href="#RH.2.T.12">RH.2.T.12</a> · Matrices witnessing colength under transport</li><li><a href="#RH.2.T.13">RH.2.T.13</a> · Products of endomorphisms modulo a scalar power</li><li><a href="#RH.2.T.14">RH.2.T.14</a> · Smith factors and the cost of adjoining generators</li><li><a href="#RH.2.T.15">RH.2.T.15</a> · From a determinant bound to a module length</li><li><a href="#RH.2.T.16">RH.2.T.16</a> · A common multiplier for local heights</li><li><a href="#RH.2.T.17">RH.2.T.17</a> · Why the height budget for one is nonnegative</li><li><a href="#RH.2.T.18">RH.2.T.18</a> · A single integral matrix for all allowed twists</li><li><a href="#RH.2.T.19">RH.2.T.19</a> · Conjugating an untwisted Gram determinant</li><li><a href="#RH.2.T.20">RH.2.T.20</a> · Two integrality tests for one local determinant</li><li><a href="#RH.2.T.21">RH.2.T.21</a> · The index of a family in a finite union</li></ul></details>
 <section id="RH.0"><h2>RH.0 · The five public theorems</h2><p>statement-only</p>
 <h3>Statement</h3>
-<p><strong>Conditional reading.</strong> The statements below report what the pinned Lean declarations assert. The deduction in G depends on the main inequality for given data (RH.2, <code>New.star_inequality</code>, grh/src/New/Reduction/MainInequality.lean:87–88) and the construction of those data, now documented down to named inputs in an AI draft and awaiting human judgment (RH.1.4.2, <code>New.eventually_exists_data_scales</code>, grh/src/New/Reduction/OneSidedBound.lean:74–76). The separate axiom check on the pinned build is still pending.</p><small>1 · provenance: ai · OpenAI Codex</small>
-<p>Every zero of the Riemann zeta function other than 1 and the negative even integers has real part 1/2. This assertion occurs twice among the five conclusions, once as the Riemann hypothesis and once with the quantifiers written out.</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p><strong>Conditional reading.</strong> G combines the main inequality for supplied data (RH.2, <code>New.star_inequality</code>, grh/src/New/Reduction/MainInequality.lean:87–88) with existence of these data (RH.1.4.2, <code>New.eventually_exists_data_scales</code>, grh/src/New/Reduction/OneSidedBound.lean:74–76). The existence argument uses a project analytic input, not yet reviewed by a human. RH.1.4.2.1 records a Siegel–Walfisz-type prime-window theorem for powers of a fixed modulus, proved in G by Newman&#x27;s contour method. Its proof is outside this draft. The match to Montgomery and Vaughan, Cor. 11.19, is unverified (<code>New.exists_prime_modEq_one_log_mem</code>, grh/src/Lib/Analytic/Primes.lean:22–25,386–391).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>If ζ(s)=0, s≠1 and s is not a negative even integer, then Re(s)=1/2. The point 1 is a simple pole with residue 1. Mathlib represents ζ by a total function and explicitly excludes its assigned value at the pole from <code>RiemannHypothesis</code> (Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185–186,241–243, <code>riemannZeta_residue_one</code>). Two of the five conclusions give this assertion, first by name and then with explicit quantifiers (<code>riemannHypothesis</code>, <code>riemannZeta_eq_zero_re</code>, grh/src/Main.lean:4–8).</p><small>2 · provenance: ai · OpenAI Codex</small>
 <p>For every positive modulus N, every complex Dirichlet character χ modulo N and every complex s, if Re(s) &gt; 1/2 and either χ is nonprincipal or s ≠ 1, then L(s,χ) ≠ 0. For every such character, any zero in 0 &lt; Re(s) &lt; 1 has Re(s) = 1/2. The last conclusion specializes this strip assertion to primitive characters.</p><small>3 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Awaiting a written proof.</p>
@@ -614,7 +614,7 @@
 <p>Let P consist of a positive multiple q₀ of 18480 and a prime d for which q₀ divides 2(d+1) but does not divide d+1. For each 0 &lt; δ &lt; 1/100 there is an integer X such that every integer x ≥ X admits a tuple D with first cutoff x, positive rank m ≥ √x, log b ≤ 2x^δ and second cutoff satisfying log x₁ ≥ x^(δ/12). The tuple may vary with x.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Choose n uniformly in x by RH.1.4.2.3. Now M=q₀d is a positive multiple of 4 and W=x^(δ/6) tends to infinity. The prime-window input RH.1.4.2.1 gives all k and U on one tail for (M,n+7). Intersect this tail with the large-scale tail. RH.1.4.2.5 then supplies the admissible tuple, and RH.1.4.2.6 matches its prescribed fields in D. Substitute D.towerExp=s and D.natX₁=⌊exp W⌋ into the least-multiple condition, and D.m=m, D.r=r into their least-power conditions. Thus D.natX=x, W−1≤D.logX₁ and W⁶≤D.logB≤W⁶+1, with the same D for all bounds. These steps are New.eventually_exists_data (grh/src/New/Reduction/Data/Existence.lean:898–923).</p><small>1 · provenance: ai · OpenAI Codex</small>
-<p>Restrict to x≥1 and z=x^(δ/12)≥2. Then W−1=z²−1≥z, and W⁶+1=x^δ+1≤2x^δ. The lower rank bound gives √x≤D.m, and exponentiating D.logX identifies the real cutoff D.x with the natural cutoff x. This gives exactly the projection used by New.eventually_exists_data_scales (grh/src/New/Reduction/OneSidedBound.lean:74–89). The project prime-window, quadratic-field, and two-squares results are named leaves.</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p>Restrict to x≥1 and z=x^(δ/12)≥2. Then W−1=z²−1≥z, and W⁶+1=x^δ+1≤2x^δ. The lower rank bound gives √x≤D.m, and exponentiating D.logX identifies the real cutoff D.x with the natural cutoff x. This gives exactly the projection used by New.eventually_exists_data_scales (grh/src/New/Reduction/OneSidedBound.lean:74–89). The quadratic-field and two-squares results are also named project leaves. RH.1.4.2.1 is the deep analytic step in this construction. It is a project analytic input, not yet reviewed by a human. G proves the required Siegel–Walfisz-type prime-window estimate for powers of M by Newman&#x27;s contour method. This draft stops at its statement. The cited comparison with Montgomery and Vaughan, Cor. 11.19, is unverified (<code>New.exists_prime_modEq_one_log_mem</code>, grh/src/Lib/Analytic/Primes.lean:22–25,386–391).</p><small>2 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
 <p>G specifies integer cutoffs and a tuple matching the supplied fields. The compact theorem uses real cutoff parameters and different scale bounds (exists_data, grh-compact/src/New/Data/DataExist.lean:49–51).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.1.4">RH.1.4</a></p>
@@ -659,10 +659,10 @@
 </section>
 <section id="RH.1.4.2.2"><h2>RH.1.4.2.2 · A sparse set of infinite places at the required density</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Fix the parameters P=(q₀,d) of RH.1.4.2. Let m,r,s,n be natural numbers and y,W real. Assume y≥2, n&gt;0, exp(y/2)≤m, r≤3 exp(5y), 2^s=m^22, s≤32y, W≤exp(y/2), 2^s≤W^n, 10⁶y≤W, (5184y)^n≤W and 7776yn·2^n≤W. Write l₀=3^(⌊log₃ s⌋+4), t=3l₀·2^s and q₁=q₀t. In the group of infinite places of the field P.E(s), identified with the units modulo q₁, there is a finite set T of class −1 modulo q₀ with t≤|T|W⁶.</p><small>1 · provenance: ai · OpenAI Codex</small>
-<p>For every prime ℓ≤(r+1−m)·5r (natural subtraction), and integers 0&lt;i&lt;j&lt;l₀, there are no σ,τ,ρ in T, even with repetitions, whose two ratios τ/σ and ρ/σ equal signed powers of ℓ of exponents i and j respectively modulo the largest divisor of q₁ coprime to ℓ. The two signs are chosen independently. See New.Parameters.IsSparse (grh/src/New/Reduction/Data/AdmissibleData.lean:58–62).</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p>Fix the parameters P=(q₀,d) of RH.1.4.2. Let m,r,s,n be natural numbers and y,W real. Assume y≥2, n&gt;0, exp(y/2)≤m, r≤3 exp(5y), 2^s=m^22, s≤32y, W≤exp(y/2), 2^s≤W^n, 10⁶y≤W, (5184y)^n≤W and 7776yn·2^n≤W. Write ℓ₀=3^(Nat.log 3 s+4), towerDeg(s)=3ℓ₀·2^s, q₁=q₀·towerDeg(s) and t=5r (New.towerDeg_eq, grh/src/New/Reduction/Data/FieldsAndPlaces.lean:106–110, and New.Data.t, grh/src/New/Reduction/Data/AdmissibleData.lean:203). In the group of infinite places of the field P.E(s), identified with the units modulo q₁, there is a finite set T of class −1 modulo q₀ with towerDeg(s)≤|T|W⁶.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For every prime ℓ≤(r+1−m)t (natural subtraction), and integers 0&lt;i&lt;j&lt;ℓ₀, there are no σ,τ,ρ in T, even with repetitions, whose two ratios τ/σ and ρ/σ equal signed powers of ℓ of exponents i and j respectively modulo the largest divisor of q₁ coprime to ℓ. The two signs are chosen independently. See New.Parameters.IsSparse (grh/src/New/Reduction/Data/AdmissibleData.lean:58–62).</p><small>2 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>Write ℓ₀=3^(⌊log₃s⌋+4). Since W&gt;1 and W≤m≤m²²=2ˢ, s&gt;0 and ℓ₀≤81s≤2592y. Hence (2ℓ₀)ⁿ≤(5184y)ⁿ≤W and 3ℓ₀n2ⁿ≤7776yn2ⁿ≤W≤W³. Also 10⁶y≤W≤exp(y/2)≤exp y. The rank-product calculation in RH.1.4.2.2.5 proves 2ℓ₀((r+1−m)5r+1)&lt;2ˢ. All hypotheses of the dyadic density argument RH.1.4.2.2.4 now hold. Its digit-sphere and even/odd prime cases enforce sparsity on the very same T whose size it bounds. See New.Parameters.exists_isSparse_of_ranks (grh/src/New/Reduction/Data/Existence.lean:488–506).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Since W&gt;1 and W≤m≤m²²=2ˢ, s&gt;0 and ℓ₀≤81s≤2592y. Hence (2ℓ₀)ⁿ≤(5184y)ⁿ≤W and 3ℓ₀n2ⁿ≤7776yn2ⁿ≤W≤W³. Also 10⁶y≤W≤exp(y/2)≤exp y. The rank-product calculation in RH.1.4.2.2.5 proves 2ℓ₀((r+1−m)5r+1)&lt;2ˢ. All hypotheses of the dyadic density argument RH.1.4.2.2.4 now hold. Its digit-sphere and even/odd prime cases enforce sparsity on the very same T whose size it bounds. See New.Parameters.exists_isSparse_of_ranks (grh/src/New/Reduction/Data/Existence.lean:488–506).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.1.4.2">RH.1.4.2</a></p>
 <p><code>machine_computation: true</code> · Computation identified in source. Kernel measurement pending.</p>
 <p>Inputs · <a href="#RH.1.4.2.2.1">RH.1.4.2.2.1</a>, <a href="#RH.1.4.2.2.2">RH.1.4.2.2.2</a>, <a href="#RH.1.4.2.2.3">RH.1.4.2.2.3</a>, <a href="#RH.1.4.2.2.4">RH.1.4.2.2.4</a>, <a href="#RH.1.4.2.2.5">RH.1.4.2.2.5</a></p>
@@ -682,12 +682,12 @@
 <p>Given natural numbers n,H,L,o with L&gt;0 and (LH)ⁿ≤o, there are at least Hⁿ/(nH²) exponents in [0,o) avoiding every nonconstant weighted three-term congruence of total weight at most L. Weights are positive integers; the size bound is a real quotient.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>When nH²=0 the real quotient in the statement is zero and the empty set suffices. Otherwise partition the Hⁿ vectors with digits 0,…,H−1 by their squared length. There are at most n(H−1)²+1≤nH² possible values. Encode one largest layer in base LH. When LH=1, H=L=1, the sole zero vector gives the singleton {0} and two positive weights cannot have sum ≤1. Otherwise uniqueness of base expansion makes the encoding injective. Weighted digit sums have every digit &lt;LH; both encoded sums lie below (LH)ⁿ≤o. A congruence is therefore equality coordinate by coordinate. For weights a,b&gt;0 and (a+b)v=au+bw, expand (a+b)(a‖u‖²+b‖w‖²)−(a+b)²‖v‖²=ab‖u−w‖². Equal lengths give u=w=v.</p><small>1 · provenance: ai · OpenAI Codex</small>
-<p>New.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80) · New.eq_of_add_mul_eq_of_sum_sq_eq (grh/src/New/Reduction/Data/Existence.lean:59).</p><small>2 · provenance: ai · OpenAI Codex</small>
+<p>The project proof selects the large layer and counts its distinct encodings with the Mathlib inputs Behrend.exists_large_sphere, Behrend.sphere, Behrend.map_injOn (Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean:246–247,111,163). New.exists_three_term_free (grh/src/New/Reduction/Data/Existence.lean:80–85,89–103) · New.eq_of_add_mul_eq_of_sum_sq_eq (grh/src/New/Reduction/Data/Existence.lean:59).</p><small>2 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
 <p>The introduction of grh/src/New/Reduction/Data/Existence.lean:31–38 attributes the construction to Behrend-type work. The printed sources and the match of their hypotheses are unverified. The finite argument here is anchored to New.exists_three_term_free in that file at line 80.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.1.4.2.2">RH.1.4.2.2</a></p>
 <p>Specialist fields · analytic NT</p>
-<p>elementary · Digit, order, inequality or defining-field calculation in the sketch; New.exists_three_term_free</p>
+<p>Project proof · literature correspondence unverified · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L80-L85">New.exists_three_term_free uses the Mathlib Behrend sphere and digit-map inputs. The convexity identity is New.eq_of_add_mul_eq_of_sum_sq_eq.</a></p>
 <h3>Edition anchors</h3>
 <h4>O</h4>
 <p>TODO: identify the corresponding statement in the historical O edition.</p>
@@ -704,9 +704,9 @@
 </section>
 <section id="RH.1.4.2.2.2"><h2>RH.1.4.2.2.2 · A place with prescribed two-power order</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Fix project parameters P=(q₀,d) as in RH.1.4.2, so 18480 divides q₀ and in particular 4 divides q₀. Fix an exponent s≥0. Let q₀=2ᵛu with u odd and v≥2, and let l₀=3^(⌊log₃ s⌋+4). The image of g=1+3l₀q₀ modulo 2^(s+v) has order 2ˢ. If a place ratio equals ±ℓⁱ on the prime-to-ℓ part of q₁, its square equals ℓ^(2i) modulo each divisor of q₁ coprime to ℓ.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Fix P=(q₀,d) as in RH.1.4.2 and a natural number s. Factor q₀=2^ν·u with u odd. Since 18480 divides q₀, ν≥2. Set ℓ₀=3^(Nat.log 3 s+4) and g=1+3ℓ₀q₀. Its class modulo 2^(s+ν) has order 2ˢ. For any prime ℓ, if a place ratio equals ±ℓⁱ on the prime-to-ℓ part of q₁, its square equals ℓ^(2i) modulo every divisor of q₁ coprime to ℓ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>Here v≥2 since 4 divides q₀, and 2^(s+v) divides q₁=q₀·3l₀·2ˢ. Write g=1+2ᵛa with a odd. If h=1+2ᵈb with d≥2 and b odd, h²−1=2^(d+1)b(1+2^(d−1)b); its 2-adic valuation is exactly d+1. Odd powers preserve the valuation by the odd geometric sum. Hence g^k≡1 precisely when 2ˢ divides k, including s=0. For the second assertion the chosen modulus divides the prime-to-ℓ part, so the reduction of the sign is ±1 and squaring removes it. Finally, in a cyclic subgroup generated by g, clearing denominators in (g^v/g^u)^(a+b)=(g^w/g^u)^b gives (a+b)v≡au+bw modulo ord(g).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>The modulus 2^(s+ν) divides q₁=q₀·3ℓ₀·2ˢ. Write c=3ℓ₀u, so g=1+2^ν·c with c odd. For h=1+2^k·b with b odd and k≥2, h²−1=2^(k+1)b(1+2^(k−1)b) has 2-adic valuation k+1. Raising h to an odd positive power preserves k by the odd geometric sum. Thus g^j≡1 modulo 2^(s+ν) exactly when 2ˢ divides j, including s=0. Reducing a signed power to a divisor coprime to ℓ preserves its class, and squaring removes the sign. Finally let e₁,e₂,e₃ be exponents and α,β natural weights. Clearing denominators in (g^e₂/g^e₁)^(α+β)=(g^e₃/g^e₁)^β gives (α+β)e₂≡αe₁+βe₃ modulo ord(g).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>New.Parameters.exists_orderOf_placeClass_eq (grh/src/New/Reduction/Data/Existence.lean:119) · New.Parameters.placeClass_sq_eq (grh/src/New/Reduction/Data/Existence.lean:140) · New.modEq_orderOf_of_div_pow_eq (grh/src/New/Reduction/Data/Existence.lean:154).</p><small>2 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.1.4.2.2">RH.1.4.2.2</a></p>
 <p>Specialist fields · analytic NT</p>
@@ -1077,7 +1077,7 @@
 <h3>Statement</h3>
 <p>Let m≥2, L≥7, W²≤L, 1≤κ(τ)≤exp L, exp(20L)≤M≤exp(22L), and q₁d≤exp L. If every start in [mL,24mL] has a log window of width W containing a prime ≡1 mod q₂², then N may be chosen between the log-level minimum and that minimum plus √L in log scale, with ββ̄=N.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>Write μ for the mean of log κ and A=log(M·rd(E)/(2π)). Then 0≤μ≤L. The level calculation RH.2.D.2.8 uses the project root-discriminant bound 1≤rd(E)≤q₁d and L≥7 give 19L≤A≤23L. The starting point is mμ+(m−1)A−(15/2)L. Inserting the lower extremes gives (19(m−1)−15/2)L≥mL for m≥2; the upper extremes give at most 24mL. Choose N at precisely this start and bound its excess by W≤√L. Since 4∣q₀∣q₁d∣q₂², use the conjugate-product construction for N≡1 mod 4.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Write μ for the mean of log κ and A=log(M·rd(E)/(2π)). Then 0≤μ≤L. In the level calculation RH.2.D.2.8, apply the project bound 1≤rd(E)≤q₁d≤exp L together with exp(20L)≤M≤exp(22L) and L≥7. This gives 19L≤A≤23L (New.Parameters.logLevelMin_mem_Icc, grh/src/New/Reduction/Data/AdmissibleData.lean:338–351). The starting point is mμ+(m−1)A−(15/2)L. Inserting the lower extremes gives (19(m−1)−15/2)L≥mL for m≥2; the upper extremes give at most 24mL. Apply the prime-window hypothesis at this start. It supplies N with log N in the window, at most W≤√L above its lower endpoint. Since 4∣q₀∣q₁d∣q₂², use the conjugate-product construction for N≡1 mod 4.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>New.Parameters.exists_prime_log_mem_Icc_mul_star_eq (grh/src/New/Reduction/Data/Existence.lean:513) · New.Parameters.logLevelMin_mem_Icc (grh/src/New/Reduction/Data/AdmissibleData.lean:338).</p><small>2 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.1.4.2.5">RH.1.4.2.5</a></p>
 <p>Specialist fields · analytic NT</p>
@@ -1371,19 +1371,19 @@
 </section>
 <section id="RH.2"><h2>RH.2 · The main inequality</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Fix parameters P and an admissible datum D : Data P. Write m for its number of lifts, f for the number of infinite places, a for the long order, b for the weight scale and R for its signed total remainder. Then mR ≤ fa(log b)⁵. This is a bound for the supplied datum. Constructing D at the required cutoffs is a separate existence step. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:82–88</code>; <code>New.Data.totalRemainder</code>, <code>grh/src/New/Reduction/PrimeSums.lean:71–73</code>.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Fix parameters P and a datum D : Data P. Write m for its number of lifts, f for the number of infinite places, a for the long order, b for the weight scale and R for its signed total remainder. Then mR ≤ fa(log b)⁵. This is a bound for the supplied datum. Constructing D at the required cutoffs is a separate existence step. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:82–88</code>; <code>New.Data.totalRemainder</code>, <code>grh/src/New/Reduction/PrimeSums.lean:71–73</code>.) The existence argument separately applies the predicate <code>New.Parameters.IsAdmissibleData</code> to a proposed tuple. Together with the scale condition it gives a datum with those fields (<code>New.Parameters.IsAdmissibleData.exists_hasFields</code>, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>Use B to choose few translates whose images fill at least (1−4/b²) of the target dimension d. A(a) supplies a spanning set of short integral source forms. Select a basis of size n from their translated images. Let H be the main amount, E=fa(log b)⁴ and I=10 log(1+2b²) fa(log b)³. Hadamard and A(b) give bounds n(H−mR+E) on the log squared covolume and dI on the index. C bounds their combination below by d(H−3E), with coefficient two on the index. Since n≤d and H+E≥0, this comparison gives n·mR≤d(4E+2I). The scale bounds give d/2≤n, d&gt;0 and |2(4E+2I)|≤fa(log b)⁵. Division by n finishes. A, B and C are statement inputs here. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–156</code>.)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Use B to choose few translates whose images fill at least (1−4/b²) of the target dimension d. A(a) supplies a spanning set of short integral source forms. Select a basis of size n from their translated images. Let H be the main amount, E=fa(log b)⁴ and I=10 log(1+2b²) fa(log b)³. Hadamard and A(b) give bounds n(H−mR+E) on the log squared covolume and dI on the index. C bounds their combination below by d(H−3E), with coefficient two on the index. Since n≤d and H+E≥0, this comparison gives n·mR≤d(4E+2I). The scale bounds give d/2≤n, d&gt;0 and |2(4E+2I)|≤fa(log b)⁵. Division by n finishes. For fixed P the only argument to this theorem is D. Its proof invokes A(a), A(b), B and C as proved project theorems. Their full human proof drafts lie outside this review (RH.2.A, RH.2.B, RH.2.C). (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–156</code>.)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
 <p>The parameters are described with <code>New.Data.span_short_integralRamified_eq_top</code> (grh/src/New/Reduction/ShortAndEnough.lean:241–254). G calls the remainder <code>New.Data.totalRemainder</code> (grh/src/New/Reduction/PrimeSums.lean:73). Its <code>New.star_inequality</code> combines the short forms, their spanning dimension and the lower bound for long forms (grh/src/New/Reduction/MainInequality.lean:87–88,94,101,126,134). In G-compact, <code>star_inequality</code> reads m·remainder ≤ (log b)²·budget, with budget = f·a·(log b)³ (grh-compact/src/New/Main.lean:117–121).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Specialist fields · lattices/geometry of numbers, analytic NT, algebra/linear algebra</p>
 <p>Inputs · <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.B">RH.2.B</a>, <a href="#RH.2.C">RH.2.C</a>, <a href="#RH.2.D">RH.2.D</a>, <a href="#RH.2.T">RH.2.T</a>, <a href="#RH.2.1">RH.2.1</a>, <a href="#RH.2.2">RH.2.2</a>, <a href="#RH.2.3">RH.2.3</a>, <a href="#RH.2.4">RH.2.4</a>, <a href="#RH.2.5">RH.2.5</a>, <a href="#RH.2.6">RH.2.6</a>, <a href="#RH.2.7">RH.2.7</a>, <a href="#RH.2.8">RH.2.8</a>, <a href="#RH.2.9">RH.2.9</a>, <a href="#RH.2.10">RH.2.10</a>, <a href="#RH.2.11">RH.2.11</a>, <a href="#RH.2.12">RH.2.12</a>, <a href="#RH.2.13">RH.2.13</a>, <a href="#RH.2.14">RH.2.14</a>, <a href="#RH.2.15">RH.2.15</a>, <a href="#RH.2.16">RH.2.16</a>, <a href="#RH.2.17">RH.2.17</a>, <a href="#RH.2.18">RH.2.18</a></p>
 <h3>Edition anchors</h3>
 <h4>O</h4>
-<p>TODO: no O declaration identified with this admissible-data remainder and error term.</p>
+<p>TODO: no O declaration identified with this remainder for D and this error term.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.star_inequality</code> · G main inequality for a supplied admissible datum D. Its existence is a separate branch. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a><br><small>SHA-256 <code>4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362</code></small></li>
+<li><code>New.star_inequality</code> · G proves the inequality for each supplied datum D : Data P. A, B and C occur in its proof body. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88">grh/src/New/Reduction/MainInequality.lean:87–88</a><br><small>SHA-256 <code>4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -1393,9 +1393,9 @@
 </section>
 <section id="RH.2.1"><h2>RH.2.1 · Select independent translated images</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Fix admissible data D. Let X be its ramified source, d its target dimension and b its weight scale. A(a) supplies a spanning set S of short integral vectors in X. For the finite set t of group elements given by B, there are n independent vectors in the union of the images of S, one image for each translate in t, with (1−4/b²)d ≤ n ≤ d. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Fix a datum D : Data P. Let X be its ramified source, d its target dimension and b its weight scale. A(a) supplies a spanning set S of short integral vectors in X. For the finite set t of group elements given by B, there are n independent vectors in the union of the images of S, one image for each translate in t, with (1−4/b²)d ≤ n ≤ d. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>The span of a union of linear images of S is the sum of their spans. Each span is the entire range of the associated map because S spans X. Select a basis of this sum from the union itself. Its size is the dimension bounded below by B, and independence gives the upper bound in the ambient target. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>A(a) and B are proved project theorems invoked at lines 101 and 94 respectively. Their full proof drafts are outside this review. The span of a union of linear images of S is the sum of their spans. Each span is the entire range of the associated map because S spans X. Select a basis of this sum from the union itself. Its size is the dimension bounded below by B, and independence gives the upper bound in the ambient target. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:89–113</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.2">RH.2</a></p>
 <p>Specialist fields · algebra/linear algebra</p>
 <p>Inputs · <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.B">RH.2.B</a></p>
@@ -1416,7 +1416,7 @@
 <h3>Statement</h3>
 <p>For fixed D put H = mainAmount, R = totalRemainder, m = number of lifts, E = fa(log b)⁴ and I = 10 log(1+2b²)·fa(log b)³. Here f counts infinite places and a is the long order. If y is the selected family of n vectors and d is the target dimension, its log squared covolume is bounded by n(H−mR+E) and its index by dI. These bounds give mR ≤ fa(log b)⁵. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>Hadamard applied at each conjugate gives the covolume bound. For the index use A(b) and the count in B. C now gives d(H−3E) ≤ n(H−mR+E)+2dI. Since H+E ≥ 0 and n ≤ d, subtraction yields n·mR ≤ d(4E+2I). The scale bound 4/b² ≤ 1/2 gives 0 &lt; d ≤ 2n. Replace the error by its absolute value and use |2(4E+2I)| ≤ fa(log b)⁵ before cancelling n. No sign is needed for R. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Hadamard applied at each conjugate gives the covolume bound. The index uses the proved project theorems A(b) at line 126 and B at line 94. Along with C at line 134 their full proof drafts are outside this review. C now gives d(H−3E) ≤ n(H−mR+E)+2dI. Since H+E ≥ 0 and n ≤ d, subtraction yields n·mR ≤ d(4E+2I). The scale bound 4/b² ≤ 1/2 gives 0 &lt; d ≤ 2n. Replace the error by its absolute value and use |2(4E+2I)| ≤ fa(log b)⁵ before cancelling n. No sign is needed for R. (<code>New.star_inequality</code>, <code>grh/src/New/Reduction/MainInequality.lean:114–156</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.2">RH.2</a></p>
 <p>Specialist fields · algebra/linear algebra, lattices/geometry of numbers</p>
 <p>Inputs · <a href="#RH.2.1">RH.2.1</a>, <a href="#RH.2.8">RH.2.8</a>, <a href="#RH.2.11">RH.2.11</a>, <a href="#RH.2.A">RH.2.A</a>, <a href="#RH.2.C">RH.2.C</a>, <a href="#RH.2.T">RH.2.T</a></p>
@@ -1704,7 +1704,7 @@
 <h3>Statement</h3>
 <p>Fix D, the seesaw unit u and the positive rational c from the gain calculation. For s in the chosen finite group, first include the ramified source after scaling by u⁻¹, then apply goodPoincare(s). Call this map Qs and put Bs=cQs. In principal forms, Bsφ is s applied to B₁φ. For every σ∈Aut(ℂ), the squared norm of Θ₁Bsφ is exp(2 log c) times that of Θ₁Qsφ. (<code>New.Data.seesawConst</code>, <code>grh/src/New/Reduction/ShortAndEnough.lean:167–238</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>Centrality of the good projector commutes it with the group action. Applying the seesaw to the scaled inclusion cancels u: each twist has one chain datum giving the lower-chain identity for all ramified forms. A source form belongs to integralRamified when it is integral at every p-adic identification. Finally σ fixes the rational scalar c and its squared absolute value is exp(2 log c). (<code>New.Data.seesawConst</code>, <code>grh/src/New/Reduction/ShortAndEnough.lean:167–238</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Centrality of the good projector commutes it with the group action. RH.2.A.1 supplies the project theorem <code>New.Data.seesaw_identity</code> (grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628). Its full proof draft is outside this review. Applying the seesaw to the scaled inclusion cancels u: each twist has one chain datum giving the lower-chain identity for all ramified forms. A source form belongs to integralRamified when it is integral at every p-adic identification. Finally σ fixes the rational scalar c and its squared absolute value is exp(2 log c). (<code>New.Data.seesawConst</code>, <code>grh/src/New/Reduction/ShortAndEnough.lean:167–238</code>)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.2">RH.2</a></p>
 <p>Specialist fields · automorphic forms/theta lifts, harmonic analysis/representation theory</p>
 <p>Inputs · <a href="#RH.2.13">RH.2.13</a>, <a href="#RH.2.A.1">RH.2.A.1</a></p>
@@ -1830,7 +1830,7 @@
 </section>
 <section id="RH.2.A"><h2>RH.2.A · Theorem A. Short integral forms and their index</h2><p>statement-only</p>
 <h3>Statement</h3>
-<p>Write H for the main amount, R for the total remainder and b for the weight. Integral ramified source forms whose untwisted lifts under every translated normalized Poincaré map have squared norm at most exp(H−mR+fa(log b)⁴) at every complex automorphism span the source. For any finite set t of translates, if every member of a finite target family comes from an integral source form under one of these translates, its logarithmic index is at most 2|t|·dim(source)·fa(log b)³.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a fixed datum D : Data P, write H for the main amount, R for the total remainder and b for the weight. Integral ramified source forms whose untwisted lifts under every translated normalized Poincaré map have squared norm at most exp(H−mR+fa(log b)⁴) at every complex automorphism span the source. For any finite set t of translates, if every member of a finite target family comes from an integral source form under one of these translates, its logarithmic index is at most 2|t|·dim(source)·fa(log b)³. The project proves this result. Its full human proof draft is outside this review.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Awaiting a written proof.</p>
 <h3>Edition comparisons and sources</h3>
@@ -1841,8 +1841,8 @@
 <p>TODO: O has lattice-index estimates, but no match for these projected maps, integrality conditions and bounds is established.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.span_short_integralRamified_eq_top</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257">grh/src/New/Reduction/ShortAndEnough.lean:254–257</a><br><small>SHA-256 <code>af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e</code></small></li>
-<li><code>New.Data.indexLe_normalizedPoincare</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375">grh/src/New/Reduction/ShortAndEnough.lean:373–375</a><br><small>SHA-256 <code>32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c</code></small></li>
+<li><code>New.Data.span_short_integralRamified_eq_top</code> · Project Theorem A(a) supplies the spanning set of short integral forms. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257">grh/src/New/Reduction/ShortAndEnough.lean:254–257</a><br><small>SHA-256 <code>af606e06de843be123e81796ba9afca57475858727fc78771c721aaee9df1b7e</code></small></li>
+<li><code>New.Data.indexLe_normalizedPoincare</code> · Project Theorem A(b) bounds the index of a family of translated integral forms. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375">grh/src/New/Reduction/ShortAndEnough.lean:373–375</a><br><small>SHA-256 <code>32ad7fe45e7284d6aa8c5ee3156b08cb4ca55f87ce87632c6f75fac23233514c</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -1852,7 +1852,7 @@
 </section>
 <section id="RH.2.A.1"><h2>RH.2.A.1 · Seesaw on ramified source forms</h2><p>statement-only</p>
 <h3>Statement</h3>
-<p>For fixed data D, evaluation functional t and archimedean argument g, there is a single unit c in ℂ. For each twist ϑ one can choose a finitely supported chain datum Ψ such that, for every ramified source form φ, the lower chain applied to its Poincaré series at (g,t) equals c times the composite lift for (ϑ,Ψ) applied to φ. A unit c permits rescaling. The value of either side can still vanish (grh/GUIDE.md:57).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a fixed datum D : Data P, evaluation functional t and archimedean argument g, there is a single unit c in ℂ. For each twist ϑ one can choose a finitely supported chain datum Ψ such that, for every ramified source form φ, the lower chain applied to its Poincaré series at (g,t) equals c times the composite lift for (ϑ,Ψ) applied to φ. A unit c permits rescaling. The value of either side can still vanish (<code>New.Data.seesaw_identity</code>, grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628). The project proves this result. Its full human proof draft is outside this review.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Awaiting a written proof.</p>
 <p>Parent · <a href="#RH.2.A">RH.2.A</a></p>
@@ -1862,7 +1862,7 @@
 <p>TODO: locate an original-edition declaration for the seesaw on ramified source forms statement.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.seesaw_identity</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L624-L628">grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628</a><br><small>SHA-256 <code>44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc</code></small></li>
+<li><code>New.Data.seesaw_identity</code> · The project seesaw theorem provides a common unit before the twist and form are chosen. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L624-L628">grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628</a><br><small>SHA-256 <code>44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -2084,7 +2084,7 @@
 </section>
 <section id="RH.2.B"><h2>RH.2.B · Theorem B. A few translates nearly span</h2><p>statement-only</p>
 <h3>Statement</h3>
-<p>The target dimension d is positive. For weight b there exists a finite set t of translates such that |t|·dim(source) ≤ 5d·log(1+2b²), while the sum of the images of the corresponding Poincaré maps has dimension at least (1−4/b²)d.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a fixed datum D : Data P, the target dimension d is positive. For weight b there exists a finite set t of translates such that |t|·dim(source) ≤ 5d·log(1+2b²), while the sum of the images of the corresponding Poincaré maps has dimension at least (1−4/b²)d. The project proves this result. Its full human proof draft is outside this review.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Awaiting a written proof.</p>
 <h3>Edition comparisons and sources</h3>
@@ -2095,7 +2095,7 @@
 <p>TODO: no O counterpart identified with both the translate count and this lower bound on the spanned dimension.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.enough_forms</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452">grh/src/New/Reduction/ShortAndEnough.lean:448–452</a><br><small>SHA-256 <code>37430fd019b6056e385ca87b1f66a5249232e50e64ec78116ece6bd4e5f0b05d</code></small></li>
+<li><code>New.Data.enough_forms</code> · Project Theorem B gives a finite set of translates and a lower bound for their spanned dimension. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452">grh/src/New/Reduction/ShortAndEnough.lean:448–452</a><br><small>SHA-256 <code>37430fd019b6056e385ca87b1f66a5249232e50e64ec78116ece6bd4e5f0b05d</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
@@ -2343,7 +2343,7 @@
 </section>
 <section id="RH.2.C"><h2>RH.2.C · Theorem C. A lower bound for long integral forms</h2><p>statement-only</p>
 <h3>Statement</h3>
-<p>Let d be the target dimension, H the main amount, b the weight and y a complex-linearly independent family of n target forms with n ≥ (1−4/b²)d. Suppose the logarithmic index is at most δ and the absolute Gram determinant of the untwisted lifts is at most exp(c) at every conjugate. Then d·(H−3fa(log b)⁴) ≤ c+2δ.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a fixed datum D : Data P, let d be the target dimension, H the main amount, b the weight and y a complex-linearly independent family of n target forms with n ≥ (1−4/b²)d. Suppose the logarithmic index is at most δ and the absolute Gram determinant of the untwisted lifts is at most exp(c) at every conjugate. Then d·(H−3fa(log b)⁴) ≤ c+2δ. The project proves this result. Its full human proof draft is outside this review.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Awaiting a written proof.</p>
 <h3>Edition comparisons and sources</h3>
@@ -2354,11 +2354,11 @@
 <p>TODO: identify an O lower bound with these dimension, index and covolume hypotheses.</p>
 <h4>G</h4>
 <ul>
-<li><code>New.Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217">grh/src/New/Determinant/Twist/LongForms.lean:214–217</a><br><small>SHA-256 <code>5e15c0921f347f5604b6bf253f17d863c654eb7faa46f25c78c2ff5686ee8fb2</code></small></li>
+<li><code>New.Data.integral_forms_long</code> · Project Theorem C compares the covolume and twice the index with the target lower bound. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217">grh/src/New/Determinant/Twist/LongForms.lean:214–217</a><br><small>SHA-256 <code>5e15c0921f347f5604b6bf253f17d863c654eb7faa46f25c78c2ff5686ee8fb2</code></small></li>
 </ul>
 <h4>G-compact</h4>
 <ul>
-<li><code>Data.integral_forms_long</code> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small></li>
+<li><code>Data.integral_forms_long</code> · The compact edition supplies the lower bound in its own budget units. · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64">grh-compact/src/New/Endgame/LongForms.lean:63–64</a><br><small>SHA-256 <code>9b68eb2509df9a4717d98131a01e606d36e0bcc3f446b94d05b8b59711e24b0d</code></small></li>
 </ul>
 <p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
 </section>
@@ -2587,9 +2587,9 @@
 </ul>
 <p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
 </section>
-<section id="RH.2.D"><h2>RH.2.D · Admissible input data at a fixed parameter</h2><p>drafted</p>
+<section id="RH.2.D"><h2>RH.2.D · The datum D at fixed parameters</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Fix parameters P. An input D of type New.Data P packages the chosen tower, scales, finite sets and their compatibility conditions. Once such D is supplied, the five groups below define the field and place objects, restate its hypotheses, and derive the level, size and magnitude estimates used by the main inequality.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Fix parameters P. An input D of type New.Data P packages the chosen tower, scales, finite sets and their compatibility conditions. Once such D is supplied, the five groups below define the field and place objects, restate its hypotheses, and derive the level, size and magnitude estimates used by the main inequality. The existence argument separately applies the predicate <code>New.Parameters.IsAdmissibleData</code> to a proposed tuple. Together with the scale condition it gives a datum with those fields (<code>New.Parameters.IsAdmissibleData.exists_hasFields</code>, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>First form the tower and label its places (RH.2.D.1). Unpack the hypotheses on D (RH.2.D.2) before using them to construct the level and twists (RH.2.D.3). The numerical arguments derive size inequalities from these hypotheses (RH.2.D.4) and compare logarithmic magnitudes on the chosen places (RH.2.D.5). Existence of a compatible D at the required asymptotic scales is the separate argument RH.1.4.2.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.2">RH.2</a></p>
@@ -2852,7 +2852,7 @@
 </ul>
 <p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
 </section>
-<section id="RH.2.D.2"><h2>RH.2.D.2 · What admissible data supply to the reduction</h2><p>drafted</p>
+<section id="RH.2.D.2"><h2>RH.2.D.2 · Fields of the datum D used in the reduction</h2><p>drafted</p>
 <h3>Statement</h3>
 <p>Fix parameters P. A datum D over P packages integer scales, two ranks, a cyclotomic level, weighted places and three primes with congruence and norm conditions. Statements for D assume this whole record. The construction of such records for large inputs is a separate result.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
@@ -2880,7 +2880,7 @@
 <h3>Statement</h3>
 <p>Write X=log x, X₁=log x₁ and L=log b. The positive integral scales satisfy 10¹²c ≤ log L, 100 log L ≤ X, 10⁶X ≤ X₁, 10⁶X₁ ≤ L and 6 log X₁ ≤ log L. The lift count m lies in [√x,2√x] and the target rank r in [x⁵,3x⁵].</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>Here c adds the vacuum bound, 2d+6, q₀, the absolute Chowla–Selberg constant and the sum over primitive q₀-th roots w of |log ‖Φ′_{q₀}(w)‖|. The record gives exp X=x, exp X₁=x₁, exp L=b and integers e,u≥0 with m=2^(e+1), s=22(e+1), r=3^(u+1). Thus 2^s=m²²; it also requires s≤32X and q₁x₁ ∣ b. To check admissibility one verifies these conditions for the proposed values.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Here c adds the vacuum bound, 2d+6, q₀, the absolute Chowla–Selberg constant and the sum over primitive q₀-th roots w of |log ‖Φ′_{q₀}(w)‖|. The record gives exp X=x, exp X₁=x₁, exp L=b and integers e,u≥0 with m=2^(e+1), s=22(e+1), r=3^(u+1). Thus 2^s=m²²; it also requires s≤32X and q₁x₁ ∣ b. A constructor of New.Data must supply proofs of these field conditions.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.2.D.2">RH.2.D.2</a></p>
 <p>Specialist fields · analytic NT</p>
 <p>Project proof · literature correspondence unverified · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L77">Project declaration New.Data; see the local argument or defining data at the G anchors.</a></p>
@@ -3079,7 +3079,7 @@
 </section>
 <section id="RH.2.D.3"><h2>RH.2.D.3 · Weights, levels and characters of a lift chain</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Fix admissible data D over parameters P, with CM field E, m lifts, gap Δ and prime level N. Each infinite place v has a base weight κ(v) and a sequence of lift weights κⱼ(v). These determine an integer row and a short window for log N. For a tame weight-zero character θ, the character at step j is μⱼ⁰ θʲ.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Fix a datum D : Data P, with CM field E, m lifts, gap Δ and prime level N. Each infinite place v has a base weight κ(v) and a sequence of lift weights κⱼ(v). These determine an integer row and a short window for log N. For a tame weight-zero character θ, the character at step j is μⱼ⁰ θʲ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>The shift of κ is linear in the index. Bounding it controls the row entries and the logarithmic increase of the positive weights. The chosen level is already part of D. To form the chain, multiply the base character by a fixed character raised to j, then insert the j-th power of θ. Nontriviality at its designated places is an extra hypothesis on θ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3104,7 +3104,7 @@
 </section>
 <section id="RH.2.D.3.1"><h2>RH.2.D.3.1 · How much shifting a weight can cost</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D, let a=xb and κ be the weight at a fixed infinite place. Then a/x₁≤κ≤a/x=b and κ+x⁴²≤2b. For 0≤i≤4m, the shifted weight κ+(i+1)Δ/2 lies in [κ,κ+x⁴²] and its log is at most log κ+1/x. At i=2j this bounds κⱼ for 0≤j≤2m; every κⱼ inherits the lower bounds of κ for any j.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P, let a=xb and κ be the weight at a fixed infinite place. Then a/x₁≤κ≤a/x=b and κ+x⁴²≤2b. For 0≤i≤4m, the shifted weight κ+(i+1)Δ/2 lies in [κ,κ+x⁴²] and its log is at most log κ+1/x. At i=2j this bounds κⱼ for 0≤j≤2m; every κⱼ inherits the lower bounds of κ for any j.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Split on membership in the distinguished places to get the two endpoints. Scale separation gives x⁴²≤b, (4m+1)Δ/2≤x⁴² and x⁴²≤κ/x. Thus the shifted weight is at most κ(1+1/x)≤κ exp(1/x); positivity permits taking logarithms. The lower bound follows directly from κⱼ−Δ/2=κ+jΔ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3130,7 +3130,7 @@
 </section>
 <section id="RH.2.D.3.2"><h2>RH.2.D.3.2 · The breakpoint of the integer row</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D, fix an infinite place v and let k=r+1−m be the even source rank. At a natural index i with i+1&lt;k the row entry is k/2−1−i in the integers. At i+1≥k put j=i+2−k; the entry is Δ/2−κⱼ(v), where κⱼ(v)=κ(v)+(j+1/2)Δ.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P, fix an infinite place v and let k=r+1−m be the even source rank. At a natural index i with i+1&lt;k the row entry is k/2−1−i in the integers. At i+1≥k put j=i+2−k; the entry is Δ/2−κⱼ(v), where κⱼ(v)=κ(v)+(j+1/2)Δ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>The first branch is the definition. In the second branch i+1≥k ensures the natural-number identity i+2−k=(i+1−k)+1. Substitute this equality in the odd shifted index 2(i+1−k)+1 and expand the two weight formulas. The half-gap difference gives the stated negative entry.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3154,7 +3154,7 @@
 </section>
 <section id="RH.2.D.3.3"><h2>RH.2.D.3.3 · The prime level in its prescribed window</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D let f be the number of infinite places, M=p₀p₁ the product of the auxiliary primes and R the root discriminant of E. Put λ=m(Σᵥ log κ(v))/f+(m−1)log(MR/(2π))−(15/2)log b. Then m log b≤λ≤24m log b, λ≤log N≤λ+√(log b), m log b≤log N≤30m log b, and N≡1 modulo q₁d.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P let f be the number of infinite places, M=p₀p₁ the product of the auxiliary primes and R the root discriminant of E. Put λ=m(Σᵥ log κ(v))/f+(m−1)log(MR/(2π))−(15/2)log b. Then m log b≤λ≤24m log b, λ≤log N≤λ+√(log b), m log b≤log N≤30m log b, and N≡1 modulo q₁d.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Apply the parameter-level estimate for logLevelMin with 1≤κ(v)≤b, the bounds on M and the rank/scale inequalities. Substitute the interval for log N in D, then absorb √(log b) into 6m log b. Primality is supplied by D; its congruence modulo q₂² descends by divisibility. In particular N≥b¹⁰¹. The separate bound x⁻¹³≤Ω≤1 follows by writing Ω=exp(c)·2π/R, with c the Chowla–Selberg constant of d, and bounding |c|+6 by log x and R between x¹⁰ and x¹².</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3182,7 +3182,7 @@
 </section>
 <section id="RH.2.D.3.4"><h2>RH.2.D.3.4 · Tame characters and the support of a twist</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D over the CM field E, a tame character is an automorphic character of U(1) with archimedean weight zero and residue-field characters ψ_w trivial off a finite set Q. Conjugation takes Q away from Q, and the product of the residue cardinalities at Q is coprime to MN. A twist also requires ψ_w≠1 at every w in Q.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P over the CM field E, a tame character is an automorphic character of U(1) with archimedean weight zero and residue-field characters ψ_w trivial off a finite set Q. Conjugation takes Q away from Q, and the product of the residue cardinalities at Q is coprime to MN. A twist also requires ψ_w≠1 at every w in Q.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>These are defining fields. Forgetting nontriviality sends a twist to a tame character. The identity has Q empty and all local components trivial; the norm product is then 1 and the disjointness and nontriviality requirements hold vacuously.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3208,7 +3208,7 @@
 </section>
 <section id="RH.2.D.3.5"><h2>RH.2.D.3.5 · Computing the character of one lift</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D and natural j, write χ₀ for the initial character of weight −κ₀, χ_M for the weight-zero level character with tame part ω, and υ for the splitting character of weight one. With Δ the gap, μⱼ⁰=χ₀(υ⁻Δχ_M)ʲ has weight −κⱼ and tame part ωʲ. Multiplication by a tame θ with local characters ψ preserves the weight and gives tame part ωʲψ.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P and natural j, write χ₀ for the initial character of weight −κ₀, χ_M for the weight-zero level character with tame part ω, and υ for the splitting character of weight one. With Δ the gap, μⱼ⁰=χ₀(υ⁻Δχ_M)ʲ has weight −κⱼ and tame part ωʲ. Multiplication by a tame θ with local characters ψ preserves the weight and gives tame part ωʲψ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>The single step υ⁻Δχ_M has weight −Δ and tame part ω. Weights add under multiplication, local characters multiply, and κⱼ=κ₀+jΔ. Taking its j-th power and multiplying by χ₀ gives the claim. Apply the same product rule once more using the zero weight of θ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3234,7 +3234,7 @@
 </section>
 <section id="RH.2.D.3.6"><h2>RH.2.D.3.6 · Why powers in the chain remain twists</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D let I be the integers 1 through m, regarded as natural indices. Taking the n-th power of a tame θ preserves the nominated set Q and raises every residue character to power n. An m-fold twist requires ψ_wⁿ≠1 for every w in Q and n in I; for such n, θⁿ is a twist on that same Q.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P let I be the integers 1 through m, regarded as natural indices. Taking the n-th power of a tame θ preserves the nominated set Q and raises every residue character to power n. An m-fold twist requires ψ_wⁿ≠1 for every w in Q and n in I; for such n, θⁿ is a twist on that same Q.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Weight zero is preserved by powering, and triviality outside Q is preserved because 1ⁿ=1. Coprimality and disjointness depend only on Q. The added m-fold condition supplies precisely the remaining field of the twist structure. The identity supplies the empty-set example; inserting θʲ into the character of lift j gives the chain character.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3259,9 +3259,9 @@
 </ul>
 <p>Mathematical verdicts: 0 · Edition-anchor verdicts: 0</p>
 </section>
-<section id="RH.2.D.4"><h2>RH.2.D.4 · Size estimates for admissible data</h2><p>drafted</p>
+<section id="RH.2.D.4"><h2>RH.2.D.4 · Size estimates for the datum D</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Given admissible D, let x,x₁,b be its scales, m its number of lifts and E=K(ζ_q₁) its CM field with f infinite places. The chain x¹¹≤m²²≤f≤q₁≤x¹² compares the field size with x, while the auxiliary prime product M lies between b²⁰ and b²². The degree and the root discriminant control the class number and period factors used later.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Given a datum D : Data P, let x,x₁,b be its scales, m its number of lifts and E=K(ζ_q₁) its CM field with f infinite places. The chain x¹¹≤m²²≤f≤q₁≤x¹² compares the field size with x, while the auxiliary prime product M lies between b²⁰ and b²². The degree and the root discriminant control the class number and period factors used later.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Square the given window for m, then use 2ˢ=m²², with s the tower exponent, in the degree formula for E. Handle the weights and prime factors on the larger b-scale by comparing logarithms before exponentiating. The children specify which endpoints are strict and which use a bound from the level and twist file.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3287,7 +3287,7 @@
 </section>
 <section id="RH.2.D.4.1"><h2>RH.2.D.4.1 · Four scale separations and the tower exponent</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D write s for the tower exponent and ℓ₀ for the least power of three strictly above 27s. Then x¹⁰⁰⁰⁰⁰⁰≤x₁, x₁¹⁰⁰⁰⁰⁰⁰≤b, (log x₁)⁶≤log b, (log b)¹⁰⁰≤x, x≤m²≤4x, and x₁^(3ℓ₀²)≤√b.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P, let s be its tower exponent. Here s ≥ 22 since s = 22(e+1) for a natural number e. For s ≥ 1, ℓ₀ = New.l₀ s is the least power of three strictly above 27s. The definition gives 81 at s = 0. (New.Data.exists_m_eq_two_pow, grh/src/New/Reduction/Data/AdmissibleData.lean:118. New.l₀, grh/src/New/Reduction/Data/FieldsAndPlaces.lean:89–90.) Then x¹⁰⁰⁰⁰⁰⁰≤x₁, x₁¹⁰⁰⁰⁰⁰⁰≤b, (log x₁)⁶≤log b, (log b)¹⁰⁰≤x, x≤m²≤4x, and x₁^(3ℓ₀²)≤√b.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Exponentiate the log-scale inequalities and square √x≤m≤2√x. The identity s=22(e+1) gives s&gt;0, so ℓ₀≤81s. Taking logs in the last claim reduces it to 3ℓ₀² log x₁≤(log b)/2. Bound s by 32 log x and absorb the resulting cubic expression in log x₁ using its sixth-power bound and the scale separation.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3313,7 +3313,7 @@
 </section>
 <section id="RH.2.D.4.2"><h2>RH.2.D.4.2 · Ranks, degree and the two cyclotomic moduli</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D let s be its tower exponent, ℓ₀ the least power of three above 27s, q₀,d its fixed parameters, and f the number of infinite places of E. Then r≤2k, m²²=2ˢ, m⁵⁹⁴≤2^ℓ₀, m²²≤f≤q₁≤x¹², f is even, and q₂=(q₀d)^(s+6)≤x^(33q₀d).</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P let s be its tower exponent (s≥22 by New.Data.exists_m_eq_two_pow, grh/src/New/Reduction/Data/AdmissibleData.lean:117–118), ℓ₀ the least power of three above 27s, q₀,d its fixed parameters, and f the number of infinite places of E. Then r≤2k, m²²=2ˢ, m⁵⁹⁴≤2^ℓ₀, m²²≤f≤q₁≤x¹², f is even, and q₂=(q₀d)^(s+6)≤x^(33q₀d).</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Use r+1=k+m and 100m≤k. Write m=2^(e+1), s=22(e+1), then raise the tower identity to 27 and use 27s&lt;ℓ₀. In f=towerDeg(s)φ(q₀), the tower factor is a multiple of 2ˢ and φ(q₀) lies between 1 and q₀. Since s&gt;0, f is even. The magnitude bounds give q₁≤x¹². For q₂ use q₀d≤exp(q₀d) and s+6≤33 log x.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3340,7 +3340,7 @@
 </section>
 <section id="RH.2.D.4.3"><h2>RH.2.D.4.3 · Bounding the class number of E</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Let E be the CM field of admissible data, with f infinite places and root discriminant R. Its class number h satisfies log h≤x³⁰.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Let E be the CM field of a datum D : Data P, with f infinite places and root discriminant R. Its class number h satisfies log h≤x³⁰.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>The project invokes the class-number inequality h≤(2ⁿ |disc E|)^(n+1) with n=[E:ℚ]=2f. The discriminant equals R^(2f) in absolute value. Taking logarithms is legitimate since h&gt;0; the right side becomes (2f+1)·2f·(log 2+log R). Insert f≤x¹² and log R≤12 log x and use the scale inequalities to absorb this into x³⁰.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3364,7 +3364,7 @@
 </section>
 <section id="RH.2.D.4.4"><h2>RH.2.D.4.4 · The off-place weight between two scales</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D put a=xb. The off-place quotient obeys x⁹⁹⁹≤a/x₁≤b/x⁹⁹⁹.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P put a=xb. The off-place quotient obeys x⁹⁹⁹≤a/x₁≤b/x⁹⁹⁹.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Write a/x₁=exp(log x+log b−log x₁). Since log x&gt;0, 10⁶ log x≤log x₁ and 10⁶ log x₁≤log b, the exponent is at least 999 log x and at most log b−999 log x. Exponentiating preserves both weak inequalities.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3387,7 +3387,7 @@
 </section>
 <section id="RH.2.D.4.5"><h2>RH.2.D.4.5 · The prime window and two logarithmic factors</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D put M=p₀p₁, R=rootDisc(E), Ω=exp(c)·2π/R with c the Chowla–Selberg constant of the parameter d. Each pᵢ lies strictly between b² and N. Also 20 log b≤log(M/Ω)≤23 log b and |log(MR/(2π))|≤23 log b.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P put M=p₀p₁, R=rootDisc(E), Ω=exp(c)·2π/R with c the Chowla–Selberg constant of the parameter d. Each pᵢ lies strictly between b² and N. Also 20 log b≤log(M/Ω)≤23 log b and |log(MR/(2π))|≤23 log b.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Compare b¹⁰≤pᵢ≤b¹¹ with N≥b¹⁰¹. Positivity and x⁻¹³≤Ω≤1 give b²⁰≤M/Ω≤b²²x¹³≤b²³. Independently bound MR/(2π) between 1 and b²³ from b²⁰≤M≤b²² and x¹⁰≤R≤x¹². Its logarithm is nonnegative, so the absolute value does not enlarge it.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3414,7 +3414,7 @@
 </section>
 <section id="RH.2.D.5"><h2>RH.2.D.5 · Comparing quantities by their logarithmic bounds</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>Fix admissible data D. For a real quantity F an upper exponent l means |F|≤exp(l), while a lower exponent l means exp(l)≤F. If F has upper exponent u, G has lower exponent v and u&lt;v, then F&lt;G. The scale assumptions on D allow this argument to be used for field degrees, ranks, gaps and prime levels.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>Fix a datum D : Data P. For a real quantity F an upper exponent l means |F|≤exp(l), while a lower exponent l means exp(l)≤F. If F has upper exponent u, G has lower exponent v and u&lt;v, then F&lt;G. The scale assumptions on D allow this argument to be used for field degrees, ranks, gaps and prime levels.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Use F≤|F|≤exp(u)&lt;exp(v)≤G. The rest of the file proves the upper and lower exponents recursively from the expression being bounded. Products add exponents, while addition uses a maximum with a slack term in the upper bound. The numerical comparisons must still follow from the stated scale inequalities.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3440,7 +3440,7 @@
 </section>
 <section id="RH.2.D.5.1"><h2>RH.2.D.5.1 · Scale hypotheses, exact weights and congruences</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D let C be its fixed parameter bound; q₀,d are the modulus and prime, s the tower exponent, q₁ the conductor factor. Write X=log x, Y=log x₁, B=log b. One has C≥max(64,q₀,d,φ(q₀)), 10¹²C≤log B, 100 log B≤X, 10⁶X≤Y, 10⁶Y≤B and 6 log Y≤log B. At each infinite place the natural weight κ is b or a/x₁, with a=xb, and q₁ divides κ.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P let C be its fixed parameter bound; q₀,d are the modulus and prime, s the tower exponent, q₁ the conductor factor. Write X=log x, Y=log x₁, B=log b. One has C≥max(64,q₀,d,φ(q₀)), 10¹²C≤log B, 100 log B≤X, 10⁶X≤Y, 10⁶Y≤B and 6 log Y≤log B. At each infinite place the natural weight κ is b or a/x₁, with a=xb, and q₁ divides κ.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>In C the remaining terms beyond q₀+2d+6 are nonnegative; d&gt;64 and φ(q₀)≤q₀. The five scale bounds are fields of D. The divisibility q₁x₁∣b makes division exact and leaves q₁ as a factor; split on membership in the distinguished places. Expanding the shifted weight gives κⱼ=κ+jΔ+Δ/2. Since q₁d divides q₂², each supplied congruence pᵢ≡1 modulo q₂² also holds modulo q₁d and q₂² divides pᵢ−1. The specified powers r=3^(e+1) and m=2^(e′+1) give odd r and even m.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3519,7 +3519,7 @@
 </section>
 <section id="RH.2.D.5.4"><h2>RH.2.D.5.4 · When exponent comparison yields strict order</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D and reals F,G, |F|≤exp(l), exp(h)≤G and l&lt;h imply F&lt;G, also for casts of naturals. Upper exponents can be transferred down to nonnegative quantities; lower exponents transfer upwards. In particular two-sided bounds for a positive number bound the magnitude of its log.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P and reals F,G, |F|≤exp(l), exp(h)≤G and l&lt;h imply F&lt;G, also for casts of naturals. Upper exponents can be transferred down to nonnegative quantities; lower exponents transfer upwards. In particular two-sided bounds for a positive number bound the magnitude of its log.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Use F≤|F| and the strict monotonicity of exp; weakening yields ≤. Even the weak comparison in this lemma takes a strict hypothesis l&lt;h. Differences use |F−G|≤|F|+|G|. If exp(a)≤F≤exp(b), then |log F|≤max(b,−a)=y; rewrite y as 99 log b₀+(y−99 log b₀) and use t≤exp(t) on the latter term (b₀ is the data scale). The separate scale instances give log b₀ and log x₁ their own logarithms as exponents and bound s by log x₁ using s≤32 log x.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3546,7 +3546,7 @@
 </section>
 <section id="RH.2.D.5.5"><h2>RH.2.D.5.5 · Rank bounds before the tower construction</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D write k=r+1−m and t=5r. The scale separation together with √x≤m≤2√x and x⁵≤r≤3x⁵ implies m≥10000, r+1=k+m and r/2≤k≤r. The registered exponential bounds put k between exp(−2)x⁵ and exp(3)x⁵, and t between x⁵ and exp(8)x⁵.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P write k=r+1−m and t=5r. The scale separation together with √x≤m≤2√x and x⁵≤r≤3x⁵ implies m≥10000, r+1=k+m and r/2≤k≤r. The registered exponential bounds put k between exp(−2)x⁵ and exp(3)x⁵, and t between x⁵ and exp(8)x⁵.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>The separated scales force √x to exceed 10000 and 2√x≤r/2. Thus natural-number subtraction in k is exact. Use 1≤m≤r/2 in k=r+1−m to locate it in [r/2,r]; use t=5r for the last pair of bounds. The same calculus bounds π between 1 and exp(4), and the fixed constant C by log b through the scale hypotheses.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3572,7 +3572,7 @@
 </section>
 <section id="RH.2.D.5.6"><h2>RH.2.D.5.6 · Bounding the tower degree, prime product and half-gap</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D let s be the tower exponent, C the fixed constant, f the number of infinite places, and n(j)=k+j(t+1). The tower degree is between x¹¹ and x¹¹(log b)^(1/5); f has the same lower bound with an extra factor exp(C) allowed upstairs. Moreover x^(11/2)≤n(m)≤exp(12)x^(11/2), b²⁰≤M≤b²², and x⁴⁰≤Δ/2≤exp(25)x⁴⁰.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P let s be the tower exponent, C the fixed constant, f the number of infinite places, and n(j)=k+j(t+1). The tower degree is between x¹¹ and x¹¹(log b)^(1/5); f has the same lower bound with an extra factor exp(C) allowed upstairs. Moreover x^(11/2)≤n(m)≤exp(12)x^(11/2), b²⁰≤M≤b²², and x⁴⁰≤Δ/2≤exp(25)x⁴⁰.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Write the tower degree as 3^(⌊log₃ s⌋+5)2ˢ: the power of two equals m²² and 3^⌊log₃ s⌋≤s+1. Multiply by φ(q₀)≤C for f, which also bounds any subset of its places. Substitute the rank estimates in n(m). Multiply b¹⁰≤pᵢ≤b¹¹ twice for M. Since Δ/2=r⁸, raising the rank bounds to power eight gives the half-gap bounds and Δ≤exp(27)x⁴⁰. Finally a=xb, the distinguished weight b and the other weight a/x₁ have exact exponents log b+log x, log b and log b+log x−log x₁ respectively.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3622,7 +3622,7 @@
 </section>
 <section id="RH.2.D.5.8"><h2>RH.2.D.5.8 · Parity and the separation from the half-gap</h2><p>drafted</p>
 <h3>Statement</h3>
-<p>For admissible D, k=r+1−m is positive and even, 100m≤k, t=5r is odd with r+6≤t, j↦n(j)=k+j(t+1) is monotone, and k+t+1≤Δ/2 where Δ/2=r⁸.</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>For a datum D : Data P, k=r+1−m is positive and even, 100m≤k, t=5r is odd with r+6≤t, j↦n(j)=k+j(t+1) is monotone, and k+t+1≤Δ/2 where Δ/2=r⁸.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
 <p>Compare the upper exponent of 100m with the lower exponent of k. Odd r and even m in r+1=k+m yield even k; oddness of t follows from t=5r. Monotonicity of n follows by multiplication by t+1 and addition of k. Since r is a positive power of three it is at least three, whence r+6≤5r. Finally the scale bound on r⁸ dominates k+t+1.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Edition comparisons and sources</h3>
@@ -3840,10 +3840,10 @@
 <h3>Statement</h3>
 <p>For a twisted lattice with finite-dimensional complex inner-product source and a twist ξ with finite-dimensional lift space, its volume at ξ equals det(u* u), where u is the ξ-lift and u* is its adjoint.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>The volume definition squares the norm determinant of the lift. For finite-dimensional source and target, the imported identity LinearMap.normDet_sq identifies that square with the determinant of the adjoint composite. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:359)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>The project defines the volume at ξ as the square of the lift’s norm determinant, viewed in ℂ. For finite-dimensional source and target, Mathlib’s LinearMap.normDet_sq identifies this square with the determinant of the adjoint composite. The project lemma applies this identity to the lift. (New.TwistedLattice.volume_eq_det_adjoint_comp, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353–361. LinearMap.normDet_sq, Mathlib/Analysis/InnerProductSpace/NormDet.lean:294–295.)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.2.T">RH.2.T</a></p>
 <p>Specialist fields · algebra/linear algebra, lattices/geometry of numbers</p>
-<p>mathlib · <a href="https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L294-L295">LinearMap.normDet_sq</a></p>
+<p>Project proof · literature correspondence unverified · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L359-L360">New.TwistedLattice.volume_eq_det_adjoint_comp (grh/src/New/Reduction/Lattices/TwistedLattice.lean:359–361). Mathlib input: LinearMap.normDet_sq (Mathlib/Analysis/InnerProductSpace/NormDet.lean:294–295).</a></p>
 <h3>Alternative routes and their scope</h3>
 <p>Variant · A direct compact declaration for this G statement remains unidentified. · provenance: ai</p>
 <ul>
@@ -3865,10 +3865,10 @@
 <h3>Statement</h3>
 <p>In the finite-dimensional complex inner-product source of the twisted lattice, injectivity of the lift at ξ implies the volume at ξ is nonzero. This supplies the nonvanishing needed when dividing volumes.</p><small>1 · provenance: ai · OpenAI Codex</small>
 <h3>Proof</h3>
-<p>The kernel of an injective lift is zero. By the imported LinearMap.normDet_eq_zero_iff_ker_ne_bot its norm determinant cannot vanish. Squaring preserves nonvanishing. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:363)</p><small>1 · provenance: ai · OpenAI Codex</small>
+<p>In the project lemma, injectivity gives zero kernel by Mathlib’s LinearMap.ker_eq_bot. Mathlib’s LinearMap.normDet_eq_zero_iff_ker_ne_bot then gives a nonzero norm determinant. Its square, viewed in ℂ, is the volume and remains nonzero. (New.TwistedLattice.volume_ne_zero, grh/src/New/Reduction/Lattices/TwistedLattice.lean:353, 363–364. LinearMap.ker_eq_bot, Mathlib/Algebra/Module/Submodule/Ker.lean:198. LinearMap.normDet_eq_zero_iff_ker_ne_bot, Mathlib/Analysis/InnerProductSpace/NormDet.lean:111–112.)</p><small>1 · provenance: ai · OpenAI Codex</small>
 <p>Parent · <a href="#RH.2.T">RH.2.T</a></p>
 <p>Specialist fields · algebra/linear algebra, lattices/geometry of numbers</p>
-<p>mathlib · <a href="https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/NormDet.lean#L111-L113">LinearMap.normDet_eq_zero_iff_ker_ne_bot</a></p>
+<p>Project proof · literature correspondence unverified · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L363">New.TwistedLattice.volume_ne_zero (grh/src/New/Reduction/Lattices/TwistedLattice.lean:363–364). Mathlib inputs: LinearMap.normDet_eq_zero_iff_ker_ne_bot and LinearMap.ker_eq_bot.</a></p>
 <h3>Alternative routes and their scope</h3>
 <p>Variant · A direct compact declaration for this G statement remains unidentified. · provenance: ai</p>
 <ul>

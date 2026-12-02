@@ -2,9 +2,9 @@
   "id": "RH.2",
   "title": "The main inequality",
   "title_ko": "주부등식",
-  "statement_md": "Fix parameters P and an admissible datum D : Data P. Write m for its number of lifts, f for the number of infinite places, a for the long order, b for the weight scale and R for its signed total remainder. Then mR ≤ fa(log b)⁵. This is a bound for the supplied datum. Constructing D at the required cutoffs is a separate existence step. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:82–88`; `New.Data.totalRemainder`, `grh/src/New/Reduction/PrimeSums.lean:71–73`.)",
-  "statement_md_ko": "매개변수 P와 허용 자료 D : Data P를 고정한다. m은 올림 수, f는 무한 자리 수, a는 긴 차수, b는 가중치 척도, R은 이 자료의 부호 있는 총나머지다. 그러면 mR ≤ fa(log b)⁵이다. 필요한 절단점에서 이러한 D를 구성하는 것은 별도의 존재 단계다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:82–88`; `New.Data.totalRemainder`, `grh/src/New/Reduction/PrimeSums.lean:71–73`.)",
-  "proof_md": "Use B to choose few translates whose images fill at least (1−4/b²) of the target dimension d. A(a) supplies a spanning set of short integral source forms. Select a basis of size n from their translated images. Let H be the main amount, E=fa(log b)⁴ and I=10 log(1+2b²) fa(log b)³. Hadamard and A(b) give bounds n(H−mR+E) on the log squared covolume and dI on the index. C bounds their combination below by d(H−3E), with coefficient two on the index. Since n≤d and H+E≥0, this comparison gives n·mR≤d(4E+2I). The scale bounds give d/2≤n, d>0 and |2(4E+2I)|≤fa(log b)⁵. Division by n finishes. A, B and C are statement inputs here. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–156`.)",
+  "statement_md": "Fix parameters P and a datum D : Data P. Write m for its number of lifts, f for the number of infinite places, a for the long order, b for the weight scale and R for its signed total remainder. Then mR ≤ fa(log b)⁵. This is a bound for the supplied datum. Constructing D at the required cutoffs is a separate existence step. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:82–88`; `New.Data.totalRemainder`, `grh/src/New/Reduction/PrimeSums.lean:71–73`.) The existence argument separately applies the predicate `New.Parameters.IsAdmissibleData` to a proposed tuple. Together with the scale condition it gives a datum with those fields (`New.Parameters.IsAdmissibleData.exists_hasFields`, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).",
+  "statement_md_ko": "매개변수 P와 자료 D : Data P를 고정한다. m은 올림 수, f는 무한 자리 수, a는 긴 차수, b는 가중치 척도, R은 이 자료의 부호 있는 총나머지다. 그러면 mR ≤ fa(log b)⁵이다. 필요한 절단점에서 이러한 D를 구성하는 것은 별도의 존재 단계다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:82–88`; `New.Data.totalRemainder`, `grh/src/New/Reduction/PrimeSums.lean:71–73`.) 존재 단계에서는 후보 값들의 튜플에 술어 `New.Parameters.IsAdmissibleData`를 적용한다. 이 술어와 척도 조건에서 지정된 필드들을 갖는 자료 D를 얻는다(`New.Parameters.IsAdmissibleData.exists_hasFields`, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).",
+  "proof_md": "Use B to choose few translates whose images fill at least (1−4/b²) of the target dimension d. A(a) supplies a spanning set of short integral source forms. Select a basis of size n from their translated images. Let H be the main amount, E=fa(log b)⁴ and I=10 log(1+2b²) fa(log b)³. Hadamard and A(b) give bounds n(H−mR+E) on the log squared covolume and dI on the index. C bounds their combination below by d(H−3E), with coefficient two on the index. Since n≤d and H+E≥0, this comparison gives n·mR≤d(4E+2I). The scale bounds give d/2≤n, d>0 and |2(4E+2I)|≤fa(log b)⁵. Division by n finishes. For fixed P the only argument to this theorem is D. Its proof invokes A(a), A(b), B and C as proved project theorems. Their full human proof drafts lie outside this review (RH.2.A, RH.2.B, RH.2.C). (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–156`.)",
   "children": [
     "RH.2.A",
     "RH.2.B",
@@ -41,7 +41,7 @@
         "line_end": 88,
         "end_column": 53,
         "statement_sha256": "4d54b292d07672626814130e1c3be78f21fea2971ebcfad2dd2086bf73373362",
-        "role": "G main inequality for a supplied admissible datum D. Its existence is a separate branch."
+        "role": "G proves the inequality for each supplied datum D : Data P. A, B and C occur in its proof body."
       }
     ],
     "G-compact": [
@@ -57,7 +57,7 @@
     ]
   },
   "anchor_todos": {
-    "O": "TODO: no O declaration identified with this admissible-data remainder and error term."
+    "O": "TODO: no O declaration identified with this remainder for D and this error term."
   },
   "math_verdicts": [],
   "anchor_verdicts": [],
@@ -107,7 +107,7 @@
     "analytic NT",
     "algebra/linear algebra"
   ],
-  "proof_md_ko": "B에서 표적 차원 d의 (1−4/b²) 이상을 생성하는 소수의 평행이동을 고른다. A(a)가 주는 짧은 정수 원형식의 생성족을 평행이동한 상에서 n개 기저 벡터를 고른다. H를 주량, E=fa(log b)⁴, I=10 log(1+2b²) fa(log b)³이라 두자. 아다마르 부등식과 A(b)는 로그 제곱 공변부피의 상계 n(H−mR+E)와 지수의 상계 dI를 준다. C는 공변부피 항에 지수의 두 배를 더한 값이 d(H−3E) 이상임을 준다. n≤d, H+E≥0이므로 n·mR≤d(4E+2I)가 된다. 척도 조건으로 d/2≤n, d>0, |2(4E+2I)|≤fa(log b)⁵를 얻고 n으로 나눈다. A·B·C는 이 단계에서 진술을 입력으로 받는다. (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–156`.)",
+  "proof_md_ko": "B에서 표적 차원 d의 (1−4/b²) 이상을 생성하는 소수의 평행이동을 고른다. A(a)가 주는 짧은 정수 원형식의 생성족을 평행이동한 상에서 n개 기저 벡터를 고른다. H를 주량, E=fa(log b)⁴, I=10 log(1+2b²) fa(log b)³이라 두자. 아다마르 부등식과 A(b)는 로그 제곱 공변부피의 상계 n(H−mR+E)와 지수의 상계 dI를 준다. C는 공변부피 항에 지수의 두 배를 더한 값이 d(H−3E) 이상임을 준다. n≤d, H+E≥0이므로 n·mR≤d(4E+2I)가 된다. 척도 조건으로 d/2≤n, d>0, |2(4E+2I)|≤fa(log b)⁵를 얻고 n으로 나눈다. P를 고정하면 이 정리의 유일한 인수는 D다. 증명은 프로젝트 안에서 증명한 A(a)·A(b)·B·C를 호출한다. 이 정리들의 완전한 사람용 증명 초안은 이번 검토 범위 밖이다(RH.2.A, RH.2.B, RH.2.C). (`New.star_inequality`, `grh/src/New/Reduction/MainInequality.lean:89–156`.)",
   "reading_ranges": [
     {
       "path": "grh/src/New/Reduction/MainInequality.lean",

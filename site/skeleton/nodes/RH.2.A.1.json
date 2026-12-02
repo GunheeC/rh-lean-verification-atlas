@@ -2,8 +2,8 @@
   "id": "RH.2.A.1",
   "title": "Seesaw on ramified source forms",
   "title_ko": "분기 원천 형식의 시소 항등식",
-  "statement_md": "For fixed data D, evaluation functional t and archimedean argument g, there is a single unit c in ℂ. For each twist ϑ one can choose a finitely supported chain datum Ψ such that, for every ramified source form φ, the lower chain applied to its Poincaré series at (g,t) equals c times the composite lift for (ϑ,Ψ) applied to φ. A unit c permits rescaling. The value of either side can still vanish (grh/GUIDE.md:57).",
-  "statement_md_ko": "평가 자료마다 모든 비틀림에 공통인 0이 아닌 스칼라를 얻으며, 각 비틀림에서 합성 올림 자체의 비소멸은 주장하지 않는다.",
+  "statement_md": "For a fixed datum D : Data P, evaluation functional t and archimedean argument g, there is a single unit c in ℂ. For each twist ϑ one can choose a finitely supported chain datum Ψ such that, for every ramified source form φ, the lower chain applied to its Poincaré series at (g,t) equals c times the composite lift for (ϑ,Ψ) applied to φ. A unit c permits rescaling. The value of either side can still vanish (`New.Data.seesaw_identity`, grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628). The project proves this result. Its full human proof draft is outside this review.",
+  "statement_md_ko": "자료 D : Data P, 평가 선형함수 t와 무한 자리의 점 g를 고정한다. 모든 꼬임 ϑ에 공통인 단위 c가 있다. 각 ϑ마다 유한 지지 사슬 자료 Ψ를 골라 모든 분기 원천 형식 φ에 대해 그 푸앵카레 상에 아래 사슬을 적용한 값이 합성 올림(ϑ, Ψ)을 φ에 적용한 값의 c배가 되게 할 수 있다. 단위 c는 정규화를 허용하며 양변의 값은 0일 수도 있다(`New.Data.seesaw_identity`, grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean:624–628). 프로젝트에서 증명한 정리이며, 완전한 사람용 증명 초안은 이번 검토 범위 밖이다.",
   "proof_md": null,
   "children": [],
   "alt_proofs": [],
@@ -16,7 +16,8 @@
         "line_start": 624,
         "line_end": 628,
         "end_column": 82,
-        "statement_sha256": "44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc"
+        "statement_sha256": "44abc00155f5749b9d2cbe7fdaaa534137091d27373f62d65f02c1956ba633bc",
+        "role": "The project seesaw theorem provides a common unit before the twist and form are chosen."
       }
     ],
     "G-compact": [

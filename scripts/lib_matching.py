@@ -253,7 +253,8 @@ def nodes_using_lib(root):
         if n['id'] != 'RH.1' and not n['id'].startswith('RH.1.'):
             continue
         for name in n.get('lib_inputs', []):
-            by_name[name].add(n['id'])
+            if name not in n.get('mathlib_input_sources', {}):
+                by_name[name].add(n['id'])
         for a in n['anchors']['G'] or []:
             if '/src/Lib/' in a['path']:
                 by_name[a['declaration']].add(n['id'])

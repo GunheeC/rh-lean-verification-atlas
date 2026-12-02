@@ -1,10 +1,10 @@
 {
   "id": "RH.2.D",
   "parent": "RH.2",
-  "title": "Admissible input data at a fixed parameter",
-  "title_ko": "고정 매개변수의 허용 데이터",
-  "statement_md": "Fix parameters P. An input D of type New.Data P packages the chosen tower, scales, finite sets and their compatibility conditions. Once such D is supplied, the five groups below define the field and place objects, restate its hypotheses, and derive the level, size and magnitude estimates used by the main inequality.",
-  "statement_md_ko": "매개변수 P를 고정한다. New.Data P의 원소 D에는 선택된 탑, 척도, 유한 집합과 그 사이의 조건이 들어 있다. 이 D가 주어지면 아래 다섯 묶음에서 체와 자리, 허용성 조건, 레벨 및 크기 추정을 차례로 읽을 수 있다.",
+  "title": "The datum D at fixed parameters",
+  "title_ko": "고정 매개변수 P에 대한 자료 D",
+  "statement_md": "Fix parameters P. An input D of type New.Data P packages the chosen tower, scales, finite sets and their compatibility conditions. Once such D is supplied, the five groups below define the field and place objects, restate its hypotheses, and derive the level, size and magnitude estimates used by the main inequality. The existence argument separately applies the predicate `New.Parameters.IsAdmissibleData` to a proposed tuple. Together with the scale condition it gives a datum with those fields (`New.Parameters.IsAdmissibleData.exists_hasFields`, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).",
+  "statement_md_ko": "매개변수 P를 고정한다. New.Data P의 원소 D에는 선택된 탑, 척도, 유한 집합과 그 사이의 조건이 들어 있다. 이 D가 주어지면 아래 다섯 묶음에서 체와 자리, 구조체의 필드 조건, 레벨 및 크기 추정을 차례로 읽을 수 있다. 존재 단계에서는 후보 값들의 튜플에 술어 `New.Parameters.IsAdmissibleData`를 적용한다. 이 술어와 척도 조건에서 지정된 필드들을 갖는 자료 D를 얻는다(`New.Parameters.IsAdmissibleData.exists_hasFields`, grh/src/New/Reduction/Data/Existence.lean:552–561,734–740).",
   "proof_md": "First form the tower and label its places (RH.2.D.1). Unpack the hypotheses on D (RH.2.D.2) before using them to construct the level and twists (RH.2.D.3). The numerical arguments derive size inequalities from these hypotheses (RH.2.D.4) and compare logarithmic magnitudes on the chosen places (RH.2.D.5). Existence of a compatible D at the required asymptotic scales is the separate argument RH.1.4.2.",
   "proof_md_ko": "먼저 탑과 자리의 번호를 정하고(RH.2.D.1), D에 들어 있는 가정을 펼친다(RH.2.D.2). 이 가정으로 레벨과 꼬임을 구성하고(RH.2.D.3), 수치적 크기 부등식을 얻은 뒤(RH.2.D.4), 선택된 자리에서 로그 크기를 비교한다(RH.2.D.5). 필요한 점근 척도에서 이 조건을 동시에 만족하는 D의 존재는 RH.1.4.2에서 따로 다룬다.",
   "children": [

@@ -66,6 +66,14 @@ class SkeletonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cycle"):
             sk.check_nodes(sk.ROOT, nodes)
 
+    def test_dangling_children_and_alternate_proofs_report_the_source(self):
+        for relation in ("children", "alt_proofs"):
+            with self.subTest(relation=relation):
+                nodes = sk.load_nodes()
+                nodes["RH.2.14"][relation].append("RH.missing")
+                with self.assertRaisesRegex(ValueError, rf"RH\.2\.14\.{relation}: dangling reference to RH\.missing"):
+                    sk.check_nodes(sk.ROOT, nodes)
+
     def test_coverage_compares_actual_legacy_ids(self):
         original = sk.read_json
         for field in ("units", "weekly_steps"):
